@@ -5,6 +5,7 @@
 #include "constants/scrcmd.h"
 
 #include "field/hblank_system.h"
+#include "field/overlay_01_022053EC.h"
 #include "field/weather_manager.h"
 #include "files/graphic/camera_viewfinder.naix"
 
@@ -16,7 +17,6 @@
 #include "overlay_01_021F72DC.h"
 #include "overlay_01_021F8D80.h"
 #include "overlay_01_021F944C.h"
-#include "overlay_01_022053EC.h"
 #include "photo_album.h"
 #include "screen_fade.h"
 #include "script_pokemon_util.h"

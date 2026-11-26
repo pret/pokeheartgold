@@ -1,10 +1,10 @@
 #include "field/map_load_manager.h"
 #include "field/overlay_01_021FB878.h"
 #include "field/overlay_01_02204004.h"
+#include "field/overlay_01_022053EC.h"
 
 #include "field_system.h"
 #include "follow_mon.h"
-#include "overlay_01_022053EC.h"
 #include "overlay_04.h"
 #include "task.h"
 #include "unk_02005D10.h"

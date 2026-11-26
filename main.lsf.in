@@ -501,7 +501,8 @@ Overlay field
     Object src/field/rock_smash_item.c
     Object src/field/headbutt.c
     Object asm/overlay_01_022051EC.s
-    Object asm/overlay_01_022053EC.s
+    Object src/field/overlay_01_022053EC.c
+    Object asm/overlay_01_022053EC_asm.s
 }
 
 Overlay OVY_2

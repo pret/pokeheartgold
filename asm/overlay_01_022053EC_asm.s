@@ -14,136 +14,6 @@
 
 	.text
 
-	thumb_func_start ScrCmd_808
-ScrCmd_808: ; 0x022053EC
-	push {r4, r5, r6, lr}
-	add r5, r0, #0
-	bl ScriptReadHalfword
-	add r1, r0, #0
-	add r0, r5, #0
-	add r0, #0x80
-	ldr r0, [r0]
-	bl FieldSystem_VarGet
-	ldr r6, _02205420 ; =SDK_OVERLAY_OVY_25_ID
-	add r4, r0, #0
-	add r0, r6, #0
-	mov r1, #2
-	bl HandleLoadOverlay
-	add r5, #0x80
-	ldr r0, [r5]
-	add r1, r4, #0
-	bl TrainerHouse_StartBattle
-	add r0, r6, #0
-	bl UnloadOverlayByID
-	mov r0, #1
-	pop {r4, r5, r6, pc}
-	.balign 4, 0
-_02205420: .word SDK_OVERLAY_OVY_25_ID
-	thumb_func_end ScrCmd_808
-
-	thumb_func_start ov01_02205424
-ov01_02205424: ; 0x02205424
-	mov r1, #1
-	add r0, #0xf9
-	strb r1, [r0]
-	bx lr
-	thumb_func_end ov01_02205424
-
-	thumb_func_start ov01_0220542C
-ov01_0220542C: ; 0x0220542C
-	push {r4, r5, r6, lr}
-	sub sp, #0x40
-	ldr r6, _022054D0 ; =ov01_02209720
-	add r5, sp, #0x30
-	add r4, r0, #0
-	add r3, r1, #0
-	ldmia r6!, {r0, r1}
-	add r2, r5, #0
-	stmia r5!, {r0, r1}
-	ldmia r6!, {r0, r1}
-	stmia r5!, {r0, r1}
-	ldr r6, _022054D4 ; =ov01_02209730
-	add r5, sp, #0x20
-	ldmia r6!, {r0, r1}
-	stmia r5!, {r0, r1}
-	ldmia r6!, {r0, r1}
-	stmia r5!, {r0, r1}
-	ldr r6, _022054D8 ; =ov01_02209740
-	add r5, sp, #0x10
-	ldmia r6!, {r0, r1}
-	stmia r5!, {r0, r1}
-	ldmia r6!, {r0, r1}
-	stmia r5!, {r0, r1}
-	ldr r6, _022054DC ; =ov01_02209710
-	add r5, sp, #0
-	ldmia r6!, {r0, r1}
-	stmia r5!, {r0, r1}
-	ldmia r6!, {r0, r1}
-	stmia r5!, {r0, r1}
-	mov r1, #0
-_02205468:
-	lsl r0, r1, #2
-	ldr r0, [r2, r0]
-	cmp r3, r0
-	bne _0220547A
-	add r0, sp, #0x20
-	lsl r1, r4, #2
-	add sp, #0x40
-	ldr r0, [r0, r1]
-	pop {r4, r5, r6, pc}
-_0220547A:
-	add r0, r1, #1
-	lsl r0, r0, #0x18
-	lsr r1, r0, #0x18
-	cmp r1, #4
-	blo _02205468
-	mov r2, #0
-	add r1, sp, #0x20
-_02205488:
-	lsl r0, r2, #2
-	ldr r0, [r1, r0]
-	cmp r3, r0
-	bne _0220549A
-	add r0, sp, #0x10
-	lsl r1, r4, #2
-	add sp, #0x40
-	ldr r0, [r0, r1]
-	pop {r4, r5, r6, pc}
-_0220549A:
-	add r0, r2, #1
-	lsl r0, r0, #0x18
-	lsr r2, r0, #0x18
-	cmp r2, #4
-	blo _02205488
-	mov r2, #0
-	add r1, sp, #0x10
-_022054A8:
-	lsl r0, r2, #2
-	ldr r0, [r1, r0]
-	cmp r3, r0
-	bne _022054BA
-	add r0, sp, #0
-	lsl r1, r4, #2
-	add sp, #0x40
-	ldr r0, [r0, r1]
-	pop {r4, r5, r6, pc}
-_022054BA:
-	add r0, r2, #1
-	lsl r0, r0, #0x18
-	lsr r2, r0, #0x18
-	cmp r2, #4
-	blo _022054A8
-	bl GF_AssertFail
-	mov r0, #0
-	add sp, #0x40
-	pop {r4, r5, r6, pc}
-	nop
-_022054D0: .word ov01_02209720
-_022054D4: .word ov01_02209730
-_022054D8: .word ov01_02209740
-_022054DC: .word ov01_02209710
-	thumb_func_end ov01_0220542C
-
 	thumb_func_start ov01_022054E0
 ov01_022054E0: ; 0x022054E0
 	push {r3, r4, r5, lr}
@@ -1964,15 +1834,19 @@ ov01_022096F8: ; 0x022096F8
 ov01_02209704: ; 0x02209704
 	.byte 0x00, 0x10, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00
 
+	.public ov01_02209710
 ov01_02209710: ; 0x02209710
 	.byte 0x14, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00
 
+	.public ov01_02209720
 ov01_02209720: ; 0x02209720
 	.byte 0x08, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x0B, 0x00, 0x00, 0x00
 
+	.public ov01_02209730
 ov01_02209730: ; 0x02209730
 	.byte 0x0C, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00
 
+	.public ov01_02209740
 ov01_02209740: ; 0x02209740
 	.byte 0x10, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00
 
