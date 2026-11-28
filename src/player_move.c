@@ -5,6 +5,7 @@
 #include "constants/map_object.h"
 #include "constants/player_avatar.h"
 #include "constants/sndseq.h"
+#include "field/overlay_01_022053EC.h"
 
 #include "follow_mon.h"
 #include "game_stats.h"
@@ -12,7 +13,6 @@
 #include "map_object.h"
 #include "metatile_behavior.h"
 #include "overlay_01_021F1AFC.h"
-#include "overlay_01_022053EC.h"
 #include "overlay_04.h"
 #include "player_avatar.h"
 #include "sound_02004A44.h"

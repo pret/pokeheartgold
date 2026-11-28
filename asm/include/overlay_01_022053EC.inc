@@ -70,7 +70,7 @@
 .public sub_02069E84
 .public FollowMon_GetSpecies
 .public FollowMon_IsActive
-.public FollowMon_IsVisible
+.public FollowMon_IsNotVisible
 .public FollowMon_GetPermissionBySpeciesAndMap
 .public sub_0206A040
 .public sub_0206A054
@@ -98,7 +98,7 @@
 .public ov01_02205720
 .public ov01_02205784
 .public ov01_02205790
-.public ov01_022057C4
+.public FollowMon_IsVisible
 .public ov01_022057D0
 .public ov01_022057DC
 .public ov01_02205808

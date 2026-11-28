@@ -316,7 +316,7 @@ _02067C8E:
 	b _02067DE4
 _02067CAE:
 	add r0, r5, #0
-	bl FollowMon_IsVisible
+	bl FollowMon_IsNotVisible
 	cmp r0, #0
 	beq _02067CE8
 	add r0, r5, #0

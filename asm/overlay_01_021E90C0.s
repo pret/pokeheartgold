@@ -247,7 +247,7 @@ _021E926A:
 	cmp r0, #0
 	beq _021E92A8
 	add r0, r6, #0
-	bl ov01_022057C4
+	bl FollowMon_IsVisible
 	cmp r0, #0
 	bne _021E92A8
 	add r0, r5, #0

@@ -684,7 +684,7 @@ static BOOL FieldSystem_ProcessStep(FieldSystem *fieldSystem) {
         FieldSystem_CalculateFriendship(fieldSystem);
     }
 
-    if (FollowMon_IsVisible(fieldSystem)) {
+    if (FollowMon_IsNotVisible(fieldSystem)) {
         FieldSystem_UnkSub108_MoveMoodTowardsNeutral(fieldSystem->unk108);
     }
 

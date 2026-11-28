@@ -1782,7 +1782,7 @@ BOOL FollowMon_IsActive(FieldSystem *fieldSystem) {
     }
 }
 
-BOOL FollowMon_IsVisible(FieldSystem *fieldSystem) {
+BOOL FollowMon_IsNotVisible(FieldSystem *fieldSystem) {
     if (FollowMon_IsActive(fieldSystem)) {
         if (!MapObject_CheckVisible(fieldSystem->followMon.mapObject)) {
             return TRUE;

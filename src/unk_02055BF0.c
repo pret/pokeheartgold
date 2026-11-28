@@ -144,12 +144,12 @@ BOOL sub_02055DBC(TaskManager *man) {
         env->transitionState = 0;
         env->unk24 = NULL;
         env->unk1 = 0;
-        if (FollowMon_IsActive(fieldSystem) && ov01_022057C4(fieldSystem) && PlayerAvatar_GetState(fieldSystem->playerAvatar) != PLAYER_STATE_CYCLING) {
+        if (FollowMon_IsActive(fieldSystem) && FollowMon_IsVisible(fieldSystem) && PlayerAvatar_GetState(fieldSystem->playerAvatar) != PLAYER_STATE_CYCLING) {
             env->state = 9;
             break;
         }
     case 1:
-        if (FollowMon_IsActive(fieldSystem) && !ov01_022057C4(fieldSystem) && PlayerAvatar_GetState(fieldSystem->playerAvatar) != PLAYER_STATE_CYCLING) {
+        if (FollowMon_IsActive(fieldSystem) && !FollowMon_IsVisible(fieldSystem) && PlayerAvatar_GetState(fieldSystem->playerAvatar) != PLAYER_STATE_CYCLING) {
             LocalMapObject *followMon = FollowMon_GetMapObject(fieldSystem);
             int species = FollowMon_GetSpecies(followMon);
             if (!FollowMon_GetPermissionBySpeciesAndMap(species, env->location.mapId)) {
@@ -164,7 +164,7 @@ BOOL sub_02055DBC(TaskManager *man) {
         }
         FieldBGM_TryFadeIn(fieldSystem, env->location.mapId);
         TaskManager_Call(man, sMapExitRoutines[env->transitionNo], env);
-        if (FollowMon_IsActive(fieldSystem) && ov01_022057C4(fieldSystem) && !FollowMon_GetPermission(fieldSystem)) {
+        if (FollowMon_IsActive(fieldSystem) && FollowMon_IsVisible(fieldSystem) && !FollowMon_GetPermission(fieldSystem)) {
             ov01_022057D0(fieldSystem);
         }
         Save_FollowMon_SetMapID(fieldSystem->location->mapId, Save_FollowMon_Get(fieldSystem->saveData));
@@ -302,7 +302,7 @@ BOOL sub_0205613C(TaskManager *man) {
     LocalMapObject *obj;
     switch (fenv->transitionState) {
     case 0:
-        if (FollowMon_IsActive(fieldSystem) && FollowMon_IsVisible(fieldSystem)) {
+        if (FollowMon_IsActive(fieldSystem) && FollowMon_IsNotVisible(fieldSystem)) {
             if (MapObject_IsMovementPaused(FollowMon_GetMapObject(fieldSystem))) {
                 sub_0205FC94(FollowMon_GetMapObject(fieldSystem), 55);
                 fenv->transitionState++;

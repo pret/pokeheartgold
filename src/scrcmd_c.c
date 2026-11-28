@@ -8,6 +8,7 @@
 #include "field/legend_cutscene_camera.h"
 #include "field/map_load_manager.h"
 #include "field/map_prop.h"
+#include "field/overlay_01_022053EC.h"
 #include "field/rock_smash_item.h"
 #include "field/signpost.h"
 #include "field/weather_manager.h"
@@ -4892,7 +4893,7 @@ BOOL ScrCmd_730(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
     if (!FollowMon_IsActive(ctx->fieldSystem)) {
         *p_ret = TRUE;
-    } else if (ov01_022057C4(ctx->fieldSystem)) {
+    } else if (FollowMon_IsVisible(ctx->fieldSystem)) {
         *p_ret = TRUE;
     } else {
         *p_ret = FALSE;

@@ -86,5 +86,5 @@
 .public ov01_021FB904
 .public ov01_021FB9E0
 .public ov01_02205790
-.public ov01_022057C4
+.public FollowMon_IsVisible
 .public ov01_02205990
