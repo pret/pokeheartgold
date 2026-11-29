@@ -56,7 +56,7 @@
 .public MapObject_SetPositionVector
 .public MapObject_UpdateCoords
 .public MapObject_AreBitsSetForMovementScriptInit
-.public LocalMapObject_SetAnimationCode
+.public MapObject_SetHeldMovement
 .public MapObject_ClearHeldMovement
 .public FollowMon_GetMapObject
 .public FollowMon_IsActive
@@ -116,7 +116,7 @@
 .public Field3dObject_GetActiveFlag
 .public Field3dObject_SetPosEx
 .public Field3dObjectList_GetRenderObjectByID
-.public ov01_02205A34
+.public FieldSystem_SetFollowMonY
 .public ov01_02205A60
 .public GymmickInit_Violet
 .public VioletGymmick_ElevatorAction

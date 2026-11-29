@@ -5,6 +5,7 @@
 
 int sub_0206599C(LocalMapObject *mapObject);
 int sub_020659A8(LocalMapObject *mapObject);
+void sub_020659B8(LocalMapObject *mapObject);
 LocalMapObject *sub_020660C0(LocalMapObject *lastTalked);
 int sub_02066420(LocalMapObject *mapObject, int a1);
 

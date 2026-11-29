@@ -466,7 +466,7 @@ Overlay field
     Object asm/overlay_01_021FB5D4.s
     Object asm/overlay_01_021FB878.s
     Object asm/overlay_01_021FC05C.s
-    Object asm/overlay_01_021FC4C4.s
+    Object src/field/resource_heap.c
     Object asm/overlay_01_data_02208BFC.s
     Object asm/overlay_01_021FC66C.s
     Object asm/overlay_01_021FCD2C.s
@@ -502,7 +502,6 @@ Overlay field
     Object src/field/headbutt.c
     Object asm/overlay_01_022051EC.s
     Object src/field/overlay_01_022053EC.c
-    Object asm/overlay_01_022053EC_asm.s
 }
 
 Overlay OVY_2

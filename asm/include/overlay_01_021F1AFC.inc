@@ -82,7 +82,7 @@
 .public sub_020611C8
 .public MapObject_RecalculatePositionHeight
 .public MapObject_AreBitsSetForMovementScriptInit
-.public LocalMapObject_SetAnimationCode
+.public MapObject_SetHeldMovement
 .public MapObject_IsMovementPaused
 .public MapObject_ClearHeldMovementIfActive
 .public MovementCommand_TurnCommandTowardsDirection
@@ -118,9 +118,9 @@
 .public ov01_02205790
 .public ov01_02205D68
 .public ov01_02205EE0
-.public ov01_0220609C
-.public ov01_02206268
-.public ov01_022062CC
+.public FieldSystem_SetFollowMonFacingDirection
+.public FieldSystem_IsFollowMonAdjacentToPlayer
+.public FieldSystem_GetIndexOfFirstAliveMonInParty
 .public ov02_02249458
 .public ov02_0224953C
 .public ov02_02249548

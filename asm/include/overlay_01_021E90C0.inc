@@ -37,7 +37,7 @@
 .public MapObject_GetPreviousXCoord
 .public MapObject_GetPreviousZCoord
 .public MapObject_AreBitsSetForMovementScriptInit
-.public LocalMapObject_SetAnimationCode
+.public MapObject_SetHeldMovement
 .public MapObject_IsMovementPaused
 .public MapObject_ClearHeldMovementIfActive
 .public FollowMon_GetMapObject

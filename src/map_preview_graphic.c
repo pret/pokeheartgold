@@ -5,6 +5,7 @@
 #include "constants/maps.h"
 #include "constants/movements.h"
 
+#include "field/overlay_01_022053EC.h"
 #include "fielddata/graphic/preview_graphic/preview_graphic.naix"
 
 #include "follow_mon.h"
@@ -927,7 +928,7 @@ static int sub_0206A694(UnkStruct_0206A388 *unk, FieldSystem *fsys) {
     case 3:
         player = PlayerAvatar_GetMapObject(fsys->playerAvatar);
         if (MapObject_AreBitsSetForMovementScriptInit(player)) {
-            LocalMapObject_SetAnimationCode(player, MOVEMENT_FACE_DOWN);
+            MapObject_SetHeldMovement(player, MOVEMENT_FACE_DOWN);
             unkSub->state++;
         }
         break;

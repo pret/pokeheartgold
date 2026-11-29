@@ -4,6 +4,7 @@
 #include "constants/sndseq.h"
 
 #include "field/fieldmap.h"
+#include "field/overlay_01_022053EC.h"
 #include "fielddata/script/scr_seq/event_D24R0202.h"
 #include "fielddata/script/scr_seq/event_D24R0206.h"
 #include "msgdata/msg.naix"

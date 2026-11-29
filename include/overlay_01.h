@@ -47,7 +47,6 @@ int ov01_021F6B00(FieldSystem *fieldSystem);
 int ov01_021F6AEC(FieldSystem *fieldSystem);
 BOOL ov01_021F6B10(FieldSystem *fieldSystem);
 UnkStruct_0206793C *ov01_0220329C(LocalMapObject *obj, int a1);
-BOOL ov01_02205D68(FieldSystem *fieldSystem);
 BOOL Field_PlayerCanSurfOnTile(PlayerAvatar *fieldPlayerAvatar, int standingTile, int facingTile);
 BOOL MetatileBehavior_IsRockClimbInDirection(int facingTile, int facingDirection);
 BOOL FieldSystem_FacingModelIsHeadbuttTree(FieldSystem *fieldSystem);
@@ -97,7 +96,6 @@ void Field_SaveStatsPrinter_Print(struct SaveStatsPrinter *printer);
 void Field_SaveStatsPrinter_RemoveFromScreen(struct SaveStatsPrinter *printer);
 void Field_SaveStatsPrinter_Delete(struct SaveStatsPrinter *printer);
 void ov01_02203AB4(FieldSystem *fieldSystem, LocalMapObject *partnerPokeObj, int a2);
-void ov01_02205AEC(FieldSystem *fieldSystem);
 void ov01_021EACBC(void *fieldSystemUnk28, u8 a1);
 void ov01_021F6ABC(FieldSystem *fieldSystem, int a1, int a2, void *a3);
 
@@ -109,8 +107,6 @@ void ov01_021EEF9C(struct UnkStruct_ov01_021EDC28 *menu, int idx);
 struct UnkStruct_020FACDC {
     int filler_00[12 / sizeof(int)];
 };
-
-BOOL ov01_022060B8(FieldSystem *fieldSystem, u8 a1, u8 a2);
 
 struct BankTransactionWorkSub {
     u32 max;
@@ -124,7 +120,6 @@ struct BankTransactionWork {
 
 Window *ov01_021EEF68(FieldSystem *fieldSystem, u16 a1);
 void ov01_021EEF88(Window *window);
-BOOL ov01_02206268(FieldSystem *fieldSystem);
 
 void ov01_021F42F8(UnkStruct_field_021F4360 *a0);
 void ov01_021F434C(UnkStruct_field_021F4360 *a0);

@@ -315,9 +315,9 @@ BOOL sub_0205613C(TaskManager *man) {
         int dir = PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar);
         obj = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         if (dir == DIR_WEST) {
-            LocalMapObject_SetAnimationCode(obj, 10);
+            MapObject_SetHeldMovement(obj, 10);
         } else if (dir == DIR_EAST) {
-            LocalMapObject_SetAnimationCode(obj, 11);
+            MapObject_SetHeldMovement(obj, 11);
         } else {
             GF_ASSERT(FALSE);
         }
@@ -462,7 +462,7 @@ BOOL sub_02056424(TaskManager *man) {
     case 0:
         obj = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         if (MapObject_AreBitsSetForMovementScriptInit(obj)) {
-            LocalMapObject_SetAnimationCode(obj, 0);
+            MapObject_SetHeldMovement(obj, 0);
             fenv->transitionState++;
         }
         break;

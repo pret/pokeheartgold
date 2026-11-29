@@ -4,6 +4,8 @@
 #include "constants/init_script_types.h"
 #include "constants/maps.h"
 
+#include "field/overlay_01_022053EC.h"
+
 #include "field_bgm.h"
 #include "field_system_rtc_weather.h"
 #include "follow_mon.h"

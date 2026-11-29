@@ -275,7 +275,7 @@
 .public GetDeltaXByFacingDirection
 .public GetDeltaZByFacingDirection
 .public MapObject_AreBitsSetForMovementScriptInit
-.public LocalMapObject_SetAnimationCode
+.public MapObject_SetHeldMovement
 .public MapObject_ClearHeldMovementIfActive
 .public EventObjectMovementMan_Create
 .public EventObjectMovementMan_IsFinish
@@ -449,8 +449,8 @@
 .public ov01_02205A60
 .public ov01_02205D68
 .public ov01_022060B8
-.public ov01_02206268
-.public ov01_022062CC
+.public FieldSystem_IsFollowMonAdjacentToPlayer
+.public FieldSystem_GetIndexOfFirstAliveMonInParty
 .public ov02_02245B80
 .public ov02_022460AC
 .public ShowLegendaryWing

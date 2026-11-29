@@ -1840,10 +1840,10 @@ void sub_0206A054(FieldSystem *fieldSystem) {
 static void FollowMon_Clear(FollowMon *followMon) {
     followMon->active = FALSE;
     followMon->mapObject = NULL;
-    followMon->unk4 = 0;
+    followMon->movement = 0;
     followMon->unk1C = 0;
-    followMon->unk8 = 0;
-    followMon->unkC = 0;
+    followMon->x = 0;
+    followMon->z = 0;
     followMon->unk15 = 0;
 }
 

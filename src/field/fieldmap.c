@@ -113,7 +113,7 @@ static void FieldMap_VBlankCallback(void *fsys) {
     GF_RunVramTransferTasks();
     OamManager_ApplyAndResetBuffers();
 
-    sub_02023910(ov01_021FA1D0(sub_0205F1A0(fieldSystem->mapObjectManager)));
+    sub_02023910(ov01_021FA1D0(MapObjectManager_GetUnkStruct18(fieldSystem->mapObjectManager)));
 }
 
 BOOL FieldMap_Init(OverlayManager *man, int *state) {

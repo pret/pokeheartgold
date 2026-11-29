@@ -384,7 +384,7 @@ static BOOL FieldTask_DoViewPhoto(TaskManager *taskManager) {
         ++taskData->state;
         break;
     case FIELD_PHOTO_DO_VIEW_STATE_3:
-        ov01_021F9FB0(fieldSystem->mapObjectManager, sub_0205F1A0(fieldSystem->mapObjectManager));
+        ov01_021F9FB0(fieldSystem->mapObjectManager, MapObjectManager_GetUnkStruct18(fieldSystem->mapObjectManager));
         ov01_022043D8(fieldSystem->unkC8);
         ov01_02204424(fieldSystem->unkC8);
         ov01_021EB1E8(fieldSystem->unk4->textureManager);
@@ -612,7 +612,7 @@ static BOOL FieldTask_TakePhoto(TaskManager *taskManager) {
         takePhoto->state = TAKE_PHOTO_STATE_05;
         break;
     case TAKE_PHOTO_STATE_05:
-        ov01_021F9FB0(fieldSystem->mapObjectManager, sub_0205F1A0(fieldSystem->mapObjectManager));
+        ov01_021F9FB0(fieldSystem->mapObjectManager, MapObjectManager_GetUnkStruct18(fieldSystem->mapObjectManager));
         takePhoto->state = TAKE_PHOTO_STATE_ADJUST_PLAYER_FACING_VEC;
         break;
     case TAKE_PHOTO_STATE_ADJUST_PLAYER_FACING_VEC:

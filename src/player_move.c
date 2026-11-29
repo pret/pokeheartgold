@@ -352,7 +352,7 @@ void PlayerAvatar_ForceStopMovement(PlayerAvatar *playerAvatar, int direction) {
     sub_0205F328(playerMapObject, 0);
     MapObject_UpdateCoords(playerMapObject);
     MapObject_ClearHeldMovement(playerMapObject);
-    LocalMapObject_SetAnimationCode(playerMapObject, MovementCommand_TurnCommandTowardsDirection(direction, MOVEMENT_FACE_UP));
+    MapObject_SetHeldMovement(playerMapObject, MovementCommand_TurnCommandTowardsDirection(direction, MOVEMENT_FACE_UP));
 }
 
 static BOOL PlayerAvatar_TryMoveFromCurrentTileBehavior(PlayerAvatar *playerAvatar, int direction) {
@@ -910,7 +910,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearBrake(PlayerAvatar *playerAva
 
 static void PlayerAvatar_SetMovement(PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject, int movementAction) {
     PlayerAvatar_SetMovementAction(playerAvatar, movementAction);
-    LocalMapObject_SetAnimationCode(playerMapObject, movementAction);
+    MapObject_SetHeldMovement(playerMapObject, movementAction);
 }
 
 u32 PlayerAvatar_CheckCollision(PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject, int direction) {

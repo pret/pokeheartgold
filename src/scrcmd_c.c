@@ -5395,7 +5395,7 @@ BOOL ScrCmd_824(ScriptContext *ctx) {
 
 BOOL ScrCmd_829(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
-    if (ov01_02206268(ctx->fieldSystem)) {
+    if (FieldSystem_IsFollowMonAdjacentToPlayer(ctx->fieldSystem)) {
         *p_ret = TRUE;
     } else {
         *p_ret = FALSE;

@@ -148,7 +148,7 @@ static void SysTask_ElevatorUp(SysTask *sysTask, void *taskData) {
         PlayerAvatar_CopyPositionVector(fieldSystem->playerAvatar, &playerPosition);
         playerPosition.y += ELEVATOR_Y_SPEED;
         PlayerAvatar_SetMapObjectYPosition(fieldSystem->playerAvatar, playerPosition.y);
-        ov01_02205A34(fieldSystem, playerPosition.y);
+        FieldSystem_SetFollowMonY(fieldSystem, playerPosition.y);
         MapProp_SetTranslation(mapProp, &elevatorTranslation);
     } break;
     case 4:
@@ -185,7 +185,7 @@ static void SysTask_ElevatorDown(SysTask *sysTask, void *taskData) {
         PlayerAvatar_CopyPositionVector(fieldSystem->playerAvatar, &playerPosition);
         playerPosition.y -= ELEVATOR_Y_SPEED;
         PlayerAvatar_SetMapObjectYPosition(fieldSystem->playerAvatar, playerPosition.y);
-        ov01_02205A34(fieldSystem, playerPosition.y);
+        FieldSystem_SetFollowMonY(fieldSystem, playerPosition.y);
         MapProp_SetTranslation(mapProp, &elevatorTranslation);
     } break;
     case 4:
