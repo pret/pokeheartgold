@@ -1578,9 +1578,9 @@ BOOL ScrCmd_108(ScriptContext *ctx) {
 BOOL ScrCmd_109(ScriptContext *ctx) {
     u16 objectId = ScriptGetVar(ctx);
     LocalMapObject *object = MapObjectManager_GetFirstActiveObjectByID(ctx->fieldSystem->mapObjectManager, objectId);
-    u16 arg = ScriptReadHalfword(ctx);
+    u16 movement = ScriptReadHalfword(ctx);
     if (object != NULL) {
-        sub_0205FC94(object, arg);
+        sub_0205FC94(object, movement);
     }
     return FALSE;
 }

@@ -60,7 +60,7 @@ void ov01_022057DC(MapObjectManager *mapObjectManager);
 void ov01_02205808(int arg0, LocalMapObject *mapObject, void *arg2);
 void ov01_02205870(BOOL arg0, LocalMapObject *mapObject, void *arg2_unused, BillboardResources *billboardResources);
 void ov01_0220589C(int arg0_unused, LocalMapObject *mapObject, void *arg2);
-void ov01_02205990(int movement, int x, int z, FollowMon *mon);
+void FollowMon_SetFollowingMovement(int movement, int x, int z, FollowMon *mon);
 void ov01_022059AC(FieldSystem *fieldSystem);
 void FieldSystem_SetFollowMonY(FieldSystem *fieldSystem, fx32 y);
 BOOL ov01_02205A60(TaskManager *taskManager);

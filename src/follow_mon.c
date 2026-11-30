@@ -1541,11 +1541,11 @@ LocalMapObject *FollowMon_InitMapObject(MapObjectManager *mapObjectManager, int 
             } else if (playerState == PLAYER_STATE_CYCLING) {
                 Save_FollowMon_SetUnused2bitField(2, Save_FollowMon_Get(fieldSystem->saveData));
                 sub_0206A054(fieldSystem);
-                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), 56);
+                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), MOVEMENT_JUMP_FAR_UP);
             } else if (playerState == PLAYER_STATE_SURFING) {
                 Save_FollowMon_SetUnused2bitField(2, Save_FollowMon_Get(fieldSystem->saveData));
                 sub_0206A054(fieldSystem);
-                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), 56);
+                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), MOVEMENT_JUMP_FAR_UP);
             } else {
                 GF_ASSERT(FALSE);
             }
@@ -1771,7 +1771,7 @@ int FollowMon_GetSpecies(LocalMapObject *mapObject) {
 }
 
 BOOL FollowMon_IsActive(FieldSystem *fieldSystem) {
-    if (fieldSystem->followMon.active == 0) {
+    if (fieldSystem->followMon.active == FALSE) {
         return FALSE;
     }
 

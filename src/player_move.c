@@ -543,7 +543,7 @@ static void PlayerAvatar_SetIceMovement(PlayerAvatar *playerAvatar, int directio
 
     FieldSystem *fieldSystem = MapObject_GetFieldSystem(playerMapObject);
     if (FollowMon_IsActive(fieldSystem)) {
-        ov01_02205990(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
+        FollowMon_SetFollowingMovement(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
     }
 }
 
@@ -682,7 +682,7 @@ static void PlayerAvatar_SetMovement_Moving(PlayerAvatar *playerAvatar, LocalMap
 
     if (followMonShouldWait == FALSE) {
         fieldSystem = MapObject_GetFieldSystem(playerMapObject);
-        ov01_02205990(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
+        FollowMon_SetFollowingMovement(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
     }
 }
 

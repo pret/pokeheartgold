@@ -87,4 +87,4 @@
 .public ov01_021FB9E0
 .public FieldSystem_SetFollowMonBesidePlayer
 .public FollowMon_IsVisible
-.public ov01_02205990
+.public FollowMon_SetFollowingMovement

@@ -260,7 +260,7 @@ _021E926A:
 	mov r0, #0xc
 	add r1, r7, #0
 	add r3, #0xe4
-	bl ov01_02205990
+	bl FollowMon_SetFollowingMovement
 _021E92A8:
 	ldr r0, [r4]
 	add r0, r0, #1
@@ -1209,7 +1209,7 @@ _021E9A00:
 	ldr r1, [sp, #0x18]
 	add r0, r5, #0
 	add r3, r6, #0
-	bl ov01_02205990
+	bl FollowMon_SetFollowingMovement
 	b _021E9A34
 _021E9A30:
 	bl GF_AssertFail

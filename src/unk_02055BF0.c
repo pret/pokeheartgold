@@ -304,7 +304,7 @@ BOOL sub_0205613C(TaskManager *man) {
     case 0:
         if (FollowMon_IsActive(fieldSystem) && FollowMon_IsHidden(fieldSystem)) {
             if (MapObject_IsMovementPaused(FollowMon_GetMapObject(fieldSystem))) {
-                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), 55);
+                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), MOVEMENT_JUMP_NEAR_FAST_RIGHT);
                 fenv->transitionState++;
             }
         } else {
@@ -315,9 +315,9 @@ BOOL sub_0205613C(TaskManager *man) {
         int dir = PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar);
         obj = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         if (dir == DIR_WEST) {
-            MapObject_SetHeldMovement(obj, 10);
+            MapObject_SetHeldMovement(obj, MOVEMENT_WALK_SLOW_LEFT);
         } else if (dir == DIR_EAST) {
-            MapObject_SetHeldMovement(obj, 11);
+            MapObject_SetHeldMovement(obj, MOVEMENT_WALK_SLOW_RIGHT);
         } else {
             GF_ASSERT(FALSE);
         }
@@ -394,28 +394,29 @@ BOOL sub_020562B0(TaskManager *man) {
         PlayerAvatar_ToggleAutomaticHeightUpdating(fieldSystem->playerAvatar, FALSE);
         MapLoadManager_ForgetTrackedTarget(fieldSystem->mapLoadManager);
         if (FollowMon_IsActive(fieldSystem)) {
-            BOOL flag = TRUE;
-            int var;
+            BOOL shouldMove = TRUE;
+            int movement;
             switch (MapObject_GetFacingDirection(FollowMon_GetMapObject(fieldSystem))) {
             case DIR_NORTH:
-                var = 12;
+                movement = MOVEMENT_STEP_UP;
                 break;
             case DIR_SOUTH:
-                var = 13;
+                movement = MOVEMENT_STEP_DOWN;
                 break;
             case DIR_WEST:
-                var = 14;
+                movement = MOVEMENT_STEP_LEFT;
                 break;
             case DIR_EAST:
-                var = 15;
+                movement = MOVEMENT_STEP_RIGHT;
                 break;
             default:
                 GF_ASSERT(FALSE);
-                flag = FALSE;
+                shouldMove = FALSE;
                 break;
             }
-            if (flag) {
-                ov01_02205990(var, MapObject_GetPreviousXCoord(obj), MapObject_GetPreviousZCoord(obj), &fieldSystem->followMon);
+
+            if (shouldMove) {
+                FollowMon_SetFollowingMovement(movement, MapObject_GetPreviousXCoord(obj), MapObject_GetPreviousZCoord(obj), &fieldSystem->followMon);
             }
         }
         fenv->transitionState++;
@@ -462,7 +463,7 @@ BOOL sub_02056424(TaskManager *man) {
     case 0:
         obj = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         if (MapObject_AreBitsSetForMovementScriptInit(obj)) {
-            MapObject_SetHeldMovement(obj, 0);
+            MapObject_SetHeldMovement(obj, MOVEMENT_FACE_UP);
             fenv->transitionState++;
         }
         break;

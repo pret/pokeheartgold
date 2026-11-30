@@ -337,7 +337,7 @@ static void ov01_0220596C(SysTask *task, void *data) {
     }
 }
 
-void ov01_02205990(int movement, int x, int z, FollowMon *mon) {
+void FollowMon_SetFollowingMovement(int movement, int x, int z, FollowMon *mon) {
     mon->movement = movement;
     mon->x = x;
     mon->z = z;
@@ -446,10 +446,10 @@ static BOOL ov01_02205B14(TaskManager *taskManager) {
         }
         break;
     case 2:
-        u32 sp10[2] = { 14, 12 };
+        u32 movements[2] = { MOVEMENT_STEP_LEFT, MOVEMENT_STEP_UP };
         LocalMapObject *followMonMapObject = FollowMon_GetMapObject(fieldSystem);
         if (MapObject_IsMovementPaused(followMonMapObject)) {
-            MapObject_SetHeldMovement(followMonMapObject, sp10[env->unk3++]);
+            MapObject_SetHeldMovement(followMonMapObject, movements[env->unk3++]);
             if (env->unk3 >= 2) {
                 env->state++;
             }
