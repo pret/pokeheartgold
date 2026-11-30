@@ -138,7 +138,7 @@ _02056760:
 	lsl r1, r1, #0x18
 	add r0, r5, #0
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 _02056792:
 	ldrh r0, [r4, #2]
 	add r0, r0, #1
@@ -317,7 +317,7 @@ _020568DE:
 	beq _0205691E
 	add r0, r5, #0
 	mov r1, #0
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	add r0, r5, #0
 	bl FollowMon_GetMapObject
 	mov r1, #0x30
@@ -449,7 +449,7 @@ _020569FA:
 	beq _02056A3A
 	add r0, r5, #0
 	mov r1, #1
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	add r0, r5, #0
 	bl FollowMon_GetMapObject
 	mov r1, #0x30

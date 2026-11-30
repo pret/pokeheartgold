@@ -213,7 +213,7 @@ BOOL sub_02055DBC(TaskManager *man) {
             LocalMapObject *followerMon = FollowMon_GetMapObject(fieldSystem);
             if (FollowMon_IsActive(fieldSystem) && !FollowMon_GetPermission(fieldSystem)) {
                 sub_02069E84(followerMon, 1);
-                ov01_02205790(fieldSystem, (u8)PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
+                FieldSystem_SetFollowMonBesidePlayer(fieldSystem, (u8)PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
             }
             env->state++;
             break;
@@ -302,7 +302,7 @@ BOOL sub_0205613C(TaskManager *man) {
     LocalMapObject *obj;
     switch (fenv->transitionState) {
     case 0:
-        if (FollowMon_IsActive(fieldSystem) && FollowMon_IsNotVisible(fieldSystem)) {
+        if (FollowMon_IsActive(fieldSystem) && FollowMon_IsHidden(fieldSystem)) {
             if (MapObject_IsMovementPaused(FollowMon_GetMapObject(fieldSystem))) {
                 sub_0205FC94(FollowMon_GetMapObject(fieldSystem), 55);
                 fenv->transitionState++;

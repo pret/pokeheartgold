@@ -86,7 +86,7 @@ _021FCF20:
 	cmp r1, r0
 	bne _021FCF46
 	add r0, r6, #0
-	bl FollowMon_IsNotVisible
+	bl FollowMon_IsHidden
 	cmp r0, #0
 	beq _021FCF46
 	ldr r0, [sp]

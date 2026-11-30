@@ -1033,7 +1033,7 @@ _021F22C2:
 	ldr r0, [r4, #0x1c]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4, #0x1c]
 	bl FollowMon_GetMapObject
 	mov r1, #0x38
@@ -1193,7 +1193,7 @@ _021F2412:
 	ldr r0, [r4, #8]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4, #8]
 	bl FollowMon_GetMapObject
 	mov r1, #1
@@ -1468,7 +1468,7 @@ _021F2656:
 	ldr r0, [r4, #0xc]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4, #0xc]
 	bl FollowMon_GetMapObject
 	mov r1, #1
@@ -1879,7 +1879,7 @@ _021F296C:
 	ldr r0, [r5, #0x34]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	add r0, r5, #0
 	bl ov01_021F30F4
 	mov r0, #1
@@ -2467,7 +2467,7 @@ _021F2DDA:
 	ldr r0, [r5, #0x34]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	add r0, r5, #0
 	bl ov01_021F30F4
 _021F2E00:

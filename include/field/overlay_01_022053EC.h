@@ -41,7 +41,7 @@ u32 ov01_022052C4(FieldEffectManager *fieldEffectManager, VecFx32 *a1);
 BOOL ov01_022052F4();
 
 void ov01_02205424(FieldSystem *fieldSystem);
-int ov01_0220542C(int direction, int movement);
+int GetAcceleratedMovementInDirection(int direction, int movement);
 fx32 ov01_022054E0(LocalMapObject *mapObject);
 BOOL ov01_0220553C(LocalMapObject *mapObject);
 BOOL ov01_02205564(LocalMapObject *mapObject);
@@ -53,7 +53,7 @@ void ov01_02205664(LocalMapObject *obj, int *x, int *z);
 u8 ov01_022056C4(LocalMapObject *mapObject, u32 arg1);
 void ov01_02205720(LocalMapObject *playerMapObject, LocalMapObject *followMonMapObject, u32 arg2, u32 direction);
 void ov01_02205784(LocalMapObject *mapObject);
-void ov01_02205790(FieldSystem *fieldSystem, u8 direction);
+void FieldSystem_SetFollowMonBesidePlayer(FieldSystem *fieldSystem, u8 direction);
 BOOL FollowMon_IsVisible(FieldSystem *fieldSystem);
 void ov01_022057D0(FieldSystem *fieldSystem);
 void ov01_022057DC(MapObjectManager *mapObjectManager);
@@ -70,6 +70,6 @@ void ov01_02205EE0(TaskManager *taskManager);
 void FieldSystem_SetFollowMonFacingDirection(FieldSystem *fieldSystem, int direction);
 BOOL ov01_022060B8(FieldSystem *fieldSystem, u8 arg1, u8 arg2);
 BOOL FieldSystem_IsFollowMonAdjacentToPlayer(FieldSystem *fieldSystem);
-u8 FieldSystem_GetIndexOfFirstAliveMonInParty(FieldSystem* fieldSystem);
+u8 FieldSystem_GetIndexOfFirstAliveMonInParty(FieldSystem *fieldSystem);
 
 #endif // POKEHEARTGOLD_FIELD_OVERLAY_01_022053EC_H

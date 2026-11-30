@@ -115,7 +115,7 @@
 .public ov01_021FE9F4
 .public ov01_021FEAB0
 .public ov01_021FEB30
-.public ov01_02205790
+.public FieldSystem_SetFollowMonBesidePlayer
 .public ov01_02205D68
 .public ov01_02205EE0
 .public FieldSystem_SetFollowMonFacingDirection

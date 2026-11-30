@@ -107,8 +107,7 @@ static void *ResourceHeap_AllocItemData(ResourceHeap *resourceHeap, u32 size, BO
     return data;
 }
 
-static void FreeHeapItemData(void *itemData)
-{
+static void FreeHeapItemData(void *itemData) {
     Heap_Free(itemData);
 }
 

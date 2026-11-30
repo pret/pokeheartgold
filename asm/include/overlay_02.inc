@@ -308,7 +308,7 @@
 .public FollowMon_SetObjectParams
 .public FollowMon_GetSpecies
 .public FollowMon_IsActive
-.public FollowMon_IsNotVisible
+.public FollowMon_IsHidden
 .public FieldSystem_UnkSub108_AddMonMood
 .public FieldSystem_UnkSub108_SetMonMood
 .public FieldSystem_UnkSub108_GetMonMood

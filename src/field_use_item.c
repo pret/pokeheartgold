@@ -296,7 +296,7 @@ static BOOL Task_MountOrDismountBicycle(TaskManager *taskManager) {
             if (SndRadio_GetSeqNo() == 0) {
                 FieldBGM_TryFadeOut(fieldSystem, FieldBGM_GetEffective(fieldSystem, fieldSystem->location->mapId), 1);
             }
-            ov01_02205790(fieldSystem, PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
+            FieldSystem_SetFollowMonBesidePlayer(fieldSystem, PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
             if (FollowMon_IsActive(fieldSystem)) {
                 sub_02069E84(FollowMon_GetMapObject(fieldSystem), 1);
                 sub_02069DC8(FollowMon_GetMapObject(fieldSystem), TRUE);

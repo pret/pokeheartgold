@@ -4545,7 +4545,7 @@ BOOL ScrCmd_606(ScriptContext *ctx) {
         if (FollowMon_GetPermissionBySpeciesAndMap(FollowMon_GetSpecies(object), ctx->fieldSystem->location->mapId)) {
             sub_02069E84(object, 1);
             sub_02069DEC(object, TRUE);
-            ov01_02205790(ctx->fieldSystem, 1);
+            FieldSystem_SetFollowMonBesidePlayer(ctx->fieldSystem, 1);
         }
     }
     return FALSE;
@@ -4555,7 +4555,7 @@ BOOL ScrCmd_607(ScriptContext *ctx) {
     if (FollowMon_IsActive(ctx->fieldSystem)) {
         LocalMapObject *object = FollowMon_GetMapObject(ctx->fieldSystem);
         if (FollowMon_GetPermissionBySpeciesAndMap(FollowMon_GetSpecies(object), ctx->fieldSystem->location->mapId)) {
-            ov01_02205790(ctx->fieldSystem, 1);
+            FieldSystem_SetFollowMonBesidePlayer(ctx->fieldSystem, 1);
         }
     }
     return FALSE;

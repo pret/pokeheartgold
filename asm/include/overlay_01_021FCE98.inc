@@ -11,7 +11,7 @@
 .public PlayerAvatar_GetGender
 .public MapObject_CopyPositionVector
 .public FollowMon_GetMapObject
-.public FollowMon_IsNotVisible
+.public FollowMon_IsHidden
 .public FieldSystem_UnkSub108_AddMonMood
 .public memset
 .public Field3dModel_LoadFromFilesystem

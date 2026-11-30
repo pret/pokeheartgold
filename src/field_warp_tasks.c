@@ -925,7 +925,7 @@ static BOOL sub_02053CCC(TaskManager *taskManager) {
             follow_mon_obj = FollowMon_GetMapObject(fieldSystem);
             if (FollowMon_GetPermissionBySpeciesAndMap(FollowMon_GetSpecies(follow_mon_obj), location->mapId)) {
                 sub_02069E84(follow_mon_obj, 1);
-                ov01_02205790(fieldSystem, 1);
+                FieldSystem_SetFollowMonBesidePlayer(fieldSystem, 1);
             }
         }
         env->unk0++;

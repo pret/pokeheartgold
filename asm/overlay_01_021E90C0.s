@@ -578,7 +578,7 @@ _021E952E:
 	bl MapObject_ClearHeldMovementIfActive
 	add r0, r4, #0
 	mov r1, #1
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4, #0x58]
 	mov r1, #1
 	bl MapPropOneShotAnimationManager_GetAnimationMapPropModelID
@@ -1024,7 +1024,7 @@ _021E988E:
 	bl MapObject_ClearHeldMovementIfActive
 	add r0, r6, #0
 	add r1, r5, #0
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4]
 	add r0, r0, #1
 	str r0, [r4]
@@ -1737,7 +1737,7 @@ _021E9E58:
 	bl MapObject_ClearHeldMovementIfActive
 	add r0, r4, #0
 	mov r1, #1
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4, #0x58]
 	mov r1, #1
 	bl MapPropOneShotAnimationManager_GetAnimationMapPropModelID

@@ -5,6 +5,7 @@
 #include "constants/map_object.h"
 #include "constants/player_avatar.h"
 #include "constants/sndseq.h"
+
 #include "field/overlay_01_022053EC.h"
 
 #include "follow_mon.h"

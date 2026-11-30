@@ -745,7 +745,7 @@ _02065E36:
 	bl sub_020623D8
 	add r1, r0, #0
 	add r0, r6, #0
-	bl ov01_0220542C
+	bl GetAcceleratedMovementInDirection
 	add r6, r0, #0
 	bl sub_02066444
 	lsl r0, r0, #0x10
@@ -785,7 +785,7 @@ _02065EB4:
 _02065EC4:
 	ldr r1, [sp, #0x10]
 	add r0, r6, #0
-	bl ov01_0220542C
+	bl GetAcceleratedMovementInDirection
 	add r6, r0, #0
 	bl sub_02066444
 	lsl r0, r0, #0x10

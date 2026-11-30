@@ -91,6 +91,6 @@
 .public ov01_021FF964
 .public ov01_021FFF5C
 .public ov01_0220329C
-.public ov01_0220542C
+.public GetAcceleratedMovementInDirection
 .public ov01_022055DC
 .public ov01_02205604

@@ -85,6 +85,6 @@
 .public MapProp_GetResModel
 .public ov01_021FB904
 .public ov01_021FB9E0
-.public ov01_02205790
+.public FieldSystem_SetFollowMonBesidePlayer
 .public FollowMon_IsVisible
 .public ov01_02205990
