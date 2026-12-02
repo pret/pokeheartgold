@@ -133,6 +133,7 @@ Static main
     Object asm/unk_0202D230.s
     Object src/save_special_ribbons.c
     Object src/roamer.c
+    Object src/unk_0202DB34.c
     Object asm/unk_0202DB34.s
     Object src/mystery_gift.c
     Object src/hall_of_fame.c
