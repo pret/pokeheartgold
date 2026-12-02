@@ -1,61 +1,62 @@
 #include "unk_0202DB34.h"
 
-struct UnkStruct_0202DB34_Sub0 {
-    u8 filler_00[0xEC];
-};
-
-struct UnkStruct_0202DB34 {
-    UnkStruct_0202DB34_Sub0 unk_00;
-    u16 unk_EC;
-    u16 unk_EE;
-    u32 unk_F0;
-    u32 unk_F4;
+struct GlobalTrade {
+    Pokemon storedPokemon;
+    u16 pokemonListed;
+    u16 neverSet_EE;
+    u32 depositTradeDatestamp;
+    u32 searchTradeDatestamp;
 }; // size: 0xF8
 
-UnkStruct_0202DB34 *sub_0202DB34(SaveData *saveData) {
+GlobalTrade *Save_GlobalTrade_Get(SaveData *saveData) {
     return SaveArray_Get(saveData, SAVE_UNK_22);
 }
 
-u32 sub_0202DB40(void) {
-    return sizeof(UnkStruct_0202DB34);
+u32 Save_GlobalTrade_sizeof(void) {
+    return sizeof(GlobalTrade);
 }
 
-void sub_0202DB44(UnkStruct_0202DB34 *a0) {
-    MI_CpuClearFast(a0, sizeof(UnkStruct_0202DB34));
+void Save_GlobalTrade_Init(GlobalTrade *gtsSaveData) {
+    MI_CpuClearFast(gtsSaveData, sizeof(GlobalTrade));
 }
 
-u16 sub_0202DB54(const UnkStruct_0202DB34 *a0) {
-    return a0->unk_EC;
+u16 GlobalTrade_IsPokemonListed(const GlobalTrade *gtsSaveData) {
+    return gtsSaveData->pokemonListed;
 }
 
-void sub_0202DB5C(UnkStruct_0202DB34 *a0, u16 a1) {
-    a0->unk_EC = a1;
+void GlobalTrade_SetPokemonListed(GlobalTrade *gtsSaveData, u16 flag) {
+    gtsSaveData->pokemonListed = flag;
 }
 
-void sub_0202DB64(const UnkStruct_0202DB34 *a0, UnkStruct_0202DB34_Sub0 *a1) {
-    MI_CpuCopyFast(&a0->unk_00, a1, sizeof(UnkStruct_0202DB34_Sub0));
+void GlobalTrade_CopyFromStoredPokemon(const GlobalTrade *gtsSaveData, Pokemon *pokemon) {
+    MI_CpuCopyFast(&gtsSaveData->storedPokemon, pokemon, sizeof(Pokemon));
 }
 
-void sub_0202DB70(UnkStruct_0202DB34 *a0, const UnkStruct_0202DB34_Sub0 *a1) {
-    MI_CpuCopyFast(a1, &a0->unk_00, sizeof(UnkStruct_0202DB34_Sub0));
+void GlobalTrade_CopyToStoredPokemon(GlobalTrade *gtsSaveData, const Pokemon *pokemon) {
+    MI_CpuCopyFast(pokemon, &gtsSaveData->storedPokemon, sizeof(Pokemon));
 }
 
-u32 sub_0202DB80(const UnkStruct_0202DB34 *a0) {
-    return a0->unk_F0;
+u32 GlobalTrade_GetDepositTradeDatestamp(const GlobalTrade *gtsSaveData) {
+    return gtsSaveData->depositTradeDatestamp;
 }
 
-void sub_0202DB88(UnkStruct_0202DB34 *a0, u32 a1) {
-    a0->unk_F0 = a1;
+void GlobalTrade_SetDepositTradeDatestamp(GlobalTrade *gtsSaveData, u32 datetime) {
+    gtsSaveData->depositTradeDatestamp = datetime;
 }
 
-u32 sub_0202DB90(const UnkStruct_0202DB34 *a0) {
-    return a0->unk_F4;
+u32 GlobalTrade_GetSearchTradeDatestamp(const GlobalTrade *gtsSaveData) {
+    return gtsSaveData->searchTradeDatestamp;
 }
 
-void sub_0202DB98(UnkStruct_0202DB34 *a0, u32 a1) {
-    a0->unk_F4 = a1;
+void GlobalTrade_SetSearchTradeDatestamp(GlobalTrade *gtsSaveData, u32 datetime) {
+    gtsSaveData->searchTradeDatestamp = datetime;
 }
 
-u16 sub_0202DBA0(const UnkStruct_0202DB34 *a0) {
-    return a0->unk_EE;
+u16 GlobalTrade_GetUnusedInt(const GlobalTrade *gtsSaveData) {
+    return gtsSaveData->neverSet_EE;
+}
+
+// unused and dead-stripped but presumably exists
+void GlobalTrade_SetUnusedInt(GlobalTrade *gtsSaveData, u16 a1) {
+    gtsSaveData->neverSet_EE = a1;
 }

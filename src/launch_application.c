@@ -1173,7 +1173,7 @@ void sub_0203F844(FieldSystem *fieldSystem, u16 a1) {
     OverlayManagerTemplate template = _020FA264;
 
     UnkStruct_0203F844 *args = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(UnkStruct_0203F844));
-    args->unk0 = sub_0202DB34(fieldSystem->saveData);
+    args->unk0 = Save_GlobalTrade_Get(fieldSystem->saveData);
     args->sysInfo = Save_SysInfo_Get(fieldSystem->saveData);
     args->party = (Party *)SaveArray_Get(fieldSystem->saveData, SAVE_PARTY);
     args->pcStorage = SaveArray_PCStorage_Get(fieldSystem->saveData);

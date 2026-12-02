@@ -1,23 +1,23 @@
 #ifndef POKEHEARTGOLD_UNK_0202DB34_H
 #define POKEHEARTGOLD_UNK_0202DB34_H
 
+#include "pokemon_types_def.h"
 #include "save.h"
 
-typedef struct UnkStruct_0202DB34_Sub0 UnkStruct_0202DB34_Sub0;
-typedef struct UnkStruct_0202DB34 UnkStruct_0202DB34;
+typedef struct GlobalTrade GlobalTrade;
 
-UnkStruct_0202DB34 *sub_0202DB34(SaveData *saveData);
-u32 sub_0202DB40(void);
-void sub_0202DB44(UnkStruct_0202DB34 *a0);
-u16 sub_0202DB54(const UnkStruct_0202DB34 *a0);
-void sub_0202DB5C(UnkStruct_0202DB34 *a0, u16 a1);
-void sub_0202DB64(const UnkStruct_0202DB34 *a0, UnkStruct_0202DB34_Sub0 *a1);
-void sub_0202DB70(UnkStruct_0202DB34 *a0, const UnkStruct_0202DB34_Sub0 *a1);
-u32 sub_0202DB80(const UnkStruct_0202DB34 *a0);
-void sub_0202DB88(UnkStruct_0202DB34 *a0, u32 a1);
-u32 sub_0202DB90(const UnkStruct_0202DB34 *a0);
-void sub_0202DB98(UnkStruct_0202DB34 *a0, u32 a1);
-u16 sub_0202DBA0(const UnkStruct_0202DB34 *a0);
-// presumably there's an unused setter for this
+GlobalTrade *Save_GlobalTrade_Get(SaveData *saveData);
+u32 Save_GlobalTrade_sizeof(void);
+void Save_GlobalTrade_Init(GlobalTrade *gtsSaveData);
+u16 GlobalTrade_IsPokemonListed(const GlobalTrade *gtsSaveData);
+void GlobalTrade_SetPokemonListed(GlobalTrade *gtsSaveData, u16 flag);
+void GlobalTrade_CopyFromStoredPokemon(const GlobalTrade *gtsSaveData, Pokemon *pokemon);
+void GlobalTrade_CopyToStoredPokemon(GlobalTrade *gtsSaveData, const Pokemon *pokemon);
+u32 GlobalTrade_GetDepositTradeDatestamp(const GlobalTrade *gtsSaveData);
+void GlobalTrade_SetDepositTradeDatestamp(GlobalTrade *gtsSaveData, u32 datetime);
+u32 GlobalTrade_GetSearchTradeDatestamp(const GlobalTrade *gtsSaveData);
+void GlobalTrade_SetSearchTradeDatestamp(GlobalTrade *gtsSaveData, u32 datetime);
+u16 GlobalTrade_GetUnusedInt(const GlobalTrade *gtsSaveData);
+void GlobalTrade_SetUnusedInt(GlobalTrade *gtsSaveData, u16 a1);
 
 #endif // POKEHEARTGOLD_UNK_0202DB34_H

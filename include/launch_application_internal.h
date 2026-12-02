@@ -126,7 +126,7 @@ typedef struct NamingScreenData {
 } NamingScreenData;
 
 typedef struct UnkStruct_0203F844 {
-    UnkStruct_0202DB34 *unk0;
+    GlobalTrade *unk0;
     SysInfo *sysInfo;
     Party *party;
     PCStorage *pcStorage;
