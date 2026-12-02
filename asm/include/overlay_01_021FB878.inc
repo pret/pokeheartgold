@@ -51,7 +51,7 @@
 .public AreaDataManager_GetMapPropModelFile
 .public AreaDataManager_Free
 .public AreaDataManager_GetMapTexture
-.public ov01_021FB9E0
+.public AreaDataManager_GetMapPropTexture
 .public ov01_021FB9F4
 .public ov01_021FBA00
 .public AreaDataManager_GetAreaLightArchiveID

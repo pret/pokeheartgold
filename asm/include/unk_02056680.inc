@@ -50,8 +50,8 @@
 .public FollowMon_IsActive
 .public VEC_Subtract
 .public FieldMap_FadeScreen
-.public ov01_021E90C0
-.public ov01_021E90D4
+.public UnkStruct_021E90C0_Alloc
+.public UnkStruct_021E90C0_Free
 .public ov01_021E90DC
 .public ov01_021E971C
 .public ov01_021E9C40

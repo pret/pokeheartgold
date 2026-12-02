@@ -5,6 +5,7 @@
 #include "field/fieldmap.h"
 #include "field/hblank_system.h"
 #include "field/map_load_manager.h"
+#include "field/overlay_01_021E90C0.h"
 #include "field/overlay_01_022053EC.h"
 
 #include "camera.h"
@@ -16,7 +17,6 @@
 #include "map_preview_graphic.h"
 #include "metatile_behavior.h"
 #include "overlay_01.h"
-#include "overlay_01_021E90C0.h"
 #include "overlay_01_021F1AFC.h"
 #include "overlay_01_022031C0.h"
 #include "player_avatar.h"
@@ -253,13 +253,13 @@ BOOL sub_02056040(TaskManager *man) {
     FieldTransitionEnvironment *fenv = TaskManager_GetEnvironment(man);
     switch (fenv->transitionState) {
     case 0:
-        fenv->unk18 = ov01_021E90C0();
+        fenv->unk18 = UnkStruct_021E90C0_Alloc();
         ov01_021E90DC(PlayerAvatar_GetXCoord(fieldSystem->playerAvatar), PlayerAvatar_GetZCoord(fieldSystem->playerAvatar), fenv->unk18);
         fenv->transitionState++;
         break;
     case 1:
         if (ov01_021E90E4(fieldSystem, fenv->unk18)) {
-            ov01_021E90D4(fenv->unk18);
+            UnkStruct_021E90C0_Free(fenv->unk18);
             fenv->transitionState++;
         }
         break;
@@ -278,14 +278,14 @@ BOOL sub_020560C4(TaskManager *man) {
     FieldTransitionEnvironment *fenv = TaskManager_GetEnvironment(man);
     switch (fenv->transitionState) {
     case 0:
-        fenv->unk18 = ov01_021E90C0();
+        fenv->unk18 = UnkStruct_021E90C0_Alloc();
         ov01_021E90DC(PlayerAvatar_GetXCoord(fieldSystem->playerAvatar), PlayerAvatar_GetZCoord(fieldSystem->playerAvatar), fenv->unk18);
         fenv->transitionState++;
         break;
     case 1: {
-        FieldEnvSubUnk18 *info = fenv->unk18;
+        UnkStruct_021E90C0 *info = fenv->unk18;
         if (ov01_021E98F0(fieldSystem, info, PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar))) {
-            ov01_021E90D4(fenv->unk18);
+            UnkStruct_021E90C0_Free(fenv->unk18);
             fenv->transitionState++;
         }
         break;
@@ -475,7 +475,7 @@ BOOL sub_02056424(TaskManager *man) {
             Field_PlayerAvatar_ApplyTransitionFlags(fieldSystem->playerAvatar);
             sub_0205F328(obj, 0);
             fenv->unk18 = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(FieldEnvSubUnk18));
-            fenv->unk18->state = 0;
+            ((FieldEnvSubUnk18 *)fenv->unk18)->state = 0;
             PlayerAvatar_ToggleAutomaticHeightUpdating(fieldSystem->playerAvatar, FALSE);
             fenv->transitionState++;
         }
@@ -523,14 +523,14 @@ BOOL sub_02056530(TaskManager *man) {
         fenv->transitionState = 3;
         break;
     case 1:
-        fenv->unk18 = ov01_021E90C0();
+        fenv->unk18 = UnkStruct_021E90C0_Alloc();
         ov01_021E90DC(PlayerAvatar_GetXCoord(fieldSystem->playerAvatar), PlayerAvatar_GetZCoord(fieldSystem->playerAvatar), fenv->unk18);
         fenv->transitionState++;
         break;
     case 2: {
-        FieldEnvSubUnk18 *unk = fenv->unk18;
-        if (ov01_021E9374(fieldSystem, unk)) {
-            ov01_021E90D4(unk);
+        UnkStruct_021E90C0 *unkStruct = fenv->unk18;
+        if (ov01_021E9374(fieldSystem, unkStruct)) {
+            UnkStruct_021E90C0_Free(unkStruct);
             MapObject_SetVisible(PlayerAvatar_GetMapObject(fieldSystem->playerAvatar), FALSE);
             return TRUE;
         }

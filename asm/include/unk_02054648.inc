@@ -14,7 +14,7 @@
 .public sub_02054940
 .public sub_020549A8
 .public TerrainCollisionManager_WillPlayerCollide
-.public sub_02054A60
+.public TerrainCollisionHitbox_Init
 .public sub_02054AE4
 .public sub_02054B74
 .public sub_02054C20

@@ -615,8 +615,8 @@ _02054A58:
 	.balign 4, 0
 	thumb_func_end TerrainCollisionManager_WillPlayerCollide
 
-	thumb_func_start sub_02054A60
-sub_02054A60: ; 0x02054A60
+	thumb_func_start TerrainCollisionHitbox_Init
+TerrainCollisionHitbox_Init: ; 0x02054A60
 	push {r3, r4, r5, r6, r7, lr}
 	add r6, r0, r2
 	ldr r0, [sp, #0x18]
@@ -648,7 +648,7 @@ _02054A88:
 	lsl r0, r7, #0x10
 	str r0, [r5, #0xc]
 	pop {r3, r4, r5, r6, r7, pc}
-	thumb_func_end sub_02054A60
+	thumb_func_end TerrainCollisionHitbox_Init
 
 	thumb_func_start sub_02054A9C
 sub_02054A9C: ; 0x02054A9C

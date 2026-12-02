@@ -416,7 +416,7 @@
 .public ov01_021FA2D4
 .public ov01_021FA930
 .public ov01_021FB90C
-.public ov01_021FB9E0
+.public AreaDataManager_GetMapPropTexture
 .public Field3dModel_LoadFromFilesystem
 .public ov01_021FBD38
 .public Field3dModel_Unload

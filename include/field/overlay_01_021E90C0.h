@@ -1,0 +1,46 @@
+#ifndef POKEHEARTGOLD_OVERLAY_01_021E90C0_H
+#define POKEHEARTGOLD_OVERLAY_01_021E90C0_H
+
+#include "field_system.h"
+#include "script.h"
+#include "task.h"
+
+typedef struct UnkStruct_021E8894 {
+    u8 state;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u16 unk6;
+    s32 unk8[4];
+} UnkStruct_021E8894;
+
+typedef struct UnkStruct_021E90C0 {
+    int state;
+    u32 x;
+    u32 z;
+    u8 unkC;
+    u8 unkD;
+    u16 unkE;
+    u32 unk10;
+    u32 unk14;
+    GFCameraTranslationWrapper* camTransWrap;
+    u16 unk1C;
+    u16 unk1E;
+} UnkStruct_021E90C0;
+
+UnkStruct_021E90C0 *UnkStruct_021E90C0_Alloc(void);
+void UnkStruct_021E90C0_Free(UnkStruct_021E90C0 *unkStruct);
+void ov01_021E90DC(const int x, const int z, UnkStruct_021E90C0 *unkStruct);
+BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *unkStruct);
+BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *unkStruct);
+
+BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *unkStruct, u8 direction);
+void *ov01_021E9C30();
+BOOL ov01_021EA128(TaskManager *taskManager);
+BOOL ov01_021E9EEC(TaskManager *taskManager);
+BOOL ov01_021E9F78(TaskManager *taskManager);
+BOOL ov01_021E9FF8(TaskManager *taskManager);
+
+#endif // POKEHEARTGOLD_OVERLAY_01_021E90C0_H

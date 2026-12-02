@@ -7132,7 +7132,7 @@ _0224BC2E:
 	mov r7, #0
 _0224BC30:
 	ldr r0, [r6, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	mov r1, #0
 	str r1, [sp]
 	str r5, [sp, #4]
@@ -7159,7 +7159,7 @@ _0224BC66:
 	bl MapProp_GetRenderSurface
 	add r5, r0, #0
 	ldr r0, [r6, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	str r5, [sp]
 	str r7, [sp, #4]
 	str r0, [sp, #8]
@@ -7437,7 +7437,7 @@ _0224BE9E:
 	bl MapProp_GetRenderSurface
 	add r5, r0, #0
 	ldr r0, [r6, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	str r5, [sp]
 	str r7, [sp, #4]
 	str r0, [sp, #8]
@@ -7541,7 +7541,7 @@ ov02_0224BF58: ; 0x0224BF58
 	cmp r0, #0
 	beq _0224BFB4
 	ldr r0, [r5, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	add r6, r0, #0
 	ldr r0, [sp, #0x24]
 	bl MapProp_GetRenderSurface
@@ -9517,7 +9517,7 @@ _0224CE8E:
 	mov r5, #0
 _0224CE90:
 	ldr r0, [r6, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	mov r1, #0
 	str r1, [sp]
 	str r5, [sp, #4]

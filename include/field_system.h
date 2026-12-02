@@ -88,7 +88,7 @@ typedef struct FieldProcessManager {
     BOOL isDone;
 } FieldProcessManager;
 
-typedef struct FieldEnvSubUnk18 {
+typedef struct FieldEnvSubUnk18 { // Used with FieldTransitionEnvironment
     int state;
     u32 direction;
 } FieldEnvSubUnk18;

@@ -100,7 +100,7 @@
 .public ov01_021FA930
 .public ov01_021FB3E4
 .public ov01_021FB4A0
-.public ov01_021FB9E0
+.public AreaDataManager_GetMapPropTexture
 .public Field3dModel_LoadFromFilesystem
 .public Field3dModel_Unload
 .public Field3dModelAnimation_LoadFromFilesystem

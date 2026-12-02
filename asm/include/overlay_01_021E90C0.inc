@@ -26,7 +26,7 @@
 .public TaskManager_Call
 .public TaskManager_GetFieldSystem
 .public TaskManager_GetEnvironment
-.public sub_02054A60
+.public TerrainCollisionHitbox_Init
 .public sub_02054AE4
 .public sub_02054B74
 .public sub_02054D10
@@ -52,8 +52,8 @@
 .public MapPropOneShotAnimationManager_IsAnimationLoopFinished
 .public MapPropOneShotAnimationManager_GetAnimationMapPropModelID
 .public ov01_021E90B0
-.public ov01_021E90C0
-.public ov01_021E90D4
+.public UnkStruct_021E90C0_Alloc
+.public UnkStruct_021E90C0_Free
 .public ov01_021E90DC
 .public ov01_021E90E4
 .public ov01_021E9374
@@ -84,7 +84,9 @@
 .public MapProp_GetRenderSurface
 .public MapProp_GetResModel
 .public ov01_021FB904
-.public ov01_021FB9E0
+.public AreaDataManager_GetMapPropTexture
 .public FieldSystem_SetFollowMonBesidePlayer
 .public FollowMon_IsVisible
 .public FollowMon_SetFollowingMovement
+.public ov01_021E95CC
+.public ov01_021E9610

@@ -357,7 +357,7 @@ void ov01_022059AC(FieldSystem *fieldSystem) {
             if (fieldSystem->followMon.active == TRUE) {
                 ov01_021F9048(followerObject);
             }
-        } else if (FollowMon_GetPermissionBySpeciesAndMap(FollowMon_GetSpecies(fieldSystem->followMon.mapObject), fieldSystem->location->mapId) == 0) {
+        } else if (!FollowMon_GetPermissionBySpeciesAndMap(FollowMon_GetSpecies(fieldSystem->followMon.mapObject), fieldSystem->location->mapId)) {
             MapObject_Remove(fieldSystem->followMon.mapObject);
             fieldSystem->followMon.active = FALSE;
         }
