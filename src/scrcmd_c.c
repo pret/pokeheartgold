@@ -3058,13 +3058,13 @@ BOOL ScrCmd_307(ScriptContext *ctx) {
 
 BOOL ScrCmd_308(ScriptContext *ctx) {
     u8 r1 = ScriptReadByte(ctx);
-    ov01_021E9C00(ctx->fieldSystem, r1);
+    FieldSystem_WaitForAnimation(ctx->fieldSystem, r1);
     return TRUE;
 }
 
 BOOL ScrCmd_309(ScriptContext *ctx) {
     u8 r1 = ScriptReadByte(ctx);
-    ov01_021E9C20(ctx->fieldSystem, r1);
+    FieldSystem_UnloadAnimation(ctx->fieldSystem, r1);
     return FALSE;
 }
 

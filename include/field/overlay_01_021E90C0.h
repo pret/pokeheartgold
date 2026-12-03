@@ -38,8 +38,13 @@ BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data);
 BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direction);
 BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direction);
 void ov01_021E9AE8(FieldSystem *fieldSystem, int x, int z, u8 tag);
+void ov01_021E9BB8(FieldSystem *fieldSystem, u8 tag);
+void ov01_021E9BDC(FieldSystem *fieldSystem, u8 tag);
+void FieldSystem_WaitForAnimation(FieldSystem *fieldSystem, u8 tag);
+void FieldSystem_UnloadAnimation(FieldSystem *fieldSystem, u8 tag);
+FieldEnvSubUnk18 *ov01_021E9C30(void);
+BOOL ov01_021E9C40(TaskManager *taskManager);
 
-void *ov01_021E9C30();
 BOOL ov01_021EA128(TaskManager *taskManager);
 BOOL ov01_021E9EEC(TaskManager *taskManager);
 BOOL ov01_021E9F78(TaskManager *taskManager);

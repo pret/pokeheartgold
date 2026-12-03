@@ -62,8 +62,8 @@
 .public ov01_021E9AE8
 .public ov01_021E9BB8
 .public ov01_021E9BDC
-.public ov01_021E9C00
-.public ov01_021E9C20
+.public FieldSystem_WaitForAnimation
+.public FieldSystem_UnloadAnimation
 .public ov01_021E9C30
 .public ov01_021E9C40
 .public ov01_021E9EEC
