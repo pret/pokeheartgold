@@ -74,8 +74,8 @@
 #define MOVEMENT_SET_VISIBLE                      70
 #define MOVEMENT_UNK_71                           71
 #define MOVEMENT_UNK_72                           72
-#define MOVEMENT_UNK_73                           73
-#define MOVEMENT_UNK_74                           74
+#define MOVEMENT_PAUSE_ANIMATION                  73
+#define MOVEMENT_RESUME_ANIMATION                 74
 #define MOVEMENT_EMOTE_EXCLAMATION                75
 #define MOVEMENT_WALK_SLIGHTLY_FAST_UP            76
 #define MOVEMENT_WALK_SLIGHTLY_FAST_DOWN          77

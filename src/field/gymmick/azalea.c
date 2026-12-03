@@ -476,13 +476,13 @@ static void SysTask_DoSpinarakRide(SysTask *sysTask, void *taskData) {
         if (FollowMon_IsActive(fieldSystem)) {
             LocalMapObject *followMonObject = FollowMon_GetMapObject(fieldSystem);
             if (MapObject_AreBitsSetForMovementScriptInit(playerObject) && MapObject_AreBitsSetForMovementScriptInit(followMonObject)) {
-                MapObject_SetHeldMovement(playerObject, MOVEMENT_UNK_73);
+                MapObject_SetHeldMovement(playerObject, MOVEMENT_PAUSE_ANIMATION);
                 localData->terminalWaitCounter = 0;
                 ++rideData->state;
             }
         } else {
             if (MapObject_AreBitsSetForMovementScriptInit(playerObject)) {
-                MapObject_SetHeldMovement(playerObject, MOVEMENT_UNK_73);
+                MapObject_SetHeldMovement(playerObject, MOVEMENT_PAUSE_ANIMATION);
                 localData->terminalWaitCounter = 0;
                 ++rideData->state;
             }
@@ -595,7 +595,7 @@ static void SysTask_DoSpinarakRide(SysTask *sysTask, void *taskData) {
         MapObject_SetCurrentY(playerObject, 0);
         MapObject_SetCurrentZ(playerObject, localData->node->z + localData->playerZOffset);
         MapObject_UpdateCoords(playerObject);
-        MapObject_SetHeldMovement(playerObject, MOVEMENT_UNK_74);
+        MapObject_SetHeldMovement(playerObject, MOVEMENT_RESUME_ANIMATION);
         if (FollowMon_IsActive(fieldSystem)) {
             LocalMapObject *followMonObject = FollowMon_GetMapObject(fieldSystem);
             MapObject_SetCurrentX(followMonObject, localData->node->x);

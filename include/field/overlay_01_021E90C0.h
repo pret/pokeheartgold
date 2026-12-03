@@ -27,16 +27,18 @@ typedef struct UnkStruct_021E90C0 {
     u32 unk14;
     GFCameraTranslationWrapper* camTransWrap;
     u16 unk1C;
-    u16 unk1E;
+    u16 camPathID;
 } UnkStruct_021E90C0;
 
 UnkStruct_021E90C0 *UnkStruct_021E90C0_Alloc(void);
-void UnkStruct_021E90C0_Free(UnkStruct_021E90C0 *unkStruct);
-void ov01_021E90DC(const int x, const int z, UnkStruct_021E90C0 *unkStruct);
-BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *unkStruct);
-BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *unkStruct);
+void UnkStruct_021E90C0_Free(UnkStruct_021E90C0 *data);
+void ov01_021E90DC(const int x, const int z, UnkStruct_021E90C0 *data);
+BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data);
+BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data);
+BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direction);
+BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direction);
+void ov01_021E9AE8(FieldSystem *fieldSystem, int x, int z, u8 tag);
 
-BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *unkStruct, u8 direction);
 void *ov01_021E9C30();
 BOOL ov01_021EA128(TaskManager *taskManager);
 BOOL ov01_021E9EEC(TaskManager *taskManager);

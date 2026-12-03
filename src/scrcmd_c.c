@@ -8,6 +8,7 @@
 #include "field/legend_cutscene_camera.h"
 #include "field/map_load_manager.h"
 #include "field/map_prop.h"
+#include "field/overlay_01_021E90C0.h"
 #include "field/overlay_01_022053EC.h"
 #include "field/rock_smash_item.h"
 #include "field/signpost.h"

@@ -16,7 +16,7 @@
 .public TerrainCollisionManager_WillPlayerCollide
 .public TerrainCollisionHitbox_Init
 .public sub_02054AE4
-.public sub_02054B74
+.public FieldSystem_FindCollidingLoadedMapPropByModelIDs
 .public sub_02054C20
 .public sub_02054C90
 .public sub_02054D10

@@ -764,8 +764,8 @@ _02054B5E:
 	.balign 4, 0
 	thumb_func_end sub_02054AE4
 
-	thumb_func_start sub_02054B74
-sub_02054B74: ; 0x02054B74
+	thumb_func_start FieldSystem_FindCollidingLoadedMapPropByModelIDs
+FieldSystem_FindCollidingLoadedMapPropByModelIDs: ; 0x02054B74
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	str r0, [sp]
@@ -853,7 +853,7 @@ _02054C0A:
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 	.balign 4, 0
-	thumb_func_end sub_02054B74
+	thumb_func_end FieldSystem_FindCollidingLoadedMapPropByModelIDs
 
 	thumb_func_start sub_02054C20
 sub_02054C20: ; 0x02054C20
