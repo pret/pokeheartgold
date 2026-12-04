@@ -1,4 +1,4 @@
-#include "unk_0202DB34.h"
+#include "global_trade.h"
 
 struct GlobalTrade {
     Pokemon storedPokemon;

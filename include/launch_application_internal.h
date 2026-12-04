@@ -1,10 +1,10 @@
 #ifndef POKEHEARTGOLD_FIELD_LAUNCH_APPLICATION_INTERNAL_H
 #define POKEHEARTGOLD_FIELD_LAUNCH_APPLICATION_INTERNAL_H
 
+#include "global_trade.h"
 #include "launch_application.h"
 #include "naming_screen.h"
 #include "unk_0202C034.h"
-#include "unk_0202DB34.h"
 
 typedef enum PartyMenuMoveSelectState {
     PMMS_OPEN_PARTY_MENU,
