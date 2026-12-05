@@ -5,6 +5,7 @@
 #include "constants/scrcmd.h"
 
 #include "field/hblank_system.h"
+#include "field/overlay_01_022053EC.h"
 #include "field/weather_manager.h"
 #include "files/graphic/camera_viewfinder.naix"
 
@@ -16,7 +17,6 @@
 #include "overlay_01_021F72DC.h"
 #include "overlay_01_021F8D80.h"
 #include "overlay_01_021F944C.h"
-#include "overlay_01_022053EC.h"
 #include "photo_album.h"
 #include "screen_fade.h"
 #include "script_pokemon_util.h"
@@ -384,7 +384,7 @@ static BOOL FieldTask_DoViewPhoto(TaskManager *taskManager) {
         ++taskData->state;
         break;
     case FIELD_PHOTO_DO_VIEW_STATE_3:
-        ov01_021F9FB0(fieldSystem->mapObjectManager, sub_0205F1A0(fieldSystem->mapObjectManager));
+        ov01_021F9FB0(fieldSystem->mapObjectManager, MapObjectManager_GetUnkStruct18(fieldSystem->mapObjectManager));
         ov01_022043D8(fieldSystem->unkC8);
         ov01_02204424(fieldSystem->unkC8);
         ov01_021EB1E8(fieldSystem->unk4->textureManager);
@@ -484,7 +484,7 @@ static LocalMapObject *createSpecialMapObject(MapObjectManager *objectMan, int s
     MapObject_SetXRange(ret, -1);
     MapObject_SetYRange(ret, -1);
     MapObject_SetFlagsBits(ret, (MapObjectFlagBits)(MAPOBJECTFLAG_KEEP | MAPOBJECTFLAG_UNK13));
-    MapObject_ClearFlagsBits(ret, (MapObjectFlagBits)(MAPOBJECTFLAG_UNK7 | MAPOBJECTFLAG_UNK8));
+    MapObject_ClearFlagsBits(ret, (MapObjectFlagBits)(MAPOBJECTFLAG_PAUSE_ANIMATION | MAPOBJECTFLAG_LOCK_DIRECTION));
     MapObject_SetFlag29(ret, TRUE);
     return ret;
 }
@@ -612,7 +612,7 @@ static BOOL FieldTask_TakePhoto(TaskManager *taskManager) {
         takePhoto->state = TAKE_PHOTO_STATE_05;
         break;
     case TAKE_PHOTO_STATE_05:
-        ov01_021F9FB0(fieldSystem->mapObjectManager, sub_0205F1A0(fieldSystem->mapObjectManager));
+        ov01_021F9FB0(fieldSystem->mapObjectManager, MapObjectManager_GetUnkStruct18(fieldSystem->mapObjectManager));
         takePhoto->state = TAKE_PHOTO_STATE_ADJUST_PLAYER_FACING_VEC;
         break;
     case TAKE_PHOTO_STATE_ADJUST_PLAYER_FACING_VEC:

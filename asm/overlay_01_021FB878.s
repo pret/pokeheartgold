@@ -207,8 +207,8 @@ _021FB9D6:
 _021FB9DC: .word 0x000008A4
 	thumb_func_end AreaDataManager_GetMapTexture
 
-	thumb_func_start ov01_021FB9E0
-ov01_021FB9E0: ; 0x021FB9E0
+	thumb_func_start AreaDataManager_GetMapPropTexture
+AreaDataManager_GetMapPropTexture: ; 0x021FB9E0
 	push {r4, lr}
 	add r4, r0, #0
 	bne _021FB9EA
@@ -219,7 +219,7 @@ _021FB9EA:
 	pop {r4, pc}
 	.balign 4, 0
 _021FB9F0: .word 0x000008A8
-	thumb_func_end ov01_021FB9E0
+	thumb_func_end AreaDataManager_GetMapPropTexture
 
 	thumb_func_start ov01_021FB9F4
 ov01_021FB9F4: ; 0x021FB9F4

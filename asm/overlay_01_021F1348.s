@@ -536,13 +536,13 @@ ov01_021F1648: ; 0x021F1648
 	strh r0, [r4, #0xa]
 	add r0, r5, #0
 	mov r1, #0x44
-	bl ov01_021FC4C4
+	bl ResourceHeap_New
 	str r0, [r4, #0x10]
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x20]
 	add r0, r5, #0
 	mov r1, #0x45
-	bl ov01_021FC4C4
+	bl ResourceHeap_New
 	str r0, [r4, #0x14]
 	ldr r0, [sp, #0x24]
 	add r1, r5, #0
@@ -575,9 +575,9 @@ ov01_021F16B8: ; 0x021F16B8
 	add r0, r5, #0
 	bl ov01_021F17F0
 	ldr r0, [r5, #0x10]
-	bl ov01_021FC520
+	bl ResourceHeap_Free
 	ldr r0, [r5, #0x14]
-	bl ov01_021FC520
+	bl ResourceHeap_Free
 	ldr r0, [r5, #0x18]
 	bl GF3dGfxRawResMan_Destroy
 	add r0, r5, #0
@@ -653,11 +653,11 @@ ov01_021F1758: ; 0x021F1758
 	ldr r0, [r5, #0x10]
 	add r1, r2, #0
 	add r4, r3, #0
-	bl ov01_021FC5A4
+	bl ResourceHeap_GetItemData
 	add r7, r0, #0
 	ldr r0, [r5, #0x14]
 	add r1, r4, #0
-	bl ov01_021FC5A4
+	bl ResourceHeap_GetItemData
 	add r1, sp, #0xc
 	bl BillboardGfxSequence_SetData
 	ldr r0, [r5, #0x18]
@@ -868,7 +868,7 @@ ov01_021F18D4: ; 0x021F18D4
 	add r3, r2, #0
 	ldr r0, [r0, #0x10]
 	ldr r2, [r4, #0x18]
-	bl ov01_021FC5CC
+	bl ResourceHeap_LoadMemberFromNARC
 	add sp, #4
 	pop {r3, r4, pc}
 	.balign 4, 0
@@ -877,21 +877,21 @@ ov01_021F18D4: ; 0x021F18D4
 	thumb_func_start ov01_021F18F0
 ov01_021F18F0: ; 0x021F18F0
 	ldr r0, [r0, #0x20]
-	ldr r3, _021F18F8 ; =ov01_021FC5A4
+	ldr r3, _021F18F8 ; =ResourceHeap_GetItemData
 	ldr r0, [r0, #0x10]
 	bx r3
 	.balign 4, 0
-_021F18F8: .word ov01_021FC5A4
+_021F18F8: .word ResourceHeap_GetItemData
 	thumb_func_end ov01_021F18F0
 
 	thumb_func_start ov01_021F18FC
 ov01_021F18FC: ; 0x021F18FC
 	ldr r0, [r0, #0x20]
-	ldr r3, _021F1904 ; =ov01_021FC588
+	ldr r3, _021F1904 ; =ResourceHeap_FreeItem
 	ldr r0, [r0, #0x10]
 	bx r3
 	.balign 4, 0
-_021F1904: .word ov01_021FC588
+_021F1904: .word ResourceHeap_FreeItem
 	thumb_func_end ov01_021F18FC
 
 	thumb_func_start ov01_021F1908
@@ -905,7 +905,7 @@ ov01_021F1908: ; 0x021F1908
 	add r3, r2, #0
 	ldr r0, [r0, #0x14]
 	ldr r2, [r4, #0x18]
-	bl ov01_021FC5CC
+	bl ResourceHeap_LoadMemberFromNARC
 	add sp, #4
 	pop {r3, r4, pc}
 	.balign 4, 0
@@ -914,11 +914,11 @@ ov01_021F1908: ; 0x021F1908
 	thumb_func_start ov01_021F1924
 ov01_021F1924: ; 0x021F1924
 	ldr r0, [r0, #0x20]
-	ldr r3, _021F192C ; =ov01_021FC588
+	ldr r3, _021F192C ; =ResourceHeap_FreeItem
 	ldr r0, [r0, #0x14]
 	bx r3
 	.balign 4, 0
-_021F192C: .word ov01_021FC588
+_021F192C: .word ResourceHeap_FreeItem
 	thumb_func_end ov01_021F1924
 
 	thumb_func_start ov01_021F1930

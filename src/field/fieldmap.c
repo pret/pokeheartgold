@@ -21,6 +21,7 @@
 #include "field/overlay_01_021EAFD4.h"
 #include "field/overlay_01_021FD1B8.h"
 #include "field/overlay_01_02204004.h"
+#include "field/overlay_01_022053EC.h"
 #include "field/signpost.h"
 #include "field/weather_manager.h"
 #include "overlay_2/overlay_02_02248728.h"
@@ -48,7 +49,6 @@
 #include "overlay_01_021F8D80.h"
 #include "overlay_01_021F944C.h"
 #include "overlay_01_021FB5D4.h"
-#include "overlay_01_022053EC.h"
 #include "player_avatar.h"
 #include "poke_overlay.h"
 #include "save_local_field_data.h"
@@ -113,7 +113,7 @@ static void FieldMap_VBlankCallback(void *fsys) {
     GF_RunVramTransferTasks();
     OamManager_ApplyAndResetBuffers();
 
-    sub_02023910(ov01_021FA1D0(sub_0205F1A0(fieldSystem->mapObjectManager)));
+    sub_02023910(ov01_021FA1D0(MapObjectManager_GetUnkStruct18(fieldSystem->mapObjectManager)));
 }
 
 BOOL FieldMap_Init(OverlayManager *man, int *state) {

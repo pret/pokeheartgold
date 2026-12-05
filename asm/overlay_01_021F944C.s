@@ -414,7 +414,7 @@ ov01_021F9744: ; 0x021F9744
 	push {r3, r4, r5, lr}
 	add r5, r1, #0
 	add r4, r2, #0
-	bl sub_0205F1A0
+	bl MapObjectManager_GetUnkStruct18
 	add r1, r0, #0
 	add r1, #0xf4
 	ldr r2, [r1]
@@ -536,7 +536,7 @@ ov01_021F9808: ; 0x021F9808
 	mov r1, #0x3f
 	lsl r2, r4, #0xc
 	add r3, r4, #0
-	bl ov01_021FC4C4
+	bl ResourceHeap_New
 	add r1, r5, #0
 	add r1, #0xf8
 	str r0, [r1]
@@ -552,7 +552,7 @@ ov01_021F9808: ; 0x021F9808
 	mov r1, #0x40
 	lsl r2, r7, #7
 	add r3, r7, #0
-	bl ov01_021FC4C4
+	bl ResourceHeap_New
 	add r1, r5, #0
 	add r1, #0xfc
 	str r0, [r1]
@@ -590,11 +590,11 @@ ov01_021F9890: ; 0x021F9890
 	add r4, r0, #0
 	add r0, #0xf8
 	ldr r0, [r0]
-	bl ov01_021FC520
+	bl ResourceHeap_Free
 	add r0, r4, #0
 	add r0, #0xfc
 	ldr r0, [r0]
-	bl ov01_021FC520
+	bl ResourceHeap_Free
 	add r0, r4, #0
 	bl ov01_021FA1F4
 	bl GF3dGfxRawResMan_Destroy
@@ -628,7 +628,7 @@ ov01_021F98CC: ; 0x021F98CC
 	add r0, r6, #0
 	add r1, r4, #0
 	add r7, r3, #0
-	bl ov01_021FC5B8
+	bl ResourceHeap_HasItem
 	cmp r0, #1
 	bne _021F98E6
 	mov r0, #0
@@ -652,7 +652,7 @@ _021F98F8:
 	ldrh r3, [r7, #2]
 	add r0, r6, #0
 	add r1, r4, #0
-	bl ov01_021FC5CC
+	bl ResourceHeap_LoadMemberFromNARC
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
@@ -1097,7 +1097,7 @@ _021F9BFA:
 	add r0, #0xf8
 	ldr r0, [r0]
 	ldr r1, [r5]
-	bl ov01_021FC588
+	bl ResourceHeap_FreeItem
 	mov r0, #0xff
 	str r0, [r5]
 _021F9C1C:
@@ -1247,7 +1247,7 @@ _021F9D1E:
 	add r0, #0xfc
 	ldr r0, [r0]
 	ldr r1, [r5]
-	bl ov01_021FC588
+	bl ResourceHeap_FreeItem
 	mov r0, #0xff
 	str r0, [r5]
 _021F9D40:
@@ -1778,7 +1778,7 @@ ov01_021FA108: ; 0x021FA108
 	add r5, r1, #0
 	add r6, r0, #0
 	add r7, r2, #0
-	bl sub_0205F1A0
+	bl MapObjectManager_GetUnkStruct18
 	add r4, r0, #0
 	add r0, r5, #0
 	bl ov01_021FA28C
@@ -1798,7 +1798,7 @@ ov01_021FA108: ; 0x021FA108
 	add r0, #0xf8
 	ldr r0, [r0]
 	ldr r1, [sp]
-	bl ov01_021FC588
+	bl ResourceHeap_FreeItem
 	ldr r1, [sp]
 	add r0, r4, #0
 	bl ov01_021F9BAC
@@ -1821,7 +1821,7 @@ _021FA14E:
 	add r0, #0xfc
 	ldr r0, [r0]
 	ldr r1, [sp, #4]
-	bl ov01_021FC588
+	bl ResourceHeap_FreeItem
 	ldr r1, [sp, #4]
 	add r0, r4, #0
 	bl ov01_021F9CD0
@@ -2198,7 +2198,7 @@ ov01_021FA370: ; 0x021FA370
 	add r0, r6, #0
 	add r0, #0xf8
 	ldr r0, [r0]
-	bl ov01_021FC5A4
+	bl ResourceHeap_GetItemData
 	str r0, [r4]
 	add r0, r5, #0
 	bl ov01_021FA2A0
@@ -2206,7 +2206,7 @@ ov01_021FA370: ; 0x021FA370
 	add r0, r6, #0
 	add r0, #0xfc
 	ldr r0, [r0]
-	bl ov01_021FC5A4
+	bl ResourceHeap_GetItemData
 	add r1, r4, #0
 	add r1, #0xc
 	bl BillboardGfxSequence_SetData
@@ -2236,7 +2236,7 @@ ov01_021FA370: ; 0x021FA370
 ov01_021FA3DC: ; 0x021FA3DC
 	push {r3, lr}
 	bl MapObject_GetManager
-	bl sub_0205F1A0
+	bl MapObjectManager_GetUnkStruct18
 	pop {r3, pc}
 	thumb_func_end ov01_021FA3DC
 
@@ -3208,7 +3208,7 @@ _021FAAAA:
 	str r0, [sp, #0xc]
 	add r0, r6, #0
 	mov r1, #1
-	bl sub_02060FA8
+	bl LocalMapObject_GetNextPositionMetatileBehavior
 	lsl r0, r0, #0x18
 	lsr r4, r0, #0x18
 	add r0, r4, #0
