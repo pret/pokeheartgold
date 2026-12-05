@@ -40,18 +40,32 @@ void ov01_021E90DC(const int x, const int z, UnkStruct_021E90C0 *unkStruct) {
     unkStruct->z = z;
 }
 
-CameraTranslationPathTemplate ov01_02206428[2] = { // sDoorCamPaths?
+	/*0x82, 0xE8, 
+    0xC1, 0x05, 
+    0x00, 0x00, 0x00, 0x00, 
+    0xC3, 0xD4, 0x05, 0x00, 
+    0x43, 0xC0, 0xFD, 0xFF,
+    0xC1, 0xAE, 0x29, 0x00
+
+	0x62, 0xE2, 
+    0xC1, 0x05, 
+    0x00, 0x00, 0x00, 0x00, 
+    0x9B, 0x20, 0x05, 0x00, 
+    0xDA, 0x6B, 0xFC, 0xFF, 
+    0xC1, 0x7E, 0x2C, 0x00*/
+
+static const CameraTranslationPathTemplate sDoorCamPaths[2] = {
     {
         .angleX = 0xE882, 
         .perspectiveAngle = 0x5C1,
-        .position = {0x5D4C3, 0xFFFDC043},
+        .position = {0, 0x5D4C3, 0xFFFDC043},
         .distance = 0x29AEC1
     },
     {
         .angleX = 0xE262,
         .perspectiveAngle = 0x5C1,
-        .position = {0x5209B, 0xFFFC6BDA},
-        .distance = 0x2C7EC
+        .position = {0, 0x5209B, 0xFFFC6BDA},
+        .distance = 0x2C7EC1
     }
 };
 
@@ -159,7 +173,7 @@ BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
         Camera_SetPerspectiveClippingPlane(0x96000, 0x456000, fieldSystem->camera);
         GFCameraTranslationWrapper *camTransWrap = CreateCameraTranslationWrapper(HEAP_ID_FIELD1, fieldSystem->camera);
         data->camTransWrap = camTransWrap;
-        SetCameraTranslationPath(camTransWrap, &ov01_02206428[data->camPathID], 24);
+        SetCameraTranslationPath(camTransWrap, (CameraTranslationPathTemplate *)&sDoorCamPaths[data->camPathID], 24);
         data->state++;
         break;
     case 101:
@@ -334,7 +348,7 @@ enum {
     DOOR_SOUND_EFFECT_TYPE_SLIDING,
     DOOR_SOUND_EFFECT_TYPE_DPT_STORE_CHIME,
     DOOR_SOUND_EFFECT_TYPE_TRADITIONAL_SLIDING,
-} DoorSoundEffectType;
+};
 
 static u16 GetDoorSE(FieldSystem *fieldSystem, u32 doorFileID, BOOL open) {
     u8 doorData[24];
@@ -387,12 +401,12 @@ static u16 GetCamPathID(u32 modelID) {
 }
 
 BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direction) {
-    LocalMapObject *mapObject;
+    LocalMapObject *playerMapObject;
 
     switch (data->state) {
     case 0:
         MtxFx22 hitbox;
-        int modelIDs[4] = { 11, 12, 13, 14 };
+        int modelIDs[4] = { 11, 13, 12, 14 };
         
         if (direction == DIR_WEST) {
             TerrainCollisionHitbox_Init(data->x, data->z, -1, 0, 2, 1, &hitbox);
@@ -415,9 +429,9 @@ BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
             return TRUE;
         }
         
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_AreBitsSetForMovementScriptInit(mapObject) == TRUE) {
-            MapObject_SetHeldMovement(mapObject, MOVEMENT_PAUSE_ANIMATION);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
+            MapObject_SetHeldMovement(playerMapObject, MOVEMENT_PAUSE_ANIMATION);
         } else {
             GF_ASSERT(FALSE);
         }
@@ -428,44 +442,44 @@ BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
         FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_IN);
         MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(fieldSystem->mapPropOneShotAnimationManager, 2, 0, SEQ_SE_DP_ESUKA);
         
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_AreBitsSetForMovementScriptInit(mapObject) == TRUE) {
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
             u32 movement;
             if (direction == DIR_EAST) {
                 movement = MOVEMENT_WALK_SLOW_RIGHT;
             } else {
                 movement = MOVEMENT_WALK_SLOW_LEFT;
             }
-            MapObject_SetHeldMovement(mapObject, movement);
+            MapObject_SetHeldMovement(playerMapObject, movement);
         } else {
             GF_ASSERT(FALSE);
         }
         data->state++;
         break;
     case 2:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_AreBitsSetForMovementScriptInit(mapObject) == TRUE) {
-            MapObject_SetHeldMovement(mapObject, MOVEMENT_RESUME_ANIMATION);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
+            MapObject_SetHeldMovement(playerMapObject, MOVEMENT_RESUME_ANIMATION);
             data->state++;
         }
         break;
     case 3:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_AreBitsSetForMovementScriptInit(mapObject) == TRUE) {
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
             u32 movement;
             if (direction == DIR_EAST) {
                 movement = MOVEMENT_WALK_SLOW_RIGHT;
             } else {
                 movement = MOVEMENT_WALK_SLOW_LEFT;
             }
-            MapObject_SetHeldMovement(mapObject, movement);
+            MapObject_SetHeldMovement(playerMapObject, movement);
             data->state++;
         }
         break;
     case 4:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_IsMovementPaused(mapObject) == TRUE) {
-            MapObject_ClearHeldMovementIfActive(mapObject);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_IsMovementPaused(playerMapObject) == TRUE) {
+            MapObject_ClearHeldMovementIfActive(playerMapObject);
             FieldSystem_SetFollowMonBesidePlayer(fieldSystem, direction);
             data->state++;
         }
@@ -482,12 +496,13 @@ BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
 }
 
 BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direction) {
-    LocalMapObject* mapObject;
+    LocalMapObject *playerMapObject;
     
     switch (data->state) {
     case 0:
         MtxFx22 hitbox;
-        int modelIDs[4] = { 11, 12, 13, 14 };
+        int modelIDs[4] = { 11, 13, 12, 14 };
+
         if (direction == DIR_WEST) {
             TerrainCollisionHitbox_Init(data->x, data->z, -1, 0, 2, 1, &hitbox);
         } else {
@@ -509,9 +524,9 @@ BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
             return TRUE;
         }
         
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_AreBitsSetForMovementScriptInit(mapObject) == TRUE) {
-            MapObject_SetHeldMovement(mapObject, MOVEMENT_PAUSE_ANIMATION);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
+            MapObject_SetHeldMovement(playerMapObject, MOVEMENT_PAUSE_ANIMATION);
         } else {
             GF_ASSERT(FALSE);
         }
@@ -521,18 +536,18 @@ BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
     case 1:
         MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(fieldSystem->mapPropOneShotAnimationManager, 2, 0, SEQ_SE_DP_ESUKA);
         
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_AreBitsSetForMovementScriptInit(mapObject) == TRUE) {
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
             u32 movement;
             if (direction == DIR_WEST) {
                 movement = MOVEMENT_WALK_SLOW_LEFT;
             } else {
                 movement = MOVEMENT_WALK_SLOW_RIGHT;
             }
-            MapObject_SetHeldMovement(mapObject, movement);
+            MapObject_SetHeldMovement(playerMapObject, movement);
             
             if (FollowMon_IsActive(fieldSystem)) {
-                FollowMon_SetFollowingMovement(movement, MapObject_GetPreviousXCoord(mapObject), MapObject_GetPreviousZCoord(mapObject), &fieldSystem->followMon);
+                FollowMon_SetFollowingMovement(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
             }
         } else {
             GF_ASSERT(FALSE);
@@ -541,17 +556,17 @@ BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
         data->state++;
         break;
     case 2:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_AreBitsSetForMovementScriptInit(mapObject) == TRUE) {
-            MapObject_SetHeldMovement(mapObject, MOVEMENT_RESUME_ANIMATION);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
+            MapObject_SetHeldMovement(playerMapObject, MOVEMENT_RESUME_ANIMATION);
             FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_OUT);
             data->state++;
         }
         break;
     case 3:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_IsMovementPaused(mapObject) == TRUE) {
-            MapObject_ClearHeldMovementIfActive(mapObject);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_IsMovementPaused(playerMapObject) == TRUE) {
+            MapObject_ClearHeldMovementIfActive(playerMapObject);
             data->state++;
         }
         break;
@@ -646,13 +661,13 @@ FieldEnvSubUnk18 *ov01_021E9C30(void) {
 }
 
 BOOL ov01_021E9C40(TaskManager *taskManager) {
-    LocalMapObject *mapObject;
+    LocalMapObject *playerMapObject;
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     UnkStruct_021E90C0 *env = TaskManager_GetEnvironment(taskManager);
     
     switch (env->state) {
     case 0:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         env->unk10 = 0;
         env->unkD = 0;
         env->unkE = Camera_GetPerspectiveAngle(fieldSystem->camera);
@@ -706,23 +721,23 @@ BOOL ov01_021E9C40(TaskManager *taskManager) {
         }
         
         if (PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar) == DIR_SOUTH) {
-            MapObject_SetVisible(mapObject, TRUE);
+            MapObject_SetVisible(playerMapObject, TRUE);
             env->state = 1;
         } else {
-            MapObject_SetVisible(mapObject, FALSE);
+            MapObject_SetVisible(playerMapObject, FALSE);
             env->state = 3;
         }
         break;
     case 1:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        MapObject_SetVisible(mapObject, FALSE);
-        MapObject_SetHeldMovement(mapObject, MOVEMENT_STEP_DOWN);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        MapObject_SetVisible(playerMapObject, FALSE);
+        MapObject_SetHeldMovement(playerMapObject, MOVEMENT_STEP_DOWN);
         env->state++;
         break;
     case 2:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_IsMovementPaused(mapObject) == TRUE) {
-            MapObject_ClearHeldMovementIfActive(mapObject);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_IsMovementPaused(playerMapObject) == TRUE) {
+            MapObject_ClearHeldMovementIfActive(playerMapObject);
             env->state++;
         }
         break;
@@ -746,9 +761,9 @@ BOOL ov01_021E9C40(TaskManager *taskManager) {
         env->state = 7;
         break;
     case 7:
-        mapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        if (MapObject_IsMovementPaused(mapObject) == TRUE) {
-            MapObject_ClearHeldMovementIfActive(mapObject);
+        playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
+        if (MapObject_IsMovementPaused(playerMapObject) == TRUE) {
+            MapObject_ClearHeldMovementIfActive(playerMapObject);
             FieldSystem_SetFollowMonBesidePlayer(fieldSystem, DIR_SOUTH);
             MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(fieldSystem->mapPropOneShotAnimationManager, 1, 1, GetDoorSE(fieldSystem, MapPropOneShotAnimationManager_GetAnimationMapPropModelID(fieldSystem->mapPropOneShotAnimationManager, 1), 0));
             env->state++;
