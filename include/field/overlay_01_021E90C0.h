@@ -25,10 +25,17 @@ typedef struct UnkStruct_021E90C0 {
     u16 unkE;
     u32 unk10;
     u32 unk14;
-    GFCameraTranslationWrapper* camTransWrap;
+    GFCameraTranslationWrapper *camTransWrap;
     u16 unk1C;
     u16 camPathID;
 } UnkStruct_021E90C0;
+
+typedef struct UnkStruct_021E9EEC {
+    u8 state;
+    u8 unk1;
+    u16 unk2;
+    BOOL unk4;
+} UnkStruct_021E9EEC;
 
 UnkStruct_021E90C0 *UnkStruct_021E90C0_Alloc(void);
 void UnkStruct_021E90C0_Free(UnkStruct_021E90C0 *data);
@@ -42,7 +49,7 @@ void ov01_021E9BB8(FieldSystem *fieldSystem, u8 tag);
 void ov01_021E9BDC(FieldSystem *fieldSystem, u8 tag);
 void FieldSystem_WaitForAnimation(FieldSystem *fieldSystem, u8 tag);
 void FieldSystem_UnloadAnimation(FieldSystem *fieldSystem, u8 tag);
-FieldEnvSubUnk18 *ov01_021E9C30(void);
+UnkStruct_021E9EEC *ov01_021E9C30(void);
 BOOL ov01_021E9C40(TaskManager *taskManager);
 BOOL ov01_021E9EEC(TaskManager *taskManager);
 BOOL ov01_021E9F78(TaskManager *taskManager);

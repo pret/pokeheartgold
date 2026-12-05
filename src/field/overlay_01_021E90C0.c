@@ -2,19 +2,19 @@
 
 #include "global.h"
 
-#include "follow_mon.h"
-#include "map_header.h"
-#include "unk_02005D10.h"
-#include "unk_02054648.h"
-#include "unk_02055BF0.h"
-#include "unk_02062108.h"
-
 #include "constants/sndseq.h"
 
 #include "field/fieldmap.h"
 #include "field/map_prop_animation.h"
 #include "field/overlay_01_021FB878.h"
 #include "field/overlay_01_022053EC.h"
+
+#include "follow_mon.h"
+#include "map_header.h"
+#include "unk_02005D10.h"
+#include "unk_02054648.h"
+#include "unk_02055BF0.h"
+#include "unk_02062108.h"
 
 static void ov01_021E95CC(Camera *camera, u8 *arg1);
 static void ov01_021E9610(Camera *camera, u8 *arg1);
@@ -40,56 +40,38 @@ void ov01_021E90DC(const int x, const int z, UnkStruct_021E90C0 *unkStruct) {
     unkStruct->z = z;
 }
 
-	/*0x82, 0xE8, 
-    0xC1, 0x05, 
-    0x00, 0x00, 0x00, 0x00, 
-    0xC3, 0xD4, 0x05, 0x00, 
-    0x43, 0xC0, 0xFD, 0xFF,
-    0xC1, 0xAE, 0x29, 0x00
-
-	0x62, 0xE2, 
-    0xC1, 0x05, 
-    0x00, 0x00, 0x00, 0x00, 
-    0x9B, 0x20, 0x05, 0x00, 
-    0xDA, 0x6B, 0xFC, 0xFF, 
-    0xC1, 0x7E, 0x2C, 0x00*/
-
 static const CameraTranslationPathTemplate sDoorCamPaths[2] = {
-    {
-        .angleX = 0xE882, 
-        .perspectiveAngle = 0x5C1,
-        .position = {0, 0x5D4C3, 0xFFFDC043},
-        .distance = 0x29AEC1
-    },
-    {
-        .angleX = 0xE262,
-        .perspectiveAngle = 0x5C1,
-        .position = {0, 0x5209B, 0xFFFC6BDA},
-        .distance = 0x2C7EC1
-    }
+    { .angleX = 0xE882,
+     .perspectiveAngle = 0x5C1,
+     .position = { 0, 0x5D4C3, 0xFFFDC043 },
+     .distance = 0x29AEC1 },
+    { .angleX = 0xE262,
+     .perspectiveAngle = 0x5C1,
+     .position = { 0, 0x5209B, 0xFFFC6BDA },
+     .distance = 0x2C7EC1 }
 };
 
 BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
     LocalMapObject *playerMapObject;
-    
+
     switch (data->state) {
     case 0:
         data->unk10 = 0;
         data->unkD = 0;
-        
+
         MtxFx22 hitbox;
         TerrainCollisionHitbox_Init(data->x, data->z, -1, -1, 3, 1, &hitbox);
 
         data->unkC = 1;
-            
+
         BOOL hasModels = FALSE;
         u32 modelID;
         NARC *narc = ov01_021FB904(fieldSystem->areaDataManager);
         u32 *modelIDs = sub_02054D10(fieldSystem, HEAP_ID_FIELD1, 4, &hitbox, 0);
-        
+
         MapProp *mapProp;
         UnkStruct_021E8894 unkStruct;
-        
+
         for (int i = 0; i < 4; i++) {
             if (modelIDs[i]) {
                 NARC_ReadWholeMember(narc, modelIDs[i], &unkStruct);
@@ -101,9 +83,9 @@ BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
                 }
             }
         }
-        
+
         Heap_Free(modelIDs);
-        
+
         if (hasModels) {
             u32 animCount = MapPropAnimationManager_GetPropAnimationCount(fieldSystem->mapPropAnimationManager, modelID);
             if (animCount == 0) {
@@ -119,7 +101,7 @@ BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
         } else {
             return TRUE;
         }
-        
+
         data->camPathID = GetCamPathID(modelID); // New to HGSS
         if (data->camPathID != 0xFFFF) {
             data->state = 100;
@@ -145,7 +127,7 @@ BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
     case 3:
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         MapObject_SetHeldMovement(playerMapObject, MOVEMENT_STEP_UP);
-        
+
         if (FollowMon_IsActive(fieldSystem) && !FollowMon_IsVisible(fieldSystem)) {
             FollowMon_SetFollowingMovement(MOVEMENT_STEP_UP, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
         }
@@ -184,11 +166,11 @@ BOOL ov01_021E90E4(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
         }
         break;
     }
-    
+
     if (data->unk10 && !data->unk1C) {
         ov01_021E95CC(fieldSystem->camera, &data->unkD);
     }
-    
+
     return FALSE;
 }
 
@@ -200,9 +182,9 @@ BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
 
         MtxFx22 hitbox;
         TerrainCollisionHitbox_Init(data->x, data->z, -1, 0, 3, 1, &hitbox);
-        
+
         data->unkC = 1;
-        
+
         BOOL hasModels = FALSE;
         u32 modelID;
         NARC *narc = ov01_021FB904(fieldSystem->areaDataManager);
@@ -210,7 +192,7 @@ BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
 
         MapProp *mapProp;
         UnkStruct_021E8894 unkStruct;
-        
+
         for (int i = 0; i < 4; i++) {
             if (modelIDs[i]) {
                 NARC_ReadWholeMember(narc, modelIDs[i], &unkStruct);
@@ -222,7 +204,7 @@ BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
                 }
             }
         }
-        
+
         Heap_Free(modelIDs);
 
         u32 animCount = 0;
@@ -237,14 +219,14 @@ BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
             NNSG3dResTex *texture = AreaDataManager_GetMapPropTexture(fieldSystem->areaDataManager);
             NNSG3dRenderObj *renderObject = MapProp_GetRenderSurface(mapProp);
             NNSG3dResMdl *model = MapProp_GetResModel(mapProp);
-        
+
             MapPropOneShotAnimationManager_LoadPropAnimations(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, 1, modelID, renderObject, model, texture, animCount, 1, 0);
         } else {
             FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_IN);
             data->state = 6;
             return FALSE;
         }
-        
+
         data->unkE = Camera_GetPerspectiveAngle(fieldSystem->camera);
         if (!ov01_021EA1F4(fieldSystem, modelID)) {
             Camera_AdjustPerspectiveAngle(0xFFA0, fieldSystem->camera);
@@ -291,55 +273,55 @@ BOOL ov01_021E9374(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data) {
         }
         break;
     }
-    
+
     if (data->unk10) {
         ov01_021E9610(fieldSystem->camera, &data->unkD);
     }
-    
+
     return FALSE;
 }
 
 static void ov01_021E95CC(Camera *camera, u8 *arg1) {
     u8 rotation = 12;
-    
+
     if ((*arg1) * rotation > 96) {
         return;
     }
-    
+
     u16 v0 = (*arg1) * rotation;
-    
+
     if (v0 > 96) {
         rotation = v0 - 96;
     }
-    
+
     if ((u16)(Camera_GetPerspectiveAngle(camera) - rotation)) {
         Camera_AdjustPerspectiveAngle(-rotation, camera);
     }
-    
+
     (*arg1)++;
 }
 
 static void ov01_021E9610(Camera *camera, u8 *arg1) {
     int v0 = *arg1 * 16;
-    
+
     if (v0 >= 96) {
         return;
     }
 
     u8 rotation;
     u16 v1 = (u16)v0;
-    
+
     if (v1 > 96) {
         rotation = v1 - 96;
     } else {
         rotation = 16;
     }
-    
+
     u16 camAngle = Camera_GetPerspectiveAngle(camera);
     if ((u16)(camAngle + rotation) != 0) {
         Camera_AdjustPerspectiveAngle(rotation, camera);
     }
-    
+
     (*arg1)++;
 }
 
@@ -353,7 +335,7 @@ enum {
 static u16 GetDoorSE(FieldSystem *fieldSystem, u32 doorFileID, BOOL open) {
     u8 doorData[24];
     NARC_ReadWholeMember(ov01_021FB904(fieldSystem->areaDataManager), doorFileID, &doorData);
-    
+
     if (open) {
         switch (doorData[4]) {
         case DOOR_SOUND_EFFECT_TYPE_HINGED:
@@ -387,7 +369,7 @@ static u16 GetDoorSE(FieldSystem *fieldSystem, u32 doorFileID, BOOL open) {
 
 static u16 GetCamPathID(u32 modelID) {
     u16 camPathID = 0xFFFF;
-    
+
     switch (modelID) {
     case 0x3D:
         camPathID = 0;
@@ -396,7 +378,7 @@ static u16 GetCamPathID(u32 modelID) {
         camPathID = 1;
         break;
     }
-    
+
     return camPathID;
 }
 
@@ -407,13 +389,13 @@ BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
     case 0:
         MtxFx22 hitbox;
         int modelIDs[4] = { 11, 13, 12, 14 };
-        
+
         if (direction == DIR_WEST) {
             TerrainCollisionHitbox_Init(data->x, data->z, -1, 0, 2, 1, &hitbox);
         } else {
             TerrainCollisionHitbox_Init(data->x, data->z, 0, 0, 2, 1, &hitbox);
         }
-        
+
         data->unkC = 2;
 
         MapProp *mapProp;
@@ -422,26 +404,26 @@ BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
             NNSG3dResTex *texture = AreaDataManager_GetMapPropTexture(fieldSystem->areaDataManager);
             NNSG3dRenderObj *renderObject = MapProp_GetRenderSurface(mapProp);
             NNSG3dResMdl *model = MapProp_GetResModel(mapProp);
-            
-            MapPropOneShotAnimationManager_LoadPropAnimations(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, 2, modelID, renderObject, model, texture, 1, 1, 1);   
+
+            MapPropOneShotAnimationManager_LoadPropAnimations(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, 2, modelID, renderObject, model, texture, 1, 1, 1);
         } else {
             GF_ASSERT(FALSE);
             return TRUE;
         }
-        
+
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
             MapObject_SetHeldMovement(playerMapObject, MOVEMENT_PAUSE_ANIMATION);
         } else {
             GF_ASSERT(FALSE);
         }
-        
+
         data->state++;
         break;
     case 1:
         FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_IN);
         MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(fieldSystem->mapPropOneShotAnimationManager, 2, 0, SEQ_SE_DP_ESUKA);
-        
+
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
             u32 movement;
@@ -497,7 +479,7 @@ BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
 
 BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direction) {
     LocalMapObject *playerMapObject;
-    
+
     switch (data->state) {
     case 0:
         MtxFx22 hitbox;
@@ -508,7 +490,7 @@ BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
         } else {
             TerrainCollisionHitbox_Init(data->x, data->z, 0, 0, 2, 1, &hitbox);
         }
-        
+
         data->unkC = 2;
 
         MapProp *mapProp;
@@ -517,25 +499,25 @@ BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
             NNSG3dResTex *texture = AreaDataManager_GetMapPropTexture(fieldSystem->areaDataManager);
             NNSG3dRenderObj *renderObject = MapProp_GetRenderSurface(mapProp);
             NNSG3dResMdl *model = MapProp_GetResModel(mapProp);
-            
-            MapPropOneShotAnimationManager_LoadPropAnimations(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, 2, modelID, renderObject, model, texture, 1, 1, 0);  
+
+            MapPropOneShotAnimationManager_LoadPropAnimations(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, 2, modelID, renderObject, model, texture, 1, 1, 0);
         } else {
             GF_ASSERT(FALSE);
             return TRUE;
         }
-        
+
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
             MapObject_SetHeldMovement(playerMapObject, MOVEMENT_PAUSE_ANIMATION);
         } else {
             GF_ASSERT(FALSE);
         }
-        
+
         data->state++;
         break;
     case 1:
         MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(fieldSystem->mapPropOneShotAnimationManager, 2, 0, SEQ_SE_DP_ESUKA);
-        
+
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
         if (MapObject_AreBitsSetForMovementScriptInit(playerMapObject) == TRUE) {
             u32 movement;
@@ -545,14 +527,14 @@ BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_021E90C0 *data, u8 direct
                 movement = MOVEMENT_WALK_SLOW_RIGHT;
             }
             MapObject_SetHeldMovement(playerMapObject, movement);
-            
+
             if (FollowMon_IsActive(fieldSystem)) {
                 FollowMon_SetFollowingMovement(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
             }
         } else {
             GF_ASSERT(FALSE);
         }
-        
+
         data->state++;
         break;
     case 2:
@@ -585,7 +567,7 @@ BOOL Task_WaitForAnimation(TaskManager *taskManager);
 /*static*/ BOOL Task_WaitForAnimation(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     u8 *env = TaskManager_GetEnvironment(taskManager);
-    
+
     if (MapPropOneShotAnimationManager_IsAnimationLoopFinished(fieldSystem->mapPropOneShotAnimationManager, *env)) {
         Heap_Free(env);
         return TRUE;
@@ -596,7 +578,7 @@ BOOL Task_WaitForAnimation(TaskManager *taskManager);
 
 void ov01_021E9AE8(FieldSystem *fieldSystem, int x, int z, u8 tag) {
     BOOL hasModels;
-    
+
     MtxFx22 hitbox;
     TerrainCollisionHitbox_Init(x, z, -1, 0, 3, 1, &hitbox);
 
@@ -604,7 +586,7 @@ void ov01_021E9AE8(FieldSystem *fieldSystem, int x, int z, u8 tag) {
     NARC *narc = ov01_021FB904(fieldSystem->areaDataManager);
     u32 *modelIDs = sub_02054D10(fieldSystem, HEAP_ID_FIELD1, 4, &hitbox, 0);
     hasModels = FALSE;
-    
+
     MapProp *mapProp;
     UnkStruct_021E8894 unkStruct;
 
@@ -619,16 +601,16 @@ void ov01_021E9AE8(FieldSystem *fieldSystem, int x, int z, u8 tag) {
             }
         }
     }
-    
+
     Heap_Free(modelIDs);
-    
+
     if (hasModels) {
         u32 animCount = MapPropAnimationManager_GetPropAnimationCount(fieldSystem->mapPropAnimationManager, modelID);
         if (animCount) {
             NNSG3dResTex *texture = AreaDataManager_GetMapPropTexture(fieldSystem->areaDataManager);
             NNSG3dRenderObj *renderObject = MapProp_GetRenderSurface(mapProp);
             NNSG3dResMdl *model = MapProp_GetResModel(mapProp);
-            
+
             MapPropOneShotAnimationManager_LoadPropAnimations(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, tag, modelID, renderObject, model, texture, animCount, 1, 0);
         }
     } else {
@@ -640,12 +622,12 @@ void ov01_021E9BB8(FieldSystem *fieldSystem, u8 tag) {
     MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(fieldSystem->mapPropOneShotAnimationManager, tag, 0, GetDoorSE(fieldSystem, MapPropOneShotAnimationManager_GetAnimationMapPropModelID(fieldSystem->mapPropOneShotAnimationManager, tag), 1));
 }
 
-void ov01_021E9BDC(FieldSystem* fieldSystem, u8 tag) {
+void ov01_021E9BDC(FieldSystem *fieldSystem, u8 tag) {
     MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(fieldSystem->mapPropOneShotAnimationManager, tag, 1, GetDoorSE(fieldSystem, MapPropOneShotAnimationManager_GetAnimationMapPropModelID(fieldSystem->mapPropOneShotAnimationManager, tag), 0));
 }
 
-void FieldSystem_WaitForAnimation(FieldSystem* fieldSystem, u8 tag) {
-    u8* env = Heap_AllocAtEnd(HEAP_ID_FIELD1, sizeof(u8));
+void FieldSystem_WaitForAnimation(FieldSystem *fieldSystem, u8 tag) {
+    u8 *env = Heap_AllocAtEnd(HEAP_ID_FIELD1, sizeof(u8));
 
     *env = tag;
     TaskManager_Call(fieldSystem->taskman, Task_WaitForAnimation, env);
@@ -655,8 +637,8 @@ void FieldSystem_UnloadAnimation(FieldSystem *fieldSystem, u8 tag) {
     MapPropOneShotAnimationManager_UnloadAnimation(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, tag);
 }
 
-FieldEnvSubUnk18 *ov01_021E9C30(void) {
-    FieldEnvSubUnk18 *ret = Heap_AllocAtEnd(HEAP_ID_FIELD1, sizeof(FieldEnvSubUnk18));
+UnkStruct_021E9EEC *ov01_021E9C30(void) {
+    UnkStruct_021E9EEC *ret = Heap_AllocAtEnd(HEAP_ID_FIELD1, sizeof(UnkStruct_021E9EEC));
     ret->state = 0;
 }
 
@@ -664,7 +646,7 @@ BOOL ov01_021E9C40(TaskManager *taskManager) {
     LocalMapObject *playerMapObject;
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     UnkStruct_021E90C0 *env = TaskManager_GetEnvironment(taskManager);
-    
+
     switch (env->state) {
     case 0:
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
@@ -675,7 +657,7 @@ BOOL ov01_021E9C40(TaskManager *taskManager) {
 
         BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, RGB_WHITE, 6, 1, HEAP_ID_FIELD2);
         env->unk10 = 1;
-        
+
         if (PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar) == DIR_SOUTH) {
             env->unkC = 1;
             BOOL hasModels = FALSE;
@@ -689,7 +671,7 @@ BOOL ov01_021E9C40(TaskManager *taskManager) {
 
             MapProp *mapProp;
             UnkStruct_021E8894 unkStruct;
-            
+
             for (int i = 0; i < 4; i++) {
                 if (modelIDs[i]) {
                     NARC_ReadWholeMember(narc, modelIDs[i], &unkStruct);
@@ -701,25 +683,25 @@ BOOL ov01_021E9C40(TaskManager *taskManager) {
                     }
                 }
             }
-            
+
             Heap_Free(modelIDs);
-            
+
             if (hasModels) {
                 u32 animCount = MapPropAnimationManager_GetPropAnimationCount(fieldSystem->mapPropAnimationManager, modelID);
                 if (animCount == 0) {
                     return FALSE;
                 }
-                
+
                 NNSG3dResTex *texture = AreaDataManager_GetMapPropTexture(fieldSystem->areaDataManager);
                 NNSG3dRenderObj *renderObject = MapProp_GetRenderSurface(mapProp);
                 NNSG3dResMdl *model = MapProp_GetResModel(mapProp);
-                
+
                 MapPropOneShotAnimationManager_LoadPropAnimations(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, 1, modelID, renderObject, model, texture, animCount, 1, 0);
                 env->state = 4;
                 break;
             }
         }
-        
+
         if (PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar) == DIR_SOUTH) {
             MapObject_SetVisible(playerMapObject, TRUE);
             env->state = 1;
@@ -776,7 +758,7 @@ BOOL ov01_021E9C40(TaskManager *taskManager) {
         }
         break;
     }
-    
+
     if (env->unk10) {
         ov01_021E9610(fieldSystem->camera, &env->unkD);
     }
@@ -785,15 +767,15 @@ BOOL ov01_021E9C40(TaskManager *taskManager) {
 
 BOOL ov01_021E9EEC(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
-    FieldEnvSubUnk18 *env = TaskManager_GetEnvironment(taskManager);
+    UnkStruct_021E9EEC *env = TaskManager_GetEnvironment(taskManager);
     switch (env->state) {
     case 0:
         MapObject_SetVisible(PlayerAvatar_GetMapObject(fieldSystem->playerAvatar), TRUE);
-        env->direction = 0;
+        env->unk4 = FALSE;
         env->unk1 = 0;
         PlaySE(SEQ_SE_DP_KAIDAN2);
         BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, RGB_WHITE, 6, 1, HEAP_ID_FIELD2);
-        env->direction = 1;
+        env->unk4 = TRUE;
         env->state++;
         break;
     case 1:
@@ -803,24 +785,24 @@ BOOL ov01_021E9EEC(TaskManager *taskManager) {
         }
         break;
     }
-    
-    if (env->direction != 0) {
+
+    if (env->unk4) {
         ov01_021E95CC(fieldSystem->camera, &env->unk1);
     }
-    
+
     return FALSE;
 }
 
-BOOL ov01_021E9F78(TaskManager* taskManager) {
+BOOL ov01_021E9F78(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
-    FieldEnvSubUnk18 *env = TaskManager_GetEnvironment(taskManager);
+    UnkStruct_021E9EEC *env = TaskManager_GetEnvironment(taskManager);
     switch (env->state) {
     case 0:
-        env->direction = 0;
+        env->unk4 = FALSE;
         env->unk1 = 0;
         PlaySE(SEQ_SE_DP_KAIDAN2);
         NewFieldFadeEnvironment(taskManager, FADE_BOTH_SCREENS, FADE_TYPE_CIRCLE_OUT, FADE_TYPE_BRIGHTNESS_OUT, RGB_BLACK, 6, 1, HEAP_ID_FIELD2);
-        env->direction = 1;
+        env->unk4 = TRUE;
         env->state++;
         break;
     case 1:
@@ -830,17 +812,17 @@ BOOL ov01_021E9F78(TaskManager* taskManager) {
         }
         break;
     }
-        if (env->direction != 0) {
-            ov01_021E95CC(fieldSystem->camera, &env->unk1);
-        }
-        return FALSE;
+    if (env->unk4) {
+        ov01_021E95CC(fieldSystem->camera, &env->unk1);
+    }
+    return FALSE;
 }
 
 BOOL ov01_021E9FF8(TaskManager *taskManager) {
     LocalMapObject *playerMapObject;
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
-    FieldEnvSubUnk18 *env = TaskManager_GetEnvironment(taskManager);
-    
+    UnkStruct_021E9EEC *env = TaskManager_GetEnvironment(taskManager);
+
     switch (env->state) {
     case 0:
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
@@ -854,31 +836,31 @@ BOOL ov01_021E9FF8(TaskManager *taskManager) {
             env->state = 3;
         }
 
-        env->direction = 0;
+        env->unk4 = FALSE;
         env->unk1 = 0;
 
         env->unk2 = Camera_GetPerspectiveAngle(fieldSystem->camera);
         Camera_AdjustPerspectiveAngle(0xFFA0, fieldSystem->camera);
-        
+
         enum FadeType fadeTypeTop;
-        switch(playerDir) {
-            case DIR_NORTH:
-                fadeTypeTop = FADE_TYPE_DOWNWARD_IN;
-                break;
-            case DIR_SOUTH:
-                fadeTypeTop = FADE_TYPE_UNK_5; // UPWARD_IN?
-                break;
-            case DIR_WEST:
-                fadeTypeTop = FADE_TYPE_UNK_7;
-                break;
-            case DIR_EAST:
-                fadeTypeTop = FADE_TYPE_UNK_39;
-                break;
-            default:
-                GF_ASSERT(FALSE);
+        switch (playerDir) {
+        case DIR_NORTH:
+            fadeTypeTop = FADE_TYPE_DOWNWARD_IN;
+            break;
+        case DIR_SOUTH:
+            fadeTypeTop = FADE_TYPE_UNK_5; // UPWARD_IN?
+            break;
+        case DIR_WEST:
+            fadeTypeTop = FADE_TYPE_UNK_7;
+            break;
+        case DIR_EAST:
+            fadeTypeTop = FADE_TYPE_UNK_39;
+            break;
+        default:
+            GF_ASSERT(FALSE);
         }
         NewFieldFadeEnvironment(taskManager, FADE_BOTH_SCREENS, fadeTypeTop, FADE_TYPE_BRIGHTNESS_IN, RGB_BLACK, 6, 1, HEAP_ID_FIELD2);
-        env->direction = 1;
+        env->unk4 = TRUE;
         break;
     case 1:
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
@@ -900,19 +882,19 @@ BOOL ov01_021E9FF8(TaskManager *taskManager) {
         }
         break;
     }
-    
-    if (env->direction != 0) {
+
+    if (env->unk4) {
         ov01_021E9610(fieldSystem->camera, &env->unk1);
     }
-    
+
     return FALSE;
 }
 
 BOOL ov01_021EA128(TaskManager *taskManager) {
     LocalMapObject *playerMapObject;
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
-    FieldEnvSubUnk18 *env = TaskManager_GetEnvironment(taskManager);
-    
+    UnkStruct_021E9EEC *env = TaskManager_GetEnvironment(taskManager);
+
     switch (env->state) {
     case 0:
         playerMapObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
@@ -948,7 +930,7 @@ BOOL ov01_021EA128(TaskManager *taskManager) {
     return FALSE;
 }
 
-static BOOL ov01_021EA1F4(FieldSystem* fieldSystem, u32 doorFileID) {
+static BOOL ov01_021EA1F4(FieldSystem *fieldSystem, u32 doorFileID) {
     if (MapHeader_IsInBuilding(fieldSystem->location->mapId)) {
         if (doorFileID == 0x3F || doorFileID == 0xA2 || doorFileID == 0xC5) {
             return TRUE;

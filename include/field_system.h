@@ -89,9 +89,7 @@ typedef struct FieldProcessManager {
 } FieldProcessManager;
 
 typedef struct FieldEnvSubUnk18 { // Used with FieldTransitionEnvironment
-    u8 state;
-    u8 unk1;
-    u16 unk2;
+    int state;
     u32 direction;
 } FieldEnvSubUnk18;
 
