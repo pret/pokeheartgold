@@ -44,10 +44,9 @@ void FieldSystem_WaitForAnimation(FieldSystem *fieldSystem, u8 tag);
 void FieldSystem_UnloadAnimation(FieldSystem *fieldSystem, u8 tag);
 FieldEnvSubUnk18 *ov01_021E9C30(void);
 BOOL ov01_021E9C40(TaskManager *taskManager);
-
-BOOL ov01_021EA128(TaskManager *taskManager);
 BOOL ov01_021E9EEC(TaskManager *taskManager);
 BOOL ov01_021E9F78(TaskManager *taskManager);
 BOOL ov01_021E9FF8(TaskManager *taskManager);
+BOOL ov01_021EA128(TaskManager *taskManager);
 
 #endif // POKEHEARTGOLD_OVERLAY_01_021E90C0_H
