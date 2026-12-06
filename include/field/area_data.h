@@ -13,7 +13,7 @@ NARC *ov01_021FB904(AreaDataManager *areaDataManager);
 NNSG3dResFileHeader **AreaDataManager_GetMapPropModelFile(AreaDataManager *areaDataManager);
 void AreaDataManager_Free(AreaDataManager **areaDataManager);
 NNSG3dResTex *AreaDataManager_GetMapTexture(AreaDataManager *areaDataManager);
-u32 AreaDataManager_GetAreaLightArchiveID(AreaDataManager *areaDataManager);
+u8 AreaDataManager_GetAreaLightArchiveID(AreaDataManager *areaDataManager);
 AreaDataManager_Sub8AC *ov01_021FB9F4(AreaDataManager *areaDataManager);
 void AreaDataManager_Load(AreaDataManager *areaDataManager, void *unkC0, MapPropAnimationManager *mapPropAnimationManager, void *unkCC, void *unk104);
 

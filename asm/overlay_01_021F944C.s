@@ -2177,7 +2177,7 @@ ov01_021FA31C: ; 0x021FA31C
 	bl sub_02023F40
 	add r0, r4, #0
 	bl sub_02023F90
-	bl ov01_021EA3B0
+	bl AreaLight_UseGlobalModelAttributes
 _021FA364:
 	add r0, r4, #0
 	add sp, #0x20

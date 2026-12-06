@@ -621,7 +621,7 @@ _021F171C:
 	bl NNS_G3dMdlSetMdlFogEnableFlagAll
 	add r0, r4, #0
 	bl sub_02023F90
-	bl ov01_021EA3B0
+	bl AreaLight_UseGlobalModelAttributes
 _021F1736:
 	add r0, r4, #0
 	add sp, #0x20

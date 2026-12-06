@@ -755,7 +755,7 @@ static void ov01_021E6580(FieldSystem *fieldSystem) {
     int cameraType = LocalFieldData_GetCameraType(Save_LocalFieldData_Get(fieldSystem->saveData));
     FieldCamera_Create(PlayerAvatar_GetPositionVector(fieldSystem->playerAvatar), fieldSystem, cameraType, TRUE);
 
-    u32 lightArchiveID = AreaDataManager_GetAreaLightArchiveID(fieldSystem->areaDataManager);
+    u8 lightArchiveID = AreaDataManager_GetAreaLightArchiveID(fieldSystem->areaDataManager);
     if (lightArchiveID == 3 && CheckFlag96A(Save_VarsFlags_Get(fieldSystem->saveData))) {
         lightArchiveID = 4;
     }

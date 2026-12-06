@@ -431,7 +431,7 @@ Overlay field
     Object src/field/field_sprite_manager.c
     Object src/field/map_prop_animation.c
     Object src/field/overlay_01_021E90C0.c
-    Object asm/overlay_01_021E90C0_asm.s
+    Object src/field/area_light.c
     Object asm/overlay_01_021EA6C4.s
     Object src/field/fog.c
     Object asm/model_attributes.s

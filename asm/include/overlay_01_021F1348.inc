@@ -45,7 +45,7 @@
 .public NNS_G3dGetTex
 .public DC_FlushRange
 .public memset
-.public ov01_021EA3B0
+.public AreaLight_UseGlobalModelAttributes
 .public FieldEffectManager_New
 .public FieldEffectManager_InitAnimManagerList
 .public ov01_021F1390

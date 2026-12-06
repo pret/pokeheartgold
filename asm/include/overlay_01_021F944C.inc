@@ -71,7 +71,7 @@
 .public NNS_G3dMdlSetMdlFogEnableFlagAll
 .public NNS_G3dGetTex
 .public memset
-.public ov01_021EA3B0
+.public AreaLight_UseGlobalModelAttributes
 .public ov01_021F146C
 .public ov01_021F72DC
 .public GetMoveModelNoBySpriteId
