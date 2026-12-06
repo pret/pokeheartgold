@@ -24,7 +24,7 @@
 .public MapProp_GetMaterialShapeIDsCount
 .public MapProp_GetMaterialShapeIDsLocator
 .public MapPropMaterialShape_GetMaterialShapeIDsAt
-.public ov01_021EA9B0
+.public ModelAttributes_ApplyToModel
 .public MapPropManager_New
 .public MapPropManager_Free
 .public MapPropManager_Reset

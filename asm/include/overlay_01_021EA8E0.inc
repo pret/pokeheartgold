@@ -25,7 +25,7 @@
 .public ModelAttributes_Init
 .public ModelAttributes_Free
 .public ModelAttributes_ApplyGlobal
-.public ov01_021EA9B0
+.public ModelAttributes_ApplyToModel
 .public ModelAttributes_SetLightVector
 .public ModelAttributes_SetLightColor
 .public ModelAttributes_SetDiffuseReflection

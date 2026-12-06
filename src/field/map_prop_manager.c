@@ -199,7 +199,7 @@ void ov01_021F3A3C(const VecFx32 *position, AreaDataManager *areaDataManager, BO
         }
         MapPropMaterialShape *mapPropMaterialShape = ov01_021FB9F4(areaDataManager);
         if (a2 == TRUE) {
-            ov01_021EA9B0(modelAttributes, mapProp->render->model, 0xF33);
+            ModelAttributes_ApplyToModel(modelAttributes, mapProp->render->model, 0xF33);
         }
         u16 sp14;
         MapProp_GetMaterialShapeIDsCount(mapProp->buildModel, mapPropMaterialShape, &sp14);
