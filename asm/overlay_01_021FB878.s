@@ -143,7 +143,7 @@ AreaDataManager_Free: ; 0x021FB944
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq _021FB962
-	bl ov01_021EA7E0
+	bl MapPropMaterialShape_Free
 _021FB962:
 	mov r6, #0
 	ldr r7, _021FB9C0 ; =0x00000226
@@ -532,7 +532,7 @@ _021FBC50:
 	ldr r0, _021FBCCC ; =ov01_02208BB0
 	bl G3X_SetEdgeColorTable
 _021FBC56:
-	bl ov01_021EA724
+	bl MapPropMaterialShape_Alloc
 	ldr r1, _021FBCB8 ; =0x000008AC
 	str r0, [r5, r1]
 	add r1, #0xa
@@ -550,7 +550,7 @@ _021FBC76:
 	ldr r1, _021FBCB8 ; =0x000008AC
 	add r0, sp, #0x3c
 	ldr r1, [r5, r1]
-	bl ov01_021EA73C
+	bl MapPropMaterialShape_Load
 	ldr r0, _021FBC94 ; =0x000008B8
 	ldr r0, [r5, r0]
 	bl Heap_Free

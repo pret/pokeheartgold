@@ -42,9 +42,9 @@
 .public NNS_GfdDefaultFuncFreePlttVram
 .public MapPropAnimationManager_GetAnimListNARCFileCount
 .public ov01_021E8F3C
-.public ov01_021EA724
-.public ov01_021EA73C
-.public ov01_021EA7E0
+.public MapPropMaterialShape_Alloc
+.public MapPropMaterialShape_Load
+.public MapPropMaterialShape_Free
 .public AreaDataManager_Alloc
 .public ov01_021FB904
 .public ov01_021FB90C
