@@ -35,7 +35,7 @@ AreaLightManager *AreaLightManager_New(ModelAttributes *areaModelAttributes, con
     AreaLightManager *areaLightManager = Heap_Alloc(HEAP_ID_FIELD1, sizeof(AreaLightManager));
 
     areaLightManager->areaModelAttributes = areaModelAttributes;
-    areaLightManager->templateCount = AreaLightTemplate_New(sAreaLightFiles[archiveID], &areaLightManager->templates); // ov01_021EA3E0 
+    areaLightManager->templateCount = AreaLightTemplate_New(sAreaLightFiles[archiveID], &areaLightManager->templates); // ov01_021EA3E0
     areaLightManager->activeTemplateIndex = 0;
 
     int currentTime = GF_RTC_TimeToSec() / 2;
@@ -98,7 +98,7 @@ void AreaLightTemplate_ApplyToModelAttributes(const AreaLightTemplate *template,
             ModelAttributes_SetLightColor(areaModelAttributes, lightID, GX_RGB(0, 0, 0));
         }
     }
-    
+
     ModelAttributes_SetDiffuseReflection(areaModelAttributes, template->diffuseReflectColor, FALSE, FALSE);
     ModelAttributes_SetAmbientReflection(areaModelAttributes, template->ambientReflectColor, TRUE);
     ModelAttributes_SetSpecularReflection(areaModelAttributes, template->specularReflectColor, FALSE, FALSE);
@@ -262,7 +262,7 @@ static char *AreaLightTemplate_ParseColor(char *fileIter, GXRgb *color) {
 
 void LoadAreaOrDungeonLightTxt(u32 areaLightFileID, ModelAttributes *areaModelAttributes) {
     GF_ASSERT(areaLightFileID < 5);
-    
+
     AreaLightTemplate *template;
     int templateCount = AreaLightTemplate_New(sAreaLightFiles[areaLightFileID], &template);
     int time = GF_RTC_TimeToSec() / 2;
