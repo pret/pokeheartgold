@@ -437,7 +437,7 @@ Overlay field
     Object src/field/model_attributes.c
     Object src/field/field_camera.c
     Object src/field/overlay_01_021EAF00.c
-    Object asm/overlay_01_021EAFD4.s
+    Object src/field/field_texture_manager.c
     Object src/field/weather_manager.c
     Object asm/overlay_01_021EDAFC.s
     Object src/field/scrcmd_message.c

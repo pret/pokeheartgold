@@ -7,12 +7,12 @@
 #include "field/dynamic_terrain_height.h"
 #include "field/field_3d_object_task.h"
 #include "field/field_camera.h"
+#include "field/field_texture_manager.h"
 #include "field/fog.h"
 #include "field/hblank_system.h"
 #include "field/map_prop.h"
 #include "field/map_prop_animation.h"
 #include "field/model_attributes.h"
-#include "field/overlay_01_021EAFD4.h"
 #include "field/signpost.h"
 #include "field/weather_manager.h"
 

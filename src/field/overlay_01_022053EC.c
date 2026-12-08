@@ -316,7 +316,7 @@ void ov01_0220589C(int arg0_unused, LocalMapObject *mapObject, void *arg2) {
     unkStruct->resFileHeader = resFileHeader;
     NNSG3dResTex *resTex = NNS_G3dGetTex(resFileHeader);
     u16 *palette = sub_02020888(resTex, 0);
-    unkStruct->texData = sub_02020838(resTex, 0);
+    unkStruct->texData = GetTextureDataVRAMBuffer(resTex, 0);
     MIi_CpuCopy16(palette, unkStruct->palette, 16 * sizeof(u16));
     TintPalette_GrayScale(unkStruct->palette, 16);
     TintPalette_CustomTone(unkStruct->palette, 16, 256, 180, 0);
