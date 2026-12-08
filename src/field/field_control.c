@@ -14,6 +14,7 @@
 #include "constants/std_script.h"
 
 #include "field/encounter_check.h"
+#include "field/overlay_01_021F6830.h"
 #include "overlay_2/event_cutscene.h"
 #include "overlay_2/overlay_02_02248728.h"
 #include "overlay_2/overlay_02_gear_phone.h"
@@ -36,7 +37,6 @@
 #include "overlay_01.h"
 #include "overlay_01_021F1AFC.h"
 #include "overlay_01_021F3114.h"
-#include "overlay_01_021F6830.h"
 #include "overlay_01_021FB5D4.h"
 #include "overlay_04.h"
 #include "player_avatar.h"

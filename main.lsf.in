@@ -436,7 +436,7 @@ Overlay field
     Object src/field/fog.c
     Object src/field/model_attributes.c
     Object src/field/field_camera.c
-    Object asm/overlay_01_021EAF00.s
+    Object src/field/overlay_01_021EAF00.c
     Object asm/overlay_01_021EAFD4.s
     Object src/field/weather_manager.c
     Object asm/overlay_01_021EDAFC.s
