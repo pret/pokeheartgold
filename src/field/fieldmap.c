@@ -10,17 +10,19 @@
 #include "field/area_data.h"
 #include "field/dynamic_terrain_height.h"
 #include "field/field_3d_object_task.h"
+#include "field/field_camera.h"
 #include "field/field_control.h"
+#include "field/field_texture_manager.h"
 #include "field/fog.h"
 #include "field/hblank_system.h"
 #include "field/map_load_manager.h"
 #include "field/map_prop_animation.h"
 #include "field/model_attributes.h"
-#include "field/overlay_01_021EABA8.h"
 #include "field/overlay_01_021EAF00.h"
-#include "field/overlay_01_021EAFD4.h"
+#include "field/overlay_01_021F6830.h"
 #include "field/overlay_01_021FD1B8.h"
 #include "field/overlay_01_02204004.h"
+#include "field/overlay_01_022053EC.h"
 #include "field/signpost.h"
 #include "field/weather_manager.h"
 #include "overlay_2/overlay_02_02248728.h"
@@ -44,11 +46,9 @@
 #include "obj_pltt_transfer.h"
 #include "overlay_01.h"
 #include "overlay_01_021F1348.h"
-#include "overlay_01_021F6830.h"
 #include "overlay_01_021F8D80.h"
 #include "overlay_01_021F944C.h"
 #include "overlay_01_021FB5D4.h"
-#include "overlay_01_022053EC.h"
 #include "player_avatar.h"
 #include "poke_overlay.h"
 #include "save_local_field_data.h"
@@ -113,7 +113,7 @@ static void FieldMap_VBlankCallback(void *fsys) {
     GF_RunVramTransferTasks();
     OamManager_ApplyAndResetBuffers();
 
-    sub_02023910(ov01_021FA1D0(sub_0205F1A0(fieldSystem->mapObjectManager)));
+    sub_02023910(ov01_021FA1D0(MapObjectManager_GetUnkStruct18(fieldSystem->mapObjectManager)));
 }
 
 BOOL FieldMap_Init(OverlayManager *man, int *state) {
@@ -755,7 +755,7 @@ static void ov01_021E6580(FieldSystem *fieldSystem) {
     int cameraType = LocalFieldData_GetCameraType(Save_LocalFieldData_Get(fieldSystem->saveData));
     FieldCamera_Create(PlayerAvatar_GetPositionVector(fieldSystem->playerAvatar), fieldSystem, cameraType, TRUE);
 
-    u32 lightArchiveID = AreaDataManager_GetAreaLightArchiveID(fieldSystem->areaDataManager);
+    u8 lightArchiveID = AreaDataManager_GetAreaLightArchiveID(fieldSystem->areaDataManager);
     if (lightArchiveID == 3 && CheckFlag96A(Save_VarsFlags_Get(fieldSystem->saveData))) {
         lightArchiveID = 4;
     }

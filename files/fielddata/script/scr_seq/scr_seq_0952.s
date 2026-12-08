@@ -114,7 +114,7 @@ _0118:
 	WaitABPress
 	CloseMsg
 	ScriptOverlayCmd 4, 1
-	ScrCmd_808 VAR_TEMP_x4000
+	ScrCmd_StartTrainerHouseBattle VAR_TEMP_x4000
 	CheckBattleWon VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	CallIfEq _0191

@@ -231,7 +231,7 @@ Static main
     Object asm/unk_0205BB1C.s
     Object asm/unk_0205BFF0.s
     Object src/player_avatar.c
-    Object asm/unk_0205CB48.s
+    Object src/player_move.c
     Object src/map_object.c
     Object asm/unk_data_020FCBD8.s
     Object asm/unk_0205FD20.s
@@ -430,13 +430,14 @@ Overlay field
     Object src/field/field_control.c
     Object src/field/field_sprite_manager.c
     Object src/field/map_prop_animation.c
-    Object asm/overlay_01_021E90C0.s
-    Object asm/overlay_01_021EA6C4.s
+    Object src/field/overlay_01_021E90C0.c
+    Object src/field/area_light.c
+    Object src/field/map_prop_material_shape.c
     Object src/field/fog.c
-    Object asm/model_attributes.s
-    Object asm/overlay_01_021EABA8.s
-    Object asm/overlay_01_021EAF00.s
-    Object asm/overlay_01_021EAFD4.s
+    Object src/field/model_attributes.c
+    Object src/field/field_camera.c
+    Object src/field/overlay_01_021EAF00.c
+    Object src/field/field_texture_manager.c
     Object src/field/weather_manager.c
     Object asm/overlay_01_021EDAFC.s
     Object src/field/scrcmd_message.c
@@ -466,7 +467,7 @@ Overlay field
     Object asm/overlay_01_021FB5D4.s
     Object asm/overlay_01_021FB878.s
     Object asm/overlay_01_021FC05C.s
-    Object asm/overlay_01_021FC4C4.s
+    Object src/field/resource_heap.c
     Object asm/overlay_01_data_02208BFC.s
     Object asm/overlay_01_021FC66C.s
     Object asm/overlay_01_021FCD2C.s
@@ -501,7 +502,7 @@ Overlay field
     Object src/field/rock_smash_item.c
     Object src/field/headbutt.c
     Object asm/overlay_01_022051EC.s
-    Object asm/overlay_01_022053EC.s
+    Object src/field/overlay_01_022053EC.c
 }
 
 Overlay OVY_2
