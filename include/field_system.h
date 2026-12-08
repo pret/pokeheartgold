@@ -6,6 +6,7 @@
 #include "field/draw_map_name.h"
 #include "field/dynamic_terrain_height.h"
 #include "field/field_3d_object_task.h"
+#include "field/field_camera.h"
 #include "field/fog.h"
 #include "field/hblank_system.h"
 #include "field/map_prop.h"
@@ -183,7 +184,7 @@ struct FieldSystem {
     int unk1C;
     Location *location;
     Camera *camera;
-    void *unk28;
+    FieldSystemUnkSub28 *unk28;
     MapLoadManager *mapLoadManager;
     MapMatrix *mapMatrix;
     AreaDataManager *areaDataManager;

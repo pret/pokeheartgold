@@ -41,13 +41,17 @@ void ov01_021E90DC(const int x, const int z, UnkStruct_021E90C0 *unkStruct) {
 }
 
 static const CameraTranslationPathTemplate sDoorCamPaths[2] = {
-    { .angleX = 0xE882,
-     .perspectiveAngle = 0x5C1,
-     .position = { 0, 0x5D4C3, 0xFFFDC043 },
+    { .sub = {
+          .angleX = 0xE882,
+          .perspectiveAngle = 0x5C1,
+          .position = { 0, 0x5D4C3, 0xFFFDC043 },
+      },
      .distance = 0x29AEC1 },
-    { .angleX = 0xE262,
-     .perspectiveAngle = 0x5C1,
-     .position = { 0, 0x5209B, 0xFFFC6BDA },
+    { .sub = {
+          .angleX = 0xE262,
+          .perspectiveAngle = 0x5C1,
+          .position = { 0, 0x5209B, 0xFFFC6BDA },
+      },
      .distance = 0x2C7EC1 }
 };
 

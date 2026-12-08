@@ -75,9 +75,9 @@ static BOOL Task_CianwoodGymmick_LiftWinchCutscene(TaskManager *taskman) {
     case 0: {
         CameraTranslationPathTemplate pathTemplate;
         CameraAngle cameraAngle = Camera_GetAngle(fieldSystem->camera);
-        pathTemplate.angleX = cameraAngle.x;
-        pathTemplate.perspectiveAngle = Camera_GetPerspectiveAngle(fieldSystem->camera);
-        pathTemplate.position = (VecFx32) {
+        pathTemplate.sub.angleX = cameraAngle.x;
+        pathTemplate.sub.perspectiveAngle = Camera_GetPerspectiveAngle(fieldSystem->camera);
+        pathTemplate.sub.position = (VecFx32) {
             50 * FX32_ONE,
             0,
             58 * FX32_ONE,
@@ -115,9 +115,9 @@ static BOOL Task_CianwoodGymmick_LiftWinchCutscene(TaskManager *taskman) {
         CameraTranslationPathTemplate pathTemplate;
         VecFx32 centerPos = { 0, 0, 0 };
         CameraAngle angle = Camera_GetAngle(fieldSystem->camera);
-        pathTemplate.angleX = angle.x;
-        pathTemplate.perspectiveAngle = Camera_GetPerspectiveAngle(fieldSystem->camera);
-        pathTemplate.position = centerPos;
+        pathTemplate.sub.angleX = angle.x;
+        pathTemplate.sub.perspectiveAngle = Camera_GetPerspectiveAngle(fieldSystem->camera);
+        pathTemplate.sub.position = centerPos;
         pathTemplate.distance = Camera_GetDistance(fieldSystem->camera);
         taskData->translationWrapper = CreateCameraTranslationWrapper(HEAP_ID_FIELD1, fieldSystem->camera);
         SetCameraTranslationPath(taskData->translationWrapper, &pathTemplate, 24);

@@ -5,6 +5,7 @@
 #include "constants/phone_contacts.h"
 #include "constants/trainers.h"
 
+#include "field/field_camera.h"
 #include "field/legend_cutscene_camera.h"
 #include "field/map_load_manager.h"
 #include "field/map_prop.h"

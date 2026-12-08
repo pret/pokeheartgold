@@ -91,7 +91,6 @@ void Field_SaveStatsPrinter_Print(struct SaveStatsPrinter *printer);
 void Field_SaveStatsPrinter_RemoveFromScreen(struct SaveStatsPrinter *printer);
 void Field_SaveStatsPrinter_Delete(struct SaveStatsPrinter *printer);
 void ov01_02203AB4(FieldSystem *fieldSystem, LocalMapObject *partnerPokeObj, int a2);
-void ov01_021EACBC(void *fieldSystemUnk28, u8 a1);
 void ov01_021F6ABC(FieldSystem *fieldSystem, int a1, int a2, void *a3);
 
 typedef BOOL (*UnkCallback_021F6B34)(struct UnkStruct_ov01_021EDC28 *menu, int idx);
