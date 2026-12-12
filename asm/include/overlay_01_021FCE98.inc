@@ -11,7 +11,7 @@
 .public PlayerAvatar_GetGender
 .public MapObject_CopyPositionVector
 .public FollowMon_GetMapObject
-.public FollowMon_IsVisible
+.public FollowMon_IsHidden
 .public FieldSystem_UnkSub108_AddMonMood
 .public memset
 .public Field3dModel_LoadFromFilesystem
@@ -29,7 +29,7 @@
 .public Task_HoneyOrSweetScent
 .public Task_UseSweetScentInField
 .public ov01_02205A60
-.public ov01_022062CC
+.public FieldSystem_GetIndexOfFirstAliveMonInParty
 .public ov02_02249458
 .public ov02_0224953C
 .public ov02_02249548

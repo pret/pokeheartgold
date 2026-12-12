@@ -23,7 +23,7 @@ typedef struct FieldTransitionEnvironment {
     u8 unk1;
     u16 transitionState;
     Location location;
-    FieldEnvSubUnk18 *unk18;
+    void *unk18; // Generic pointer
     u32 transitionNo;
     u32 destinationMapID;
     UnkStruct_0206793C *unk24;

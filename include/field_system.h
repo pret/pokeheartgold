@@ -40,9 +40,9 @@
 
 typedef struct FollowMon {
     LocalMapObject *mapObject;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
+    u32 movement;
+    u32 x;
+    u32 z;
     u32 species;
     u8 gender;
     u8 unk15;
@@ -88,7 +88,7 @@ typedef struct FieldProcessManager {
     BOOL isDone;
 } FieldProcessManager;
 
-typedef struct FieldEnvSubUnk18 {
+typedef struct FieldEnvSubUnk18 { // Used with FieldTransitionEnvironment
     int state;
     u32 direction;
 } FieldEnvSubUnk18;

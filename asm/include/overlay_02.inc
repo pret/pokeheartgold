@@ -249,7 +249,7 @@
 .public PlayerAvatar_GetMapObject
 .public PlayerAvatar_GetState
 .public PlayerAvatar_GetGender
-.public sub_0205DE98
+.public PlayerAvatar_IsRunning
 .public sub_0205E38C
 .public sub_0205E420
 .public MapObjectManager_GetFirstActiveObjectByID
@@ -273,7 +273,7 @@
 .public MapObject_CopyPositionVector
 .public MapObject_SetPositionVector
 .public GetDeltaXByFacingDirection
-.public GetDeltaYByFacingDirection
+.public GetDeltaZByFacingDirection
 .public MapObject_AreBitsSetForMovementScriptInit
 .public MapObject_SetHeldMovement
 .public MapObject_ClearHeldMovementIfActive
@@ -308,7 +308,7 @@
 .public FollowMon_SetObjectParams
 .public FollowMon_GetSpecies
 .public FollowMon_IsActive
-.public FollowMon_IsVisible
+.public FollowMon_IsHidden
 .public FieldSystem_UnkSub108_AddMonMood
 .public FieldSystem_UnkSub108_SetMonMood
 .public FieldSystem_UnkSub108_GetMonMood
@@ -416,7 +416,7 @@
 .public ov01_021FA2D4
 .public ov01_021FA930
 .public ov01_021FB90C
-.public ov01_021FB9E0
+.public AreaDataManager_GetMapPropTexture
 .public Field3dModel_LoadFromFilesystem
 .public ov01_021FBD38
 .public Field3dModel_Unload
@@ -449,8 +449,8 @@
 .public ov01_02205A60
 .public ov01_02205D68
 .public ov01_022060B8
-.public ov01_02206268
-.public ov01_022062CC
+.public FieldSystem_IsFollowMonAdjacentToPlayer
+.public FieldSystem_GetIndexOfFirstAliveMonInParty
 .public ov02_02245B80
 .public ov02_022460AC
 .public ShowLegendaryWing
