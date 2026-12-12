@@ -42,7 +42,7 @@
 .public SysTask_CreateOnVBlankQueue
 .public SysTask_Destroy
 .public LoadUserFrameGfx2
-.public sub_0200E948
+.public Window_DrawMessageBox
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
 .public FontSystem_NewInit
@@ -55,9 +55,9 @@
 .public sub_02013948
 .public TextOBJ_Create
 .public TextOBJ_Destroy
-.public ListMenuCursorNew
-.public DestroyListMenuCursorObj
-.public ListMenuUpdateCursorObj
+.public MenuCursor_New
+.public MenuCursor_Free
+.public MenuCursor_Print
 .public MailMsg_GetRawString
 .public MailMsg_AllFieldsAreInit
 .public MailMsg_GetFieldI
