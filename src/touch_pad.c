@@ -1,4 +1,3 @@
-
 #include "touch_pad.h"
 
 #include "system.h"
@@ -32,11 +31,11 @@ static void OutputAutoSamplingData(TouchPadDataBuffer *outBuffer, u32 lastAutoSa
 static u32 WriteAutoSamplingData(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex, u32 changeThreshold);
 static void UpdateTouchScreenState(enum TouchPadMode touchPadMode, BOOL autoSamplingEnabled, void *externalBuffer, u32 externalBufferSize, u32 currentExternalBufferIndex, u32 autoSamplingBufferSize);
 static void ResetTouchPadData(TPData *touchPadDataBuffer, int touchPadDataBufferSize);
-static void sub_02021528(TouchPadDataBuffer *outBuffer);
+static void TouchPad_ResetDataBuffer(TouchPadDataBuffer *outBuffer);
 
 static TouchPadState touchPadState;
 
-void GF_TouchpadInit(void) {
+void ResetTouchPadState(void) {
     memset(&touchPadState, 0, sizeof(TouchPadState));
 }
 
@@ -168,7 +167,7 @@ u32 WriteAutoSamplingDataToBuffer(TouchPadDataBuffer *outBuffer, enum TouchPadEx
 
     if (touchPadState.touchPadDisabled != FALSE) {
         if (outBuffer != NULL) {
-            sub_02021528(outBuffer);
+            TouchPad_ResetDataBuffer(outBuffer);
         }
         if (externalBufferWriteMethod == TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_NO_WRITE) {
             return AUTO_SAMPLING_OPERATION_RESULT_SUCCESS;
@@ -339,7 +338,7 @@ static u32 WriteAutoSamplingDataToExternalBuffer(enum TouchPadExternalBufferWrit
     return touchPadState.currentExternalBufferIndex;
 }
 
-static void sub_02021528(TouchPadDataBuffer *outBuffer) {
+static void TouchPad_ResetDataBuffer(TouchPadDataBuffer *outBuffer) {
     int i;
 
     outBuffer->bufferSize = 0;
@@ -356,7 +355,7 @@ static void OutputAutoSamplingData(TouchPadDataBuffer *outBuffer, u32 lastAutoSa
     int i;
     s16 bufferIndex;
 
-    sub_02021528(outBuffer);
+    TouchPad_ResetDataBuffer(outBuffer);
 
     for (i = 0; i < touchPadState.autoSamplingBufferSize; i++) {
         bufferIndex = lastAutoSamplingIndex - touchPadState.autoSamplingBufferSize + i + 1;
