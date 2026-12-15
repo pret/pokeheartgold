@@ -98,7 +98,7 @@ else
   endif
 endif
 
-export NINJA_STATUS := [%p %f/%t] 
+export NINJA_STATUS := [%p %f/%t] \
 
 PYTHON ?= python3
 LSF_IN := main.lsf.in
