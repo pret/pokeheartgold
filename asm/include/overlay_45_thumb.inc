@@ -48,7 +48,7 @@
 .public Heap_Alloc
 .public Heap_Free
 .public GF3dRender_BindModelSet
-.public sub_0201FA34
+.public GFXBoxTest_IsBoxAtPositionInView
 .public MTRandom
 .public BillboardLists_Create
 .public BillboardLists_Delete

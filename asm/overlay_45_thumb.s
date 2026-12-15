@@ -15891,7 +15891,7 @@ _02230E8E:
 	bl NNS_G3dGlbSetBaseScale
 	add r0, sp, #0x38
 	add r1, sp, #0x24
-	bl sub_0201FA34
+	bl GFXBoxTest_IsBoxAtPositionInView
 	cmp r0, #0
 	bne _02230F84
 	add sp, #0x44
