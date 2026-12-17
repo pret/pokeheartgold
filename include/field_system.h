@@ -277,7 +277,7 @@ BOOL Field_NewGame_AppInit(OverlayManager *man, int *unused);
 BOOL Field_AppExec(OverlayManager *man, int *unused);
 BOOL Field_AppExit(OverlayManager *man, int *unused);
 void FieldSystem_LoadFieldOverlayInternal(FieldSystem *fieldSystem);
-void sub_0203DF34(FieldSystem *fieldSystem);
+void FieldSystem_FlagNotRunningFieldMap(FieldSystem *fieldSystem);
 u8 sub_0203DF3C(FieldSystem *fieldSystem);
 void sub_0203DF64(FieldSystem *fieldSystem, int a1);
 BOOL sub_0203DF7C(FieldSystem *fieldSystem);

@@ -32,7 +32,7 @@ CallTask_LeaveOverworld: ; 0x0205525C
 	pop {r3, r4, r5, pc}
 _02055274:
 	add r0, r4, #0
-	bl sub_0203DF34
+	bl FieldSystem_FlagNotRunningFieldMap
 	ldr r1, _02055288 ; =sub_02055244
 	add r0, r5, #0
 	mov r2, #0

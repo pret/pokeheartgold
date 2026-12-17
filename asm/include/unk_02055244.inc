@@ -3,7 +3,7 @@
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
 .public GF_AssertFail
-.public sub_0203DF34
+.public FieldSystem_FlagNotRunningFieldMap
 .public sub_0203DF7C
 .public TaskManager_Call
 .public FieldSystem_LoadFieldOverlay

@@ -101,7 +101,7 @@ void FieldSystem_LoadFieldOverlayInternal(FieldSystem *fieldSystem) {
     fieldSystem->processManager->parent = OverlayManager_New(&ov01_02206378, fieldSystem, HEAP_ID_FIELD2);
 }
 
-void sub_0203DF34(FieldSystem *fieldSystem) {
+void FieldSystem_FlagNotRunningFieldMap(FieldSystem *fieldSystem) {
     fieldSystem->runningFieldMap = FALSE;
 }
 
@@ -131,7 +131,7 @@ BOOL sub_0203DFA4(FieldSystem *fieldSystem) {
 void FieldSystem_LaunchApplication(FieldSystem *fieldSystem, const OverlayManagerTemplate *template, void *parentWork) {
     GF_ASSERT(fieldSystem->processManager->child == NULL);
 
-    sub_0203DF34(fieldSystem);
+    FieldSystem_FlagNotRunningFieldMap(fieldSystem);
 
     fieldSystem->processManager->child = OverlayManager_New(template, parentWork, HEAP_ID_FIELD2);
 }
