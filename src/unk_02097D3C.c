@@ -34,7 +34,7 @@ static BOOL Task_ViewRankingsApp(TaskManager *taskManager) {
         }
 
         LaunchApp_ViewRankings(fieldSystem, taskData->args);
-        sub_0203E30C();
+        FieldSystem_ResumeProcessing();
         taskData->state++;
         break;
     case 2:

@@ -217,11 +217,11 @@ void FieldSystem_Control(FieldSystem *fieldSystem) {
     int loadType = fieldSystem->mapLoadType;
 
     if (fieldSystem->location->mapId == MAP_BATTLE_TOWER) {
-        loadType = 0;
+        loadType = MAP_LOAD_TYPE_OVERWORLD;
     }
 
     switch (loadType) {
-    case 3:
+    case MAP_LOAD_TYPE_COLOSSEUM:
         if (movementAllowed) {
             if (sub_02057A0C()) {
                 if (FieldInput_Process_Colosseum(&fieldInput, fieldSystem) == TRUE) {
@@ -233,12 +233,12 @@ void FieldSystem_Control(FieldSystem *fieldSystem) {
         }
         sub_020573F0(fieldSystem, movementAllowed);
         break;
-    case 2:
+    case MAP_LOAD_TYPE_UNION:
         if (movementAllowed && FieldInput_Process_UnionRoom(&fieldInput, fieldSystem) != TRUE) {
             PlayerAvatar_MoveControl(fieldSystem->playerAvatar, fieldSystem->mapLoadManager, -1, fieldInput.newKeys, fieldInput.heldKeys, 0);
         }
         break;
-    case 4:
+    case MAP_LOAD_TYPE_BATTLE_TOWER:
         if (movementAllowed) {
             if (FieldInput_Process_BattleTower(&fieldInput, fieldSystem) == TRUE) {
                 FieldDrawMapName_Reset(fieldSystem->unk4->drawMapNameInfo);
@@ -250,7 +250,7 @@ void FieldSystem_Control(FieldSystem *fieldSystem) {
             if (gSystem.newKeys & PAD_BUTTON_A) {
                 FieldDrawMapName_Reset(fieldSystem->unk4->drawMapNameInfo);
             }
-            movementAllowed = 0;
+            movementAllowed = FALSE;
             UnkStruct_Overlay35 *ptr = sub_0203E324();
             if (ptr != NULL) {
                 movementAllowed = ov35_02259DB8(ptr);
@@ -286,14 +286,14 @@ void FieldSystem_Control(FieldSystem *fieldSystem) {
     }
 }
 
-void sub_0203E2F4(void) {
+void FieldSystem_PauseProcessing(void) {
     sFieldSysPtr->processManager->isPaused = TRUE;
-    sub_02037504();
+    sub_02037504(); // CommSys_DisableSendMovementData in pokeplatinum
 }
 
-void sub_0203E30C(void) {
+void FieldSystem_ResumeProcessing(void) {
     sFieldSysPtr->processManager->isPaused = FALSE;
-    sub_020374E4();
+    sub_020374E4(); // CommSys_EnableSendMovementData in pokeplatinum
 }
 
 UnkStruct_Overlay35 *sub_0203E324(void) {

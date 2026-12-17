@@ -65,7 +65,7 @@ static BOOL CreateStarter(TaskManager *taskManager) {
             }
         }
         ChooseStarter_LaunchApp(fieldSystem, env->args);
-        sub_0203E30C();
+        FieldSystem_ResumeProcessing();
         env->state = 2;
         break;
     case 2:

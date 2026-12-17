@@ -2391,7 +2391,7 @@ _02059D66:
 	ldr r0, [sp]
 	ldr r1, _02059DAC ; =sub_02059B64
 	bl FieldSystem_CreateTask
-	bl sub_0203E2F4
+	bl FieldSystem_PauseProcessing
 	pop {r3, r4, r5, r6, r7, pc}
 _02059D9C:
 	add r4, r4, #1

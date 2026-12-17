@@ -2477,7 +2477,7 @@ _02057F54: .word _021D41C4
 	thumb_func_start sub_02057F58
 sub_02057F58: ; 0x02057F58
 	push {r3, lr}
-	bl sub_0203E2F4
+	bl FieldSystem_PauseProcessing
 	ldr r0, _02057F6C ; =_021D41C4
 	mov r1, #0
 	ldr r0, [r0]
@@ -2491,7 +2491,7 @@ _02057F6C: .word _021D41C4
 	thumb_func_start sub_02057F70
 sub_02057F70: ; 0x02057F70
 	push {r3, lr}
-	bl sub_0203E30C
+	bl FieldSystem_ResumeProcessing
 	mov r0, #1
 	bl sub_02057358
 	pop {r3, pc}

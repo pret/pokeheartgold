@@ -92,7 +92,7 @@ _02095E72:
 	ldr r1, [r4, #4]
 	add r0, r5, #0
 	bl PokeathlonCourse_LaunchApp
-	bl sub_0203E30C
+	bl FieldSystem_ResumeProcessing
 	mov r0, #1
 	str r0, [r4]
 	b _02095EF4

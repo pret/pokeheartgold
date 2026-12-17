@@ -75,7 +75,7 @@
 .public sub_0203993C
 .public sub_0203996C
 .public FieldSystem_LaunchApplication
-.public sub_0203E2F4
+.public FieldSystem_PauseProcessing
 .public FieldSystem_GetSaveData
 .public TrainerCard_LaunchApp
 .public FieldSystem_CreateTask
