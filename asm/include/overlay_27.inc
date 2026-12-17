@@ -95,7 +95,7 @@
 .public Save_LocalFieldData_Get
 .public FieldSystem_ShouldDrawStartMenuIcon
 .public FieldSystem_GetFacingObject
-.public sub_0203DF8C
+.public FieldSystem_IsRunningFieldOverlayInternal
 .public FieldSystem_IsPlayerMovementAllowed
 .public MapSceneScriptCheck
 .public Save_VarsFlags_Get

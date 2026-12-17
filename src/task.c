@@ -72,7 +72,7 @@ BOOL FieldSystem_TaskIsRunning(FieldSystem *fieldSystem) {
 }
 
 BOOL FieldSystem_ApplicationIsRunning(FieldSystem *fieldSystem) {
-    return sub_0203DF7C(fieldSystem) || sub_0203DFA4(fieldSystem);
+    return FieldSystem_HasParentProcess(fieldSystem) || FieldSystem_HasChildProcess(fieldSystem);
 }
 
 void FieldSystem_LoadFieldOverlay(FieldSystem *fieldSystem) {
@@ -80,7 +80,7 @@ void FieldSystem_LoadFieldOverlay(FieldSystem *fieldSystem) {
 }
 
 BOOL sub_020505C8(FieldSystem *fieldSystem) {
-    return sub_0203DF8C(fieldSystem) != FALSE;
+    return FieldSystem_IsRunningFieldOverlayInternal(fieldSystem) != FALSE;
 }
 
 static BOOL Task_RunApplicationUntilComplete(TaskManager *taskManager) {

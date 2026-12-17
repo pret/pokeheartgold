@@ -4,7 +4,7 @@
 .public IsPaletteFadeFinished
 .public GF_AssertFail
 .public FieldSystem_FlagNotRunningFieldMap
-.public sub_0203DF7C
+.public FieldSystem_HasParentProcess
 .public TaskManager_Call
 .public FieldSystem_LoadFieldOverlay
 .public sub_020505C8

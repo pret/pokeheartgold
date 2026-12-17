@@ -2574,7 +2574,7 @@ ov28_0225E900: ; 0x0225E900
 	push {r4, lr}
 	add r4, r0, #0
 	ldr r0, [r4, #0x18]
-	bl sub_0203DF8C
+	bl FieldSystem_IsRunningFieldOverlayInternal
 	cmp r0, #1
 	bne _0225E914
 	add r0, r4, #0
