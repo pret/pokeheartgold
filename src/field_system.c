@@ -137,9 +137,9 @@ void FieldSystem_LaunchApplication(FieldSystem *fieldSystem, const OverlayManage
 }
 
 FieldSystem *FieldSystem_New(OverlayManager *man) {
-    Heap_Create(HEAP_ID_3, HEAP_ID_FIELD2, 0x1C000);  // HEAP_SIZE_FIELD2
-    Heap_Create(HEAP_ID_3, HEAP_ID_FIELD3, 0x4000);   // HEAP_SIZE_FIELD3
-    Heap_Create(HEAP_ID_DEFAULT, HEAP_ID_89, 0x570);  // HEAP_SIZE_NETWORK_ICON, assumedly, but it's larger?
+    Heap_Create(HEAP_ID_3, HEAP_ID_FIELD2, 0x1C000); // HEAP_SIZE_FIELD2
+    Heap_Create(HEAP_ID_3, HEAP_ID_FIELD3, 0x4000);  // HEAP_SIZE_FIELD3
+    Heap_Create(HEAP_ID_DEFAULT, HEAP_ID_89, 0x570); // HEAP_SIZE_NETWORK_ICON, assumedly, but it's larger?
 
     FieldSystem *fieldSystem = OverlayManager_CreateAndGetData(man, sizeof(FieldSystem), HEAP_ID_FIELD2);
     MI_CpuFill8(fieldSystem, 0, sizeof(FieldSystem));
@@ -202,7 +202,7 @@ static BOOL FieldSystem_Main(FieldSystem *fieldSystem) {
     if (fieldSystem->processManager->isDone && !fieldSystem->taskman && !fieldSystem->processManager->parent && !fieldSystem->processManager->child) {
         return TRUE;
     }
-    
+
     return FALSE;
 }
 
