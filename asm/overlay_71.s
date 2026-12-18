@@ -1944,7 +1944,7 @@ ov71_02247738: ; 0x02247738
 	add r1, #0x68
 	add r2, sp, #0x28
 	add r3, r4, #0
-	bl sub_0201F990
+	bl GFXBoxTest_IsModelInView
 	add r4, r0, #0
 	mov r2, #1
 	mov r0, #0x12
