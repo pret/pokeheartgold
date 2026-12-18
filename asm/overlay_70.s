@@ -8811,11 +8811,11 @@ ov70_0223BFA8: ; 0x0223BFA8
 	ldr r0, [r0]
 	bne _0223BFBA
 	ldr r0, [r0]
-	bl sub_0202DB90
+	bl GlobalTrade_GetSearchTradeDatestamp
 	b _0223BFC0
 _0223BFBA:
 	ldr r0, [r0]
-	bl sub_0202DB80
+	bl GlobalTrade_GetDepositTradeDatestamp
 _0223BFC0:
 	lsr r1, r0, #0x18
 	lsl r1, r1, #0x18
@@ -16881,7 +16881,7 @@ _0223FF5A:
 _0223FF68:
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_0202DBA0
+	bl GlobalTrade_GetUnusedInt
 	mov r1, #0x4f
 	lsl r1, r1, #2
 	add r2, r0, #0
@@ -17370,7 +17370,7 @@ _0224030A:
 	strh r2, [r4, #0x36]
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_0202DB54
+	bl GlobalTrade_IsPokemonListed
 	cmp r0, #0
 	beq _0224036A
 	mov r0, #0x3d
@@ -17379,7 +17379,7 @@ _0224030A:
 	ldr r0, [r4]
 	add r1, r5, #0
 	ldr r0, [r0]
-	bl sub_0202DB64
+	bl GlobalTrade_CopyFromStoredPokemon
 	add r0, r5, #0
 	bl Mon_GetBoxMon
 	add r2, r0, #0
@@ -17393,7 +17393,7 @@ _0224030A:
 	str r0, [r4, #0x2c]
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_0202DBA0
+	bl GlobalTrade_GetUnusedInt
 	add r2, r0, #0
 	add r0, r4, #0
 	add r1, r5, #0
@@ -17402,7 +17402,7 @@ _0224030A:
 	ldr r0, [r4]
 	mov r1, #0
 	ldr r0, [r0]
-	bl sub_0202DB5C
+	bl GlobalTrade_SetPokemonListed
 	add r0, r5, #0
 	bl Heap_Free
 	b _022403E6
@@ -17414,7 +17414,7 @@ _02240372:
 	strh r2, [r4, #0x36]
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_0202DB54
+	bl GlobalTrade_IsPokemonListed
 	cmp r0, #0
 	beq _022403E6
 	mov r0, #0x3d
@@ -17423,7 +17423,7 @@ _02240372:
 	ldr r0, [r4]
 	add r1, r5, #0
 	ldr r0, [r0]
-	bl sub_0202DB64
+	bl GlobalTrade_CopyFromStoredPokemon
 	add r0, r5, #0
 	bl Mon_GetBoxMon
 	add r2, r0, #0
@@ -17438,7 +17438,7 @@ _02240372:
 	ldr r0, [r4]
 	mov r1, #0
 	ldr r0, [r0]
-	bl sub_0202DB5C
+	bl GlobalTrade_SetPokemonListed
 	add r0, r5, #0
 	bl Heap_Free
 	b _022403E6
@@ -17658,7 +17658,7 @@ ov70_02240540: ; 0x02240540
 	add r4, r0, #0
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_0202DBA0
+	bl GlobalTrade_GetUnusedInt
 	ldr r3, _02240594 ; =0x0000025D
 	mov r1, #0x4f
 	lsl r1, r1, #2
@@ -17681,7 +17681,7 @@ ov70_02240540: ; 0x02240540
 	ldr r0, [r4]
 	mov r1, #0
 	ldr r0, [r0]
-	bl sub_0202DB5C
+	bl GlobalTrade_SetPokemonListed
 	mov r0, #0x1e
 	str r0, [r4, #0x2c]
 	add r0, r4, #0
@@ -18307,7 +18307,7 @@ ov70_022409C0: ; 0x022409C0
 	ldrh r2, [r5, r2]
 	ldr r0, [r0]
 	add r1, r4, #0
-	bl sub_0202DB70
+	bl GlobalTrade_CopyToStoredPokemon
 	mov r2, #0x12
 	lsl r2, r2, #4
 	ldr r0, [r5]
@@ -18333,7 +18333,7 @@ _02240A1A:
 	ldrh r2, [r5, r2]
 	ldr r0, [r0]
 	add r1, r4, #0
-	bl sub_0202DB70
+	bl GlobalTrade_CopyToStoredPokemon
 	ldr r1, _02240A74 ; =0x00000122
 	ldr r0, [r5]
 	ldrh r1, [r5, r1]
@@ -18355,7 +18355,7 @@ _02240A62:
 	ldr r0, [r5]
 	mov r1, #1
 	ldr r0, [r0]
-	bl sub_0202DB5C
+	bl GlobalTrade_SetPokemonListed
 _02240A70:
 	pop {r4, r5, r6, pc}
 	nop
@@ -18488,7 +18488,7 @@ _02240B84:
 	ldr r0, [r5]
 	mov r1, #0
 	ldr r0, [r0]
-	bl sub_0202DB5C
+	bl GlobalTrade_SetPokemonListed
 	add sp, #8
 	pop {r4, r5, r6}
 	pop {r3}
@@ -18645,12 +18645,12 @@ ov70_02240CA0: ; 0x02240CA0
 	cmp r4, #1
 	bne _02240CD8
 	add r0, r5, #0
-	bl sub_0202DB98
+	bl GlobalTrade_SetSearchTradeDatestamp
 	add sp, #0x1c
 	pop {r4, r5, pc}
 _02240CD8:
 	add r0, r5, #0
-	bl sub_0202DB88
+	bl GlobalTrade_SetDepositTradeDatestamp
 	add sp, #0x1c
 	pop {r4, r5, pc}
 	.balign 4, 0
@@ -18725,7 +18725,7 @@ ov70_02240D54: ; 0x02240D54
 	add r4, r0, #0
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_0202DB54
+	bl GlobalTrade_IsPokemonListed
 	cmp r0, #0
 	bne _02240D6E
 	ldrh r0, [r4, #0x36]
@@ -19753,7 +19753,7 @@ _02241560:
 	ldr r1, _02241640 ; =0x000011F0
 	ldr r0, [r0]
 	ldr r1, [r4, r1]
-	bl sub_0202DB64
+	bl GlobalTrade_CopyFromStoredPokemon
 	ldr r0, _02241640 ; =0x000011F0
 	ldr r0, [r4, r0]
 	bl Mon_GetBoxMon
@@ -19783,7 +19783,7 @@ _022415B2:
 	ldr r0, [r4]
 	ldr r1, [r4, r1]
 	ldr r0, [r0]
-	bl sub_0202DB64
+	bl GlobalTrade_CopyFromStoredPokemon
 	ldr r0, _02241640 ; =0x000011F0
 	ldr r0, [r4, r0]
 	bl Mon_GetBoxMon
@@ -19946,7 +19946,7 @@ _022416F0:
 	ldr r0, [r5]
 	add r1, r7, #0
 	ldr r0, [r0]
-	bl sub_0202DB64
+	bl GlobalTrade_CopyFromStoredPokemon
 	add r0, r6, #0
 	mov r1, #5
 	mov r2, #0
