@@ -129,9 +129,9 @@ ce8cdfd51cea1e23df67ec7842afa72253df40f4 *files/fielddata/eventdata/zone_event.n
 47b266852816fcc361fb6565b972bf8b7b61aac1 *files/poketool/personal/wotbl.narc
 7755e3a884a11b098122ca9dd656223fd4b02dd0 *files/poketool/personal/evo.narc
 02e2132b2bb08413d890c220bff7219e3725f7c2 *files/a/0/3/5
-ab9b950dc6f329cbdc854062d44e4f9b00a0a076 *files/a/0/3/6
+ab9b950dc6f329cbdc854062d44e4f9b00a0a076 *files/graphic/field_board.narc
 1475986b752a7022ec75043491463fd8c00fd4bc *files/fielddata/encountdata/g_enc_data.narc
-25a489cf15f847b04cd660d3cd2ab1239badba75 *files/a/0/3/8
+25a489cf15f847b04cd660d3cd2ab1239badba75 *files/graphic/gs_winframe.narc
 1360486ee8eb2c19e8c5b6e36e4843d56a42c066 *files/a/0/3/9
 66ac6045abc2d48084e1e04b624ed09e53f35168 *files/a/0/4/0
 e0ed3ae85dcf40a1b588072d2f761e98ed9d5b64 *files/fielddata/mapmatrix/map_matrix.narc
@@ -174,7 +174,7 @@ ec1339c2df6f2b865a2f8b2a8841e328eb2fd5f9 *files/a/0/7/7
 e22f0296444ce01e0b7619f73a8cf2016b2307b4 *files/a/0/7/8
 2f89fb1f4a0a3c3c5072056e9e486a2ef238746b *files/a/0/7/9
 994c7ab2a92e537a14eae45b4a82577a6b2ae78f *files/a/0/8/0
-6190d96bea106745e0aab9f3011cb78f10d5c646 *files/data/mmodel/mmodel.narc
+6190d96bea106745e0aab9f3011cb78f10d5c646 *files/fielddata/field_sprites/field_sprites.narc
 624439e27bea890598dd10bdde1308df28f8ab9a *files/application/choose_starter/choose_starter_main_res.narc
 e4ad5fcd9010114089a5ded83a077a75860d633a *files/a/0/8/3
 530c8d77706ca65187d8544d435161c2c245ff35 *files/application/record/record.narc
