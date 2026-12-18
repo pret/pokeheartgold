@@ -753,7 +753,7 @@ ov01_021F4C6C: ; 0x021F4C6C
 	ldr r1, [sp, #0x20]
 	cmp r1, #0
 	beq _021F4C9C
-	bl ov01_021EA3B0
+	bl AreaLight_UseGlobalModelAttributes
 _021F4C9C:
 	ldr r3, _021F4D08 ; =0x00000864
 	mov r0, #1
@@ -1670,7 +1670,7 @@ _021F5394:
 	cmp r0, #1
 	bne _021F53A8
 	add r0, r4, #0
-	bl ov01_021EA3B0
+	bl AreaLight_UseGlobalModelAttributes
 _021F53A8:
 	mov r0, #0x42
 	lsl r0, r0, #2

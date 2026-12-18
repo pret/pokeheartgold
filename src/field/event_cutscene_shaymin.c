@@ -1,12 +1,12 @@
 #include "constants/sprites.h"
 
+#include "field/overlay_01_022053EC.h"
 #include "overlay_2/event_cutscene.h"
 
 #include "follow_mon.h"
 #include "math_util.h"
 #include "overlay_01_021F467C.h"
 #include "overlay_01_021F944C.h"
-#include "overlay_01_022053EC.h"
 #include "screen_fade.h"
 #include "script_manager.h"
 #include "script_pokemon_util.h"
@@ -61,7 +61,7 @@ static BOOL ov02_022523D0(TaskManager *taskMan) {
     case 1:
         MapObject_CopyPositionVector(FollowMon_GetMapObject(fieldSystem), &pos);
         u32 res;
-        if (FollowMon_IsVisible(fieldSystem)) {
+        if (FollowMon_IsHidden(fieldSystem)) {
             env->unk4 = ov01_022052C4(fieldSystem->fieldEffectManager, &pos);
             res = 1;
         } else {

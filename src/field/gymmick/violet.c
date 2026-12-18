@@ -1,8 +1,8 @@
 #include "field/overlay_01_021FB368.h"
+#include "field/overlay_01_022053EC.h"
 
 #include "field_system.h"
 #include "overlay_01.h"
-#include "overlay_01_022053EC.h"
 #include "overlay_04.h"
 #include "task.h"
 #include "unk_02005D10.h"
@@ -148,7 +148,7 @@ static void SysTask_ElevatorUp(SysTask *sysTask, void *taskData) {
         PlayerAvatar_CopyPositionVector(fieldSystem->playerAvatar, &playerPosition);
         playerPosition.y += ELEVATOR_Y_SPEED;
         PlayerAvatar_SetMapObjectYPosition(fieldSystem->playerAvatar, playerPosition.y);
-        ov01_02205A34(fieldSystem, playerPosition.y);
+        FieldSystem_SetFollowMonY(fieldSystem, playerPosition.y);
         MapProp_SetTranslation(mapProp, &elevatorTranslation);
     } break;
     case 4:
@@ -185,7 +185,7 @@ static void SysTask_ElevatorDown(SysTask *sysTask, void *taskData) {
         PlayerAvatar_CopyPositionVector(fieldSystem->playerAvatar, &playerPosition);
         playerPosition.y -= ELEVATOR_Y_SPEED;
         PlayerAvatar_SetMapObjectYPosition(fieldSystem->playerAvatar, playerPosition.y);
-        ov01_02205A34(fieldSystem, playerPosition.y);
+        FieldSystem_SetFollowMonY(fieldSystem, playerPosition.y);
         MapProp_SetTranslation(mapProp, &elevatorTranslation);
     } break;
     case 4:

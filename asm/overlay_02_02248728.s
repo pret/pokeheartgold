@@ -7132,7 +7132,7 @@ _0224BC2E:
 	mov r7, #0
 _0224BC30:
 	ldr r0, [r6, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	mov r1, #0
 	str r1, [sp]
 	str r5, [sp, #4]
@@ -7159,7 +7159,7 @@ _0224BC66:
 	bl MapProp_GetRenderSurface
 	add r5, r0, #0
 	ldr r0, [r6, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	str r5, [sp]
 	str r7, [sp, #4]
 	str r0, [sp, #8]
@@ -7437,7 +7437,7 @@ _0224BE9E:
 	bl MapProp_GetRenderSurface
 	add r5, r0, #0
 	ldr r0, [r6, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	str r5, [sp]
 	str r7, [sp, #4]
 	str r0, [sp, #8]
@@ -7541,7 +7541,7 @@ ov02_0224BF58: ; 0x0224BF58
 	cmp r0, #0
 	beq _0224BFB4
 	ldr r0, [r5, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	add r6, r0, #0
 	ldr r0, [sp, #0x24]
 	bl MapProp_GetRenderSurface
@@ -8073,11 +8073,11 @@ FieldMoveTask_CreateDigEnvironment: ; 0x0224C368
 	str r0, [r4, #0x20]
 	add r0, r5, #0
 	str r6, [r4, #0x28]
-	bl ov01_02206268
+	bl FieldSystem_IsFollowMonAdjacentToPlayer
 	cmp r0, #0
 	beq _0224C3A4
 	add r0, r5, #0
-	bl ov01_022062CC
+	bl FieldSystem_GetIndexOfFirstAliveMonInParty
 	cmp r7, r0
 	bne _0224C3A4
 	mov r0, #1
@@ -8295,11 +8295,11 @@ FieldMoveTask_CreateTeleportEnvironment: ; 0x0224C500
 	b _0224C552
 _0224C534:
 	add r0, r5, #0
-	bl ov01_02206268
+	bl FieldSystem_IsFollowMonAdjacentToPlayer
 	cmp r0, #0
 	beq _0224C54E
 	add r0, r5, #0
-	bl ov01_022062CC
+	bl FieldSystem_GetIndexOfFirstAliveMonInParty
 	cmp r7, r0
 	bne _0224C54E
 	mov r0, #1
@@ -9517,7 +9517,7 @@ _0224CE8E:
 	mov r5, #0
 _0224CE90:
 	ldr r0, [r6, #0x34]
-	bl ov01_021FB9E0
+	bl AreaDataManager_GetMapPropTexture
 	mov r1, #0
 	str r1, [sp]
 	str r5, [sp, #4]
@@ -12454,7 +12454,7 @@ _0224E3BE:
 	bl GetDeltaXByFacingDirection
 	add r6, r4, r0
 	add r0, r7, #0
-	bl GetDeltaYByFacingDirection
+	bl GetDeltaZByFacingDirection
 	ldr r1, [sp, #8]
 	add r4, r1, r0
 	cmp r6, #0x20
@@ -12674,7 +12674,7 @@ _0224E584:
 	add r0, r1, r0
 	strb r0, [r4, #9]
 	ldr r0, [sp, #0x10]
-	bl GetDeltaYByFacingDirection
+	bl GetDeltaZByFacingDirection
 	add r0, r7, r0
 	strb r0, [r4, #0xb]
 	mov r0, #1
@@ -12917,7 +12917,7 @@ ov02_0224E754: ; 0x0224E754
 	bl PlayerAvatar_GetZCoord
 	add r5, r0, #0
 	add r0, r6, #0
-	bl GetDeltaYByFacingDirection
+	bl GetDeltaZByFacingDirection
 	add r6, r5, r0
 	ldr r0, [r4, #0xc]
 	bl Save_PlayerData_GetProfile

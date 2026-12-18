@@ -27,7 +27,7 @@ sub_02056680: ; 0x02056680
 	beq _020566F0
 	b _020566F4
 _020566A2:
-	bl ov01_021E90C0
+	bl UnkStruct_021E90C0_Alloc
 	str r0, [r4, #0x18]
 	ldr r0, [r5, #0x40]
 	bl PlayerAvatar_GetXCoord
@@ -55,7 +55,7 @@ _020566C8:
 	cmp r0, #0
 	beq _020566F4
 	ldr r0, [r4, #0x18]
-	bl ov01_021E90D4
+	bl UnkStruct_021E90C0_Free
 	ldrh r0, [r4, #2]
 	add r0, r0, #1
 	strh r0, [r4, #2]
@@ -138,7 +138,7 @@ _02056760:
 	lsl r1, r1, #0x18
 	add r0, r5, #0
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 _02056792:
 	ldrh r0, [r4, #2]
 	add r0, r0, #1
@@ -179,7 +179,7 @@ sub_020567B4: ; 0x020567B4
 	beq _0205680A
 	b _02056814
 _020567D8:
-	bl ov01_021E90C0
+	bl UnkStruct_021E90C0_Alloc
 	str r0, [r4, #0x18]
 	add r7, r0, #0
 	ldr r0, [r5, #0x40]
@@ -201,7 +201,7 @@ _020567D8:
 	b _02056814
 _0205680A:
 	ldr r0, [r4, #0x18]
-	bl ov01_021E90D4
+	bl UnkStruct_021E90C0_Free
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 _02056814:
@@ -317,7 +317,7 @@ _020568DE:
 	beq _0205691E
 	add r0, r5, #0
 	mov r1, #0
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	add r0, r5, #0
 	bl FollowMon_GetMapObject
 	mov r1, #0x30
@@ -449,7 +449,7 @@ _020569FA:
 	beq _02056A3A
 	add r0, r5, #0
 	mov r1, #1
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	add r0, r5, #0
 	bl FollowMon_GetMapObject
 	mov r1, #0x30

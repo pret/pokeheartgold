@@ -8,6 +8,8 @@
 #include "field/legend_cutscene_camera.h"
 #include "field/map_load_manager.h"
 #include "field/map_prop.h"
+#include "field/overlay_01_021E90C0.h"
+#include "field/overlay_01_022053EC.h"
 #include "field/rock_smash_item.h"
 #include "field/signpost.h"
 #include "field/weather_manager.h"
@@ -1479,7 +1481,7 @@ BOOL ScrCmd_679(ScriptContext *ctx) {
 
 BOOL ScrCmd_FacePlayer(ScriptContext *ctx) {
     FieldSystem *fieldSystem = ctx->fieldSystem;
-    u32 rvsDir = sub_020611F4(PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
+    u32 rvsDir = Direction_GetOpposite(PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
     LocalMapObject **p_lastInteracted = FieldSysGetAttrAddr(fieldSystem, SCRIPTENV_LAST_INTERACTED);
     u32 oldDir;
     int x, y;
@@ -1503,10 +1505,10 @@ BOOL ScrCmd_FacePlayer(ScriptContext *ctx) {
             }
             if (MetatileBehavior_IsTallGrass(metatile) == FALSE
                 && MetatileBehavior_IsVeryTallGrass(metatile) == FALSE
-                && sub_02060E54(*p_lastInteracted, metatile) == FALSE
+                && MapObject_IsOnWater(*p_lastInteracted, metatile) == FALSE
                 && MetatileBehavior_IsPuddle(metatile) == FALSE
                 && MetatileBehavior_IsShallowWater(metatile) == FALSE
-                && sub_02060EBC(*p_lastInteracted, metatile) == FALSE
+                && MapObject_IsOnSnow(*p_lastInteracted, metatile) == FALSE
                 && MetatileBehavior_IsMud(metatile) == FALSE
                 && MetatileBehavior_IsReflective(metatile) == FALSE) {
                 MapObject_ClearFlagsBits(*p_lastInteracted, MAPOBJECTFLAG_UNK20);
@@ -1577,9 +1579,9 @@ BOOL ScrCmd_108(ScriptContext *ctx) {
 BOOL ScrCmd_109(ScriptContext *ctx) {
     u16 objectId = ScriptGetVar(ctx);
     LocalMapObject *object = MapObjectManager_GetFirstActiveObjectByID(ctx->fieldSystem->mapObjectManager, objectId);
-    u16 arg = ScriptReadHalfword(ctx);
+    u16 movement = ScriptReadHalfword(ctx);
     if (object != NULL) {
-        sub_0205FC94(object, arg);
+        sub_0205FC94(object, movement);
     }
     return FALSE;
 }
@@ -3056,13 +3058,13 @@ BOOL ScrCmd_307(ScriptContext *ctx) {
 
 BOOL ScrCmd_308(ScriptContext *ctx) {
     u8 r1 = ScriptReadByte(ctx);
-    ov01_021E9C00(ctx->fieldSystem, r1);
+    FieldSystem_WaitForAnimation(ctx->fieldSystem, r1);
     return TRUE;
 }
 
 BOOL ScrCmd_309(ScriptContext *ctx) {
     u8 r1 = ScriptReadByte(ctx);
-    ov01_021E9C20(ctx->fieldSystem, r1);
+    FieldSystem_UnloadAnimation(ctx->fieldSystem, r1);
     return FALSE;
 }
 
@@ -4475,7 +4477,7 @@ BOOL ScrCmd_FollowMonFacePlayer(ScriptContext *ctx) {
             int deltaX = GetDeltaXByFacingDirection(facingDirection) * 2;
             s32 playerY = MapObject_GetYCoord(myObject);
             int playerZ = MapObject_GetZCoord(myObject);
-            int deltaY = GetDeltaYByFacingDirection(facingDirection) * 2;
+            int deltaY = GetDeltaZByFacingDirection(facingDirection) * 2;
             u8 facingTile = GetMetatileBehavior(ctx->fieldSystem, playerX + deltaX, playerZ + deltaY);
             VecFx32 posVec;
             MapObject_CopyPositionVector(myObject, &posVec);
@@ -4544,7 +4546,7 @@ BOOL ScrCmd_606(ScriptContext *ctx) {
         if (FollowMon_GetPermissionBySpeciesAndMap(FollowMon_GetSpecies(object), ctx->fieldSystem->location->mapId)) {
             sub_02069E84(object, 1);
             sub_02069DEC(object, TRUE);
-            ov01_02205790(ctx->fieldSystem, 1);
+            FieldSystem_SetFollowMonBesidePlayer(ctx->fieldSystem, 1);
         }
     }
     return FALSE;
@@ -4554,7 +4556,7 @@ BOOL ScrCmd_607(ScriptContext *ctx) {
     if (FollowMon_IsActive(ctx->fieldSystem)) {
         LocalMapObject *object = FollowMon_GetMapObject(ctx->fieldSystem);
         if (FollowMon_GetPermissionBySpeciesAndMap(FollowMon_GetSpecies(object), ctx->fieldSystem->location->mapId)) {
-            ov01_02205790(ctx->fieldSystem, 1);
+            FieldSystem_SetFollowMonBesidePlayer(ctx->fieldSystem, 1);
         }
     }
     return FALSE;
@@ -4892,7 +4894,7 @@ BOOL ScrCmd_730(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
     if (!FollowMon_IsActive(ctx->fieldSystem)) {
         *p_ret = TRUE;
-    } else if (ov01_022057C4(ctx->fieldSystem)) {
+    } else if (FollowMon_IsVisible(ctx->fieldSystem)) {
         *p_ret = TRUE;
     } else {
         *p_ret = FALSE;
@@ -5394,7 +5396,7 @@ BOOL ScrCmd_824(ScriptContext *ctx) {
 
 BOOL ScrCmd_829(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
-    if (ov01_02206268(ctx->fieldSystem)) {
+    if (FieldSystem_IsFollowMonAdjacentToPlayer(ctx->fieldSystem)) {
         *p_ret = TRUE;
     } else {
         *p_ret = FALSE;

@@ -47,10 +47,6 @@ int ov01_021F6B00(FieldSystem *fieldSystem);
 int ov01_021F6AEC(FieldSystem *fieldSystem);
 BOOL ov01_021F6B10(FieldSystem *fieldSystem);
 UnkStruct_0206793C *ov01_0220329C(LocalMapObject *obj, int a1);
-void ov01_02205790(FieldSystem *fieldSystem, u8 a1);
-void ov01_02205784(LocalMapObject *object);
-BOOL ov01_022057C4(FieldSystem *fieldSystem);
-BOOL ov01_02205D68(FieldSystem *fieldSystem);
 BOOL Field_PlayerCanSurfOnTile(PlayerAvatar *fieldPlayerAvatar, int standingTile, int facingTile);
 BOOL MetatileBehavior_IsRockClimbInDirection(int facingTile, int facingDirection);
 BOOL FieldSystem_FacingModelIsHeadbuttTree(FieldSystem *fieldSystem);
@@ -73,8 +69,6 @@ void ov01_021EF034(struct UnkStruct_ov01_021EDC28 *menu, u8 a1);
 void MoveTutorMenu_SetListItem(struct UnkStruct_ov01_021EDC28 *menu, int a1, int a2, int a3);
 void ov01_021F7704(LocalMapObject *object);
 void ov01_021F9408(LocalMapObject *object, u32 dir);
-u8 ov01_022055DC(LocalMapObject *object);
-void ov01_02205604(LocalMapObject *object, int *p_x, int *p_y);
 void ov01_021FF0E4(LocalMapObject *object, int a1, int x, int y, int a4);
 void ov01_021FF964(LocalMapObject *object, int a1, int x, int y, int a4);
 void ov01_021F729C(FieldSystem *fieldSystem);
@@ -87,11 +81,6 @@ void ov01_021F14A8(FieldEffectManager *fieldEffectManager, int, void *);
 int MapNumToFloorNo(u32 mapId);
 void PrintCurFloorInNewWindow(FieldSystem *fieldSystem, u8 x, u8 y, u16 *p_ret, MessageFormat *msgFmt, u16 floor);
 int Field_SaveGameNormal(FieldSystem *fieldSystem);
-void ov01_021E9AE8(FieldSystem *fieldSystem, int a1, int a2, u8 a3);
-void ov01_021E9C00(FieldSystem *fieldSystem, u8 a1);
-void ov01_021E9C20(FieldSystem *fieldSystem, u8 a1);
-void ov01_021E9BB8(FieldSystem *fieldSystem, u8 a1);
-void ov01_021E9BDC(FieldSystem *fieldSystem, u8 a1);
 SysTask *Field_PlayerMovementSavingSet(FieldSystem *fieldSystem);
 void Field_PlayerMovementSavingClear(SysTask *task);
 
@@ -102,8 +91,6 @@ void Field_SaveStatsPrinter_Print(struct SaveStatsPrinter *printer);
 void Field_SaveStatsPrinter_RemoveFromScreen(struct SaveStatsPrinter *printer);
 void Field_SaveStatsPrinter_Delete(struct SaveStatsPrinter *printer);
 void ov01_02203AB4(FieldSystem *fieldSystem, LocalMapObject *partnerPokeObj, int a2);
-void ov01_02205AEC(FieldSystem *fieldSystem);
-void ov01_02205720(LocalMapObject *playerObj, LocalMapObject *tsurePokeObj, int a2, int a3);
 void ov01_021EACBC(void *fieldSystemUnk28, u8 a1);
 void ov01_021F6ABC(FieldSystem *fieldSystem, int a1, int a2, void *a3);
 
@@ -115,8 +102,6 @@ void ov01_021EEF9C(struct UnkStruct_ov01_021EDC28 *menu, int idx);
 struct UnkStruct_020FACDC {
     int filler_00[12 / sizeof(int)];
 };
-
-BOOL ov01_022060B8(FieldSystem *fieldSystem, u8 a1, u8 a2);
 
 struct BankTransactionWorkSub {
     u32 max;
@@ -130,7 +115,6 @@ struct BankTransactionWork {
 
 Window *ov01_021EEF68(FieldSystem *fieldSystem, u16 a1);
 void ov01_021EEF88(Window *window);
-BOOL ov01_02206268(FieldSystem *fieldSystem);
 
 void ov01_021F42F8(UnkStruct_field_021F4360 *a0);
 void ov01_021F434C(UnkStruct_field_021F4360 *a0);
