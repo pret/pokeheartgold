@@ -55,7 +55,8 @@ Static main
     Object src/gf_rtc.c
     Object src/list_menu_items.c
     Object asm/unk_02014A08.s
-    Object asm/unk_02014DA0.s
+    Object src/particle_system.c
+    Object src/menu_cursor.c
     Object src/mail_message.c
     Object src/easy_chat.c
     Object asm/unk_02015DD8.s
@@ -231,7 +232,7 @@ Static main
     Object asm/unk_0205BB1C.s
     Object asm/unk_0205BFF0.s
     Object src/player_avatar.c
-    Object asm/unk_0205CB48.s
+    Object src/player_move.c
     Object src/map_object.c
     Object asm/unk_data_020FCBD8.s
     Object asm/unk_0205FD20.s
