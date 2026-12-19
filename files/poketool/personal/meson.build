@@ -111,8 +111,8 @@ wotbl_template = files('wotbl.json.txt')
 wotbl_narc = custom_target('wotbl.narc',
     input : wotbl_json,
     output: [
-        'wobtl.narc',
-        'wobtl.naix'
+        'wotbl.narc',
+        'wotbl.naix'
     ],
     command : [
         json2bin_sh,
