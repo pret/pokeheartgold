@@ -14,8 +14,11 @@
 #define CAMERA_DEFAULT_NEAR_CLIP (FX32_ONE * 150)
 #define CAMERA_DEFAULT_FAR_CLIP  (FX32_ONE * 1200) // 33% further than in Platinum.
 
-#define CAMERA_PERSPECTIVE_TYPE_PERSPECTIVE  0
-#define CAMERA_PERSPECTIVE_TYPE_ORTHOGRAPHIC 1
+enum CameraPerspectiveType {
+    CAMERA_PERSPECTIVE_TYPE_PERSPECTIVE = 0,
+    CAMERA_PERSPECTIVE_TYPE_ORTHOGRAPHIC,
+    CAMERA_PERSPECTIVE_TYPE_COUNT,
+};
 
 typedef struct CameraHistory {
     s32 count;
@@ -84,7 +87,7 @@ void Camera_Copy(Camera *src, Camera *dest);
 void Camera_SetStaticPtr(Camera *camera);
 void Camera_UnsetStaticPtr(void);
 void Camera_PushLookAtToNNSGlb(void);
-void Camera_SetLookAtCamUp(VecFx32 *camUp, Camera *camera);
+void Camera_SetLookAtCamUp(const VecFx32 *camUp, Camera *camera);
 void Camera_SetFixedTarget(VecFx32 *target, Camera *camera);
 void Camera_ClearFixedTarget(Camera *camera);
 void Camera_SetPerspectiveClippingPlane(fx32 near, fx32 far, Camera *camera);
