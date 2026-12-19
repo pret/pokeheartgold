@@ -7,7 +7,7 @@
 .public FieldSystem_HasParentProcess
 .public TaskManager_Call
 .public FieldSystem_LoadFieldOverlay
-.public sub_020505C8
+.public FieldSystem_IsRunningFieldOverlay
 .public TaskManager_GetFieldSystem
 .public TaskManager_GetStatePtr
 .public CallTask_LeaveOverworld

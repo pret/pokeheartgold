@@ -108,7 +108,7 @@ _02095E9E:
 	b _02095EF4
 _02095EB4:
 	add r0, r5, #0
-	bl sub_020505C8
+	bl FieldSystem_IsRunningFieldOverlay
 	cmp r0, #0
 	beq _02095EF4
 	mov r0, #3

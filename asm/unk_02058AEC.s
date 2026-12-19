@@ -288,7 +288,7 @@ _02058CEA:
 sub_02058D04: ; 0x02058D04
 	push {r3, lr}
 	ldr r0, [r0, #0x24]
-	bl sub_020505C8
+	bl FieldSystem_IsRunningFieldOverlay
 	cmp r0, #0
 	beq _02058D1E
 	mov r0, #1
@@ -2328,7 +2328,7 @@ _02059CFA:
 	b _02059D36
 _02059D08:
 	add r0, r5, #0
-	bl sub_020505C8
+	bl FieldSystem_IsRunningFieldOverlay
 	cmp r0, #0
 	bne _02059D36
 	mov r0, #1

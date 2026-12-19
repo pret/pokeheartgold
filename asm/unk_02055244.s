@@ -46,7 +46,7 @@ _02055288: .word sub_02055244
 sub_0205528C: ; 0x0205528C
 	push {r3, lr}
 	bl TaskManager_GetFieldSystem
-	bl sub_020505C8
+	bl FieldSystem_IsRunningFieldOverlay
 	cmp r0, #0
 	beq _0205529E
 	mov r0, #1

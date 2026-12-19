@@ -46,7 +46,7 @@ static BOOL Task_ViewRankingsApp(TaskManager *taskManager) {
         FieldSystem_LoadFieldOverlay(fieldSystem);
         break;
     case 3:
-        if (sub_020505C8(fieldSystem)) {
+        if (FieldSystem_IsRunningFieldOverlay(fieldSystem)) {
             BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, RGB_BLACK, 6, 1, HEAP_ID_FIELD1);
             taskData->state++;
         }

@@ -79,7 +79,7 @@ void FieldSystem_LoadFieldOverlay(FieldSystem *fieldSystem) {
     FieldSystem_LoadFieldOverlayInternal(fieldSystem);
 }
 
-BOOL sub_020505C8(FieldSystem *fieldSystem) {
+BOOL FieldSystem_IsRunningFieldOverlay(FieldSystem *fieldSystem) {
     return FieldSystem_IsRunningFieldOverlayInternal(fieldSystem) != FALSE;
 }
 

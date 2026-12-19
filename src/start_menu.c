@@ -384,7 +384,7 @@ static BOOL Task_StartMenu(TaskManager *taskManager) {
         Task_StartMenu_WaitEvolution(taskManager);
         break;
     case START_MENU_STATE_RETURN:
-        if (sub_020505C8(fieldSystem)) {
+        if (FieldSystem_IsRunningFieldOverlay(fieldSystem)) {
             MapObjectManager_PauseAllMovement(fieldSystem->mapObjectManager);
             Task_StartMenu_DrawCursor(taskManager);
             fieldSystem->unkD2_0 = 1;
@@ -393,7 +393,7 @@ static BOOL Task_StartMenu(TaskManager *taskManager) {
         }
         break;
     case START_MENU_STATE_10:
-        if (sub_020505C8(fieldSystem)) {
+        if (FieldSystem_IsRunningFieldOverlay(fieldSystem)) {
             FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_IN);
             startMenu->state = START_MENU_STATE_11;
         }
@@ -407,7 +407,7 @@ static BOOL Task_StartMenu(TaskManager *taskManager) {
         }
         break;
     case START_MENU_STATE_12:
-        if (sub_020505C8(fieldSystem)) {
+        if (FieldSystem_IsRunningFieldOverlay(fieldSystem)) {
             MapObjectManager_PauseAllMovement(fieldSystem->mapObjectManager);
             FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_IN);
             startMenu->state = START_MENU_STATE_13;
