@@ -1,0 +1,17 @@
+{{ doNotModifyHeader }}
+
+#include "constants/moves.h"
+
+    .rodata
+
+## for learnset in learnsets
+    .balign 4, 0
+    .type learnset_{{ learnset.species }},@object
+learnset_{{ learnset.species }}:
+## for move in learnset.moves
+    .short {{ move.move }} | ({{ move.level }} << 9)
+## endfor
+    .short 0xFFFF
+    .balign 4, 0
+    .size learnset_{{ learnset.species }},.-learnset_{{ learnset.species }}
+## endfor
