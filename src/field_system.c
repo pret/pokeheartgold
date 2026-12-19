@@ -47,7 +47,7 @@ static FieldSystem *sFieldSysPtr;
 
 typedef struct UnkFieldSystemInit {
     int unk0;
-    int unk4;
+    BOOL error;
 } FieldSystemInitWork;
 
 static BOOL FieldSystem_Main(FieldSystem *fieldSystem);
@@ -56,13 +56,13 @@ BOOL Field_Continue_AppInit(OverlayManager *man, int *unused) {
     FieldSystemInitWork *args = OverlayManager_GetArgs(man);
     sFieldSysPtr = FieldSystem_New(man);
 
-    if (args->unk4) {
+    if (args->error) {
         CallFieldTask_ContinueGame_CommError(sFieldSysPtr);
     } else {
         CallFieldTask_ContinueGame_Normal(sFieldSysPtr);
     }
 
-    args->unk4 = 0;
+    args->error = FALSE;
 
     return TRUE;
 }
@@ -101,7 +101,7 @@ void FieldSystem_LoadFieldOverlayInternal(FieldSystem *fieldSystem) {
     fieldSystem->processManager->parent = OverlayManager_New(&ov01_02206378, fieldSystem, HEAP_ID_FIELD2);
 }
 
-void sub_0203DF34(FieldSystem *fieldSystem) {
+void FieldSystem_FlagNotRunningFieldMap(FieldSystem *fieldSystem) {
     fieldSystem->runningFieldMap = FALSE;
 }
 
@@ -116,34 +116,35 @@ void sub_0203DF64(FieldSystem *fieldSystem, int a1) {
     fieldSystem->unk_110 = a1;
 }
 
-BOOL sub_0203DF7C(FieldSystem *fieldSystem) {
+BOOL FieldSystem_HasParentProcess(FieldSystem *fieldSystem) {
     return fieldSystem->processManager->parent != NULL;
 }
 
-BOOL sub_0203DF8C(FieldSystem *fieldSystem) {
+BOOL FieldSystem_IsRunningFieldOverlayInternal(FieldSystem *fieldSystem) {
     return fieldSystem->processManager->parent != NULL && fieldSystem->runningFieldMap;
 }
 
-BOOL sub_0203DFA4(FieldSystem *fieldSystem) {
+BOOL FieldSystem_HasChildProcess(FieldSystem *fieldSystem) {
     return fieldSystem->processManager->child != NULL;
 }
 
 void FieldSystem_LaunchApplication(FieldSystem *fieldSystem, const OverlayManagerTemplate *template, void *parentWork) {
     GF_ASSERT(fieldSystem->processManager->child == NULL);
 
-    sub_0203DF34(fieldSystem);
+    FieldSystem_FlagNotRunningFieldMap(fieldSystem);
 
     fieldSystem->processManager->child = OverlayManager_New(template, parentWork, HEAP_ID_FIELD2);
 }
 
 FieldSystem *FieldSystem_New(OverlayManager *man) {
-    Heap_Create(HEAP_ID_3, HEAP_ID_FIELD2, 0x1C000);
-    Heap_Create(HEAP_ID_3, HEAP_ID_FIELD3, 0x4000);
-    Heap_Create(HEAP_ID_DEFAULT, HEAP_ID_89, 0x570);
+    Heap_Create(HEAP_ID_3, HEAP_ID_FIELD2, 0x1C000); // HEAP_SIZE_FIELD2
+    Heap_Create(HEAP_ID_3, HEAP_ID_FIELD3, 0x4000);  // HEAP_SIZE_FIELD3
+    Heap_Create(HEAP_ID_DEFAULT, HEAP_ID_89, 0x570); // HEAP_SIZE_NETWORK_ICON, assumedly, but it's larger?
+
     FieldSystem *fieldSystem = OverlayManager_CreateAndGetData(man, sizeof(FieldSystem), HEAP_ID_FIELD2);
     MI_CpuFill8(fieldSystem, 0, sizeof(FieldSystem));
-    fieldSystem->processManager = Heap_Alloc(HEAP_ID_FIELD2, sizeof(struct FieldProcessManager));
 
+    fieldSystem->processManager = Heap_Alloc(HEAP_ID_FIELD2, sizeof(struct FieldProcessManager));
     fieldSystem->processManager->parent = NULL;
     fieldSystem->processManager->child = NULL;
     fieldSystem->processManager->isPaused = FALSE;
@@ -160,22 +161,24 @@ FieldSystem *FieldSystem_New(OverlayManager *man) {
 
 void FieldSystem_Delete(OverlayManager *man) {
     FieldSystem *fieldSystem = OverlayManager_GetData(man);
+
     MapMatrix_Free(fieldSystem->mapMatrix);
     Field_FreeMapEvents(fieldSystem);
     Heap_Free(fieldSystem->bagCursor);
     UnkStruct_02092BB8_Free(fieldSystem->unkA8);
     GearPhoneRingManager_Delete(fieldSystem->phoneRingManager);
+
     Heap_Free(fieldSystem->processManager);
     OverlayManager_FreeData(man);
-    Heap_Destroy(HEAP_ID_89);
+    Heap_Destroy(HEAP_ID_89); // HEAP_ID_NETWORK_ICON in pokeplatinum
     Heap_Destroy(HEAP_ID_FIELD2);
     Heap_Destroy(HEAP_ID_FIELD3);
 }
 
-static void ppOverlayManager_RunFrame_DeleteIfFinished(OverlayManager **man) {
-    if (*man && OverlayManager_Run(*man)) {
-        OverlayManager_Delete(*man);
-        *man = NULL;
+static void OverlayManager_ExecuteAndCleanupIfDone(OverlayManager **appManPtr) {
+    if (*appManPtr && OverlayManager_Run(*appManPtr)) {
+        OverlayManager_Delete(*appManPtr);
+        *appManPtr = NULL;
     }
 }
 
@@ -186,17 +189,20 @@ static BOOL FieldSystem_Main(FieldSystem *fieldSystem) {
             ov01_021F6830(fieldSystem, 0, 0);
         }
     }
+
     if (fieldSystem->processManager->parent) {
-        ppOverlayManager_RunFrame_DeleteIfFinished(&fieldSystem->processManager->parent);
+        OverlayManager_ExecuteAndCleanupIfDone(&fieldSystem->processManager->parent);
         if (!fieldSystem->processManager->parent) {
             UnloadOverlayByID(FS_OVERLAY_ID(field));
         }
     } else if (fieldSystem->processManager->child) {
-        ppOverlayManager_RunFrame_DeleteIfFinished(&fieldSystem->processManager->child);
+        OverlayManager_ExecuteAndCleanupIfDone(&fieldSystem->processManager->child);
     }
+
     if (fieldSystem->processManager->isDone && !fieldSystem->taskman && !fieldSystem->processManager->parent && !fieldSystem->processManager->child) {
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -217,11 +223,11 @@ void FieldSystem_Control(FieldSystem *fieldSystem) {
     int loadType = fieldSystem->mapLoadType;
 
     if (fieldSystem->location->mapId == MAP_BATTLE_TOWER) {
-        loadType = 0;
+        loadType = MAP_LOAD_TYPE_OVERWORLD;
     }
 
     switch (loadType) {
-    case 3:
+    case MAP_LOAD_TYPE_COLOSSEUM:
         if (movementAllowed) {
             if (sub_02057A0C()) {
                 if (FieldInput_Process_Colosseum(&fieldInput, fieldSystem) == TRUE) {
@@ -233,12 +239,12 @@ void FieldSystem_Control(FieldSystem *fieldSystem) {
         }
         sub_020573F0(fieldSystem, movementAllowed);
         break;
-    case 2:
+    case MAP_LOAD_TYPE_UNION:
         if (movementAllowed && FieldInput_Process_UnionRoom(&fieldInput, fieldSystem) != TRUE) {
             PlayerAvatar_MoveControl(fieldSystem->playerAvatar, fieldSystem->mapLoadManager, -1, fieldInput.newKeys, fieldInput.heldKeys, 0);
         }
         break;
-    case 4:
+    case MAP_LOAD_TYPE_BATTLE_TOWER:
         if (movementAllowed) {
             if (FieldInput_Process_BattleTower(&fieldInput, fieldSystem) == TRUE) {
                 FieldDrawMapName_Reset(fieldSystem->unk4->drawMapNameInfo);
@@ -250,7 +256,7 @@ void FieldSystem_Control(FieldSystem *fieldSystem) {
             if (gSystem.newKeys & PAD_BUTTON_A) {
                 FieldDrawMapName_Reset(fieldSystem->unk4->drawMapNameInfo);
             }
-            movementAllowed = 0;
+            movementAllowed = FALSE;
             UnkStruct_Overlay35 *ptr = sub_0203E324();
             if (ptr != NULL) {
                 movementAllowed = ov35_02259DB8(ptr);
@@ -286,14 +292,14 @@ void FieldSystem_Control(FieldSystem *fieldSystem) {
     }
 }
 
-void sub_0203E2F4(void) {
+void FieldSystem_PauseProcessing(void) {
     sFieldSysPtr->processManager->isPaused = TRUE;
-    sub_02037504();
+    sub_02037504(); // CommSys_DisableSendMovementData in pokeplatinum
 }
 
-void sub_0203E30C(void) {
+void FieldSystem_ResumeProcessing(void) {
     sFieldSysPtr->processManager->isPaused = FALSE;
-    sub_020374E4();
+    sub_020374E4(); // CommSys_EnableSendMovementData in pokeplatinum
 }
 
 UnkStruct_Overlay35 *sub_0203E324(void) {

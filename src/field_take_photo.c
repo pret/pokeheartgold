@@ -2,6 +2,7 @@
 
 #include "global.h"
 
+#include "constants/field/map_load.h"
 #include "constants/scrcmd.h"
 
 #include "field/hblank_system.h"
@@ -258,7 +259,7 @@ static int ViewPhotoFieldTask_LoadPhotoAndBeginRender(FieldSystem *fieldSystem, 
     viewPhoto->input = VIEW_PHOTO_INPUT_NOTHING;
     taskData->parent = viewPhoto;
     viewPhoto->mapLoadType = fieldSystem->mapLoadType;
-    fieldSystem->mapLoadType = 5;
+    fieldSystem->mapLoadType = MAP_LOAD_TYPE_PHOTO;
     fieldSystem->viewPhotoTask = viewPhoto;
     TaskManager_Call(fieldSystem->taskman, FieldTask_DoViewPhoto, taskData);
     return VIEW_PHOTO_STATE_FADE_IN;

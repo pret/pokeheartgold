@@ -1008,7 +1008,7 @@ ov27_0225A7B0: ; 0x0225A7B0
 	push {r4, lr}
 	add r4, r0, #0
 	ldr r0, [r4, #0x10]
-	bl sub_0203DF8C
+	bl FieldSystem_IsRunningFieldOverlayInternal
 	cmp r0, #1
 	bne _0225A7C4
 	add r0, r4, #0

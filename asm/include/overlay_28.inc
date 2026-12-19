@@ -67,7 +67,7 @@
 .public System_GetTouchHeldCoords
 .public String_Delete
 .public FieldSystem_GetFacingObject
-.public sub_0203DF8C
+.public FieldSystem_IsRunningFieldOverlayInternal
 .public FieldSystem_IsPlayerMovementAllowed
 .public AllocAndFetchNearbyHiddenItems
 .public FieldSystem_TaskIsRunning

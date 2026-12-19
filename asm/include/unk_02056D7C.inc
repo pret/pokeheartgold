@@ -23,8 +23,8 @@
 .public sub_0203993C
 .public Field_GetNumObjectEvents
 .public Field_GetObjectEvents
-.public sub_0203E2F4
-.public sub_0203E30C
+.public FieldSystem_PauseProcessing
+.public FieldSystem_ResumeProcessing
 .public sub_020548C0
 .public sub_02056D7C
 .public sub_02056E38

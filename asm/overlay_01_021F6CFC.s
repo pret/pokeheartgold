@@ -642,7 +642,7 @@ _021F71AC:
 	bl ov01_021F7268
 	add r0, r4, #0
 	bl Heap_Free
-	bl sub_0203E30C
+	bl FieldSystem_ResumeProcessing
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 _021F71C0:

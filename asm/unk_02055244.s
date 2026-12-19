@@ -8,7 +8,7 @@
 sub_02055244: ; 0x02055244
 	push {r3, lr}
 	bl TaskManager_GetFieldSystem
-	bl sub_0203DF7C
+	bl FieldSystem_HasParentProcess
 	cmp r0, #0
 	bne _02055256
 	mov r0, #1
@@ -25,14 +25,14 @@ CallTask_LeaveOverworld: ; 0x0205525C
 	add r5, r0, #0
 	bl TaskManager_GetFieldSystem
 	add r4, r0, #0
-	bl sub_0203DF7C
+	bl FieldSystem_HasParentProcess
 	cmp r0, #0
 	bne _02055274
 	bl GF_AssertFail
 	pop {r3, r4, r5, pc}
 _02055274:
 	add r0, r4, #0
-	bl sub_0203DF34
+	bl FieldSystem_FlagNotRunningFieldMap
 	ldr r1, _02055288 ; =sub_02055244
 	add r0, r5, #0
 	mov r2, #0
@@ -46,7 +46,7 @@ _02055288: .word sub_02055244
 sub_0205528C: ; 0x0205528C
 	push {r3, lr}
 	bl TaskManager_GetFieldSystem
-	bl sub_020505C8
+	bl FieldSystem_IsRunningFieldOverlay
 	cmp r0, #0
 	beq _0205529E
 	mov r0, #1
@@ -63,7 +63,7 @@ CallTask_RestoreOverworld: ; 0x020552A4
 	add r5, r0, #0
 	bl TaskManager_GetFieldSystem
 	add r4, r0, #0
-	bl sub_0203DF7C
+	bl FieldSystem_HasParentProcess
 	cmp r0, #0
 	beq _020552BC
 	bl GF_AssertFail
@@ -100,7 +100,7 @@ PaletteFadeUntilFinished: ; 0x020552E8
 	sub sp, #0xc
 	add r4, r0, #0
 	bl TaskManager_GetFieldSystem
-	bl sub_0203DF7C
+	bl FieldSystem_HasParentProcess
 	cmp r0, #0
 	bne _02055302
 	bl GF_AssertFail
@@ -134,7 +134,7 @@ CallTask_FadeFromBlack: ; 0x0205532C
 	sub sp, #0xc
 	add r4, r0, #0
 	bl TaskManager_GetFieldSystem
-	bl sub_0203DF7C
+	bl FieldSystem_HasParentProcess
 	cmp r0, #0
 	bne _02055346
 	bl GF_AssertFail
