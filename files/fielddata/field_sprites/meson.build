@@ -143,7 +143,7 @@ field_sprites_textures_32_px_single_palette = [
     { 'file' : 'npc/cashier_m.png', 'basename' : 'shopm1' },
     { 'file' : 'npc/nurse_joy.png', 'basename' : 'pcwoman1' },
     { 'file' : 'npc/teala.png', 'basename' : 'pcwoman2' },
-    { 'file' : 'npc/unused_receptionist.png', 'basename' : 'pcwoman3' },
+    { 'file' : 'npc/gts_receptionist.png', 'basename' : 'pcwoman3' },
     { 'file' : 'npc/scientist_m.png', 'basename' : 'gsassistantm' },
     { 'file' : 'npc/gentleman.png', 'basename' : 'gsgentleman' },
     { 'file' : 'npc/swimmer_m.png', 'basename' : 'gsswimmerm' },
