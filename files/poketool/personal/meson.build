@@ -101,9 +101,46 @@ nitrofs_files += personal_narc
 naix_headers += personal_narc[1]
 
 
+##################################
+###      WAZA OSHIE TABLE      ###
+###     Level-up learnsets     ###
+##################################
+wotbl_json = files('wotbl.json')
+wotbl_template = files('wotbl.json.txt')
+
+wotbl_narc = custom_target('wotbl.narc',
+    input : wotbl_json,
+    output: [
+        'wobtl.narc',
+        'wobtl.naix'
+    ],
+    command : [
+        json2bin_sh,
+        '--compiler', ' '.join(meson.get_compiler('nasm', native: false).cmd_array()),
+        '--flags', ' '.join(asm_args),
+        '--jsonproc', jsonproc_exe.full_path(),
+        '--template', wotbl_template[0].full_path(),
+        '--o2narc', o2narc_exe.full_path(),
+        '--out-dir', build_dir,
+        '-i', relative_source_root,
+        '-i', relative_source_root / 'include',
+        '-i', relative_source_root / 'subprojects' / 'NitroSDK-4.2.30001' / 'include',
+        '--language', 'asm',
+        '-N',
+        '@INPUT@'
+    ],
+    depends : [
+        jsonproc_exe,
+        o2narc_exe,
+    ],
+)
+
+nitrofs_files += wotbl_narc
+naix_headers += wotbl_narc[1]
+
+
 prebuilt_files = [
     'pms.narc',
-    'wotbl.narc',
     'performance.narc',
 ]
 
