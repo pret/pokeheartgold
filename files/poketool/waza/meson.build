@@ -1,3 +1,5 @@
+build_dir = meson.current_build_dir()
+
 waza_tbl_json = files('waza_tbl.json')
 waza_tbl_template = files('waza_tbl.json.txt')
 

@@ -88,9 +88,17 @@ with open("files/msgdata/msg/msg_0750.json") as fp:
 with open("files/msgdata/msg/msg_0749.json") as fp:
     move_descriptions_json = json.load(fp)
 
+for i in range(len(move_constants), len(move_entries)):
+    move_constants.append(f"MOVE_UNK_{i}")
+    move_names_json["messages"].append({"en_US": "-"})
+    move_descriptions_json["messages"].append({"en_US": ["\n", "\n", "\n", "\n"]})
+
 results = []
-for i, (move, entry_unpacked) in enumerate(zip(move_constants, move_entries)):
+for i, (move, entry_unpacked) in enumerate(
+    zip(move_constants, move_entries, strict=True)
+):
     entry_json = {
+        "label": move,
         "name": move_names_json["messages"][i]["en_US"],
         "description": move_descriptions_json["messages"][i]["en_US"],
         "class": category_constants[entry_unpacked[1]],

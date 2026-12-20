@@ -1,6 +1,7 @@
 {
     "moves": [
         {
+            "label": "MOVE_NONE",
             "name": "-",
             "description": [
                 "\n",
@@ -26,6 +27,7 @@
             }
         },
         {
+            "label": "MOVE_POUND",
             "name": "Pound",
             "description": [
                 "The foe is physically\n",
@@ -57,6 +59,7 @@
             }
         },
         {
+            "label": "MOVE_KARATE_CHOP",
             "name": "Karate Chop",
             "description": [
                 "The foe is attacked\n",
@@ -88,6 +91,7 @@
             }
         },
         {
+            "label": "MOVE_DOUBLE_SLAP",
             "name": "DoubleSlap",
             "description": [
                 "The foe is slapped\n",
@@ -119,6 +123,7 @@
             }
         },
         {
+            "label": "MOVE_COMET_PUNCH",
             "name": "Comet Punch",
             "description": [
                 "The foe is hit with\n",
@@ -150,6 +155,7 @@
             }
         },
         {
+            "label": "MOVE_MEGA_PUNCH",
             "name": "Mega Punch",
             "description": [
                 "The foe is slugged\n",
@@ -180,6 +186,7 @@
             }
         },
         {
+            "label": "MOVE_PAY_DAY",
             "name": "Pay Day",
             "description": [
                 "Numerous coins are\n",
@@ -210,6 +217,7 @@
             }
         },
         {
+            "label": "MOVE_FIRE_PUNCH",
             "name": "Fire Punch",
             "description": [
                 "The foe is punched\n",
@@ -239,6 +247,7 @@
             }
         },
         {
+            "label": "MOVE_ICE_PUNCH",
             "name": "Ice Punch",
             "description": [
                 "The foe is punched\n",
@@ -268,6 +277,7 @@
             }
         },
         {
+            "label": "MOVE_THUNDER_PUNCH",
             "name": "ThunderPunch",
             "description": [
                 "The foe is punched\n",
@@ -298,6 +308,7 @@
             }
         },
         {
+            "label": "MOVE_SCRATCH",
             "name": "Scratch",
             "description": [
                 "Hard, pointed, and\n",
@@ -329,6 +340,7 @@
             }
         },
         {
+            "label": "MOVE_VICE_GRIP",
             "name": "ViceGrip",
             "description": [
                 "Huge, impressive\n",
@@ -359,6 +371,7 @@
             }
         },
         {
+            "label": "MOVE_GUILLOTINE",
             "name": "Guillotine",
             "description": [
                 "A vicious, tearing\n",
@@ -389,6 +402,7 @@
             }
         },
         {
+            "label": "MOVE_RAZOR_WIND",
             "name": "Razor Wind",
             "description": [
                 "A two-turn attack.\n",
@@ -419,6 +433,7 @@
             }
         },
         {
+            "label": "MOVE_SWORDS_DANCE",
             "name": "Swords Dance",
             "description": [
                 "A frenetic dance to\n",
@@ -448,6 +463,7 @@
             }
         },
         {
+            "label": "MOVE_CUT",
             "name": "Cut",
             "description": [
                 "The foe is cut with a\n",
@@ -480,6 +496,7 @@
             }
         },
         {
+            "label": "MOVE_GUST",
             "name": "Gust",
             "description": [
                 "A gust of wind is\n",
@@ -509,6 +526,7 @@
             }
         },
         {
+            "label": "MOVE_WING_ATTACK",
             "name": "Wing Attack",
             "description": [
                 "The foe is struck\n",
@@ -540,6 +558,7 @@
             }
         },
         {
+            "label": "MOVE_WHIRLWIND",
             "name": "Whirlwind",
             "description": [
                 "The foe is blown away,\n",
@@ -570,6 +589,7 @@
             }
         },
         {
+            "label": "MOVE_FLY",
             "name": "Fly",
             "description": [
                 "The user soars, then\n",
@@ -602,6 +622,7 @@
             }
         },
         {
+            "label": "MOVE_BIND",
             "name": "Bind",
             "description": [
                 "A long body or\n",
@@ -634,6 +655,7 @@
             }
         },
         {
+            "label": "MOVE_SLAM",
             "name": "Slam",
             "description": [
                 "The foe is slammed\n",
@@ -664,6 +686,7 @@
             }
         },
         {
+            "label": "MOVE_VINE_WHIP",
             "name": "Vine Whip",
             "description": [
                 "The foe is struck\n",
@@ -695,6 +718,7 @@
             }
         },
         {
+            "label": "MOVE_STOMP",
             "name": "Stomp",
             "description": [
                 "The foe is stomped\n",
@@ -725,6 +749,7 @@
             }
         },
         {
+            "label": "MOVE_DOUBLE_KICK",
             "name": "Double Kick",
             "description": [
                 "The foe is quickly\n",
@@ -756,6 +781,7 @@
             }
         },
         {
+            "label": "MOVE_MEGA_KICK",
             "name": "Mega Kick",
             "description": [
                 "The foe is attacked\n",
@@ -787,6 +813,7 @@
             }
         },
         {
+            "label": "MOVE_JUMP_KICK",
             "name": "Jump Kick",
             "description": [
                 "The user jumps up\n",
@@ -818,6 +845,7 @@
             }
         },
         {
+            "label": "MOVE_ROLLING_KICK",
             "name": "Rolling Kick",
             "description": [
                 "The user lashes \n",
@@ -849,6 +877,7 @@
             }
         },
         {
+            "label": "MOVE_SAND_ATTACK",
             "name": "Sand-Attack",
             "description": [
                 "Sand is hurled in the\n",
@@ -878,6 +907,7 @@
             }
         },
         {
+            "label": "MOVE_HEADBUTT",
             "name": "Headbutt",
             "description": [
                 "The user attacks with\n",
@@ -908,6 +938,7 @@
             }
         },
         {
+            "label": "MOVE_HORN_ATTACK",
             "name": "Horn Attack",
             "description": [
                 "The foe is jabbed\n",
@@ -938,6 +969,7 @@
             }
         },
         {
+            "label": "MOVE_FURY_ATTACK",
             "name": "Fury Attack",
             "description": [
                 "The foe is jabbed\n",
@@ -969,6 +1001,7 @@
             }
         },
         {
+            "label": "MOVE_HORN_DRILL",
             "name": "Horn Drill",
             "description": [
                 "The foe is stabbed\n",
@@ -999,6 +1032,7 @@
             }
         },
         {
+            "label": "MOVE_TACKLE",
             "name": "Tackle",
             "description": [
                 "A physical attack\n",
@@ -1031,6 +1065,7 @@
             }
         },
         {
+            "label": "MOVE_BODY_SLAM",
             "name": "Body Slam",
             "description": [
                 "The user drops onto\n",
@@ -1062,6 +1097,7 @@
             }
         },
         {
+            "label": "MOVE_WRAP",
             "name": "Wrap",
             "description": [
                 "A long body or vines\n",
@@ -1092,6 +1128,7 @@
             }
         },
         {
+            "label": "MOVE_TAKE_DOWN",
             "name": "Take Down",
             "description": [
                 "A reckless, full-body\n",
@@ -1123,6 +1160,7 @@
             }
         },
         {
+            "label": "MOVE_THRASH",
             "name": "Thrash",
             "description": [
                 "The user rampages\n",
@@ -1154,6 +1192,7 @@
             }
         },
         {
+            "label": "MOVE_DOUBLE_EDGE",
             "name": "Double-Edge",
             "description": [
                 "A reckless, life-\n",
@@ -1186,6 +1225,7 @@
             }
         },
         {
+            "label": "MOVE_TAIL_WHIP",
             "name": "Tail Whip",
             "description": [
                 "The user wags its tail\n",
@@ -1217,6 +1257,7 @@
             }
         },
         {
+            "label": "MOVE_POISON_STING",
             "name": "Poison Sting",
             "description": [
                 "The foe is stabbed\n",
@@ -1246,6 +1287,7 @@
             }
         },
         {
+            "label": "MOVE_TWINEEDLE",
             "name": "Twineedle",
             "description": [
                 "The foe is stabbed\n",
@@ -1276,6 +1318,7 @@
             }
         },
         {
+            "label": "MOVE_PIN_MISSILE",
             "name": "Pin Missile",
             "description": [
                 "Sharp pins are shot\n",
@@ -1307,6 +1350,7 @@
             }
         },
         {
+            "label": "MOVE_LEER",
             "name": "Leer",
             "description": [
                 "The foe is given an\n",
@@ -1337,6 +1381,7 @@
             }
         },
         {
+            "label": "MOVE_BITE",
             "name": "Bite",
             "description": [
                 "The foe is bitten with\n",
@@ -1366,6 +1411,7 @@
             }
         },
         {
+            "label": "MOVE_GROWL",
             "name": "Growl",
             "description": [
                 "The user growls in an\n",
@@ -1397,6 +1443,7 @@
             }
         },
         {
+            "label": "MOVE_ROAR",
             "name": "Roar",
             "description": [
                 "The foe is scared off,\n",
@@ -1427,6 +1474,7 @@
             }
         },
         {
+            "label": "MOVE_SING",
             "name": "Sing",
             "description": [
                 "A soothing lullaby is\n",
@@ -1457,6 +1505,7 @@
             }
         },
         {
+            "label": "MOVE_SUPERSONIC",
             "name": "Supersonic",
             "description": [
                 "The user generates\n",
@@ -1487,6 +1536,7 @@
             }
         },
         {
+            "label": "MOVE_SONIC_BOOM",
             "name": "SonicBoom",
             "description": [
                 "The foe is hit with a\n",
@@ -1517,6 +1567,7 @@
             }
         },
         {
+            "label": "MOVE_DISABLE",
             "name": "Disable",
             "description": [
                 "For several turns,\n",
@@ -1546,6 +1597,7 @@
             }
         },
         {
+            "label": "MOVE_ACID",
             "name": "Acid",
             "description": [
                 "The foe is attacked\n",
@@ -1575,6 +1627,7 @@
             }
         },
         {
+            "label": "MOVE_EMBER",
             "name": "Ember",
             "description": [
                 "The foe is attacked\n",
@@ -1604,6 +1657,7 @@
             }
         },
         {
+            "label": "MOVE_FLAMETHROWER",
             "name": "Flamethrower",
             "description": [
                 "The foe is scorched\n",
@@ -1633,6 +1687,7 @@
             }
         },
         {
+            "label": "MOVE_MIST",
             "name": "Mist",
             "description": [
                 "The user cloaks its\n",
@@ -1661,6 +1716,7 @@
             }
         },
         {
+            "label": "MOVE_WATER_GUN",
             "name": "Water Gun",
             "description": [
                 "The foe is blasted\n",
@@ -1690,6 +1746,7 @@
             }
         },
         {
+            "label": "MOVE_HYDRO_PUMP",
             "name": "Hydro Pump",
             "description": [
                 "The foe is blasted by\n",
@@ -1720,6 +1777,7 @@
             }
         },
         {
+            "label": "MOVE_SURF",
             "name": "Surf",
             "description": [
                 "It swamps the entire\n",
@@ -1750,6 +1808,7 @@
             }
         },
         {
+            "label": "MOVE_ICE_BEAM",
             "name": "Ice Beam",
             "description": [
                 "The foe is struck\n",
@@ -1779,6 +1838,7 @@
             }
         },
         {
+            "label": "MOVE_BLIZZARD",
             "name": "Blizzard",
             "description": [
                 "A howling blizzard is\n",
@@ -1809,6 +1869,7 @@
             }
         },
         {
+            "label": "MOVE_PSYBEAM",
             "name": "Psybeam",
             "description": [
                 "The foe is attacked\n",
@@ -1837,6 +1898,7 @@
             }
         },
         {
+            "label": "MOVE_BUBBLE_BEAM",
             "name": "BubbleBeam",
             "description": [
                 "A spray of bubbles is\n",
@@ -1866,6 +1928,7 @@
             }
         },
         {
+            "label": "MOVE_AURORA_BEAM",
             "name": "Aurora Beam",
             "description": [
                 "The foe is hit with a\n",
@@ -1895,6 +1958,7 @@
             }
         },
         {
+            "label": "MOVE_HYPER_BEAM",
             "name": "Hyper Beam",
             "description": [
                 "The foe is attacked\n",
@@ -1926,6 +1990,7 @@
             }
         },
         {
+            "label": "MOVE_PECK",
             "name": "Peck",
             "description": [
                 "The foe is jabbed\n",
@@ -1957,6 +2022,7 @@
             }
         },
         {
+            "label": "MOVE_DRILL_PECK",
             "name": "Drill Peck",
             "description": [
                 "A corkscrewing\n",
@@ -1987,6 +2053,7 @@
             }
         },
         {
+            "label": "MOVE_SUBMISSION",
             "name": "Submission",
             "description": [
                 "The user grabs the\n",
@@ -2018,6 +2085,7 @@
             }
         },
         {
+            "label": "MOVE_LOW_KICK",
             "name": "Low Kick",
             "description": [
                 "A powerful low kick\n",
@@ -2050,6 +2118,7 @@
             }
         },
         {
+            "label": "MOVE_COUNTER",
             "name": "Counter",
             "description": [
                 "A retaliation move\n",
@@ -2078,6 +2147,7 @@
             }
         },
         {
+            "label": "MOVE_SEISMIC_TOSS",
             "name": "Seismic Toss",
             "description": [
                 "The foe is thrown\n",
@@ -2110,6 +2180,7 @@
             }
         },
         {
+            "label": "MOVE_STRENGTH",
             "name": "Strength",
             "description": [
                 "The foe is slugged\n",
@@ -2141,6 +2212,7 @@
             }
         },
         {
+            "label": "MOVE_ABSORB",
             "name": "Absorb",
             "description": [
                 "A nutrient-draining\n",
@@ -2170,6 +2242,7 @@
             }
         },
         {
+            "label": "MOVE_MEGA_DRAIN",
             "name": "Mega Drain",
             "description": [
                 "A nutrient-draining\n",
@@ -2199,6 +2272,7 @@
             }
         },
         {
+            "label": "MOVE_LEECH_SEED",
             "name": "Leech Seed",
             "description": [
                 "A seed is planted on\n",
@@ -2229,6 +2303,7 @@
             }
         },
         {
+            "label": "MOVE_GROWTH",
             "name": "Growth",
             "description": [
                 "The user\u2019s body is\n",
@@ -2257,6 +2332,7 @@
             }
         },
         {
+            "label": "MOVE_RAZOR_LEAF",
             "name": "Razor Leaf",
             "description": [
                 "Sharp-edged leaves\n",
@@ -2287,6 +2363,7 @@
             }
         },
         {
+            "label": "MOVE_SOLAR_BEAM",
             "name": "SolarBeam",
             "description": [
                 "A two-turn attack.\n",
@@ -2317,6 +2394,7 @@
             }
         },
         {
+            "label": "MOVE_POISON_POWDER",
             "name": "PoisonPowder",
             "description": [
                 "A cloud of poisonous\n",
@@ -2348,6 +2426,7 @@
             }
         },
         {
+            "label": "MOVE_STUN_SPORE",
             "name": "Stun Spore",
             "description": [
                 "The user scatters a\n",
@@ -2379,6 +2458,7 @@
             }
         },
         {
+            "label": "MOVE_SLEEP_POWDER",
             "name": "Sleep Powder",
             "description": [
                 "The user scatters a\n",
@@ -2409,6 +2489,7 @@
             }
         },
         {
+            "label": "MOVE_PETAL_DANCE",
             "name": "Petal Dance",
             "description": [
                 "The user attacks by\n",
@@ -2440,6 +2521,7 @@
             }
         },
         {
+            "label": "MOVE_STRING_SHOT",
             "name": "String Shot",
             "description": [
                 "The foe is bound with\n",
@@ -2470,6 +2552,7 @@
             }
         },
         {
+            "label": "MOVE_DRAGON_RAGE",
             "name": "Dragon Rage",
             "description": [
                 "The foe is stricken\n",
@@ -2500,6 +2583,7 @@
             }
         },
         {
+            "label": "MOVE_FIRE_SPIN",
             "name": "Fire Spin",
             "description": [
                 "The foe becomes\n",
@@ -2530,6 +2614,7 @@
             }
         },
         {
+            "label": "MOVE_THUNDER_SHOCK",
             "name": "ThunderShock",
             "description": [
                 "A jolt of electricity\n",
@@ -2559,6 +2644,7 @@
             }
         },
         {
+            "label": "MOVE_THUNDERBOLT",
             "name": "Thunderbolt",
             "description": [
                 "A strong electric\n",
@@ -2588,6 +2674,7 @@
             }
         },
         {
+            "label": "MOVE_THUNDER_WAVE",
             "name": "Thunder Wave",
             "description": [
                 "A weak electric\n",
@@ -2618,6 +2705,7 @@
             }
         },
         {
+            "label": "MOVE_THUNDER",
             "name": "Thunder",
             "description": [
                 "A wicked thunderbolt\n",
@@ -2648,6 +2736,7 @@
             }
         },
         {
+            "label": "MOVE_ROCK_THROW",
             "name": "Rock Throw",
             "description": [
                 "The user picks up\n",
@@ -2677,6 +2766,7 @@
             }
         },
         {
+            "label": "MOVE_EARTHQUAKE",
             "name": "Earthquake",
             "description": [
                 "The user sets off an\n",
@@ -2706,6 +2796,7 @@
             }
         },
         {
+            "label": "MOVE_FISSURE",
             "name": "Fissure",
             "description": [
                 "The user opens up a\n",
@@ -2736,6 +2827,7 @@
             }
         },
         {
+            "label": "MOVE_DIG",
             "name": "Dig",
             "description": [
                 "The user burrows,\n",
@@ -2767,6 +2859,7 @@
             }
         },
         {
+            "label": "MOVE_TOXIC",
             "name": "Toxic",
             "description": [
                 "A move that leaves\n",
@@ -2797,6 +2890,7 @@
             }
         },
         {
+            "label": "MOVE_CONFUSION",
             "name": "Confusion",
             "description": [
                 "The foe is hit by a\n",
@@ -2826,6 +2920,7 @@
             }
         },
         {
+            "label": "MOVE_PSYCHIC",
             "name": "Psychic",
             "description": [
                 "The foe is hit by a\n",
@@ -2855,6 +2950,7 @@
             }
         },
         {
+            "label": "MOVE_HYPNOSIS",
             "name": "Hypnosis",
             "description": [
                 "The user employs\n",
@@ -2885,6 +2981,7 @@
             }
         },
         {
+            "label": "MOVE_MEDITATE",
             "name": "Meditate",
             "description": [
                 "The user meditates\n",
@@ -2913,6 +3010,7 @@
             }
         },
         {
+            "label": "MOVE_AGILITY",
             "name": "Agility",
             "description": [
                 "The user relaxes and\n",
@@ -2942,6 +3040,7 @@
             }
         },
         {
+            "label": "MOVE_QUICK_ATTACK",
             "name": "Quick Attack",
             "description": [
                 "The user lunges at\n",
@@ -2974,6 +3073,7 @@
             }
         },
         {
+            "label": "MOVE_RAGE",
             "name": "Rage",
             "description": [
                 "While this move is in\n",
@@ -3004,6 +3104,7 @@
             }
         },
         {
+            "label": "MOVE_TELEPORT",
             "name": "Teleport",
             "description": [
                 "Use it to flee from\n",
@@ -3030,6 +3131,7 @@
             }
         },
         {
+            "label": "MOVE_NIGHT_SHADE",
             "name": "Night Shade",
             "description": [
                 "The user makes the\n",
@@ -3060,6 +3162,7 @@
             }
         },
         {
+            "label": "MOVE_MIMIC",
             "name": "Mimic",
             "description": [
                 "The user copies the\n",
@@ -3088,6 +3191,7 @@
             }
         },
         {
+            "label": "MOVE_SCREECH",
             "name": "Screech",
             "description": [
                 "An earsplitting\n",
@@ -3118,6 +3222,7 @@
             }
         },
         {
+            "label": "MOVE_DOUBLE_TEAM",
             "name": "Double Team",
             "description": [
                 "By moving rapidly, the\n",
@@ -3146,6 +3251,7 @@
             }
         },
         {
+            "label": "MOVE_RECOVER",
             "name": "Recover",
             "description": [
                 "A self-healing move.\n",
@@ -3174,6 +3280,7 @@
             }
         },
         {
+            "label": "MOVE_HARDEN",
             "name": "Harden",
             "description": [
                 "The user stiffens all\n",
@@ -3202,6 +3309,7 @@
             }
         },
         {
+            "label": "MOVE_MINIMIZE",
             "name": "Minimize",
             "description": [
                 "The user compresses\n",
@@ -3230,6 +3338,7 @@
             }
         },
         {
+            "label": "MOVE_SMOKE_SCREEN",
             "name": "SmokeScreen",
             "description": [
                 "The user releases an\n",
@@ -3260,6 +3369,7 @@
             }
         },
         {
+            "label": "MOVE_CONFUSE_RAY",
             "name": "Confuse Ray",
             "description": [
                 "The foe is exposed\n",
@@ -3289,6 +3399,7 @@
             }
         },
         {
+            "label": "MOVE_WITHDRAW",
             "name": "Withdraw",
             "description": [
                 "The user withdraws\n",
@@ -3317,6 +3428,7 @@
             }
         },
         {
+            "label": "MOVE_DEFENSE_CURL",
             "name": "Defense Curl",
             "description": [
                 "The user curls up to\n",
@@ -3345,6 +3457,7 @@
             }
         },
         {
+            "label": "MOVE_BARRIER",
             "name": "Barrier",
             "description": [
                 "The user throws up a\n",
@@ -3373,6 +3486,7 @@
             }
         },
         {
+            "label": "MOVE_LIGHT_SCREEN",
             "name": "Light Screen",
             "description": [
                 "A wondrous wall of\n",
@@ -3402,6 +3516,7 @@
             }
         },
         {
+            "label": "MOVE_HAZE",
             "name": "Haze",
             "description": [
                 "The user creates a\n",
@@ -3428,6 +3543,7 @@
             }
         },
         {
+            "label": "MOVE_REFLECT",
             "name": "Reflect",
             "description": [
                 "A wondrous wall of\n",
@@ -3457,6 +3573,7 @@
             }
         },
         {
+            "label": "MOVE_FOCUS_ENERGY",
             "name": "Focus Energy",
             "description": [
                 "The user takes a\n",
@@ -3486,6 +3603,7 @@
             }
         },
         {
+            "label": "MOVE_BIDE",
             "name": "Bide",
             "description": [
                 "The user endures\n",
@@ -3517,6 +3635,7 @@
             }
         },
         {
+            "label": "MOVE_METRONOME",
             "name": "Metronome",
             "description": [
                 "The user waggles a\n",
@@ -3545,6 +3664,7 @@
             }
         },
         {
+            "label": "MOVE_MIRROR_MOVE",
             "name": "Mirror Move",
             "description": [
                 "The user counters\n",
@@ -3570,6 +3690,7 @@
             }
         },
         {
+            "label": "MOVE_SELFDESTRUCT",
             "name": "Selfdestruct",
             "description": [
                 "The user blows up to\n",
@@ -3600,6 +3721,7 @@
             }
         },
         {
+            "label": "MOVE_EGG_BOMB",
             "name": "Egg Bomb",
             "description": [
                 "A large egg is hurled\n",
@@ -3629,6 +3751,7 @@
             }
         },
         {
+            "label": "MOVE_LICK",
             "name": "Lick",
             "description": [
                 "The foe is licked with\n",
@@ -3660,6 +3783,7 @@
             }
         },
         {
+            "label": "MOVE_SMOG",
             "name": "Smog",
             "description": [
                 "The foe is attacked\n",
@@ -3689,6 +3813,7 @@
             }
         },
         {
+            "label": "MOVE_SLUDGE",
             "name": "Sludge",
             "description": [
                 "Unsanitary sludge is\n",
@@ -3717,6 +3842,7 @@
             }
         },
         {
+            "label": "MOVE_BONE_CLUB",
             "name": "Bone Club",
             "description": [
                 "The user clubs the\n",
@@ -3746,6 +3872,7 @@
             }
         },
         {
+            "label": "MOVE_FIRE_BLAST",
             "name": "Fire Blast",
             "description": [
                 "The foe is attacked\n",
@@ -3776,6 +3903,7 @@
             }
         },
         {
+            "label": "MOVE_WATERFALL",
             "name": "Waterfall",
             "description": [
                 "The user charges at\n",
@@ -3808,6 +3936,7 @@
             }
         },
         {
+            "label": "MOVE_CLAMP",
             "name": "Clamp",
             "description": [
                 "The foe is clamped\n",
@@ -3839,6 +3968,7 @@
             }
         },
         {
+            "label": "MOVE_SWIFT",
             "name": "Swift",
             "description": [
                 "Star-shaped rays are\n",
@@ -3868,6 +3998,7 @@
             }
         },
         {
+            "label": "MOVE_SKULL_BASH",
             "name": "Skull Bash",
             "description": [
                 "The user tucks in its\n",
@@ -3899,6 +4030,7 @@
             }
         },
         {
+            "label": "MOVE_SPIKE_CANNON",
             "name": "Spike Cannon",
             "description": [
                 "Sharp spikes are\n",
@@ -3929,6 +4061,7 @@
             }
         },
         {
+            "label": "MOVE_CONSTRICT",
             "name": "Constrict",
             "description": [
                 "The foe is attacked\n",
@@ -3959,6 +4092,7 @@
             }
         },
         {
+            "label": "MOVE_AMNESIA",
             "name": "Amnesia",
             "description": [
                 "The user temporarily\n",
@@ -3987,6 +4121,7 @@
             }
         },
         {
+            "label": "MOVE_KINESIS",
             "name": "Kinesis",
             "description": [
                 "The user distracts\n",
@@ -4018,6 +4153,7 @@
             }
         },
         {
+            "label": "MOVE_SOFTBOILED",
             "name": "Softboiled",
             "description": [
                 "The user restores its\n",
@@ -4047,6 +4183,7 @@
             }
         },
         {
+            "label": "MOVE_HI_JUMP_KICK",
             "name": "Hi Jump Kick",
             "description": [
                 "The foe is attacked\n",
@@ -4078,6 +4215,7 @@
             }
         },
         {
+            "label": "MOVE_GLARE",
             "name": "Glare",
             "description": [
                 "The user intimidates\n",
@@ -4107,6 +4245,7 @@
             }
         },
         {
+            "label": "MOVE_DREAM_EATER",
             "name": "Dream Eater",
             "description": [
                 "An attack that works\n",
@@ -4136,6 +4275,7 @@
             }
         },
         {
+            "label": "MOVE_POISON_GAS",
             "name": "Poison Gas",
             "description": [
                 "A cloud of poison gas\n",
@@ -4166,6 +4306,7 @@
             }
         },
         {
+            "label": "MOVE_BARRAGE",
             "name": "Barrage",
             "description": [
                 "Round objects are\n",
@@ -4196,6 +4337,7 @@
             }
         },
         {
+            "label": "MOVE_LEECH_LIFE",
             "name": "Leech Life",
             "description": [
                 "A blood-draining\n",
@@ -4226,6 +4368,7 @@
             }
         },
         {
+            "label": "MOVE_LOVELY_KISS",
             "name": "Lovely Kiss",
             "description": [
                 "With a scary face, the\n",
@@ -4256,6 +4399,7 @@
             }
         },
         {
+            "label": "MOVE_SKY_ATTACK",
             "name": "Sky Attack",
             "description": [
                 "A second-turn attack\n",
@@ -4286,6 +4430,7 @@
             }
         },
         {
+            "label": "MOVE_TRANSFORM",
             "name": "Transform",
             "description": [
                 "The user transforms\n",
@@ -4314,6 +4459,7 @@
             }
         },
         {
+            "label": "MOVE_BUBBLE",
             "name": "Bubble",
             "description": [
                 "A spray of countless\n",
@@ -4343,6 +4489,7 @@
             }
         },
         {
+            "label": "MOVE_DIZZY_PUNCH",
             "name": "Dizzy Punch",
             "description": [
                 "The foe is hit with\n",
@@ -4372,6 +4519,7 @@
             }
         },
         {
+            "label": "MOVE_SPORE",
             "name": "Spore",
             "description": [
                 "The user scatters\n",
@@ -4401,6 +4549,7 @@
             }
         },
         {
+            "label": "MOVE_FLASH",
             "name": "Flash",
             "description": [
                 "The user flashes a\n",
@@ -4432,6 +4581,7 @@
             }
         },
         {
+            "label": "MOVE_PSYWAVE",
             "name": "Psywave",
             "description": [
                 "The foe is attacked\n",
@@ -4462,6 +4612,7 @@
             }
         },
         {
+            "label": "MOVE_SPLASH",
             "name": "Splash",
             "description": [
                 "The user just flops\n",
@@ -4489,6 +4640,7 @@
             }
         },
         {
+            "label": "MOVE_ACID_ARMOR",
             "name": "Acid Armor",
             "description": [
                 "The user alters its\n",
@@ -4518,6 +4670,7 @@
             }
         },
         {
+            "label": "MOVE_CRABHAMMER",
             "name": "Crabhammer",
             "description": [
                 "The foe is hammered\n",
@@ -4549,6 +4702,7 @@
             }
         },
         {
+            "label": "MOVE_EXPLOSION",
             "name": "Explosion",
             "description": [
                 "The user explodes to\n",
@@ -4579,6 +4733,7 @@
             }
         },
         {
+            "label": "MOVE_FURY_SWIPES",
             "name": "Fury Swipes",
             "description": [
                 "The foe is raked with\n",
@@ -4611,6 +4766,7 @@
             }
         },
         {
+            "label": "MOVE_BONEMERANG",
             "name": "Bonemerang",
             "description": [
                 "The user throws the\n",
@@ -4642,6 +4798,7 @@
             }
         },
         {
+            "label": "MOVE_REST",
             "name": "Rest",
             "description": [
                 "The user goes to\n",
@@ -4671,6 +4828,7 @@
             }
         },
         {
+            "label": "MOVE_ROCK_SLIDE",
             "name": "Rock Slide",
             "description": [
                 "Large boulders are\n",
@@ -4700,6 +4858,7 @@
             }
         },
         {
+            "label": "MOVE_HYPER_FANG",
             "name": "Hyper Fang",
             "description": [
                 "The user bites hard\n",
@@ -4730,6 +4889,7 @@
             }
         },
         {
+            "label": "MOVE_SHARPEN",
             "name": "Sharpen",
             "description": [
                 "The user reduces its\n",
@@ -4759,6 +4919,7 @@
             }
         },
         {
+            "label": "MOVE_CONVERSION",
             "name": "Conversion",
             "description": [
                 "The user changes its\n",
@@ -4786,6 +4947,7 @@
             }
         },
         {
+            "label": "MOVE_TRI_ATTACK",
             "name": "Tri Attack",
             "description": [
                 "The user strikes with\n",
@@ -4815,6 +4977,7 @@
             }
         },
         {
+            "label": "MOVE_SUPER_FANG",
             "name": "Super Fang",
             "description": [
                 "The user chomps hard\n",
@@ -4846,6 +5009,7 @@
             }
         },
         {
+            "label": "MOVE_SLASH",
             "name": "Slash",
             "description": [
                 "The foe is attacked\n",
@@ -4878,6 +5042,7 @@
             }
         },
         {
+            "label": "MOVE_SUBSTITUTE",
             "name": "Substitute",
             "description": [
                 "The user makes a\n",
@@ -4907,6 +5072,7 @@
             }
         },
         {
+            "label": "MOVE_STRUGGLE",
             "name": "Struggle",
             "description": [
                 "An attack that is\n",
@@ -4938,6 +5104,7 @@
             }
         },
         {
+            "label": "MOVE_SKETCH",
             "name": "Sketch",
             "description": [
                 "It enables the user\n",
@@ -4964,6 +5131,7 @@
             }
         },
         {
+            "label": "MOVE_TRIPLE_KICK",
             "name": "Triple Kick",
             "description": [
                 "A consecutive three-\n",
@@ -4996,6 +5164,7 @@
             }
         },
         {
+            "label": "MOVE_THIEF",
             "name": "Thief",
             "description": [
                 "The user attacks and\n",
@@ -5027,6 +5196,7 @@
             }
         },
         {
+            "label": "MOVE_SPIDER_WEB",
             "name": "Spider Web",
             "description": [
                 "The user ensnares\n",
@@ -5056,6 +5226,7 @@
             }
         },
         {
+            "label": "MOVE_MIND_READER",
             "name": "Mind Reader",
             "description": [
                 "The user senses the\n",
@@ -5085,6 +5256,7 @@
             }
         },
         {
+            "label": "MOVE_NIGHTMARE",
             "name": "Nightmare",
             "description": [
                 "A sleeping foe is\n",
@@ -5113,6 +5285,7 @@
             }
         },
         {
+            "label": "MOVE_FLAME_WHEEL",
             "name": "Flame Wheel",
             "description": [
                 "The user cloaks\n",
@@ -5143,6 +5316,7 @@
             }
         },
         {
+            "label": "MOVE_SNORE",
             "name": "Snore",
             "description": [
                 "An attack that can\n",
@@ -5173,6 +5347,7 @@
             }
         },
         {
+            "label": "MOVE_CURSE",
             "name": "Curse",
             "description": [
                 "A move that works\n",
@@ -5200,6 +5375,7 @@
             }
         },
         {
+            "label": "MOVE_FLAIL",
             "name": "Flail",
             "description": [
                 "The user flails about\n",
@@ -5232,6 +5408,7 @@
             }
         },
         {
+            "label": "MOVE_CONVERSION_2",
             "name": "Conversion 2",
             "description": [
                 "The user changes its\n",
@@ -5258,6 +5435,7 @@
             }
         },
         {
+            "label": "MOVE_AEROBLAST",
             "name": "Aeroblast",
             "description": [
                 "A vortex of air is\n",
@@ -5289,6 +5467,7 @@
             }
         },
         {
+            "label": "MOVE_COTTON_SPORE",
             "name": "Cotton Spore",
             "description": [
                 "The user releases\n",
@@ -5320,6 +5499,7 @@
             }
         },
         {
+            "label": "MOVE_REVERSAL",
             "name": "Reversal",
             "description": [
                 "An all-out attack\n",
@@ -5351,6 +5531,7 @@
             }
         },
         {
+            "label": "MOVE_SPITE",
             "name": "Spite",
             "description": [
                 "The user looses its\n",
@@ -5380,6 +5561,7 @@
             }
         },
         {
+            "label": "MOVE_POWDER_SNOW",
             "name": "Powder Snow",
             "description": [
                 "The user attacks with\n",
@@ -5409,6 +5591,7 @@
             }
         },
         {
+            "label": "MOVE_PROTECT",
             "name": "Protect",
             "description": [
                 "It enables the user\n",
@@ -5435,6 +5618,7 @@
             }
         },
         {
+            "label": "MOVE_MACH_PUNCH",
             "name": "Mach Punch",
             "description": [
                 "The user throws a\n",
@@ -5467,6 +5651,7 @@
             }
         },
         {
+            "label": "MOVE_SCARY_FACE",
             "name": "Scary Face",
             "description": [
                 "The user frightens\n",
@@ -5497,6 +5682,7 @@
             }
         },
         {
+            "label": "MOVE_FAINT_ATTACK",
             "name": "Faint Attack",
             "description": [
                 "The user draws up to\n",
@@ -5528,6 +5714,7 @@
             }
         },
         {
+            "label": "MOVE_SWEET_KISS",
             "name": "Sweet Kiss",
             "description": [
                 "The user kisses the\n",
@@ -5557,6 +5744,7 @@
             }
         },
         {
+            "label": "MOVE_BELLY_DRUM",
             "name": "Belly Drum",
             "description": [
                 "The user maximizes\n",
@@ -5586,6 +5774,7 @@
             }
         },
         {
+            "label": "MOVE_SLUDGE_BOMB",
             "name": "Sludge Bomb",
             "description": [
                 "The user attacks by\n",
@@ -5615,6 +5804,7 @@
             }
         },
         {
+            "label": "MOVE_MUD_SLAP",
             "name": "Mud-Slap",
             "description": [
                 "The user hurls mud in\n",
@@ -5643,6 +5833,7 @@
             }
         },
         {
+            "label": "MOVE_OCTAZOOKA",
             "name": "Octazooka",
             "description": [
                 "The user attacks by\n",
@@ -5672,6 +5863,7 @@
             }
         },
         {
+            "label": "MOVE_SPIKES",
             "name": "Spikes",
             "description": [
                 "The user lays a trap\n",
@@ -5698,6 +5890,7 @@
             }
         },
         {
+            "label": "MOVE_ZAP_CANNON",
             "name": "Zap Cannon",
             "description": [
                 "The user fires an\n",
@@ -5728,6 +5921,7 @@
             }
         },
         {
+            "label": "MOVE_FORESIGHT",
             "name": "Foresight",
             "description": [
                 "Enables the user to\n",
@@ -5758,6 +5952,7 @@
             }
         },
         {
+            "label": "MOVE_DESTINY_BOND",
             "name": "Destiny Bond",
             "description": [
                 "When this move is\n",
@@ -5784,6 +5979,7 @@
             }
         },
         {
+            "label": "MOVE_PERISH_SONG",
             "name": "Perish Song",
             "description": [
                 "Any Pok\u00e9mon that\n",
@@ -5812,6 +6008,7 @@
             }
         },
         {
+            "label": "MOVE_ICY_WIND",
             "name": "Icy Wind",
             "description": [
                 "The user attacks with\n",
@@ -5840,6 +6037,7 @@
             }
         },
         {
+            "label": "MOVE_DETECT",
             "name": "Detect",
             "description": [
                 "It enables the user\n",
@@ -5866,6 +6064,7 @@
             }
         },
         {
+            "label": "MOVE_BONE_RUSH",
             "name": "Bone Rush",
             "description": [
                 "The user strikes at\n",
@@ -5896,6 +6095,7 @@
             }
         },
         {
+            "label": "MOVE_LOCK_ON",
             "name": "Lock-On",
             "description": [
                 "The user takes sure\n",
@@ -5925,6 +6125,7 @@
             }
         },
         {
+            "label": "MOVE_OUTRAGE",
             "name": "Outrage",
             "description": [
                 "The user rampages\n",
@@ -5957,6 +6158,7 @@
             }
         },
         {
+            "label": "MOVE_SANDSTORM",
             "name": "Sandstorm",
             "description": [
                 "A five-turn sand-\n",
@@ -5983,6 +6185,7 @@
             }
         },
         {
+            "label": "MOVE_GIGA_DRAIN",
             "name": "Giga Drain",
             "description": [
                 "A nutrient-draining\n",
@@ -6012,6 +6215,7 @@
             }
         },
         {
+            "label": "MOVE_ENDURE",
             "name": "Endure",
             "description": [
                 "The user endures any\n",
@@ -6040,6 +6244,7 @@
             }
         },
         {
+            "label": "MOVE_CHARM",
             "name": "Charm",
             "description": [
                 "The user charmingly\n",
@@ -6071,6 +6276,7 @@
             }
         },
         {
+            "label": "MOVE_ROLLOUT",
             "name": "Rollout",
             "description": [
                 "The user continually\n",
@@ -6102,6 +6308,7 @@
             }
         },
         {
+            "label": "MOVE_FALSE_SWIPE",
             "name": "False Swipe",
             "description": [
                 "A restrained attack\n",
@@ -6134,6 +6341,7 @@
             }
         },
         {
+            "label": "MOVE_SWAGGER",
             "name": "Swagger",
             "description": [
                 "The user enrages the\n",
@@ -6165,6 +6373,7 @@
             }
         },
         {
+            "label": "MOVE_MILK_DRINK",
             "name": "Milk Drink",
             "description": [
                 "The user restores its\n",
@@ -6193,6 +6402,7 @@
             }
         },
         {
+            "label": "MOVE_SPARK",
             "name": "Spark",
             "description": [
                 "The user throws an\n",
@@ -6223,6 +6433,7 @@
             }
         },
         {
+            "label": "MOVE_FURY_CUTTER",
             "name": "Fury Cutter",
             "description": [
                 "The foe is slashed\n",
@@ -6255,6 +6466,7 @@
             }
         },
         {
+            "label": "MOVE_STEEL_WING",
             "name": "Steel Wing",
             "description": [
                 "The foe is hit with\n",
@@ -6285,6 +6497,7 @@
             }
         },
         {
+            "label": "MOVE_MEAN_LOOK",
             "name": "Mean Look",
             "description": [
                 "The user affixes the\n",
@@ -6315,6 +6528,7 @@
             }
         },
         {
+            "label": "MOVE_ATTRACT",
             "name": "Attract",
             "description": [
                 "If it is the opposite\n",
@@ -6345,6 +6559,7 @@
             }
         },
         {
+            "label": "MOVE_SLEEP_TALK",
             "name": "Sleep Talk",
             "description": [
                 "While it is asleep, the\n",
@@ -6370,6 +6585,7 @@
             }
         },
         {
+            "label": "MOVE_HEAL_BELL",
             "name": "Heal Bell",
             "description": [
                 "The user makes a\n",
@@ -6399,6 +6615,7 @@
             }
         },
         {
+            "label": "MOVE_RETURN",
             "name": "Return",
             "description": [
                 "A full-power attack\n",
@@ -6431,6 +6648,7 @@
             }
         },
         {
+            "label": "MOVE_PRESENT",
             "name": "Present",
             "description": [
                 "The user attacks by\n",
@@ -6460,6 +6678,7 @@
             }
         },
         {
+            "label": "MOVE_FRUSTRATION",
             "name": "Frustration",
             "description": [
                 "A full-power attack\n",
@@ -6492,6 +6711,7 @@
             }
         },
         {
+            "label": "MOVE_SAFEGUARD",
             "name": "Safeguard",
             "description": [
                 "The user creates a\n",
@@ -6521,6 +6741,7 @@
             }
         },
         {
+            "label": "MOVE_PAIN_SPLIT",
             "name": "Pain Split",
             "description": [
                 "The user adds its HP\n",
@@ -6550,6 +6771,7 @@
             }
         },
         {
+            "label": "MOVE_SACRED_FIRE",
             "name": "Sacred Fire",
             "description": [
                 "The foe is razed with\n",
@@ -6580,6 +6802,7 @@
             }
         },
         {
+            "label": "MOVE_MAGNITUDE",
             "name": "Magnitude",
             "description": [
                 "The user looses a\n",
@@ -6610,6 +6833,7 @@
             }
         },
         {
+            "label": "MOVE_DYNAMIC_PUNCH",
             "name": "DynamicPunch",
             "description": [
                 "The foe is punched\n",
@@ -6641,6 +6865,7 @@
             }
         },
         {
+            "label": "MOVE_MEGAHORN",
             "name": "Megahorn",
             "description": [
                 "Using its tough\n",
@@ -6673,6 +6898,7 @@
             }
         },
         {
+            "label": "MOVE_DRAGON_BREATH",
             "name": "DragonBreath",
             "description": [
                 "The user exhales\n",
@@ -6703,6 +6929,7 @@
             }
         },
         {
+            "label": "MOVE_BATON_PASS",
             "name": "Baton Pass",
             "description": [
                 "The user switches\n",
@@ -6729,6 +6956,7 @@
             }
         },
         {
+            "label": "MOVE_ENCORE",
             "name": "Encore",
             "description": [
                 "The user compels the\n",
@@ -6758,6 +6986,7 @@
             }
         },
         {
+            "label": "MOVE_PURSUIT",
             "name": "Pursuit",
             "description": [
                 "An attack move that\n",
@@ -6789,6 +7018,7 @@
             }
         },
         {
+            "label": "MOVE_RAPID_SPIN",
             "name": "Rapid Spin",
             "description": [
                 "A spin attack that\n",
@@ -6820,6 +7050,7 @@
             }
         },
         {
+            "label": "MOVE_SWEET_SCENT",
             "name": "Sweet Scent",
             "description": [
                 "A sweet scent that\n",
@@ -6850,6 +7081,7 @@
             }
         },
         {
+            "label": "MOVE_IRON_TAIL",
             "name": "Iron Tail",
             "description": [
                 "The foe is slammed\n",
@@ -6880,6 +7112,7 @@
             }
         },
         {
+            "label": "MOVE_METAL_CLAW",
             "name": "Metal Claw",
             "description": [
                 "The foe is raked\n",
@@ -6909,6 +7142,7 @@
             }
         },
         {
+            "label": "MOVE_VITAL_THROW",
             "name": "Vital Throw",
             "description": [
                 "The user allows the\n",
@@ -6940,6 +7174,7 @@
             }
         },
         {
+            "label": "MOVE_MORNING_SUN",
             "name": "Morning Sun",
             "description": [
                 "The user restores its\n",
@@ -6968,6 +7203,7 @@
             }
         },
         {
+            "label": "MOVE_SYNTHESIS",
             "name": "Synthesis",
             "description": [
                 "The user restores its\n",
@@ -6997,6 +7233,7 @@
             }
         },
         {
+            "label": "MOVE_MOONLIGHT",
             "name": "Moonlight",
             "description": [
                 "The user restores its\n",
@@ -7026,6 +7263,7 @@
             }
         },
         {
+            "label": "MOVE_HIDDEN_POWER",
             "name": "Hidden Power",
             "description": [
                 "A unique attack that\n",
@@ -7056,6 +7294,7 @@
             }
         },
         {
+            "label": "MOVE_CROSS_CHOP",
             "name": "Cross Chop",
             "description": [
                 "The user delivers a\n",
@@ -7087,6 +7326,7 @@
             }
         },
         {
+            "label": "MOVE_TWISTER",
             "name": "Twister",
             "description": [
                 "The user whips up a\n",
@@ -7117,6 +7357,7 @@
             }
         },
         {
+            "label": "MOVE_RAIN_DANCE",
             "name": "Rain Dance",
             "description": [
                 "The user summons a\n",
@@ -7143,6 +7384,7 @@
             }
         },
         {
+            "label": "MOVE_SUNNY_DAY",
             "name": "Sunny Day",
             "description": [
                 "The user intensifies\n",
@@ -7168,6 +7410,7 @@
             }
         },
         {
+            "label": "MOVE_CRUNCH",
             "name": "Crunch",
             "description": [
                 "The user crunches up\n",
@@ -7198,6 +7441,7 @@
             }
         },
         {
+            "label": "MOVE_MIRROR_COAT",
             "name": "Mirror Coat",
             "description": [
                 "A retaliation move\n",
@@ -7224,6 +7468,7 @@
             }
         },
         {
+            "label": "MOVE_PSYCH_UP",
             "name": "Psych Up",
             "description": [
                 "The user hypnotizes\n",
@@ -7252,6 +7497,7 @@
             }
         },
         {
+            "label": "MOVE_EXTREME_SPEED",
             "name": "ExtremeSpeed",
             "description": [
                 "The user charges the\n",
@@ -7284,6 +7530,7 @@
             }
         },
         {
+            "label": "MOVE_ANCIENT_POWER",
             "name": "AncientPower",
             "description": [
                 "The user attacks with\n",
@@ -7313,6 +7560,7 @@
             }
         },
         {
+            "label": "MOVE_SHADOW_BALL",
             "name": "Shadow Ball",
             "description": [
                 "The user hurls a\n",
@@ -7342,6 +7590,7 @@
             }
         },
         {
+            "label": "MOVE_FUTURE_SIGHT",
             "name": "Future Sight",
             "description": [
                 "Two turns after this\n",
@@ -7368,6 +7617,7 @@
             }
         },
         {
+            "label": "MOVE_ROCK_SMASH",
             "name": "Rock Smash",
             "description": [
                 "The user hits with a\n",
@@ -7398,6 +7648,7 @@
             }
         },
         {
+            "label": "MOVE_WHIRLPOOL",
             "name": "Whirlpool",
             "description": [
                 "Traps the foe inside a\n",
@@ -7429,6 +7680,7 @@
             }
         },
         {
+            "label": "MOVE_BEAT_UP",
             "name": "Beat Up",
             "description": [
                 "The user gets all the\n",
@@ -7460,6 +7712,7 @@
             }
         },
         {
+            "label": "MOVE_FAKE_OUT",
             "name": "Fake Out",
             "description": [
                 "An attack that hits\n",
@@ -7490,6 +7743,7 @@
             }
         },
         {
+            "label": "MOVE_UPROAR",
             "name": "Uproar",
             "description": [
                 "The user attacks in\n",
@@ -7520,6 +7774,7 @@
             }
         },
         {
+            "label": "MOVE_STOCKPILE",
             "name": "Stockpile",
             "description": [
                 "The user charges\n",
@@ -7549,6 +7804,7 @@
             }
         },
         {
+            "label": "MOVE_SPIT_UP",
             "name": "Spit Up",
             "description": [
                 "The power stored\n",
@@ -7577,6 +7833,7 @@
             }
         },
         {
+            "label": "MOVE_SWALLOW",
             "name": "Swallow",
             "description": [
                 "The power stored\n",
@@ -7606,6 +7863,7 @@
             }
         },
         {
+            "label": "MOVE_HEAT_WAVE",
             "name": "Heat Wave",
             "description": [
                 "The user exhales a\n",
@@ -7635,6 +7893,7 @@
             }
         },
         {
+            "label": "MOVE_HAIL",
             "name": "Hail",
             "description": [
                 "The user summons a\n",
@@ -7661,6 +7920,7 @@
             }
         },
         {
+            "label": "MOVE_TORMENT",
             "name": "Torment",
             "description": [
                 "The user torments\n",
@@ -7691,6 +7951,7 @@
             }
         },
         {
+            "label": "MOVE_FLATTER",
             "name": "Flatter",
             "description": [
                 "Flattery is used to\n",
@@ -7721,6 +7982,7 @@
             }
         },
         {
+            "label": "MOVE_WILL_O_WISP",
             "name": "Will-O-Wisp",
             "description": [
                 "The user shoots a\n",
@@ -7750,6 +8012,7 @@
             }
         },
         {
+            "label": "MOVE_MEMENTO",
             "name": "Memento",
             "description": [
                 "The user faints upon\n",
@@ -7779,6 +8042,7 @@
             }
         },
         {
+            "label": "MOVE_FACADE",
             "name": "Facade",
             "description": [
                 "An attack move that\n",
@@ -7810,6 +8074,7 @@
             }
         },
         {
+            "label": "MOVE_FOCUS_PUNCH",
             "name": "Focus Punch",
             "description": [
                 "The user focuses its\n",
@@ -7840,6 +8105,7 @@
             }
         },
         {
+            "label": "MOVE_SMELLING_SALT",
             "name": "SmellingSalt",
             "description": [
                 "This attack inflicts\n",
@@ -7870,6 +8136,7 @@
             }
         },
         {
+            "label": "MOVE_FOLLOW_ME",
             "name": "Follow Me",
             "description": [
                 "The user draws\n",
@@ -7895,6 +8162,7 @@
             }
         },
         {
+            "label": "MOVE_NATURE_POWER",
             "name": "Nature Power",
             "description": [
                 "An attack that makes\n",
@@ -7923,6 +8191,7 @@
             }
         },
         {
+            "label": "MOVE_CHARGE",
             "name": "Charge",
             "description": [
                 "The user boosts the\n",
@@ -7951,6 +8220,7 @@
             }
         },
         {
+            "label": "MOVE_TAUNT",
             "name": "Taunt",
             "description": [
                 "The foe is taunted\n",
@@ -7981,6 +8251,7 @@
             }
         },
         {
+            "label": "MOVE_HELPING_HAND",
             "name": "Helping Hand",
             "description": [
                 "A move that boosts\n",
@@ -8006,6 +8277,7 @@
             }
         },
         {
+            "label": "MOVE_TRICK",
             "name": "Trick",
             "description": [
                 "The user catches the\n",
@@ -8034,6 +8306,7 @@
             }
         },
         {
+            "label": "MOVE_ROLE_PLAY",
             "name": "Role Play",
             "description": [
                 "The user mimics the\n",
@@ -8059,6 +8332,7 @@
             }
         },
         {
+            "label": "MOVE_WISH",
             "name": "Wish",
             "description": [
                 "A self-healing move.\n",
@@ -8087,6 +8361,7 @@
             }
         },
         {
+            "label": "MOVE_ASSIST",
             "name": "Assist",
             "description": [
                 "The user hurriedly\n",
@@ -8113,6 +8388,7 @@
             }
         },
         {
+            "label": "MOVE_INGRAIN",
             "name": "Ingrain",
             "description": [
                 "The user lays roots\n",
@@ -8142,6 +8418,7 @@
             }
         },
         {
+            "label": "MOVE_SUPERPOWER",
             "name": "Superpower",
             "description": [
                 "The user attacks the\n",
@@ -8173,6 +8450,7 @@
             }
         },
         {
+            "label": "MOVE_MAGIC_COAT",
             "name": "Magic Coat",
             "description": [
                 "A barrier reflects\n",
@@ -8199,6 +8477,7 @@
             }
         },
         {
+            "label": "MOVE_RECYCLE",
             "name": "Recycle",
             "description": [
                 "The user recycles a\n",
@@ -8227,6 +8506,7 @@
             }
         },
         {
+            "label": "MOVE_REVENGE",
             "name": "Revenge",
             "description": [
                 "An attack move that\n",
@@ -8258,6 +8538,7 @@
             }
         },
         {
+            "label": "MOVE_BRICK_BREAK",
             "name": "Brick Break",
             "description": [
                 "The user attacks with\n",
@@ -8289,6 +8570,7 @@
             }
         },
         {
+            "label": "MOVE_YAWN",
             "name": "Yawn",
             "description": [
                 "The user lets loose a\n",
@@ -8319,6 +8601,7 @@
             }
         },
         {
+            "label": "MOVE_KNOCK_OFF",
             "name": "Knock Off",
             "description": [
                 "The user slaps down\n",
@@ -8349,6 +8632,7 @@
             }
         },
         {
+            "label": "MOVE_ENDEAVOR",
             "name": "Endeavor",
             "description": [
                 "An attack move that\n",
@@ -8380,6 +8664,7 @@
             }
         },
         {
+            "label": "MOVE_ERUPTION",
             "name": "Eruption",
             "description": [
                 "The user attacks in\n",
@@ -8410,6 +8695,7 @@
             }
         },
         {
+            "label": "MOVE_SKILL_SWAP",
             "name": "Skill Swap",
             "description": [
                 "The user employs its\n",
@@ -8438,6 +8724,7 @@
             }
         },
         {
+            "label": "MOVE_IMPRISON",
             "name": "Imprison",
             "description": [
                 "If the foe knows any\n",
@@ -8464,6 +8751,7 @@
             }
         },
         {
+            "label": "MOVE_REFRESH",
             "name": "Refresh",
             "description": [
                 "The user rests\n",
@@ -8491,6 +8779,7 @@
             }
         },
         {
+            "label": "MOVE_GRUDGE",
             "name": "Grudge",
             "description": [
                 "If the user faints,\n",
@@ -8517,6 +8806,7 @@
             }
         },
         {
+            "label": "MOVE_SNATCH",
             "name": "Snatch",
             "description": [
                 "The user steals the\n",
@@ -8543,6 +8833,7 @@
             }
         },
         {
+            "label": "MOVE_SECRET_POWER",
             "name": "Secret Power",
             "description": [
                 "The user attacks with\n",
@@ -8572,6 +8863,7 @@
             }
         },
         {
+            "label": "MOVE_DIVE",
             "name": "Dive",
             "description": [
                 "A two-turn attack.\n",
@@ -8603,6 +8895,7 @@
             }
         },
         {
+            "label": "MOVE_ARM_THRUST",
             "name": "Arm Thrust",
             "description": [
                 "The user looses a\n",
@@ -8635,6 +8928,7 @@
             }
         },
         {
+            "label": "MOVE_CAMOUFLAGE",
             "name": "Camouflage",
             "description": [
                 "The user\u2019s type is\n",
@@ -8664,6 +8958,7 @@
             }
         },
         {
+            "label": "MOVE_TAIL_GLOW",
             "name": "Tail Glow",
             "description": [
                 "The user stares at\n",
@@ -8692,6 +8987,7 @@
             }
         },
         {
+            "label": "MOVE_LUSTER_PURGE",
             "name": "Luster Purge",
             "description": [
                 "The user looses a\n",
@@ -8721,6 +9017,7 @@
             }
         },
         {
+            "label": "MOVE_MIST_BALL",
             "name": "Mist Ball",
             "description": [
                 "A mistlike flurry of\n",
@@ -8751,6 +9048,7 @@
             }
         },
         {
+            "label": "MOVE_FEATHER_DANCE",
             "name": "FeatherDance",
             "description": [
                 "The user covers the\n",
@@ -8781,6 +9079,7 @@
             }
         },
         {
+            "label": "MOVE_TEETER_DANCE",
             "name": "Teeter Dance",
             "description": [
                 "The user performs a\n",
@@ -8809,6 +9108,7 @@
             }
         },
         {
+            "label": "MOVE_BLAZE_KICK",
             "name": "Blaze Kick",
             "description": [
                 "The user launches a\n",
@@ -8839,6 +9139,7 @@
             }
         },
         {
+            "label": "MOVE_MUD_SPORT",
             "name": "Mud Sport",
             "description": [
                 "The user covers\n",
@@ -8865,6 +9166,7 @@
             }
         },
         {
+            "label": "MOVE_ICE_BALL",
             "name": "Ice Ball",
             "description": [
                 "The user continually\n",
@@ -8896,6 +9198,7 @@
             }
         },
         {
+            "label": "MOVE_NEEDLE_ARM",
             "name": "Needle Arm",
             "description": [
                 "The user attacks by\n",
@@ -8926,6 +9229,7 @@
             }
         },
         {
+            "label": "MOVE_SLACK_OFF",
             "name": "Slack Off",
             "description": [
                 "The user slacks off,\n",
@@ -8954,6 +9258,7 @@
             }
         },
         {
+            "label": "MOVE_HYPER_VOICE",
             "name": "Hyper Voice",
             "description": [
                 "The user lets loose\n",
@@ -8983,6 +9288,7 @@
             }
         },
         {
+            "label": "MOVE_POISON_FANG",
             "name": "Poison Fang",
             "description": [
                 "The user bites the\n",
@@ -9012,6 +9318,7 @@
             }
         },
         {
+            "label": "MOVE_CRUSH_CLAW",
             "name": "Crush Claw",
             "description": [
                 "The user slashes the\n",
@@ -9042,6 +9349,7 @@
             }
         },
         {
+            "label": "MOVE_BLAST_BURN",
             "name": "Blast Burn",
             "description": [
                 "The foe is razed by\n",
@@ -9072,6 +9380,7 @@
             }
         },
         {
+            "label": "MOVE_HYDRO_CANNON",
             "name": "Hydro Cannon",
             "description": [
                 "The foe is hit with\n",
@@ -9103,6 +9412,7 @@
             }
         },
         {
+            "label": "MOVE_METEOR_MASH",
             "name": "Meteor Mash",
             "description": [
                 "The foe is hit with a\n",
@@ -9134,6 +9444,7 @@
             }
         },
         {
+            "label": "MOVE_ASTONISH",
             "name": "Astonish",
             "description": [
                 "The user attacks the\n",
@@ -9165,6 +9476,7 @@
             }
         },
         {
+            "label": "MOVE_WEATHER_BALL",
             "name": "Weather Ball",
             "description": [
                 "An attack move that\n",
@@ -9194,6 +9506,7 @@
             }
         },
         {
+            "label": "MOVE_AROMATHERAPY",
             "name": "Aromatherapy",
             "description": [
                 "The user releases a\n",
@@ -9222,6 +9535,7 @@
             }
         },
         {
+            "label": "MOVE_FAKE_TEARS",
             "name": "Fake Tears",
             "description": [
                 "The user feigns\n",
@@ -9253,6 +9567,7 @@
             }
         },
         {
+            "label": "MOVE_AIR_CUTTER",
             "name": "Air Cutter",
             "description": [
                 "The user launches\n",
@@ -9283,6 +9598,7 @@
             }
         },
         {
+            "label": "MOVE_OVERHEAT",
             "name": "Overheat",
             "description": [
                 "The user attacks the\n",
@@ -9314,6 +9630,7 @@
             }
         },
         {
+            "label": "MOVE_ODOR_SLEUTH",
             "name": "Odor Sleuth",
             "description": [
                 "Enables the user to\n",
@@ -9344,6 +9661,7 @@
             }
         },
         {
+            "label": "MOVE_ROCK_TOMB",
             "name": "Rock Tomb",
             "description": [
                 "Boulders are hurled\n",
@@ -9373,6 +9691,7 @@
             }
         },
         {
+            "label": "MOVE_SILVER_WIND",
             "name": "Silver Wind",
             "description": [
                 "The foe is attacked\n",
@@ -9403,6 +9722,7 @@
             }
         },
         {
+            "label": "MOVE_METAL_SOUND",
             "name": "Metal Sound",
             "description": [
                 "A horrible sound like\n",
@@ -9433,6 +9753,7 @@
             }
         },
         {
+            "label": "MOVE_GRASS_WHISTLE",
             "name": "GrassWhistle",
             "description": [
                 "The user plays a\n",
@@ -9462,6 +9783,7 @@
             }
         },
         {
+            "label": "MOVE_TICKLE",
             "name": "Tickle",
             "description": [
                 "The user tickles the\n",
@@ -9492,6 +9814,7 @@
             }
         },
         {
+            "label": "MOVE_COSMIC_POWER",
             "name": "Cosmic Power",
             "description": [
                 "The user absorbs a\n",
@@ -9521,6 +9844,7 @@
             }
         },
         {
+            "label": "MOVE_WATER_SPOUT",
             "name": "Water Spout",
             "description": [
                 "The user spouts\n",
@@ -9550,6 +9874,7 @@
             }
         },
         {
+            "label": "MOVE_SIGNAL_BEAM",
             "name": "Signal Beam",
             "description": [
                 "The user attacks with\n",
@@ -9579,6 +9904,7 @@
             }
         },
         {
+            "label": "MOVE_SHADOW_PUNCH",
             "name": "Shadow Punch",
             "description": [
                 "The user throws a\n",
@@ -9610,6 +9936,7 @@
             }
         },
         {
+            "label": "MOVE_EXTRASENSORY",
             "name": "Extrasensory",
             "description": [
                 "The user attacks with\n",
@@ -9639,6 +9966,7 @@
             }
         },
         {
+            "label": "MOVE_SKY_UPPERCUT",
             "name": "Sky Uppercut",
             "description": [
                 "The user attacks the\n",
@@ -9670,6 +9998,7 @@
             }
         },
         {
+            "label": "MOVE_SAND_TOMB",
             "name": "Sand Tomb",
             "description": [
                 "The user traps the\n",
@@ -9699,6 +10028,7 @@
             }
         },
         {
+            "label": "MOVE_SHEER_COLD",
             "name": "Sheer Cold",
             "description": [
                 "The foe is attacked\n",
@@ -9728,6 +10058,7 @@
             }
         },
         {
+            "label": "MOVE_MUDDY_WATER",
             "name": "Muddy Water",
             "description": [
                 "The user attacks by\n",
@@ -9758,6 +10089,7 @@
             }
         },
         {
+            "label": "MOVE_BULLET_SEED",
             "name": "Bullet Seed",
             "description": [
                 "The user forcefully\n",
@@ -9789,6 +10121,7 @@
             }
         },
         {
+            "label": "MOVE_AERIAL_ACE",
             "name": "Aerial Ace",
             "description": [
                 "The user confounds\n",
@@ -9820,6 +10153,7 @@
             }
         },
         {
+            "label": "MOVE_ICICLE_SPEAR",
             "name": "Icicle Spear",
             "description": [
                 "The user launches\n",
@@ -9851,6 +10185,7 @@
             }
         },
         {
+            "label": "MOVE_IRON_DEFENSE",
             "name": "Iron Defense",
             "description": [
                 "The user hardens\n",
@@ -9880,6 +10215,7 @@
             }
         },
         {
+            "label": "MOVE_BLOCK",
             "name": "Block",
             "description": [
                 "The user blocks the\n",
@@ -9909,6 +10245,7 @@
             }
         },
         {
+            "label": "MOVE_HOWL",
             "name": "Howl",
             "description": [
                 "The user howls loudly\n",
@@ -9936,6 +10273,7 @@
             }
         },
         {
+            "label": "MOVE_DRAGON_CLAW",
             "name": "Dragon Claw",
             "description": [
                 "The user slashes the\n",
@@ -9966,6 +10304,7 @@
             }
         },
         {
+            "label": "MOVE_FRENZY_PLANT",
             "name": "Frenzy Plant",
             "description": [
                 "The foe is slammed\n",
@@ -9997,6 +10336,7 @@
             }
         },
         {
+            "label": "MOVE_BULK_UP",
             "name": "Bulk Up",
             "description": [
                 "The user tenses its\n",
@@ -10026,6 +10366,7 @@
             }
         },
         {
+            "label": "MOVE_BOUNCE",
             "name": "Bounce",
             "description": [
                 "The user bounces up\n",
@@ -10057,6 +10398,7 @@
             }
         },
         {
+            "label": "MOVE_MUD_SHOT",
             "name": "Mud Shot",
             "description": [
                 "The user attacks by\n",
@@ -10087,6 +10429,7 @@
             }
         },
         {
+            "label": "MOVE_POISON_TAIL",
             "name": "Poison Tail",
             "description": [
                 "An attack with a\n",
@@ -10118,6 +10461,7 @@
             }
         },
         {
+            "label": "MOVE_COVET",
             "name": "Covet",
             "description": [
                 "The user endearingly\n",
@@ -10147,6 +10491,7 @@
             }
         },
         {
+            "label": "MOVE_VOLT_TACKLE",
             "name": "Volt Tackle",
             "description": [
                 "The user electrifies\n",
@@ -10179,6 +10524,7 @@
             }
         },
         {
+            "label": "MOVE_MAGICAL_LEAF",
             "name": "Magical Leaf",
             "description": [
                 "The user scatters\n",
@@ -10209,6 +10555,7 @@
             }
         },
         {
+            "label": "MOVE_WATER_SPORT",
             "name": "Water Sport",
             "description": [
                 "The user soaks itself\n",
@@ -10235,6 +10582,7 @@
             }
         },
         {
+            "label": "MOVE_CALM_MIND",
             "name": "Calm Mind",
             "description": [
                 "The user quietly\n",
@@ -10263,6 +10611,7 @@
             }
         },
         {
+            "label": "MOVE_LEAF_BLADE",
             "name": "Leaf Blade",
             "description": [
                 "The foe is slashed\n",
@@ -10293,6 +10642,7 @@
             }
         },
         {
+            "label": "MOVE_DRAGON_DANCE",
             "name": "Dragon Dance",
             "description": [
                 "The user vigorously\n",
@@ -10321,6 +10671,7 @@
             }
         },
         {
+            "label": "MOVE_ROCK_BLAST",
             "name": "Rock Blast",
             "description": [
                 "The user hurls hard\n",
@@ -10351,6 +10702,7 @@
             }
         },
         {
+            "label": "MOVE_SHOCK_WAVE",
             "name": "Shock Wave",
             "description": [
                 "The user strikes the\n",
@@ -10381,6 +10733,7 @@
             }
         },
         {
+            "label": "MOVE_WATER_PULSE",
             "name": "Water Pulse",
             "description": [
                 "The user attacks the\n",
@@ -10412,6 +10765,7 @@
             }
         },
         {
+            "label": "MOVE_DOOM_DESIRE",
             "name": "Doom Desire",
             "description": [
                 "Two turns after this\n",
@@ -10440,6 +10794,7 @@
             }
         },
         {
+            "label": "MOVE_PSYCHO_BOOST",
             "name": "Psycho Boost",
             "description": [
                 "The user attacks the\n",
@@ -10471,6 +10826,7 @@
             }
         },
         {
+            "label": "MOVE_ROOST",
             "name": "Roost",
             "description": [
                 "The user lands and\n",
@@ -10500,6 +10856,7 @@
             }
         },
         {
+            "label": "MOVE_GRAVITY",
             "name": "Gravity",
             "description": [
                 "Gravity is intensified\n",
@@ -10526,6 +10883,7 @@
             }
         },
         {
+            "label": "MOVE_MIRACLE_EYE",
             "name": "Miracle Eye",
             "description": [
                 "Enables the user to\n",
@@ -10555,6 +10913,7 @@
             }
         },
         {
+            "label": "MOVE_WAKE_UP_SLAP",
             "name": "Wake-Up Slap",
             "description": [
                 "This attack inflicts\n",
@@ -10586,6 +10945,7 @@
             }
         },
         {
+            "label": "MOVE_HAMMER_ARM",
             "name": "Hammer Arm",
             "description": [
                 "The user swings and\n",
@@ -10617,6 +10977,7 @@
             }
         },
         {
+            "label": "MOVE_GYRO_BALL",
             "name": "Gyro Ball",
             "description": [
                 "The user tackles the\n",
@@ -10648,6 +11009,7 @@
             }
         },
         {
+            "label": "MOVE_HEALING_WISH",
             "name": "Healing Wish",
             "description": [
                 "The user faints. In\n",
@@ -10674,6 +11036,7 @@
             }
         },
         {
+            "label": "MOVE_BRINE",
             "name": "Brine",
             "description": [
                 "If the foe\u2019s HP is\n",
@@ -10704,6 +11067,7 @@
             }
         },
         {
+            "label": "MOVE_NATURAL_GIFT",
             "name": "Natural Gift",
             "description": [
                 "The user draws power\n",
@@ -10734,6 +11098,7 @@
             }
         },
         {
+            "label": "MOVE_FEINT",
             "name": "Feint",
             "description": [
                 "An attack that hits a\n",
@@ -10760,6 +11125,7 @@
             }
         },
         {
+            "label": "MOVE_PLUCK",
             "name": "Pluck",
             "description": [
                 "The user pecks the\n",
@@ -10792,6 +11158,7 @@
             }
         },
         {
+            "label": "MOVE_TAILWIND",
             "name": "Tailwind",
             "description": [
                 "The user whips up a\n",
@@ -10820,6 +11187,7 @@
             }
         },
         {
+            "label": "MOVE_ACUPRESSURE",
             "name": "Acupressure",
             "description": [
                 "The user applies\n",
@@ -10849,6 +11217,7 @@
             }
         },
         {
+            "label": "MOVE_METAL_BURST",
             "name": "Metal Burst",
             "description": [
                 "The user retaliates\n",
@@ -10877,6 +11246,7 @@
             }
         },
         {
+            "label": "MOVE_U_TURN",
             "name": "U-turn",
             "description": [
                 "After making its\n",
@@ -10908,6 +11278,7 @@
             }
         },
         {
+            "label": "MOVE_CLOSE_COMBAT",
             "name": "Close Combat",
             "description": [
                 "The user fights the\n",
@@ -10940,6 +11311,7 @@
             }
         },
         {
+            "label": "MOVE_PAYBACK",
             "name": "Payback",
             "description": [
                 "If the user can use\n",
@@ -10970,6 +11342,7 @@
             }
         },
         {
+            "label": "MOVE_ASSURANCE",
             "name": "Assurance",
             "description": [
                 "If the foe has\n",
@@ -11001,6 +11374,7 @@
             }
         },
         {
+            "label": "MOVE_EMBARGO",
             "name": "Embargo",
             "description": [
                 "It prevents the foe\n",
@@ -11030,6 +11404,7 @@
             }
         },
         {
+            "label": "MOVE_FLING",
             "name": "Fling",
             "description": [
                 "The user flings its\n",
@@ -11059,6 +11434,7 @@
             }
         },
         {
+            "label": "MOVE_PSYCHO_SHIFT",
             "name": "Psycho Shift",
             "description": [
                 "Using its psychic\n",
@@ -11088,6 +11464,7 @@
             }
         },
         {
+            "label": "MOVE_TRUMP_CARD",
             "name": "Trump Card",
             "description": [
                 "The fewer PP this\n",
@@ -11118,6 +11495,7 @@
             }
         },
         {
+            "label": "MOVE_HEAL_BLOCK",
             "name": "Heal Block",
             "description": [
                 "The user prevents\n",
@@ -11146,6 +11524,7 @@
             }
         },
         {
+            "label": "MOVE_WRING_OUT",
             "name": "Wring Out",
             "description": [
                 "The user powerfully\n",
@@ -11177,6 +11556,7 @@
             }
         },
         {
+            "label": "MOVE_POWER_TRICK",
             "name": "Power Trick",
             "description": [
                 "The user employs its\n",
@@ -11205,6 +11585,7 @@
             }
         },
         {
+            "label": "MOVE_GASTRO_ACID",
             "name": "Gastro Acid",
             "description": [
                 "The user hurls up its\n",
@@ -11235,6 +11616,7 @@
             }
         },
         {
+            "label": "MOVE_LUCKY_CHANT",
             "name": "Lucky Chant",
             "description": [
                 "The user chants an\n",
@@ -11263,6 +11645,7 @@
             }
         },
         {
+            "label": "MOVE_ME_FIRST",
             "name": "Me First",
             "description": [
                 "The user tries to cut\n",
@@ -11291,6 +11674,7 @@
             }
         },
         {
+            "label": "MOVE_COPYCAT",
             "name": "Copycat",
             "description": [
                 "The user mimics the\n",
@@ -11317,6 +11701,7 @@
             }
         },
         {
+            "label": "MOVE_POWER_SWAP",
             "name": "Power Swap",
             "description": [
                 "The user employs its\n",
@@ -11346,6 +11731,7 @@
             }
         },
         {
+            "label": "MOVE_GUARD_SWAP",
             "name": "Guard Swap",
             "description": [
                 "The user employs its\n",
@@ -11375,6 +11761,7 @@
             }
         },
         {
+            "label": "MOVE_PUNISHMENT",
             "name": "Punishment",
             "description": [
                 "This attack\u2019s power\n",
@@ -11406,6 +11793,7 @@
             }
         },
         {
+            "label": "MOVE_LAST_RESORT",
             "name": "Last Resort",
             "description": [
                 "This move can be used\n",
@@ -11437,6 +11825,7 @@
             }
         },
         {
+            "label": "MOVE_WORRY_SEED",
             "name": "Worry Seed",
             "description": [
                 "A seed that causes\n",
@@ -11467,6 +11856,7 @@
             }
         },
         {
+            "label": "MOVE_SUCKER_PUNCH",
             "name": "Sucker Punch",
             "description": [
                 "This move enables the\n",
@@ -11499,6 +11889,7 @@
             }
         },
         {
+            "label": "MOVE_TOXIC_SPIKES",
             "name": "Toxic Spikes",
             "description": [
                 "The user lays a trap\n",
@@ -11527,6 +11918,7 @@
             }
         },
         {
+            "label": "MOVE_HEART_SWAP",
             "name": "Heart Swap",
             "description": [
                 "The user employs its\n",
@@ -11555,6 +11947,7 @@
             }
         },
         {
+            "label": "MOVE_AQUA_RING",
             "name": "Aqua Ring",
             "description": [
                 "The user envelops\n",
@@ -11581,6 +11974,7 @@
             }
         },
         {
+            "label": "MOVE_MAGNET_RISE",
             "name": "Magnet Rise",
             "description": [
                 "The user levitates\n",
@@ -11606,6 +12000,7 @@
             }
         },
         {
+            "label": "MOVE_FLARE_BLITZ",
             "name": "Flare Blitz",
             "description": [
                 "The user cloaks\n",
@@ -11637,6 +12032,7 @@
             }
         },
         {
+            "label": "MOVE_FORCE_PALM",
             "name": "Force Palm",
             "description": [
                 "The foe is attacked\n",
@@ -11667,6 +12063,7 @@
             }
         },
         {
+            "label": "MOVE_AURA_SPHERE",
             "name": "Aura Sphere",
             "description": [
                 "The user looses a\n",
@@ -11698,6 +12095,7 @@
             }
         },
         {
+            "label": "MOVE_ROCK_POLISH",
             "name": "Rock Polish",
             "description": [
                 "The user polishes its\n",
@@ -11725,6 +12123,7 @@
             }
         },
         {
+            "label": "MOVE_POISON_JAB",
             "name": "Poison Jab",
             "description": [
                 "The foe is stabbed\n",
@@ -11756,6 +12155,7 @@
             }
         },
         {
+            "label": "MOVE_DARK_PULSE",
             "name": "Dark Pulse",
             "description": [
                 "The user releases a\n",
@@ -11786,6 +12186,7 @@
             }
         },
         {
+            "label": "MOVE_NIGHT_SLASH",
             "name": "Night Slash",
             "description": [
                 "The user slashes the\n",
@@ -11817,6 +12218,7 @@
             }
         },
         {
+            "label": "MOVE_AQUA_TAIL",
             "name": "Aqua Tail",
             "description": [
                 "The user attacks by\n",
@@ -11847,6 +12249,7 @@
             }
         },
         {
+            "label": "MOVE_SEED_BOMB",
             "name": "Seed Bomb",
             "description": [
                 "The user slams a\n",
@@ -11877,6 +12280,7 @@
             }
         },
         {
+            "label": "MOVE_AIR_SLASH",
             "name": "Air Slash",
             "description": [
                 "The user attacks with\n",
@@ -11907,6 +12311,7 @@
             }
         },
         {
+            "label": "MOVE_X_SCISSOR",
             "name": "X-Scissor",
             "description": [
                 "The user slashes at\n",
@@ -11938,6 +12343,7 @@
             }
         },
         {
+            "label": "MOVE_BUG_BUZZ",
             "name": "Bug Buzz",
             "description": [
                 "The user vibrates its\n",
@@ -11967,6 +12373,7 @@
             }
         },
         {
+            "label": "MOVE_DRAGON_PULSE",
             "name": "Dragon Pulse",
             "description": [
                 "The foe is attacked\n",
@@ -11996,6 +12403,7 @@
             }
         },
         {
+            "label": "MOVE_DRAGON_RUSH",
             "name": "Dragon Rush",
             "description": [
                 "The user tackles the\n",
@@ -12027,6 +12435,7 @@
             }
         },
         {
+            "label": "MOVE_POWER_GEM",
             "name": "Power Gem",
             "description": [
                 "The user attacks with\n",
@@ -12056,6 +12465,7 @@
             }
         },
         {
+            "label": "MOVE_DRAIN_PUNCH",
             "name": "Drain Punch",
             "description": [
                 "An energy-draining\n",
@@ -12087,6 +12497,7 @@
             }
         },
         {
+            "label": "MOVE_VACUUM_WAVE",
             "name": "Vacuum Wave",
             "description": [
                 "The user whirls its\n",
@@ -12117,6 +12528,7 @@
             }
         },
         {
+            "label": "MOVE_FOCUS_BLAST",
             "name": "Focus Blast",
             "description": [
                 "The user heightens\n",
@@ -12147,6 +12559,7 @@
             }
         },
         {
+            "label": "MOVE_ENERGY_BALL",
             "name": "Energy Ball",
             "description": [
                 "The user draws power\n",
@@ -12176,6 +12589,7 @@
             }
         },
         {
+            "label": "MOVE_BRAVE_BIRD",
             "name": "Brave Bird",
             "description": [
                 "The user tucks in\n",
@@ -12208,6 +12622,7 @@
             }
         },
         {
+            "label": "MOVE_EARTH_POWER",
             "name": "Earth Power",
             "description": [
                 "The user makes the\n",
@@ -12238,6 +12653,7 @@
             }
         },
         {
+            "label": "MOVE_SWITCHEROO",
             "name": "Switcheroo",
             "description": [
                 "The user trades held\n",
@@ -12266,6 +12682,7 @@
             }
         },
         {
+            "label": "MOVE_GIGA_IMPACT",
             "name": "Giga Impact",
             "description": [
                 "The user charges at\n",
@@ -12298,6 +12715,7 @@
             }
         },
         {
+            "label": "MOVE_NASTY_PLOT",
             "name": "Nasty Plot",
             "description": [
                 "The user stimulates\n",
@@ -12327,6 +12745,7 @@
             }
         },
         {
+            "label": "MOVE_BULLET_PUNCH",
             "name": "Bullet Punch",
             "description": [
                 "The user strikes\n",
@@ -12359,6 +12778,7 @@
             }
         },
         {
+            "label": "MOVE_AVALANCHE",
             "name": "Avalanche",
             "description": [
                 "An attack move that\n",
@@ -12390,6 +12810,7 @@
             }
         },
         {
+            "label": "MOVE_ICE_SHARD",
             "name": "Ice Shard",
             "description": [
                 "The user flash\n",
@@ -12420,6 +12841,7 @@
             }
         },
         {
+            "label": "MOVE_SHADOW_CLAW",
             "name": "Shadow Claw",
             "description": [
                 "The user slashes with\n",
@@ -12452,6 +12874,7 @@
             }
         },
         {
+            "label": "MOVE_THUNDER_FANG",
             "name": "Thunder Fang",
             "description": [
                 "The user bites with\n",
@@ -12483,6 +12906,7 @@
             }
         },
         {
+            "label": "MOVE_ICE_FANG",
             "name": "Ice Fang",
             "description": [
                 "The user bites with\n",
@@ -12513,6 +12937,7 @@
             }
         },
         {
+            "label": "MOVE_FIRE_FANG",
             "name": "Fire Fang",
             "description": [
                 "The user bites with\n",
@@ -12544,6 +12969,7 @@
             }
         },
         {
+            "label": "MOVE_SHADOW_SNEAK",
             "name": "Shadow Sneak",
             "description": [
                 "The user extends its\n",
@@ -12575,6 +13001,7 @@
             }
         },
         {
+            "label": "MOVE_MUD_BOMB",
             "name": "Mud Bomb",
             "description": [
                 "The user launches a\n",
@@ -12605,6 +13032,7 @@
             }
         },
         {
+            "label": "MOVE_PSYCHO_CUT",
             "name": "Psycho Cut",
             "description": [
                 "The user tears at\n",
@@ -12635,6 +13063,7 @@
             }
         },
         {
+            "label": "MOVE_ZEN_HEADBUTT",
             "name": "Zen Headbutt",
             "description": [
                 "The user focuses its\n",
@@ -12666,6 +13095,7 @@
             }
         },
         {
+            "label": "MOVE_MIRROR_SHOT",
             "name": "Mirror Shot",
             "description": [
                 "The user looses a\n",
@@ -12696,6 +13126,7 @@
             }
         },
         {
+            "label": "MOVE_FLASH_CANNON",
             "name": "Flash Cannon",
             "description": [
                 "The user gathers all\n",
@@ -12726,6 +13157,7 @@
             }
         },
         {
+            "label": "MOVE_ROCK_CLIMB",
             "name": "Rock Climb",
             "description": [
                 "A charging attack\n",
@@ -12757,6 +13189,7 @@
             }
         },
         {
+            "label": "MOVE_DEFOG",
             "name": "Defog",
             "description": [
                 "It reduces the foe\u2019s\n",
@@ -12785,6 +13218,7 @@
             }
         },
         {
+            "label": "MOVE_TRICK_ROOM",
             "name": "Trick Room",
             "description": [
                 "The user creates a\n",
@@ -12813,6 +13247,7 @@
             }
         },
         {
+            "label": "MOVE_DRACO_METEOR",
             "name": "Draco Meteor",
             "description": [
                 "Comets are summoned\n",
@@ -12843,6 +13278,7 @@
             }
         },
         {
+            "label": "MOVE_DISCHARGE",
             "name": "Discharge",
             "description": [
                 "A flare of electricity\n",
@@ -12873,6 +13309,7 @@
             }
         },
         {
+            "label": "MOVE_LAVA_PLUME",
             "name": "Lava Plume",
             "description": [
                 "An inferno of scarlet\n",
@@ -12903,6 +13340,7 @@
             }
         },
         {
+            "label": "MOVE_LEAF_STORM",
             "name": "Leaf Storm",
             "description": [
                 "A storm of sharp\n",
@@ -12934,6 +13372,7 @@
             }
         },
         {
+            "label": "MOVE_POWER_WHIP",
             "name": "Power Whip",
             "description": [
                 "The user violently\n",
@@ -12965,6 +13404,7 @@
             }
         },
         {
+            "label": "MOVE_ROCK_WRECKER",
             "name": "Rock Wrecker",
             "description": [
                 "The user launches a\n",
@@ -12996,6 +13436,7 @@
             }
         },
         {
+            "label": "MOVE_CROSS_POISON",
             "name": "Cross Poison",
             "description": [
                 "A slashing attack\n",
@@ -13027,6 +13468,7 @@
             }
         },
         {
+            "label": "MOVE_GUNK_SHOT",
             "name": "Gunk Shot",
             "description": [
                 "The user shoots\n",
@@ -13058,6 +13500,7 @@
             }
         },
         {
+            "label": "MOVE_IRON_HEAD",
             "name": "Iron Head",
             "description": [
                 "The foe slams the\n",
@@ -13089,6 +13532,7 @@
             }
         },
         {
+            "label": "MOVE_MAGNET_BOMB",
             "name": "Magnet Bomb",
             "description": [
                 "The user launches a\n",
@@ -13119,6 +13563,7 @@
             }
         },
         {
+            "label": "MOVE_STONE_EDGE",
             "name": "Stone Edge",
             "description": [
                 "The user stabs the\n",
@@ -13148,6 +13593,7 @@
             }
         },
         {
+            "label": "MOVE_CAPTIVATE",
             "name": "Captivate",
             "description": [
                 "If it is the opposite\n",
@@ -13179,6 +13625,7 @@
             }
         },
         {
+            "label": "MOVE_STEALTH_ROCK",
             "name": "Stealth Rock",
             "description": [
                 "The user lays a trap\n",
@@ -13205,6 +13652,7 @@
             }
         },
         {
+            "label": "MOVE_GRASS_KNOT",
             "name": "Grass Knot",
             "description": [
                 "The user snares the\n",
@@ -13237,6 +13685,7 @@
             }
         },
         {
+            "label": "MOVE_CHATTER",
             "name": "Chatter",
             "description": [
                 "The user attacks\n",
@@ -13266,6 +13715,7 @@
             }
         },
         {
+            "label": "MOVE_JUDGMENT",
             "name": "Judgment",
             "description": [
                 "The user releases\n",
@@ -13296,6 +13746,7 @@
             }
         },
         {
+            "label": "MOVE_BUG_BITE",
             "name": "Bug Bite",
             "description": [
                 "The user bites the\n",
@@ -13328,6 +13779,7 @@
             }
         },
         {
+            "label": "MOVE_CHARGE_BEAM",
             "name": "Charge Beam",
             "description": [
                 "The user fires a\n",
@@ -13358,6 +13810,7 @@
             }
         },
         {
+            "label": "MOVE_WOOD_HAMMER",
             "name": "Wood Hammer",
             "description": [
                 "The user slams its\n",
@@ -13389,6 +13842,7 @@
             }
         },
         {
+            "label": "MOVE_AQUA_JET",
             "name": "Aqua Jet",
             "description": [
                 "The user lunges at\n",
@@ -13420,6 +13874,7 @@
             }
         },
         {
+            "label": "MOVE_ATTACK_ORDER",
             "name": "Attack Order",
             "description": [
                 "The user calls out\n",
@@ -13450,6 +13905,7 @@
             }
         },
         {
+            "label": "MOVE_DEFEND_ORDER",
             "name": "Defend Order",
             "description": [
                 "The user calls out\n",
@@ -13478,6 +13934,7 @@
             }
         },
         {
+            "label": "MOVE_HEAL_ORDER",
             "name": "Heal Order",
             "description": [
                 "The user calls out\n",
@@ -13506,6 +13963,7 @@
             }
         },
         {
+            "label": "MOVE_HEAD_SMASH",
             "name": "Head Smash",
             "description": [
                 "The user delivers a\n",
@@ -13538,6 +13996,7 @@
             }
         },
         {
+            "label": "MOVE_DOUBLE_HIT",
             "name": "Double Hit",
             "description": [
                 "The user slams the\n",
@@ -13569,6 +14028,7 @@
             }
         },
         {
+            "label": "MOVE_ROAR_OF_TIME",
             "name": "Roar of Time",
             "description": [
                 "The user blasts the\n",
@@ -13599,6 +14059,7 @@
             }
         },
         {
+            "label": "MOVE_SPACIAL_REND",
             "name": "Spacial Rend",
             "description": [
                 "The user tears the\n",
@@ -13630,6 +14091,7 @@
             }
         },
         {
+            "label": "MOVE_LUNAR_DANCE",
             "name": "Lunar Dance",
             "description": [
                 "The user faints. In\n",
@@ -13658,6 +14120,7 @@
             }
         },
         {
+            "label": "MOVE_CRUSH_GRIP",
             "name": "Crush Grip",
             "description": [
                 "The foe is crushed\n",
@@ -13689,6 +14152,7 @@
             }
         },
         {
+            "label": "MOVE_MAGMA_STORM",
             "name": "Magma Storm",
             "description": [
                 "The foe becomes\n",
@@ -13720,6 +14184,7 @@
             }
         },
         {
+            "label": "MOVE_DARK_VOID",
             "name": "Dark Void",
             "description": [
                 "The foe is dragged\n",
@@ -13750,6 +14215,7 @@
             }
         },
         {
+            "label": "MOVE_SEED_FLARE",
             "name": "Seed Flare",
             "description": [
                 "The user generates\n",
@@ -13781,6 +14247,7 @@
             }
         },
         {
+            "label": "MOVE_OMINOUS_WIND",
             "name": "Ominous Wind",
             "description": [
                 "The user creates a\n",
@@ -13811,6 +14278,7 @@
             }
         },
         {
+            "label": "MOVE_SHADOW_FORCE",
             "name": "Shadow Force",
             "description": [
                 "The user disappears,\n",
@@ -13837,6 +14305,96 @@
             ],
             "contest": {
                 "effect": "CONTEST_EFFECT_MAX_VOLTAGE_ADVANTAGE",
+                "type": "SMART"
+            }
+        },
+        {
+            "label": "MOVE_UNK_468",
+            "name": "-",
+            "description": [
+                "\n",
+                "\n",
+                "\n",
+                "\n"
+            ],
+            "class": "CATEGORY_SPECIAL",
+            "type": "TYPE_NORMAL",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 10,
+            "effect": {
+                "type": "MOVE_EFFECT_HIT",
+                "chance": 0
+            },
+            "range": "RANGE_SINGLE_TARGET",
+            "priority": 0,
+            "flags": [
+                "MOVE_FLAG_CAN_PROTECT",
+                "MOVE_FLAG_CAN_MIRROR_MOVE",
+                "MOVE_FLAG_TRIGGERS_KINGS_ROCK"
+            ],
+            "contest": {
+                "effect": "CONTEST_EFFECT_LOW_VOLTAGE_ADVANTAGE",
+                "type": "BEAUTY"
+            }
+        },
+        {
+            "label": "MOVE_UNK_469",
+            "name": "-",
+            "description": [
+                "\n",
+                "\n",
+                "\n",
+                "\n"
+            ],
+            "class": "CATEGORY_SPECIAL",
+            "type": "TYPE_NORMAL",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 10,
+            "effect": {
+                "type": "MOVE_EFFECT_HIT",
+                "chance": 0
+            },
+            "range": "RANGE_SINGLE_TARGET",
+            "priority": 0,
+            "flags": [
+                "MOVE_FLAG_CAN_PROTECT",
+                "MOVE_FLAG_CAN_MIRROR_MOVE",
+                "MOVE_FLAG_TRIGGERS_KINGS_ROCK"
+            ],
+            "contest": {
+                "effect": "CONTEST_EFFECT_FIRST_PERFORMANCE_ADVANTAGE",
+                "type": "CUTE"
+            }
+        },
+        {
+            "label": "MOVE_UNK_470",
+            "name": "-",
+            "description": [
+                "\n",
+                "\n",
+                "\n",
+                "\n"
+            ],
+            "class": "CATEGORY_SPECIAL",
+            "type": "TYPE_NORMAL",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 10,
+            "effect": {
+                "type": "MOVE_EFFECT_HIT",
+                "chance": 0
+            },
+            "range": "RANGE_SINGLE_TARGET",
+            "priority": 0,
+            "flags": [
+                "MOVE_FLAG_CAN_PROTECT",
+                "MOVE_FLAG_CAN_MIRROR_MOVE",
+                "MOVE_FLAG_TRIGGERS_KINGS_ROCK"
+            ],
+            "contest": {
+                "effect": "CONTEST_EFFECT_FINAL_PERFORMANCE_ADVANTAGE",
                 "type": "SMART"
             }
         }

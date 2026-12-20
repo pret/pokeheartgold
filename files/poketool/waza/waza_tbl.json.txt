@@ -7,7 +7,9 @@
 #include "constants/move_flags.h"
 #include "move.h"
 
-const MoveTbl gMoveTbl[] = {
+u32 __size = sizeof(MoveTbl);
+
+const MoveTbl __data[] = {
 ## for move in moves
     // {{ move.name }}
     {
@@ -18,9 +20,9 @@ const MoveTbl gMoveTbl[] = {
         .accuracy = {{ move.accuracy }},
         .pp = {{ move.pp }},
         .effectChance = {{ move.effect.chance }},
-        .range = 1 << {{ move.range }},
+        .range = {{ move.range }},
         .priority = {{ move.priority }},
-        .flags = 0 {% for flag in move.flags %} | (1 << {{ flag }}) {% endfor %},
+        .flags = 0 {% for flag in move.flags %} | {{ flag }} {% endfor %},
         .contestEffect = {{ move.contest.effect }},
         .contestType = {{ move.contest.type }},
     },
