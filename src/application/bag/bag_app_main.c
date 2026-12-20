@@ -784,7 +784,7 @@ static void BagApp_LoadBgGraphics(BagAppData *appData) {
     appData->graphicsNarc = NARC_New(NARC_graphic_bag_bag_graphics, HEAP_ID_BAG);
     GfGfxLoader_LoadCharData(NARC_graphic_bag_bag_graphics, bag_graphics_00007_NCGR, appData->bgConfig, GF_BG_LYR_MAIN_2, 0, 0, FALSE, HEAP_ID_BAG);
     GfGfxLoader_LoadScrnData(NARC_graphic_bag_bag_graphics, bag_graphics_00054_NSCR, appData->bgConfig, GF_BG_LYR_MAIN_2, 0, 0, FALSE, HEAP_ID_BAG);
-    if (appData->gender == PLAYER_GENDER_MALE) {
+    if (appData->gender == GENDER_MALE) {
         GfGfxLoader_LoadScrnData(NARC_graphic_bag_bag_graphics, bag_graphics_00094_NSCR, appData->bgConfig, GF_BG_LYR_MAIN_3, 0, 0, FALSE, HEAP_ID_BAG);
     } else {
         GfGfxLoader_LoadScrnData(NARC_graphic_bag_bag_graphics, bag_graphics_00093_NSCR, appData->bgConfig, GF_BG_LYR_MAIN_3, 0, 0, FALSE, HEAP_ID_BAG);
@@ -3243,7 +3243,7 @@ static void BagApp_Load3dAssets(BagAppData *appData) {
     narc = NARC_New(NARC_graphic_bag_bag_graphics, HEAP_ID_BAG);
     HeapExp_FndInitAllocator(&appData->threeDimState.allocator, HEAP_ID_BAG, 4);
     modelData = &appData->threeDimState.obj;
-    if (appData->gender == PLAYER_GENDER_MALE) {
+    if (appData->gender == GENDER_MALE) {
         nsbmd = bag_graphics_00055_NSBMD;
         nsbtp = bag_graphics_00057_NSBTP;
         nsbca = bag_graphics_00065_NSBCA;

@@ -110,7 +110,7 @@ void BufferRivalsName(MessageFormat *msgFmt, u32 fieldno, SaveData *saveData) {
 void BufferFriendsName(MessageFormat *msgFmt, u32 fieldno, SaveData *saveData) {
     PlayerProfile *playerProfile = Save_PlayerData_GetProfile(saveData);
     MsgData *msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, msg_0445, msgFmt->heapID);
-    if (PlayerProfile_GetTrainerGender(playerProfile) == PLAYER_GENDER_MALE) {
+    if (PlayerProfile_GetTrainerGender(playerProfile) == GENDER_MALE) {
         ReadMsgDataIntoString(msgData, msg_0445_00001, msgFmt->buffer); // Lyra
     } else {
         ReadMsgDataIntoString(msgData, msg_0445_00000, msgFmt->buffer); // Ethan
@@ -339,10 +339,10 @@ void BufferDecorationName(MessageFormat *msgFmt, u32 fieldno, u32 decorationId) 
 void BufferGenderSymbol(MessageFormat *msgFmt, u32 fieldno, u8 gender) {
     MsgData *msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, msg_0040, msgFmt->heapID);
     switch (gender) {
-    case PLAYER_GENDER_MALE:
+    case GENDER_MALE:
         ReadMsgDataIntoString(msgData, msg_0040_00055, msgFmt->buffer);
         break;
-    case PLAYER_GENDER_FEMALE:
+    case GENDER_FEMALE:
         ReadMsgDataIntoString(msgData, msg_0040_00056, msgFmt->buffer);
         break;
     default:

@@ -657,9 +657,9 @@ static void NamingScreen_SetDefaultName(NamingScreenAppData *data, NamingScreenA
     String *string;
 
     if (data->type == NAME_SCREEN_PLAYER) {
-        if (data->playerGenderOrMonSpecies == PLAYER_GENDER_MALE) {
+        if (data->playerGenderOrMonSpecies == GENDER_MALE) {
             string = NewString_ReadMsgData(data->msgData_254, FIRST_DEFAULT_NAME_MALE + (LCRandom() % 18));
-        } else if (data->playerGenderOrMonSpecies == PLAYER_GENDER_FEMALE) {
+        } else if (data->playerGenderOrMonSpecies == GENDER_FEMALE) {
             string = NewString_ReadMsgData(data->msgData_254, FIRST_DEFAULT_NAME_FEMALE + (LCRandom() % 18));
         }
         // UB: Nonbinary players will not initialize string.
@@ -1158,7 +1158,7 @@ static void NamingScreen_CreateIconSprite(NamingScreenAppData *data, SpriteTempl
 
     switch (data->type) {
     case NAME_SCREEN_PLAYER:
-        if (data->playerGenderOrMonSpecies == PLAYER_GENDER_MALE) {
+        if (data->playerGenderOrMonSpecies == GENDER_MALE) {
             Sprite_SetAnimCtrlSeq(data->iconSprites[0], 48);
         } else {
             Sprite_SetAnimCtrlSeq(data->iconSprites[0], 49);

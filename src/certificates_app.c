@@ -711,7 +711,7 @@ void ov78_021E65BC(Sprite *sprite, s32 narcMemberNum, u8 a2, enum HeapID heapID)
 }
 
 static void ov78_021E6664(Sprite *sprite, PlayerProfile *profile, enum HeapID heapID) {
-    u32 narcMemberNum = (PlayerProfile_GetTrainerGender(profile) == PLAYER_GENDER_MALE) ? MMODEL_HERO : MMODEL_HEROINE;
+    u32 narcMemberNum = (PlayerProfile_GetTrainerGender(profile) == GENDER_MALE) ? MMODEL_HERO : MMODEL_HEROINE;
     ov78_021E65BC(sprite, narcMemberNum, 21, heapID);
 }
 

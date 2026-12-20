@@ -78,7 +78,7 @@ static const TrainerHouseSet ov25_02259D9C = {
                 .sprite = SPRITE_MAN3,
                 .language = GAME_LANGUAGE,
                 .version = GAME_VERSION,
-                .gender = PLAYER_GENDER_MALE,
+                .gender = GENDER_MALE,
                 .otName = {
             CHAR_JP_HIRA_HI,
             CHAR_JP_HIRA_KA,

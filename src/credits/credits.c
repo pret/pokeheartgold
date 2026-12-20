@@ -952,14 +952,14 @@ static void LoadCutsceneSpriteGfx(CutsceneWork *a0, int spriteId) {
 
     if (spriteId == 5) {
         playerCharacter = TRUE;
-        if (a0->gender == PLAYER_GENDER_FEMALE) {
+        if (a0->gender == GENDER_FEMALE) {
             playerId = 7;
         } else {
             playerId = 5;
         }
     } else if (spriteId == 7) {
         friendCharacter = TRUE;
-        if (a0->gender == PLAYER_GENDER_FEMALE) {
+        if (a0->gender == GENDER_FEMALE) {
             friendId = 5;
         } else {
             friendId = 7;

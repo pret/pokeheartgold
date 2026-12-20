@@ -140,12 +140,31 @@ subdir('files')
 subdir('asm')
 subdir('src')
 
+trainer_ai_o = custom_target(
+    'trainer_ai_script.o',
+    output: 'trainer_ai_script.o',
+    input: files('src/battle/trainer_ai/script.s'),
+    command: [
+        makescript_sh,
+        '-i', meson.global_source_root() / 'include',
+        '-i', meson.global_source_root() / 'asm',
+        '-i', meson.global_build_root(),
+        '--assembler', arm_none_eabi_gcc_exe,
+        '--depfile', '@DEPFILE@',
+        '--compile-only',
+        '--output', '@OUTPUT@',
+        '@INPUT@',
+    ],
+    depfile: '@BASENAME@.d',
+)
+
 main = executable('main',
     sources : [
         pokeheartgold_c,
         pokeheartgold_asm,
         naix_headers,
     ],
+    objects: trainer_ai_o,
     c_args : [
         '-DPM_KEEP_ASSERTS',
         '-D' + game_version,

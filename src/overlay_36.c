@@ -216,7 +216,7 @@ static void InitGameStateAfterOakSpeech_Internal(enum HeapID heapID, SaveData *s
     CreateMon(mon, SPECIES_MARILL, 1, 0, FALSE, 0, OT_ID_PLAYER_ID, 0);
 
     Mail *mail;
-    if (PlayerProfile_GetTrainerGender(profile) == PLAYER_GENDER_MALE) {
+    if (PlayerProfile_GetTrainerGender(profile) == GENDER_MALE) {
         author_name = NewString_ReadMsgData(friend_names_msgdata, msg_0445_00001);
         mail = CreateKenyaMail(mon, MAIL_AIR, MON_FEMALE, author_name, 0);
     } else {

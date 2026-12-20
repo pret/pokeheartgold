@@ -148,13 +148,13 @@ PlayerAvatar *PlayerAvatar_CreateWithParams(MapObjectManager *manager, u32 x, u3
     if (param6 == 2) {
         sprite = PlayerAvatar_GetSpriteByStateAndGender(state, gender);
     } else if (param6 == 0) {
-        if (gender == PLAYER_GENDER_MALE) {
+        if (gender == GENDER_MALE) {
             sprite = SPRITE_PL_BOY01C;
         } else {
             sprite = SPRITE_PL_GIRL01C;
         }
     } else if (param6 == 1) {
-        if (gender == PLAYER_GENDER_MALE) {
+        if (gender == GENDER_MALE) {
             sprite = SPRITE_HERO_2;
         } else {
             sprite = SPRITE_HEROINE_2;
@@ -516,7 +516,7 @@ void PlayerAvatar_ToggleAutomaticHeightUpdatingImmediate(PlayerAvatar *avatar, B
 }
 
 u32 PlayerAvatar_GetSpriteByStateAndGender(s32 state, u32 gender) {
-    if (gender == PLAYER_GENDER_MALE) {
+    if (gender == GENDER_MALE) {
         switch (state) {
         case PLAYER_STATE_WALKING:
             return SPRITE_HERO;
