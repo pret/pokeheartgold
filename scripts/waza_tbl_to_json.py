@@ -88,7 +88,7 @@ with open("files/msgdata/msg/msg_0750.json") as fp:
 with open("files/msgdata/msg/msg_0749.json") as fp:
     move_descriptions_json = json.load(fp)
 
-
+results = []
 for i, (move, entry_unpacked) in enumerate(zip(move_constants, move_entries)):
     entry_json = {
         "name": move_names_json["messages"][i]["en_US"],
@@ -123,7 +123,6 @@ for i, (move, entry_unpacked) in enumerate(zip(move_constants, move_entries)):
             "type": contest_types[entry_unpacked[11]],
         },
     }
-    move_name_lower = move.split("_", 1)[1].lower()
-    os.makedirs(f"res/move/{move_name_lower}", exist_ok=True)
-    with open(f"res/move/{move_name_lower}/data.json", "w") as ofp:
-        json.dump(entry_json, ofp, indent=4)
+    results.append(entry_json)
+with open(f"{narc_stem}.json", "w") as ofp:
+    json.dump({"moves": results}, ofp, indent=4)

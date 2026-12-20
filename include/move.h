@@ -1,7 +1,7 @@
 #ifndef POKEHEARTGOLD_MOVE_H
 #define POKEHEARTGOLD_MOVE_H
 
-#include "global.h"
+#include <nitro/types.h>
 
 typedef struct MoveTbl {
     u16 effect;

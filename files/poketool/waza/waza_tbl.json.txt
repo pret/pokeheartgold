@@ -1,0 +1,28 @@
+{{ doNotModifyHeader }}
+
+#include "constants/moves.h"
+#include "constants/pokemon.h"
+#include "constants/move_effects.h"
+#include "constants/contest.h"
+#include "constants/move_flags.h"
+#include "move.h"
+
+const MoveTbl gMoveTbl[] = {
+## for move in moves
+    // {{ move.name }}
+    {
+        .effect = {{ move.effect.type }},
+        .category = {{ move.class }},
+        .power = {{ move.power }},
+        .type = {{ move.type }},
+        .accuracy = {{ move.accuracy }},
+        .pp = {{ move.pp }},
+        .effectChance = {{ move.effect.chance }},
+        .range = 1 << {{ move.range }},
+        .priority = {{ move.priority }},
+        .flags = 0 {% for flag in move.flags %} | (1 << {{ flag }}) {% endfor %},
+        .contestEffect = {{ move.contest.effect }},
+        .contestType = {{ move.contest.type }},
+    },
+## endfor
+};
