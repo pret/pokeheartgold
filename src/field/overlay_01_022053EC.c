@@ -2,6 +2,8 @@
 
 #include "global.h"
 
+#include "field/overlay_01_022031C0.h"
+
 #include "billboard.h"
 #include "field_system.h"
 #include "follow_mon.h"
@@ -9,7 +11,6 @@
 #include "overlay_01_021F72DC.h"
 #include "overlay_01_021F8D80.h"
 #include "overlay_01_021F944C.h"
-#include "overlay_01_022031C0.h"
 #include "overlay_25.h"
 #include "palette.h"
 #include "poke_overlay.h"
@@ -594,7 +595,7 @@ static BOOL ov01_02205DB4(TaskManager *taskManager) {
             int sp4 = sub_02023FB0(temp_r0);
             GF_CreateNewVramTransferTask(NNS_GFD_DST_3D_TEX_PLTT, ((u16)sub_02023FB0(temp_r0)) * 8, env->unk4, ((u32)(sp4 & 0xFFFF0000) >> 0x10) * 8);
             sub_0206A054(fieldSystem);
-            sub_02069E28(FollowMon_GetMapObject(fieldSystem), 0);
+            sub_02069E28(FollowMon_GetMapObject(fieldSystem), DIR_NORTH);
             (*state)++;
         }
         break;

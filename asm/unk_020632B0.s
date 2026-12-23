@@ -2478,13 +2478,13 @@ MapObject_GetTrainerNum: ; 0x02064508
 	pop {r3, pc}
 	thumb_func_end MapObject_GetTrainerNum
 
-	thumb_func_start sub_02064518
-sub_02064518: ; 0x02064518
+	thumb_func_start MapObject_GetTrainerID
+MapObject_GetTrainerID: ; 0x02064518
 	ldr r3, _0206451C ; =MapObject_GetTrainerNum
 	bx r3
 	.balign 4, 0
 _0206451C: .word MapObject_GetTrainerNum
-	thumb_func_end sub_02064518
+	thumb_func_end MapObject_GetTrainerID
 
 	thumb_func_start sub_02064520
 sub_02064520: ; 0x02064520
@@ -2964,7 +2964,7 @@ sub_02064824: ; 0x02064824
 	ldr r2, [sp]
 	add r0, r6, #0
 	add r1, r7, #0
-	bl sub_02061200
+	bl GetDirectionBetweenPoints
 	add r6, r0, #0
 	ldr r0, [r5, #0x28]
 	bl PlayerAvatar_GetFacingDirection

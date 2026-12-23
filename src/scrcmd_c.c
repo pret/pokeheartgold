@@ -10,6 +10,8 @@
 #include "field/map_load_manager.h"
 #include "field/map_prop.h"
 #include "field/overlay_01_021E90C0.h"
+#include "field/overlay_01_021FEEEC.h"
+#include "field/overlay_01_021FF854.h"
 #include "field/overlay_01_022053EC.h"
 #include "field/rock_smash_item.h"
 #include "field/signpost.h"
@@ -1485,7 +1487,7 @@ BOOL ScrCmd_FacePlayer(ScriptContext *ctx) {
     u32 rvsDir = Direction_GetOpposite(PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
     LocalMapObject **p_lastInteracted = FieldSysGetAttrAddr(fieldSystem, SCRIPTENV_LAST_INTERACTED);
     u32 oldDir;
-    int x, y;
+    int x, z;
     int metatile;
 
     if (*p_lastInteracted == NULL) {
@@ -1495,13 +1497,13 @@ BOOL ScrCmd_FacePlayer(ScriptContext *ctx) {
     ov01_021F9408(*p_lastInteracted, rvsDir);
     if (MapObject_GetID(*p_lastInteracted) == obj_partner_poke) {
         if (ov01_022055DC(*p_lastInteracted) && oldDir != rvsDir) {
-            ov01_02205604(*p_lastInteracted, &x, &y);
-            metatile = GetMetatileBehavior(fieldSystem, x, y);
+            ov01_02205604(*p_lastInteracted, &x, &z);
+            metatile = GetMetatileBehavior(fieldSystem, x, z);
             if (rvsDir == 2 || rvsDir == 3) {
                 if (MetatileBehavior_IsTallGrass(metatile) == TRUE) {
-                    ov01_021FF0E4(*p_lastInteracted, 0, x, y, 1);
+                    ov01_021FF0E4(*p_lastInteracted, 0, x, z, 1);
                 } else if (MetatileBehavior_IsVeryTallGrass(metatile) == TRUE) {
-                    ov01_021FF964(*p_lastInteracted, 0, x, y, 1);
+                    ov01_021FF964(*p_lastInteracted, 0, x, z, 1);
                 }
             }
             if (MetatileBehavior_IsTallGrass(metatile) == FALSE
@@ -1512,7 +1514,7 @@ BOOL ScrCmd_FacePlayer(ScriptContext *ctx) {
                 && MapObject_IsOnSnow(*p_lastInteracted, metatile) == FALSE
                 && MetatileBehavior_IsMud(metatile) == FALSE
                 && MetatileBehavior_IsReflective(metatile) == FALSE) {
-                MapObject_ClearFlagsBits(*p_lastInteracted, MAPOBJECTFLAG_UNK20);
+                MapObject_ClearFlagsBits(*p_lastInteracted, MAPOBJECTFLAG_HIDE_SHADOW);
             }
         }
     }

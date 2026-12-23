@@ -4,6 +4,7 @@
 #include "constants/init_script_types.h"
 #include "constants/maps.h"
 
+#include "field/overlay_01_022031C0.h"
 #include "field/overlay_01_022053EC.h"
 
 #include "field_bgm.h"

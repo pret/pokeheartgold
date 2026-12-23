@@ -14,7 +14,7 @@ u32 FollowMon_GetSpriteID(int species, u16 form, u32 gender);
 void sub_02069DC8(LocalMapObject *mapObject, BOOL enableBit);
 void sub_02069DEC(LocalMapObject *mapObject, BOOL enableBit);
 u8 sub_02069E14(LocalMapObject *mapObject);
-void sub_02069E28(LocalMapObject *mapObject, u32 a1);
+void sub_02069E28(LocalMapObject *mapObject, u8 facingDirection);
 void sub_02069E50(LocalMapObject *mapObject, u8 a1);
 void sub_02069E84(LocalMapObject *mapObject, u8 a1);
 u8 sub_02069EAC(LocalMapObject *mapObject);

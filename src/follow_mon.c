@@ -1687,12 +1687,12 @@ u8 sub_02069E14(LocalMapObject *mapObject) {
     return (MapObject_GetParam(mapObject, 2) >> 1) & 1;
 }
 
-void sub_02069E28(LocalMapObject *mapObject, u32 a1) { // todo: figure out what this does
+void sub_02069E28(LocalMapObject *mapObject, u8 facingDirection) { // todo: figure out what this does
     int param = MapObject_GetParam(mapObject, 2);
 
     u16 b = (u16)(param >> 10) << 10;
     param = (u8)param;
-    param |= b | (a1 << 8);
+    param |= b | (facingDirection << 8);
 
     MapObject_SetParam(mapObject, param, 2);
 }

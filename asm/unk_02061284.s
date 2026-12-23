@@ -1836,7 +1836,7 @@ _02061EFE:
 	add r0, r7, #0
 	add r2, r4, #0
 	add r3, r6, #0
-	bl sub_02061200
+	bl GetDirectionBetweenPoints
 	pop {r3, r4, r5, r6, r7, pc}
 _02061F52:
 	mov r0, #0

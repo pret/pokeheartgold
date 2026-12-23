@@ -6,6 +6,7 @@
 #include "field/hblank_system.h"
 #include "field/map_load_manager.h"
 #include "field/overlay_01_021E90C0.h"
+#include "field/overlay_01_022031C0.h"
 #include "field/overlay_01_022053EC.h"
 
 #include "camera.h"
@@ -18,7 +19,6 @@
 #include "metatile_behavior.h"
 #include "overlay_01.h"
 #include "overlay_01_021F1AFC.h"
-#include "overlay_01_022031C0.h"
 #include "player_avatar.h"
 #include "save_follow_mon.h"
 #include "script.h"

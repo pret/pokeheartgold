@@ -38,7 +38,7 @@
 .public GetDeltaZByFacingDirection
 .public MapObject_UpdateCoords
 .public Direction_GetOpposite
-.public sub_02061200
+.public GetDirectionBetweenPoints
 .public sub_020612B4
 .public sub_020612C0
 .public sub_020612CC

@@ -162,7 +162,7 @@ typedef enum MapObjectFlagBits {
     MAPOBJECTFLAG_UNK17 = (1 << 17),
     MAPOBJECTFLAG_UNK18 = (1 << 18),
     MAPOBJECTFLAG_UNK19 = (1 << 19),
-    MAPOBJECTFLAG_UNK20 = (1 << 20),
+    MAPOBJECTFLAG_HIDE_SHADOW = (1 << 20),
     MAPOBJECTFLAG_UNK21 = (1 << 21),
     MAPOBJECTFLAG_UNK22 = (1 << 22),
     MAPOBJECTFLAG_IGNORE_HEIGHTS = (1 << 23),
@@ -238,7 +238,7 @@ u32 MapObject_GetFlagsBitsMask(LocalMapObject *object, MapObjectFlagBits bits);
 BOOL MapObject_TestFlagsBits(LocalMapObject *object, MapObjectFlagBits bits);
 void MapObject_SetID(LocalMapObject *object, u32 id);
 u32 MapObject_GetID(LocalMapObject *object);
-u32 MapObject_GetMapID(LocalMapObject *object);
+int MapObject_GetMapID(LocalMapObject *object);
 void MapObject_SetSpriteID(LocalMapObject *object, u32 spriteId);
 u32 MapObject_GetSpriteID(LocalMapObject *object);
 u32 MapObject_GetMovement(LocalMapObject *object);
@@ -265,8 +265,8 @@ s32 MapObject_GetYRange(LocalMapObject *object);
 void sub_0205F328(LocalMapObject *object, u32 param1);
 u32 sub_0205F330(LocalMapObject *object);
 MapObjectManager *MapObject_GetManager(LocalMapObject *object);
-u8 *sub_0205F370(LocalMapObject *object, s32 size);
-u8 *sub_0205F394(LocalMapObject *object);
+void *sub_0205F370(LocalMapObject *object, s32 size);
+void *sub_0205F394(LocalMapObject *object);
 u8 *sub_0205F398(LocalMapObject *object, s32 size);
 u8 *sub_0205F3BC(LocalMapObject *object);
 u8 *sub_0205F3C0(LocalMapObject *object, s32 size);

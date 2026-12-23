@@ -37,7 +37,7 @@ struct PlayerAvatar {
     int faceLeftOrRight;
     int faceUpOrDown;
     LocalMapObject *mapObject;
-    u32 unk34;
+    void *unk34;
     PlayerSaveData *playerSaveData;
     u32 unk3c;
 }; // size: 0x40
@@ -83,8 +83,8 @@ int PlayerAvatar_AddSpeed(PlayerAvatar *avatar, int speed, int maxSpeed);
 int PlayerAvatar_GetFaceLeftOrRight(PlayerAvatar *avatar);
 int PlayerAvatar_GetFaceUpOrDown(PlayerAvatar *avatar);
 void PlayerAvatar_SetFaceDirection(PlayerAvatar *avatar, int faceLeftOrRight, int faceUpOrDown);
-void PlayerAvatar_SetUnk34(PlayerAvatar *avatar, u32 param1);
-u32 PlayerAvatar_GetUnk34(PlayerAvatar *avatar);
+void PlayerAvatar_SetUnk34(PlayerAvatar *avatar, void *unk34);
+void *PlayerAvatar_GetUnk34(PlayerAvatar *avatar);
 PlayerSaveData *PlayerAvatar_GetPlayerSaveData(PlayerAvatar *avatar);
 void PlayerAvatar_SetMovementAction(PlayerAvatar *avatar, u32 movementAction);
 u32 PlayerAvatar_GetMovementAction(PlayerAvatar *avatar);

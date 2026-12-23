@@ -243,7 +243,7 @@ Static main
     Object asm/unk_020632B0.s
     Object src/unk_020648EC.c
     Object src/field_use_item.c
-    Object asm/unk_020658D4.s
+    Object src/unk_020658D4.c
     Object src/sys_flags.c
     Object src/sys_vars.c
     Object asm/unk_02066EDC.s

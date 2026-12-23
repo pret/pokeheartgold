@@ -3,6 +3,6 @@
 
 #include "map_object_manager.h"
 
-u32 ov01_021FE7DC(LocalMapObject *obj, u32 x, u32 y, u32 dir, u32 a4);
+void *ov01_021FE7DC(LocalMapObject *obj, u32 x, u32 y, u32 dir, u32 a4);
 
 #endif // POKEHEARTGOLD_OVERLAY_01_021FE780_H

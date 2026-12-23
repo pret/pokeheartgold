@@ -829,11 +829,11 @@ static void sub_0206B82C(PlayerAvatar *playerAvatar, u8 state, u8 gender) {
     sub_0205E420(mapObject);
     ov01_021FA108(mapObjectManager, gfxId, mapObject);
     sub_0205E38C(mapObject, spriteId);
-    int r0 = PlayerAvatar_GetUnk34(playerAvatar);
-    if (r0 != 0) {
+    void *r0 = PlayerAvatar_GetUnk34(playerAvatar);
+    if (r0 != NULL) {
         ov01_021F1640(r0);
     }
-    PlayerAvatar_SetUnk34(playerAvatar, 0);
+    PlayerAvatar_SetUnk34(playerAvatar, NULL);
 }
 
 static void sub_0206B880(FieldSystem *fieldSystem, Photo *photo) {

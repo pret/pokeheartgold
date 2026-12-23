@@ -786,7 +786,7 @@ static void sub_0205EF48(LocalMapObject *object) {
 }
 
 static void sub_0205EF5C(LocalMapObject *object) {
-    MapObject_ClearFlagsBits(object, (MapObjectFlagBits)(MAPOBJECTFLAG_UNK26 | MAPOBJECTFLAG_UNK24 | MAPOBJECTFLAG_UNK20 | MAPOBJECTFLAG_UNK15));
+    MapObject_ClearFlagsBits(object, (MapObjectFlagBits)(MAPOBJECTFLAG_UNK26 | MAPOBJECTFLAG_UNK24 | MAPOBJECTFLAG_HIDE_SHADOW | MAPOBJECTFLAG_UNK15));
 }
 
 static void MapObject_NoOp(LocalMapObject *object) {
@@ -1041,7 +1041,7 @@ static void MapObject_SetMapID(LocalMapObject *object, u32 mapId) {
     object->mapId = mapId;
 }
 
-u32 MapObject_GetMapID(LocalMapObject *object) {
+int MapObject_GetMapID(LocalMapObject *object) {
     return object->mapId;
 }
 
@@ -1206,15 +1206,15 @@ static MapObjectManager *MapObject_GetManagerFromManager(LocalMapObject *object)
     return MapObjectManager_Get(object->manager);
 }
 
-u8 *sub_0205F370(LocalMapObject *object, s32 size) {
+void *sub_0205F370(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 16);
 
-    u8 *ret = sub_0205F394(object);
+    void *ret = sub_0205F394(object);
     memset(ret, 0, size);
     return ret;
 }
 
-u8 *sub_0205F394(LocalMapObject *object) {
+void *sub_0205F394(LocalMapObject *object) {
     return object->unkD8;
 }
 

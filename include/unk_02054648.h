@@ -17,6 +17,5 @@ void sub_02054AE4(FieldSystem *fieldSystem, u32 modelID, MtxFx22 *hitbox, MapPro
 BOOL FieldSystem_FindCollidingLoadedMapPropByModelIDs(const FieldSystem *fieldSystem, const int *mapPropModelIDs, const u8 mapPropModelIDsCount, MtxFx22 *hitbox, MapProp **mapPropOut, int *mapPropModelIDOut);
 u32 *sub_02054D10(FieldSystem *fieldSystem, enum HeapID heapID, int arg2, MtxFx22 *hitbox, u32 arg4);
 BOOL sub_02060BFC(LocalMapObject *playerObj, int xInFront, int playerElev, int yInFront);
-void sub_020659CC(LocalMapObject *object);
 
 #endif // POKEHEARTGOLD_UNK_02054648_H

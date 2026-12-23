@@ -69,7 +69,7 @@
 .public GetDeltaZByFacingDirection
 .public MapObject_UpdateCoords
 .public sub_02061070
-.public sub_02061200
+.public GetDirectionBetweenPoints
 .public sub_02061248
 .public MapObject_AreBitsSetForMovementScriptInit
 .public MapObject_SetHeldMovement
@@ -117,7 +117,7 @@
 .public sub_0206402C
 .public sub_02064084
 .public TryGetSeenByNpcTrainers
-.public sub_02064518
+.public MapObject_GetTrainerID
 .public sub_0206457C
 .public sub_02064598
 .public sub_020645AC

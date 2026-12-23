@@ -109,7 +109,7 @@
 .public sub_020611C8
 .public sub_020611DC
 .public Direction_GetOpposite
-.public sub_02061200
+.public GetDirectionBetweenPoints
 .public MapObject_RecalculatePositionHeight
 .public sub_02061248
 .public sub_02062400
