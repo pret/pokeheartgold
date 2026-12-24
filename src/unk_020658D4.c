@@ -394,7 +394,7 @@ static u32 GetPlayerMovement_DecelerateIfRun(LocalMapObject *mapObject) {
     return movement;
 }
 
-BOOL sub_02065DF4(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct) {
+static BOOL sub_02065DF4(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct) {
     u8 var0;
 
     PlayerAvatar *playerAvatar = FieldSystem_GetPlayerAvatar(MapObject_GetFieldSystem(mapObject));
@@ -767,7 +767,7 @@ static u32 sub_02066444(u32 movement) {
     return 0;
 }
 
-void sub_020664D8(LocalMapObject *mapObject) {
+static void sub_020664D8(LocalMapObject *mapObject) {
     FieldSystem *fieldSystem = MapObject_GetFieldSystem(mapObject);
     u32 x = MapObject_GetXCoord(mapObject);
     u32 z = MapObject_GetZCoord(mapObject);
