@@ -89,7 +89,7 @@ void sub_02065900(LocalMapObject *mapObject) {
 
     MapObject_ClearFlag18(mapObject, FALSE);
 
-    while (Unk_020FE404[unkStruct->unk0](mapObject, unkStruct) == 1) {
+    while (Unk_020FE404[unkStruct->unk0](mapObject, unkStruct) == TRUE) {
         (void)0;
     }
 }
@@ -101,7 +101,7 @@ void sub_02065938(LocalMapObject *mapObject) {
         return;
     }
 
-    while (Unk_020FE414[unkStruct->unk0](mapObject, unkStruct) == 1) {
+    while (Unk_020FE414[unkStruct->unk0](mapObject, unkStruct) == TRUE) {
         (void)0;
     }
 }
@@ -113,7 +113,7 @@ void sub_02065968(LocalMapObject *mapObject) {
         return;
     }
 
-    while (Unk_020FE424[unkStruct->unk0](mapObject, unkStruct) == 1) {
+    while (Unk_020FE424[unkStruct->unk0](mapObject, unkStruct) == TRUE) {
         (void)0;
     }
 }
@@ -497,7 +497,7 @@ void sub_02066024(LocalMapObject *mapObject) {
         return;
     }
 
-    while (Unk_020FE3D4[unkStruct->unk0](mapObject, unkStruct) == 1) {
+    while (Unk_020FE3D4[unkStruct->unk0](mapObject, unkStruct) == TRUE) {
         (void)0;
     }
 }
@@ -669,7 +669,7 @@ void sub_02066330(LocalMapObject *mapObject) {
 void sub_0206633C(LocalMapObject *mapObject) {
     UnkStruct_0206A0BC *unkStruct = MapObject_GetUnkD8(mapObject);
 
-    while (Unk_020FE3CC[unkStruct->unk0](mapObject, unkStruct) == 1) {
+    while (Unk_020FE3CC[unkStruct->unk0](mapObject, unkStruct) == TRUE) {
         (void)0;
     }
 }
