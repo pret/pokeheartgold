@@ -46,7 +46,7 @@
 .public MapObject_GetManager
 .public sub_0205F41C
 .public sub_0205F430
-.public sub_0205F4FC
+.public MapObject_SetMetatileBehavior
 .public MapObject_GetMetatileBehavior
 .public sub_0205F50C
 .public sub_0205F514

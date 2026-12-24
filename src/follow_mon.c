@@ -1,6 +1,7 @@
 #include "follow_mon.h"
 
 #include "constants/follow_mon_idx.h"
+#include "constants/movements.h"
 #include "constants/scrcmd.h"
 
 #include "map_header.h"
@@ -1697,16 +1698,16 @@ void sub_02069E28(LocalMapObject *mapObject, u8 facingDirection) { // todo: figu
     MapObject_SetParam(mapObject, param, 2);
 }
 
-void sub_02069E50(LocalMapObject *mapObject, u8 a1) {
+void sub_02069E50(LocalMapObject *mapObject, u8 movement) {
     int param;
     u32 b;
 
-    GF_ASSERT(a1 <= 23);
+    GF_ASSERT(movement <= MOVEMENT_WALK_FASTER_RIGHT);
 
     param = MapObject_GetParam(mapObject, 2);
 
     b = param & 0x3FF;
-    param = (a1 << 10) | (u8)b;
+    param = (movement << 10) | (u8)b;
 
     MapObject_SetParam(mapObject, param, 2);
 }

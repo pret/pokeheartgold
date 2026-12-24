@@ -2552,7 +2552,7 @@ _0206115A:
 	bl sub_0205F50C
 	add r0, r5, #0
 	add r1, r4, #0
-	bl sub_0205F4FC
+	bl MapObject_SetMetatileBehavior
 	add r0, r4, #0
 	bl MetatileBehavior_IsNone
 	cmp r0, #1

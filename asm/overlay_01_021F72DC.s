@@ -107,7 +107,7 @@ _021F7378:
 	bne _021F7388
 _021F737E:
 	add r0, r4, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldr r0, [r0, #4]
 	pop {r4, pc}
 _021F7388:
@@ -119,7 +119,7 @@ _021F7388:
 	cmp r0, r1
 	bgt _021F73A0
 	add r0, r4, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldr r0, [r0]
 	pop {r4, pc}
 _021F73A0:
@@ -134,7 +134,7 @@ _021F73A0:
 	pop {r4, pc}
 _021F73B4:
 	add r0, r4, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldr r0, [r0, #4]
 	pop {r4, pc}
 	nop
@@ -169,7 +169,7 @@ _021F73F2:
 ov01_021F73F4: ; 0x021F73F4
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r1, r0, #0
 	add r0, r4, #0
 	add r1, r1, #4
@@ -181,7 +181,7 @@ ov01_021F73F4: ; 0x021F73F4
 ov01_021F7408: ; 0x021F7408
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -204,7 +204,7 @@ _021F7420:
 ov01_021F7434: ; 0x021F7434
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	bl ov01_021FA2D4
@@ -270,7 +270,7 @@ _021F74B2:
 ov01_021F74B4: ; 0x021F74B4
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r1, r0, #0
 	add r0, r4, #0
 	bl ov01_021F95A8
@@ -282,7 +282,7 @@ ov01_021F74B4: ; 0x021F74B4
 ov01_021F74C8: ; 0x021F74C8
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #0
@@ -314,7 +314,7 @@ ov01_021F7504: ; 0x021F7504
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x3c
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldrb r0, [r4, #0x17]
 	lsl r0, r0, #0x1e
@@ -539,7 +539,7 @@ _021F7700:
 ov01_021F7704: ; 0x021F7704
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	mov r1, #0
 	strb r1, [r0, #0x15]
 	add r0, r4, #0
@@ -554,7 +554,7 @@ ov01_021F771C: ; 0x021F771C
 	push {r3, lr}
 	mov r1, #0xfd
 	bl MapObjectManager_GetFirstActiveObjectByID
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldr r0, [r0]
 	pop {r3, pc}
 	thumb_func_end ov01_021F771C
@@ -564,7 +564,7 @@ ov01_021F772C: ; 0x021F772C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	str r0, [sp]
 	ldr r7, [r0, #4]
 	add r0, r4, #0
@@ -620,7 +620,7 @@ _021F77A0: .word ov01_02208AC0
 ov01_021F77A4: ; 0x021F77A4
 	push {r3, r4, r5, lr}
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r5, r0, #0
 	add r0, r4, #0
 	bl ov01_021FA2D4
@@ -643,7 +643,7 @@ _021F77CE:
 ov01_021F77D0: ; 0x021F77D0
 	push {r3, r4, r5, lr}
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r5, r0, #0
 	add r0, r4, #0
 	bl ov01_021FA2D4
@@ -675,7 +675,7 @@ _021F780E:
 ov01_021F7810: ; 0x021F7810
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	ldr r6, [r4]
@@ -738,7 +738,7 @@ _021F7890:
 ov01_021F7894: ; 0x021F7894
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	ldr r6, [r4]
@@ -801,7 +801,7 @@ _021F7914:
 ov01_021F7918: ; 0x021F7918
 	push {r4, r5, r6, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	bl ov01_021FA2D4
@@ -1195,7 +1195,7 @@ ov01_021F7C14: ; 0x021F7C14
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	str r0, [sp]
 	ldr r7, [r0, #4]
 	add r0, r4, #0
@@ -1301,7 +1301,7 @@ ov01_021F7CE4: ; 0x021F7CE4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r6, r0, #0
 	add r0, r5, #0
 	ldr r4, [r6, #4]
@@ -1424,7 +1424,7 @@ ov01_021F7DD0: ; 0x021F7DD0
 	str r1, [r2, #4]
 	add r4, r0, #0
 	str r1, [r2, #8]
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r1, r0, #0
 	add r0, r4, #0
 	add r1, r1, #4
@@ -1441,7 +1441,7 @@ ov01_021F7DD0: ; 0x021F7DD0
 ov01_021F7DFC: ; 0x021F7DFC
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -1464,7 +1464,7 @@ _021F7E14:
 ov01_021F7E28: ; 0x021F7E28
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	bl ov01_021FA2D4
@@ -1499,7 +1499,7 @@ ov01_021F7E6C: ; 0x021F7E6C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	str r0, [sp]
 	ldr r7, [r0, #4]
 	add r0, r4, #0
@@ -2076,7 +2076,7 @@ ov01_021F82F0: ; 0x021F82F0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	add r7, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldr r0, [r4, #4]
 	str r0, [sp]
@@ -2332,7 +2332,7 @@ ov01_021F84F4: ; 0x021F84F4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldr r7, [r0, #4]
 	str r0, [sp]
 	cmp r7, #0
@@ -2678,7 +2678,7 @@ ov01_021F878C: ; 0x021F878C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldr r7, [r0, #4]
 	str r0, [sp]
 	cmp r7, #0
@@ -2864,7 +2864,7 @@ _021F88EC: .word 0xFFFFF000
 ov01_021F88F0: ; 0x021F88F0
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r6, r0, #0
 	add r0, r5, #0
 	ldr r4, [r6, #4]
@@ -2905,7 +2905,7 @@ _021F894A:
 ov01_021F894C: ; 0x021F894C
 	push {r4, r5, r6, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r6, r0, #0
 	add r0, r5, #0
 	ldr r4, [r6, #4]
@@ -2954,7 +2954,7 @@ _021F89B6:
 ov01_021F89B8: ; 0x021F89B8
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r6, r0, #0
 	add r0, r5, #0
 	ldr r4, [r6, #4]
@@ -3022,7 +3022,7 @@ _021F8A48:
 ov01_021F8A4C: ; 0x021F8A4C
 	push {r3, r4, r5, r6, r7, lr}
 	add r6, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r6, #0
 	ldr r5, [r4, #4]
@@ -3068,7 +3068,7 @@ _021F8AAE:
 ov01_021F8AB0: ; 0x021F8AB0
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r6, r0, #0
 	add r0, r5, #0
 	ldr r4, [r6, #4]
@@ -3130,7 +3130,7 @@ ov01_021F8B30: ; 0x021F8B30
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldr r7, [r0, #4]
 	str r0, [sp]
 	cmp r7, #0
@@ -3396,7 +3396,7 @@ ov01_021F8D24: ; 0x021F8D24
 	thumb_func_start ov01_021F8D28
 ov01_021F8D28: ; 0x021F8D28
 	push {r4, lr}
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #0
@@ -3411,7 +3411,7 @@ _021F8D3E:
 	thumb_func_start ov01_021F8D40
 ov01_021F8D40: ; 0x021F8D40
 	push {r4, lr}
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #0
@@ -3428,7 +3428,7 @@ ov01_021F8D58: ; 0x021F8D58
 	push {r4, r5, lr}
 	sub sp, #0xc
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	bl MapObject_GetSpriteID

@@ -23,7 +23,7 @@
 .public MapObject_GetYRange
 .public sub_0205F328
 .public sub_0205F370
-.public sub_0205F394
+.public MapObject_GetUnkD8
 .public MapObject_GetFieldSystem
 .public MapObject_SetSingleMovement
 .public MapObject_ClearSingleMovement

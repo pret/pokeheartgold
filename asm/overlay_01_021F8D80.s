@@ -226,7 +226,7 @@ ov01_021F8F08: ; 0x021F8F08
 	sub sp, #0xc
 	add r6, r0, #0
 	add r5, r1, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	cmp r5, #0
 	beq _021F8F54
@@ -274,7 +274,7 @@ _021F8F54:
 ov01_021F8F68: ; 0x021F8F68
 	push {r4, lr}
 	add r4, r1, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	strb r4, [r0, #0x14]
 	pop {r4, pc}
 	thumb_func_end ov01_021F8F68
@@ -283,7 +283,7 @@ ov01_021F8F68: ; 0x021F8F68
 ov01_021F8F74: ; 0x021F8F74
 	push {r4, lr}
 	add r4, r1, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	mov r1, #0x14
 	ldrsb r1, [r0, r1]
 	add r1, r1, r4
@@ -295,7 +295,7 @@ ov01_021F8F74: ; 0x021F8F74
 	thumb_func_start ov01_021F8F88
 ov01_021F8F88: ; 0x021F8F88
 	push {r3, lr}
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldrb r0, [r0, #0x17]
 	lsl r0, r0, #0x1d
 	lsr r0, r0, #0x1f
@@ -312,7 +312,7 @@ _021F8F9A:
 ov01_021F8FA0: ; 0x021F8FA0
 	push {r4, lr}
 	add r4, r1, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	mov r1, #0x12
 	ldrsb r1, [r0, r1]
 	lsl r1, r1, #0xc
@@ -400,7 +400,7 @@ ov01_021F902C: ; 0x021F902C
 	add r4, r1, #0
 	add r5, r0, #0
 	add r0, r4, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r2, r0, #0
 	ldr r2, [r2]
 	add r0, r5, #0
@@ -413,7 +413,7 @@ ov01_021F902C: ; 0x021F902C
 	thumb_func_start ov01_021F9048
 ov01_021F9048: ; 0x021F9048
 	push {r3, lr}
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldrb r2, [r0, #0x17]
 	mov r1, #1
 	bic r2, r1
@@ -443,7 +443,7 @@ ov01_021F9058: ; 0x021F9058
 ov01_021F9078: ; 0x021F9078
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r7, r0, #0
 	add r0, r5, #0
 	ldr r4, [r7]
@@ -489,7 +489,7 @@ _021F90CC: .word ov01_021F91E4
 ov01_021F90D0: ; 0x021F90D0
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #0
@@ -512,7 +512,7 @@ _021F90E6:
 ov01_021F90FC: ; 0x021F90FC
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	bl ov01_021FA2D4
@@ -636,7 +636,7 @@ _021F91D6:
 ov01_021F91E4: ; 0x021F91E4
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r1, r0, #0
 	add r0, r4, #0
 	bl ov01_021F95A8

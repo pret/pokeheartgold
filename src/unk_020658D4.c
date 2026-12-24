@@ -81,7 +81,7 @@ void sub_020658D4(LocalMapObject *mapObject) {
 }
 
 void sub_02065900(LocalMapObject *mapObject) {
-    UnkStruct_020658D4 *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_020658D4 *unkStruct = MapObject_GetUnkD8(mapObject);
 
     if (sub_02065CD0(mapObject, unkStruct) == FALSE) {
         return;
@@ -95,7 +95,7 @@ void sub_02065900(LocalMapObject *mapObject) {
 }
 
 void sub_02065938(LocalMapObject *mapObject) {
-    UnkStruct_020658D4 *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_020658D4 *unkStruct = MapObject_GetUnkD8(mapObject);
 
     if (sub_02065CD0(mapObject, unkStruct) == FALSE) {
         return;
@@ -107,7 +107,7 @@ void sub_02065938(LocalMapObject *mapObject) {
 }
 
 void sub_02065968(LocalMapObject *mapObject) {
-    UnkStruct_020658D4 *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_020658D4 *unkStruct = MapObject_GetUnkD8(mapObject);
 
     if (sub_02065CD0(mapObject, unkStruct) == FALSE) {
         return;
@@ -123,23 +123,23 @@ void sub_02065998(LocalMapObject *mapObject) {
 }
 
 u8 sub_0206599C(LocalMapObject *mapObject) {
-    UnkStruct_020658D4 *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_020658D4 *unkStruct = MapObject_GetUnkD8(mapObject);
     return unkStruct->unk3;
 }
 
 u32 sub_020659A8(LocalMapObject *mapObject) {
-    UnkStruct_020658D4 *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_020658D4 *unkStruct = MapObject_GetUnkD8(mapObject);
     return unkStruct->unkA_1;
 }
 
 void sub_020659B8(LocalMapObject *followMonMapObject) {
-    UnkStruct_020658D4 *unkStruct = sub_0205F394(followMonMapObject);
+    UnkStruct_020658D4 *unkStruct = MapObject_GetUnkD8(followMonMapObject);
     unkStruct->unkA_0 = TRUE;
 }
 
 void sub_020659CC(LocalMapObject *mapObject) {
     FieldSystem *fieldSystem = MapObject_GetFieldSystem(mapObject);
-    UnkStruct_020658D4 *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_020658D4 *unkStruct = MapObject_GetUnkD8(mapObject);
 
     MapObject_ClearSingleMovement(mapObject);
     MapObject_ClearEndMovement(mapObject);
@@ -183,13 +183,13 @@ static BOOL sub_02065A4C(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruc
                 sub_020664D8(mapObject);
             }
 
-            if (sub_020623C8(sub_02065D78(mapObject))) {
+            if (Movement_IsJumpFar(sub_02065D78(mapObject))) {
                 sub_02069E28(mapObject, PlayerAvatar_GetFacingDirection(FieldSystem_GetPlayerAvatar(fieldSystem)));
             }
             return TRUE;
         }
 
-        if (sub_02065DF4(mapObject, unkStruct) == 1) {
+        if (sub_02065DF4(mapObject, unkStruct) == TRUE) {
             if (sub_02069E14(mapObject)) {
                 if (sub_02069EAC(mapObject)) {
                     ov01_0220329C(mapObject, 0);
@@ -230,7 +230,7 @@ static BOOL sub_02065B70(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruc
             sub_020664D8(mapObject);
         }
 
-        if (sub_02065F44(mapObject) == 1) {
+        if (sub_02065F44(mapObject) == TRUE) {
             MapObject_SetSingleMovement(mapObject);
             unkStruct->unk0++;
             return TRUE;
@@ -406,12 +406,12 @@ BOOL sub_02065DF4(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct) {
         u32 movement = sub_02065D78(mapObject);
         u32 direction = GetDirectionBetweenPoints(x, z, playerPreviousX, playerPreviousZ);
         u32 unkDirection = sub_02069EC0(mapObject);
-        u32 unkBool = sub_020623C8(movement);
+        BOOL isJumpFar = Movement_IsJumpFar(movement);
         var0 = 1;
         u32 alteredMovement;
         if (unkDirection != DIR_NORTH) {
-            if (unkBool) {
-                alteredMovement = GetAcceleratedMovementInDirection(unkDirection, sub_020623D8(unkDirection));
+            if (isJumpFar) {
+                alteredMovement = GetAcceleratedMovementInDirection(unkDirection, GetWalkSlowMovementInDirection(unkDirection));
                 unkStruct->unkA_1 = sub_02066444(alteredMovement);
                 sub_02069E50(mapObject, alteredMovement);
                 var0 = 2;
@@ -429,8 +429,8 @@ BOOL sub_02065DF4(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct) {
                 unkStruct->unk3 = 0;
                 sub_02069E28(mapObject, DIR_NORTH);
             }
-        } else if (unkBool) {
-            alteredMovement = sub_020623D8(direction);
+        } else if (isJumpFar) {
+            alteredMovement = GetWalkSlowMovementInDirection(direction);
             sub_02069E28(mapObject, PlayerAvatar_GetFacingDirection(playerAvatar));
         } else {
             alteredMovement = MovementCommand_TurnCommandTowardsDirection(direction, movement);
@@ -492,7 +492,7 @@ void sub_02065FFC(LocalMapObject *mapObject) {
 }
 
 void sub_02066024(LocalMapObject *mapObject) {
-    UnkStruct_02065FFC *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_02065FFC *unkStruct = MapObject_GetUnkD8(mapObject);
     if (!sub_02066150(mapObject, unkStruct)) {
         return;
     }
@@ -507,7 +507,7 @@ void sub_02066054(LocalMapObject *mapObject) {
 }
 
 void sub_02066058(LocalMapObject *mapObject) {
-    UnkStruct_02065FFC *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_02065FFC *unkStruct = MapObject_GetUnkD8(mapObject);
     unkStruct->unk1 = 0;
 }
 
@@ -667,7 +667,7 @@ void sub_02066330(LocalMapObject *mapObject) {
 }
 
 void sub_0206633C(LocalMapObject *mapObject) {
-    UnkStruct_0206A0BC *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_0206A0BC *unkStruct = MapObject_GetUnkD8(mapObject);
 
     while (Unk_020FE3CC[unkStruct->unk0](mapObject, unkStruct) == 1) {
         (void)0;
@@ -683,7 +683,7 @@ void sub_02066360(LocalMapObject *mapObject) {
 }
 
 void sub_02066370(LocalMapObject *mapObject) {
-    UnkStruct_0206A0BC *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_0206A0BC *unkStruct = MapObject_GetUnkD8(mapObject);
 
     unkStruct->unk0 = 0;
     sub_02066420(mapObject, NULL);
@@ -725,17 +725,17 @@ static int (*const Unk_020FE3CC[])(LocalMapObject *mapObject, UnkStruct_0206A0BC
 };
 
 void sub_02066420(LocalMapObject *mapObject, void *arg1) {
-    UnkStruct_0206A0BC *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_0206A0BC *unkStruct = MapObject_GetUnkD8(mapObject);
     unkStruct->unk4 = arg1;
 }
 
 void *sub_0206642C(LocalMapObject *mapObject) {
-    UnkStruct_0206A0BC *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_0206A0BC *unkStruct = MapObject_GetUnkD8(mapObject);
     return unkStruct->unk4;
 }
 
 void sub_02066438(LocalMapObject *mapObject) {
-    UnkStruct_0206A0BC *unkStruct = sub_0205F394(mapObject);
+    UnkStruct_0206A0BC *unkStruct = MapObject_GetUnkD8(mapObject);
     unkStruct->unk2 = 1;
 }
 

@@ -37,13 +37,13 @@
 .public MapObject_GetParam
 .public sub_0205F328
 .public sub_0205F330
-.public sub_0205F394
+.public MapObject_GetUnkD8
 .public sub_0205F398
-.public sub_0205F3BC
+.public MapObject_GetUnkE8
 .public sub_0205F3C0
-.public sub_0205F3E4
+.public MapObject_GetUnkF8
 .public sub_0205F3E8
-.public sub_0205F40C
+.public MapObject_GetUnk108
 .public sub_0205F484
 .public MapObject_IncrementMovementStep
 .public MapObject_GetFieldSystem

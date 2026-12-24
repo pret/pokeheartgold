@@ -30,7 +30,7 @@
 .public sub_0205F330
 .public MapObject_GetManager
 .public sub_0205F3E8
-.public sub_0205F40C
+.public MapObject_GetUnk108
 .public sub_0205F484
 .public sub_0205F5D4
 .public MapObject_CheckFlag14

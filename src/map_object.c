@@ -462,8 +462,8 @@ static void SavedMapObject_InitFromLocalMapObject(FieldSystem *fieldSystem, Loca
         savedObject->vecY = coords.y;
     }
 
-    memcpy(savedObject->unk30, sub_0205F394(localObject), 16);
-    memcpy(savedObject->unk40, sub_0205F3BC(localObject), 16);
+    memcpy(savedObject->unk30, MapObject_GetUnkD8(localObject), 16);
+    memcpy(savedObject->unk40, MapObject_GetUnkE8(localObject), 16);
 }
 
 static void LocalMapObject_InitFromSavedMapObject(LocalMapObject *localObject, SavedMapObject *savedObject) {
@@ -495,8 +495,8 @@ static void LocalMapObject_InitFromSavedMapObject(LocalMapObject *localObject, S
     coords.y = savedObject->vecY;
     MapObject_SetPositionVector(localObject, &coords);
 
-    memcpy(sub_0205F394(localObject), savedObject->unk30, 16);
-    memcpy(sub_0205F3BC(localObject), savedObject->unk40, 16);
+    memcpy(MapObject_GetUnkD8(localObject), savedObject->unk30, 16);
+    memcpy(MapObject_GetUnkE8(localObject), savedObject->unk40, 16);
 }
 
 static void sub_0205E8EC(MapObjectManager *manager, LocalMapObject *object) {
@@ -1209,48 +1209,48 @@ static MapObjectManager *MapObject_GetManagerFromManager(LocalMapObject *object)
 void *sub_0205F370(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 16);
 
-    void *ret = sub_0205F394(object);
+    void *ret = MapObject_GetUnkD8(object);
     memset(ret, 0, size);
     return ret;
 }
 
-void *sub_0205F394(LocalMapObject *object) {
+void *MapObject_GetUnkD8(LocalMapObject *object) {
     return object->unkD8;
 }
 
-u8 *sub_0205F398(LocalMapObject *object, s32 size) {
+void *sub_0205F398(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 16);
 
-    u8 *ret = sub_0205F3BC(object);
+    void *ret = MapObject_GetUnkE8(object);
     memset(ret, 0, size);
     return ret;
 }
 
-u8 *sub_0205F3BC(LocalMapObject *object) {
+void *MapObject_GetUnkE8(LocalMapObject *object) {
     return object->unkE8;
 }
 
-u8 *sub_0205F3C0(LocalMapObject *object, s32 size) {
+void *sub_0205F3C0(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 16);
 
-    u8 *ret = sub_0205F3E4(object);
+    u8 *ret = MapObject_GetUnkF8(object);
     memset(ret, 0, size);
     return ret;
 }
 
-u8 *sub_0205F3E4(LocalMapObject *object) {
+void *MapObject_GetUnkF8(LocalMapObject *object) {
     return object->unkF8;
 }
 
-u8 *sub_0205F3E8(LocalMapObject *object, s32 size) {
+void *sub_0205F3E8(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 32);
 
-    u8 *ret = sub_0205F40C(object);
+    u8 *ret = MapObject_GetUnk108(object);
     memset(ret, 0, size);
     return ret;
 }
 
-u8 *sub_0205F40C(LocalMapObject *object) {
+void *MapObject_GetUnk108(LocalMapObject *object) {
     return object->unk108;
 }
 
@@ -1343,12 +1343,12 @@ u32 MapObject_GetMovementStep(LocalMapObject *object) {
     return object->movementStep;
 }
 
-void sub_0205F4FC(LocalMapObject *object, u16 param1) {
-    object->unkAC = param1;
+void MapObject_SetMetatileBehavior(LocalMapObject *object, u16 tileBehavior) {
+    object->metatileBehavior = tileBehavior;
 }
 
 u16 MapObject_GetMetatileBehavior(LocalMapObject *object) {
-    return object->unkAC;
+    return object->metatileBehavior;
 }
 
 void sub_0205F50C(LocalMapObject *object, u16 param1) {
