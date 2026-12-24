@@ -740,24 +740,24 @@ void sub_02066438(LocalMapObject *mapObject) {
     unkStruct->unk2 = 1;
 }
 
-u32 sub_02066444(u32 movement) {
+static u32 sub_02066444(u32 movement) {
     u32 sStepMovements[] = { MOVEMENT_STEP_UP, MOVEMENT_STEP_DOWN, MOVEMENT_STEP_LEFT, MOVEMENT_STEP_RIGHT };
     u32 sWalkFastMovements[] = { MOVEMENT_WALK_FAST_UP, MOVEMENT_WALK_FAST_DOWN, MOVEMENT_WALK_FAST_LEFT, MOVEMENT_WALK_FAST_RIGHT };
     u32 sWalkFasterMovements[] = { MOVEMENT_WALK_FASTER_UP, MOVEMENT_WALK_FASTER_DOWN, MOVEMENT_WALK_FASTER_LEFT, MOVEMENT_WALK_FASTER_RIGHT };
 
-    for (u8 direction = 0; direction < 4; direction++) {
+    for (u8 direction = DIR_NORTH; direction < DIR_MAX; direction++) {
         if (movement == sStepMovements[direction]) {
             return 3;
         }
     }
 
-    for (u8 direction = 0; direction < 4; direction++) {
+    for (u8 direction = DIR_NORTH; direction < DIR_MAX; direction++) {
         if (movement == sWalkFastMovements[direction]) {
             return 2;
         }
     }
 
-    for (u8 direction = 0; direction < 4; direction++) {
+    for (u8 direction = DIR_NORTH; direction < DIR_MAX; direction++) {
         if (movement == sWalkFasterMovements[direction]) {
             return 1;
         }
