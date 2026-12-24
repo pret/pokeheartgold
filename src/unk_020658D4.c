@@ -212,8 +212,7 @@ static BOOL sub_02065A4C(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruc
     return FALSE;
 }
 
-BOOL sub_02065B70(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct);
-/*static*/ BOOL sub_02065B70(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct) {
+static BOOL sub_02065B70(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct) {
     MapObject_ClearSingleMovement(mapObject);
     MapObject_ClearEndMovement(mapObject);
 
@@ -377,8 +376,7 @@ static u32 sub_02065D78(LocalMapObject *mapObject) {
     return fieldSystem->followMon.movement;
 }
 
-u32 sub_02065DB4(LocalMapObject *mapObject);
-/*static*/ u32 sub_02065DB4(LocalMapObject *mapObject) {
+static u32 sub_02065DB4(LocalMapObject *mapObject) {
     u32 movement = MapObject_GetMovementCommand(PlayerAvatar_GetMapObject(FieldSystem_GetPlayerAvatar(MapObject_GetFieldSystem(mapObject))));
 
     u32 facingDirection = movement - MOVEMENT_RUN_UP;
