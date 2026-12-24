@@ -711,7 +711,7 @@ static BOOL sub_020663B4(LocalMapObject *mapObject, UnkStruct_0206A0BC *unkStruc
 
 static BOOL sub_020663E4(LocalMapObject *mapObject, UnkStruct_0206A0BC *unkStruct) {
     if (unkStruct->unk2 == 0) {
-        if (sub_0206642C(mapObject) == NULL && sub_0205F73C(mapObject) == 1) {
+        if (sub_0206642C(mapObject) == NULL && sub_0205F73C(mapObject) == TRUE) {
             sub_02066420(mapObject, ov01_021FFF5C(mapObject, unkStruct->unk1));
         }
         MapObject_SetFlagsBits(mapObject, MAPOBJECTFLAG_HIDE_SHADOW);
@@ -773,9 +773,9 @@ void sub_020664D8(LocalMapObject *mapObject) {
     u32 z = MapObject_GetZCoord(mapObject);
     u16 metatileBehavior = GetMetatileBehavior(fieldSystem, x, z);
 
-    if (MetatileBehavior_IsTallGrass(metatileBehavior) == 1) {
+    if (MetatileBehavior_IsTallGrass(metatileBehavior) == TRUE) {
         ov01_021FF070(mapObject, 0);
-    } else if (MetatileBehavior_IsVeryTallGrass(metatileBehavior) == 1) {
+    } else if (MetatileBehavior_IsVeryTallGrass(metatileBehavior) == TRUE) {
         ov01_021FF8F0(mapObject, 0);
     }
 
@@ -785,12 +785,12 @@ void sub_020664D8(LocalMapObject *mapObject) {
             ov01_02205604(mapObject, &x, &z);
             metatileBehavior = GetMetatileBehavior(fieldSystem, x, z);
 
-            if (MetatileBehavior_IsTallGrass(metatileBehavior) == 1) {
+            if (MetatileBehavior_IsTallGrass(metatileBehavior) == TRUE) {
                 ov01_021FF0E4(mapObject, 1, x, z, 1);
                 return;
             }
 
-            if (MetatileBehavior_IsVeryTallGrass(metatileBehavior) == 1) {
+            if (MetatileBehavior_IsVeryTallGrass(metatileBehavior) == TRUE) {
                 ov01_021FF964(mapObject, 1, x, z, 1);
             }
         }
