@@ -57,8 +57,8 @@ static BOOL sub_02065D24(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruc
 static void sub_02065D58(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct);
 static u32 sub_02065D78(LocalMapObject *mapObject);
 static BOOL sub_02065DF4(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct);
-static BOOL sub_02065F44(LocalMapObject *mapObject);
-static int sub_02065FBC(LocalMapObject *mapObject);
+static BOOL MapObject_ForceSetHeldMovementFromPlayer_TowardsPlayer(LocalMapObject *mapObject);
+static BOOL MapObject_ForceSetHeldMovementFromPlayer(LocalMapObject *mapObject);
 static BOOL sub_02066150(LocalMapObject *mapObject, UnkStruct_02065FFC *unkStruct);
 static void sub_020661CC(LocalMapObject *mapObject_unused, UnkStruct_02065FFC *unkStruct, LocalMapObject *mapObject);
 static BOOL sub_020661F0(LocalMapObject *mapObject, UnkStruct_02065FFC *unkStruct);
@@ -230,7 +230,7 @@ static BOOL sub_02065B70(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruc
             sub_020664D8(mapObject);
         }
 
-        if (sub_02065F44(mapObject) == TRUE) {
+        if (MapObject_ForceSetHeldMovementFromPlayer_TowardsPlayer(mapObject) == TRUE) {
             MapObject_SetSingleMovement(mapObject);
             unkStruct->unk0++;
             return TRUE;
@@ -245,7 +245,7 @@ static BOOL sub_02065BE8(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruc
 
     if (sub_02065D24(mapObject, unkStruct) == TRUE) {
         sub_02065D58(mapObject, unkStruct);
-        if (sub_02065FBC(mapObject) == 1) {
+        if (MapObject_ForceSetHeldMovementFromPlayer(mapObject) == TRUE) {
             MapObject_SetSingleMovement(mapObject);
             unkStruct->unk0++;
             return TRUE;
@@ -376,7 +376,7 @@ static u32 sub_02065D78(LocalMapObject *mapObject) {
     return fieldSystem->followMon.movement;
 }
 
-static u32 sub_02065DB4(LocalMapObject *mapObject) {
+static u32 GetPlayerMovement_DecelerateIfRun(LocalMapObject *mapObject) {
     u32 movement = MapObject_GetMovementCommand(PlayerAvatar_GetMapObject(FieldSystem_GetPlayerAvatar(MapObject_GetFieldSystem(mapObject))));
 
     u32 facingDirection = movement - MOVEMENT_RUN_UP;
@@ -444,7 +444,7 @@ BOOL sub_02065DF4(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct) {
     return FALSE;
 }
 
-static BOOL sub_02065F44(LocalMapObject *mapObject) {
+static BOOL MapObject_ForceSetHeldMovementFromPlayer_TowardsPlayer(LocalMapObject *mapObject) {
     PlayerAvatar *playerAvatar = FieldSystem_GetPlayerAvatar(MapObject_GetFieldSystem(mapObject));
 
     u32 x = MapObject_GetXCoord(mapObject);
@@ -453,7 +453,7 @@ static BOOL sub_02065F44(LocalMapObject *mapObject) {
     u32 playerPreviousZ = PlayerAvatar_GetPreviousZCoord(playerAvatar);
 
     if (x != playerPreviousX || z != playerPreviousZ) {
-        u32 movement = sub_02065DB4(mapObject);
+        u32 movement = GetPlayerMovement_DecelerateIfRun(mapObject);
         u32 direction = GetDirectionBetweenPoints(x, z, playerPreviousX, playerPreviousZ);
 
         if (movement == MOVEMENT_NONE) {
@@ -467,15 +467,15 @@ static BOOL sub_02065F44(LocalMapObject *mapObject) {
     return FALSE;
 }
 
-static BOOL sub_02065FBC(LocalMapObject *mapObject) {
+static BOOL MapObject_ForceSetHeldMovementFromPlayer(LocalMapObject *mapObject) {
     PlayerAvatar *playerAvatar = FieldSystem_GetPlayerAvatar(MapObject_GetFieldSystem(mapObject));
     u32 x_unused = MapObject_GetXCoord(mapObject);
     u32 z_unused = MapObject_GetZCoord(mapObject);
     u32 playerPreviousX_unused = PlayerAvatar_GetPreviousXCoord(playerAvatar);
     u32 playerPreviousZ_unused = PlayerAvatar_GetPreviousZCoord(playerAvatar);
 
-    u32 movement = sub_02065DB4(mapObject);
-    if (movement == 0xFF) {
+    u32 movement = GetPlayerMovement_DecelerateIfRun(mapObject);
+    if (movement == MOVEMENT_NONE) {
         return FALSE;
     }
 
