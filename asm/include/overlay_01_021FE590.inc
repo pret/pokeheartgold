@@ -12,7 +12,7 @@
 .public ov01_021F1450
 .public ov01_021F146C
 .public ov01_021F1620
-.public ov01_021F1640
+.public FieldEffectManager_FinishAnimationManager
 .public ov01_021F1740
 .public ov01_021F1758
 .public ov01_021F18C8

@@ -444,7 +444,7 @@ Overlay field
     Object src/field/scrcmd_message.c
     Object src/field/draw_map_name.c
     Object asm/overlay_01_021EFB38.s
-    Object asm/overlay_01_021F1348.s
+    Object asm/field_effect_manager.s
     Object asm/overlay_01_021F1AFC.s
     Object asm/overlay_01_021F3114.s
     Object asm/overlay_01_021F3378.s

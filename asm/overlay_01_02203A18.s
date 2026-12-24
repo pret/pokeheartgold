@@ -461,7 +461,7 @@ _02203DA4:
 	mov r1, #0
 	str r1, [r0, #4]
 	add r0, r6, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x3c
 	pop {r3, r4, r5, r6, pc}
 _02203DB4:

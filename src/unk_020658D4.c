@@ -15,6 +15,7 @@
 #include "follow_mon.h"
 #include "map_object.h"
 #include "metatile_behavior.h"
+#include "overworld_animation_manager.h"
 #include "player_avatar.h"
 #include "unk_02054648.h"
 #include "unk_0205FD20.h"
@@ -48,7 +49,7 @@ typedef struct {
     u8 unk1;
     u8 unk2;
     u8 unk3;
-    void *unk4; // OverworldAnimManager?
+    OverworldAnimationManager *overworldAnimationManager;
 } UnkStruct_0206A0BC;
 
 static BOOL sub_02065CD0(LocalMapObject *mapObject, UnkStruct_020658D4 *unkStruct);
@@ -675,10 +676,10 @@ void sub_0206633C(LocalMapObject *mapObject) {
 }
 
 void sub_02066360(LocalMapObject *mapObject) {
-    void *var0 = sub_0206642C(mapObject); // OverworldAnimManager?
+    OverworldAnimationManager *overworldAnimationManager = sub_0206642C(mapObject);
 
-    if (var0 != NULL) {
-        ov01_021F1640(var0); // FieldEffectManager_FinishAnimManager?
+    if (overworldAnimationManager != NULL) {
+        FieldEffectManager_FinishAnimationManager(overworldAnimationManager);
     }
 }
 
@@ -710,7 +711,7 @@ static BOOL sub_020663B4(LocalMapObject *mapObject, UnkStruct_0206A0BC *unkStruc
 
 static BOOL sub_020663E4(LocalMapObject *mapObject, UnkStruct_0206A0BC *unkStruct) {
     if (unkStruct->unk2 == 0) {
-        if (sub_0206642C(mapObject) == 0 && sub_0205F73C(mapObject) == 1) {
+        if (sub_0206642C(mapObject) == NULL && sub_0205F73C(mapObject) == 1) {
             sub_02066420(mapObject, ov01_021FFF5C(mapObject, unkStruct->unk1));
         }
         MapObject_SetFlagsBits(mapObject, MAPOBJECTFLAG_HIDE_SHADOW);
@@ -724,14 +725,14 @@ static int (*const Unk_020FE3CC[])(LocalMapObject *mapObject, UnkStruct_0206A0BC
     sub_020663E4
 };
 
-void sub_02066420(LocalMapObject *mapObject, void *arg1) {
+void sub_02066420(LocalMapObject *mapObject, OverworldAnimationManager *overworldAnimationManager) {
     UnkStruct_0206A0BC *unkStruct = MapObject_GetUnkD8(mapObject);
-    unkStruct->unk4 = arg1;
+    unkStruct->overworldAnimationManager = overworldAnimationManager;
 }
 
-void *sub_0206642C(LocalMapObject *mapObject) {
+OverworldAnimationManager *sub_0206642C(LocalMapObject *mapObject) {
     UnkStruct_0206A0BC *unkStruct = MapObject_GetUnkD8(mapObject);
-    return unkStruct->unk4;
+    return unkStruct->overworldAnimationManager;
 }
 
 void sub_02066438(LocalMapObject *mapObject) {

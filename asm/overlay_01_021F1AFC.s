@@ -71,7 +71,7 @@ ov01_021F1B38: ; 0x021F1B38
 	bl PlayerAvatar_GetUnk34
 	cmp r0, #0
 	beq _021F1B6C
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021F1B6C:
 	add r0, r4, #0
 	mov r1, #0
@@ -100,7 +100,7 @@ ov01_021F1B78: ; 0x021F1B78
 	bl PlayerAvatar_GetUnk34
 	cmp r0, #0
 	beq _021F1BAC
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021F1BAC:
 	add r0, r4, #0
 	mov r1, #0
@@ -133,7 +133,7 @@ ov01_021F1BC0: ; 0x021F1BC0
 	bl PlayerAvatar_GetUnk34
 	cmp r0, #0
 	beq _021F1BF6
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021F1BF6:
 	add r0, r5, #0
 	mov r1, #0
@@ -180,7 +180,7 @@ ov01_021F1C30: ; 0x021F1C30
 	bl PlayerAvatar_GetUnk34
 	cmp r0, #0
 	beq _021F1C64
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021F1C64:
 	add r0, r4, #0
 	mov r1, #0
@@ -1175,7 +1175,7 @@ _021F2412:
 	ldr r0, [r4, #0x10]
 	bl MapObject_ClearHeldMovementIfActive
 	ldr r0, [r4, #0x14]
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	bl PlayerAvatar_SetUnk34
@@ -1768,7 +1768,7 @@ _021F28A6:
 	ldr r0, [r4, #0x14]
 	bl MapObject_ClearHeldMovementIfActive
 	ldr r0, [r4, #0x18]
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	mov r0, #1
 	pop {r4, pc}
 	.balign 4, 0

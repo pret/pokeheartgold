@@ -4,6 +4,7 @@
 
 #include "constants/sprites.h"
 
+#include "field/field_effect_manager.h"
 #include "pokeathlon/pokeathlon_save.h"
 
 #include "apricorn_tree.h"
@@ -11,7 +12,6 @@
 #include "gf_3d_render.h"
 #include "map_object.h"
 #include "overlay_01.h"
-#include "overlay_01_021F1348.h"
 #include "roamer.h"
 #include "sav_system_info.h"
 #include "save_misc_data.h"

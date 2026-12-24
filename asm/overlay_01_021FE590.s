@@ -251,7 +251,7 @@ ov01_021FE70C: ; 0x021FE70C
 	cmp r0, #5
 	blt _021FE742
 	add r0, r2, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x14
 	pop {r4, r5, pc}
 _021FE742:

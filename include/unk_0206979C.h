@@ -1,7 +1,8 @@
 #ifndef POKEHEARTGOLD_UNK_0206979C_H
 #define POKEHEARTGOLD_UNK_0206979C_H
 
-#include "overlay_01_021F1348.h"
+#include "field/field_effect_manager.h"
+
 #include "player_data.h"
 #include "pokemon_types_def.h"
 

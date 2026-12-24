@@ -1,7 +1,9 @@
 #include "field/overlay_01_021FFECC.h"
 
+#include "field/field_effect_manager.h"
+
 #include "map_object.h"
-#include "overlay_01_021F1348.h"
+#include "overworld_animation_manager.h"
 #include "player_avatar.h"
 #include "unk_0205FD20.h"
 #include "unk_020658D4.h"
@@ -50,7 +52,7 @@ static NNSG3dRenderObj *ov01_021FFF50(UnkOv01_021FFECC *a0, int idx) {
     return &a0->unk54[idx];
 }
 
-void *ov01_021FFF5C(LocalMapObject *mapObject, int idx) {
+OverworldAnimationManager *ov01_021FFF5C(LocalMapObject *mapObject, int idx) {
     VecFx32 temp;
     UnkOv01_021FFF5C temp2;
 

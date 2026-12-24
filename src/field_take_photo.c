@@ -4,6 +4,7 @@
 
 #include "constants/scrcmd.h"
 
+#include "field/field_effect_manager.h"
 #include "field/hblank_system.h"
 #include "field/overlay_01_022053EC.h"
 #include "field/weather_manager.h"
@@ -13,7 +14,6 @@
 #include "follow_mon.h"
 #include "gf_gfx_loader.h"
 #include "launch_application.h"
-#include "overlay_01_021F1348.h"
 #include "overlay_01_021F72DC.h"
 #include "overlay_01_021F8D80.h"
 #include "overlay_01_021F944C.h"
@@ -831,7 +831,7 @@ static void sub_0206B82C(PlayerAvatar *playerAvatar, u8 state, u8 gender) {
     sub_0205E38C(mapObject, spriteId);
     void *r0 = PlayerAvatar_GetUnk34(playerAvatar);
     if (r0 != NULL) {
-        ov01_021F1640(r0);
+        FieldEffectManager_FinishAnimationManager(r0);
     }
     PlayerAvatar_SetUnk34(playerAvatar, NULL);
 }

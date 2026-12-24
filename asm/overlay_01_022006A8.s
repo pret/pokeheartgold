@@ -185,7 +185,7 @@ ov01_022007DC: ; 0x022007DC
 	cmp r0, #0
 	bne _022007F6
 	add r0, r4, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _022007F6:
 	pop {r4, pc}
 	thumb_func_end ov01_022007DC
@@ -204,7 +204,7 @@ ov01_022007F8: ; 0x022007F8
 	cmp r0, #0
 	bne _0220081A
 	add r0, r6, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 _0220081A:

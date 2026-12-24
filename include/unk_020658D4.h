@@ -2,6 +2,7 @@
 #define POKEHEARTGOLD_UNK_020658D4_H
 
 #include "map_object.h"
+#include "overworld_animation_manager.h"
 
 void sub_020658D4(LocalMapObject *mapObject);
 void sub_02065900(LocalMapObject *mapObject);
@@ -24,8 +25,8 @@ void sub_02066330(LocalMapObject *mapObject);
 void sub_0206633C(LocalMapObject *mapObject);
 void sub_02066360(LocalMapObject *mapObject);
 void sub_02066370(LocalMapObject *mapObject);
-void sub_02066420(LocalMapObject *mapObject, void *arg1);
-void *sub_0206642C(LocalMapObject *mapObject);
+void sub_02066420(LocalMapObject *mapObject, OverworldAnimationManager *overworldAnimationManager);
+OverworldAnimationManager *sub_0206642C(LocalMapObject *mapObject);
 void sub_02066438(LocalMapObject *mapObject);
 
 #endif // POKEHEARTGOLD_UNK_020658D4_H

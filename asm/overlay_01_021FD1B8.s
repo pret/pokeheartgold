@@ -285,7 +285,7 @@ ov01_021FD37C: ; 0x021FD37C
 	cmp r0, #0
 	bne _021FD39E
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 _021FD39E:

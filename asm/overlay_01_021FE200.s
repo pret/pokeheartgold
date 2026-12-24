@@ -484,7 +484,7 @@ _021FE548:
 	sub r2, r2, #2
 	str r2, [r1, #0xc]
 	bpl _021FE554
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021FE554:
 	pop {r3, pc}
 	.balign 4, 0

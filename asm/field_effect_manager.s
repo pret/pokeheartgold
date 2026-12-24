@@ -502,13 +502,13 @@ _021F163A:
 	pop {r4, pc}
 	thumb_func_end ov01_021F1620
 
-	thumb_func_start ov01_021F1640
-ov01_021F1640: ; 0x021F1640
+	thumb_func_start FieldEffectManager_FinishAnimationManager
+FieldEffectManager_FinishAnimationManager: ; 0x021F1640
 	ldr r3, _021F1644 ; =sub_02068B48
 	bx r3
 	.balign 4, 0
 _021F1644: .word sub_02068B48
-	thumb_func_end ov01_021F1640
+	thumb_func_end FieldEffectManager_FinishAnimationManager
 
 	thumb_func_start ov01_021F1648
 ov01_021F1648: ; 0x021F1648

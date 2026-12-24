@@ -3401,7 +3401,7 @@ ov01_021F8D28: ; 0x021F8D28
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _021F8D3E
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	mov r0, #0
 	str r0, [r4]
 _021F8D3E:
@@ -3416,7 +3416,7 @@ ov01_021F8D40: ; 0x021F8D40
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _021F8D56
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	mov r0, #0
 	str r0, [r4]
 _021F8D56:

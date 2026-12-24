@@ -1,7 +1,7 @@
 #ifndef POKEHEARTGOLD_UNK_02069660_H
 #define POKEHEARTGOLD_UNK_02069660_H
 
-#include "overlay_01_021F1348.h"
+#include "field/field_effect_manager.h"
 
 void sub_02069784(UnkOv01_021FFECC_sub *a0);
 
