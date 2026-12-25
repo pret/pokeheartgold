@@ -4,7 +4,7 @@
 
 #include "heap.h"
 #include "math_util.h"
-#include "unk_020210A0.h"
+#include "touch_pad.h"
 #include "unk_02027010.h"
 
 struct System gSystem;
@@ -224,7 +224,7 @@ void InitKeypadAndTouchpad(void) {
     gSystem.touchHeld = 0;
     gSystem.touchpadReadAuto = FALSE;
     TP_Init();
-    GF_TouchpadInit();
+    ResetTouchPadState();
     if (TP_GetUserInfo(&tp_calibrate) == TRUE) {
         TP_SetCalibrateParam(&tp_calibrate);
     }
