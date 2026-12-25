@@ -6,6 +6,7 @@
 #include "constants/sndseq.h"
 
 #include "field/field_control.h"
+#include "field/overlay_01_021F6830.h"
 #include "field/signpost.h"
 
 #include "field_warp_tasks.h"
@@ -13,7 +14,6 @@
 #include "map_events.h"
 #include "math_util.h"
 #include "overlay_01_021F1AFC.h"
-#include "overlay_01_021F6830.h"
 #include "overlay_124.h"
 #include "overlay_35.h"
 #include "overlay_manager.h"

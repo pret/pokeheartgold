@@ -1,10 +1,11 @@
 #include "overlay_2/overlay_02_02251E74.h"
 
+#include "field/overlay_01_022053EC.h"
+
 #include "fashion_case.h"
 #include "math_util.h"
 #include "overlay_01_021F467C.h"
 #include "overlay_01_021F944C.h"
-#include "overlay_01_022053EC.h"
 #include "screen_fade.h"
 #include "script_pokemon_util.h"
 #include "unk_02062108.h"

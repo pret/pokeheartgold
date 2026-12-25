@@ -9,6 +9,7 @@
 #include "constants/std_script.h"
 
 #include "field/fieldmap.h"
+#include "field/overlay_01_021F6830.h"
 #include "msgdata/msg/msg_0196.h"
 
 #include "bag_view.h"
@@ -23,7 +24,6 @@
 #include "map_object.h"
 #include "menu_input_state.h"
 #include "overlay_01.h"
-#include "overlay_01_021F6830.h"
 #include "player_move.h"
 #include "pokedex.h"
 #include "pokedex_util.h"

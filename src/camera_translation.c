@@ -42,14 +42,14 @@ void SetCameraTranslationPath(GFCameraTranslationWrapper *wrapper, struct Camera
         target = getBoundCameraTarget(wrapper);
         bindTarget = Camera_GetCurrentTarget(wrapper->camera);
 
-        wrapper->init.angleX = angle.x;
-        wrapper->init.perspectiveAngle = Camera_GetPerspectiveAngle(wrapper->camera);
+        wrapper->init.sub.angleX = angle.x;
+        wrapper->init.sub.perspectiveAngle = Camera_GetPerspectiveAngle(wrapper->camera);
         if (bindTarget != NULL) {
-            VEC_Subtract(&target, bindTarget, &wrapper->init.position);
+            VEC_Subtract(&target, bindTarget, &wrapper->init.sub.position);
         } else {
-            wrapper->init.position.x = 0;
-            wrapper->init.position.y = 0;
-            wrapper->init.position.z = 0;
+            wrapper->init.sub.position.x = 0;
+            wrapper->init.sub.position.y = 0;
+            wrapper->init.sub.position.z = 0;
         }
         wrapper->init.distance = Camera_GetDistance(wrapper->camera);
         wrapper->duration = duration;
@@ -91,9 +91,9 @@ static void resetWrapper(GFCameraTranslationWrapper *wrapper) {
 
 static void stepCamera(Camera *camera, struct CameraTranslationPathTemplate *first, struct CameraTranslationPathTemplate *last, u8 step, u8 duration) {
     stepDistance(camera, &first->distance, &last->distance, step, duration);
-    stepAngleX(camera, &first->angleX, &last->angleX, step, duration);
-    stepPerspective(camera, &first->perspectiveAngle, &last->perspectiveAngle, step, duration);
-    stepPosition(camera, &first->position, &last->position, step, duration);
+    stepAngleX(camera, &first->sub.angleX, &last->sub.angleX, step, duration);
+    stepPerspective(camera, &first->sub.perspectiveAngle, &last->sub.perspectiveAngle, step, duration);
+    stepPosition(camera, &first->sub.position, &last->sub.position, step, duration);
 }
 
 static void stepAngleX(Camera *camera, const u16 *first, const u16 *last, u8 step, u8 duration) {

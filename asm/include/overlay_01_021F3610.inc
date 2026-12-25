@@ -21,10 +21,10 @@
 .public _fsub
 .public _u32_div_f
 .public NNS_G3dGlb
-.public ov01_021EA7F8
-.public ov01_021EA804
-.public ov01_021EA81C
-.public ov01_021EA9B0
+.public MapProp_GetMaterialShapeIDsCount
+.public MapProp_GetMaterialShapeIDsLocator
+.public MapPropMaterialShape_GetMaterialShapeIDsAt
+.public ModelAttributes_ApplyToModel
 .public MapPropManager_New
 .public MapPropManager_Free
 .public MapPropManager_Reset

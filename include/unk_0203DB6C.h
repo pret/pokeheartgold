@@ -3,6 +3,9 @@
 
 #include "script.h"
 
+void sub_0203DB6C(FieldSystem *fieldSystem);
+void sub_0203DB70(FieldSystem *fieldSystem);
+BOOL sub_0203DB74(FieldSystem *fieldSystem);
 void FieldSystem_GetFacingObject(FieldSystem *fieldSystem, LocalMapObject **ret_p);
 BOOL sub_0203DC64(FieldSystem *fieldSystem, LocalMapObject **localMapObject);
 u16 GetInteractedBackgroundEventScript(FieldSystem *fieldSystem, BgEvent *bgEvents, int numEvents);

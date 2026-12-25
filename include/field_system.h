@@ -6,12 +6,13 @@
 #include "field/draw_map_name.h"
 #include "field/dynamic_terrain_height.h"
 #include "field/field_3d_object_task.h"
+#include "field/field_camera.h"
+#include "field/field_texture_manager.h"
 #include "field/fog.h"
 #include "field/hblank_system.h"
 #include "field/map_prop.h"
 #include "field/map_prop_animation.h"
 #include "field/model_attributes.h"
-#include "field/overlay_01_021EAFD4.h"
 #include "field/signpost.h"
 #include "field/weather_manager.h"
 
@@ -40,9 +41,9 @@
 
 typedef struct FollowMon {
     LocalMapObject *mapObject;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
+    u32 movement;
+    u32 x;
+    u32 z;
     u32 species;
     u8 gender;
     u8 unk15;
@@ -88,7 +89,7 @@ typedef struct FieldProcessManager {
     BOOL isDone;
 } FieldProcessManager;
 
-typedef struct FieldEnvSubUnk18 {
+typedef struct FieldEnvSubUnk18 { // Used with FieldTransitionEnvironment
     int state;
     u32 direction;
 } FieldEnvSubUnk18;
@@ -183,7 +184,7 @@ struct FieldSystem {
     int unk1C;
     Location *location;
     Camera *camera;
-    void *unk28;
+    FieldSystemUnkSub28 *unk28;
     MapLoadManager *mapLoadManager;
     MapMatrix *mapMatrix;
     AreaDataManager *areaDataManager;

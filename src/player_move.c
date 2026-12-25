@@ -6,13 +6,14 @@
 #include "constants/player_avatar.h"
 #include "constants/sndseq.h"
 
+#include "field/overlay_01_022053EC.h"
+
 #include "follow_mon.h"
 #include "game_stats.h"
 #include "gymmick_init.h"
 #include "map_object.h"
 #include "metatile_behavior.h"
 #include "overlay_01_021F1AFC.h"
-#include "overlay_01_022053EC.h"
 #include "overlay_04.h"
 #include "player_avatar.h"
 #include "sound_02004A44.h"
@@ -352,7 +353,7 @@ void PlayerAvatar_ForceStopMovement(PlayerAvatar *playerAvatar, int direction) {
     sub_0205F328(playerMapObject, 0);
     MapObject_UpdateCoords(playerMapObject);
     MapObject_ClearHeldMovement(playerMapObject);
-    LocalMapObject_SetAnimationCode(playerMapObject, MovementCommand_TurnCommandTowardsDirection(direction, MOVEMENT_FACE_UP));
+    MapObject_SetHeldMovement(playerMapObject, MovementCommand_TurnCommandTowardsDirection(direction, MOVEMENT_FACE_UP));
 }
 
 static BOOL PlayerAvatar_TryMoveFromCurrentTileBehavior(PlayerAvatar *playerAvatar, int direction) {
@@ -542,7 +543,7 @@ static void PlayerAvatar_SetIceMovement(PlayerAvatar *playerAvatar, int directio
 
     FieldSystem *fieldSystem = MapObject_GetFieldSystem(playerMapObject);
     if (FollowMon_IsActive(fieldSystem)) {
-        ov01_02205990(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
+        FollowMon_SetFollowingMovement(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
     }
 }
 
@@ -681,7 +682,7 @@ static void PlayerAvatar_SetMovement_Moving(PlayerAvatar *playerAvatar, LocalMap
 
     if (followMonShouldWait == FALSE) {
         fieldSystem = MapObject_GetFieldSystem(playerMapObject);
-        ov01_02205990(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
+        FollowMon_SetFollowingMovement(movement, MapObject_GetPreviousXCoord(playerMapObject), MapObject_GetPreviousZCoord(playerMapObject), &fieldSystem->followMon);
     }
 }
 
@@ -910,7 +911,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearBrake(PlayerAvatar *playerAva
 
 static void PlayerAvatar_SetMovement(PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject, int movementAction) {
     PlayerAvatar_SetMovementAction(playerAvatar, movementAction);
-    LocalMapObject_SetAnimationCode(playerMapObject, movementAction);
+    MapObject_SetHeldMovement(playerMapObject, movementAction);
 }
 
 u32 PlayerAvatar_CheckCollision(PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject, int direction) {

@@ -615,9 +615,9 @@ void LegendCutscene_StartPanCameraTo(FieldSystem *fieldSystem, u8 destination) {
     CameraTranslationPathTemplate template;
     int point = destination == 0 ? 0 : 3;
 
-    template.angleX = taskData->cameraParam[point].angle.x;
-    template.perspectiveAngle = taskData->cameraParam[point].perspective;
-    template.position = taskData->cameraOffset[point];
+    template.sub.angleX = taskData->cameraParam[point].angle.x;
+    template.sub.perspectiveAngle = taskData->cameraParam[point].perspective;
+    template.sub.position = taskData->cameraOffset[point];
     template.distance = taskData->cameraParam[point].distance;
     if (cam->gameVersion == VERSION_HEARTGOLD) {
         if (destination == 0) {
@@ -964,9 +964,9 @@ void LegendCutscene_LugiaArrivesEffectCameraPan(FieldSystem *fieldSystem) {
     }
 
     cam->translation = CreateCameraTranslationWrapper(HEAP_ID_FIELD1, fieldSystem->camera);
-    template.angleX = cam->angle.x;
-    template.perspectiveAngle = cam->perspectiveAngle;
-    template.position = cam->targetDistanceVec;
+    template.sub.angleX = cam->angle.x;
+    template.sub.perspectiveAngle = cam->perspectiveAngle;
+    template.sub.position = cam->targetDistanceVec;
     template.distance = cam->distance;
     SetCameraTranslationPath(cam->translation, &template, 30);
     TaskManager_Call(fieldSystem->taskman, Task_LugiaArrivesEffectCameraPan, fieldSystem);

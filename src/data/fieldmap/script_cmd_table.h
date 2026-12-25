@@ -811,7 +811,7 @@ const ScrCmdFunc gScriptCmdTable[] = {
     ScrCmd_805,
     ScrCmd_806,
     ScrCmd_SetTrainerHouseSprite,
-    ScrCmd_808,
+    ScrCmd_StartTrainerHouseBattle,
     ScrCmd_ShowTrainerHouseIntroMessage,
     ScrCmd_810,
     ScrCmd_811,

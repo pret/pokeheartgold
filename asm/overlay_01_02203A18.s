@@ -288,7 +288,7 @@ ov01_02203BB4: ; 0x02203BB4
 	str r0, [r4, #0x5c]
 	ldr r0, [r4, #0x50]
 	mov r1, #0
-	bl sub_02020838
+	bl GetTextureDataVRAMBuffer
 	add r2, r0, #0
 	ldr r1, [r4, #0x5c]
 	ldr r3, [r4, #0x60]
@@ -531,7 +531,7 @@ _02203E24:
 	ldr r1, [r4, #4]
 	ldr r0, [r4, #0x10]
 	ldrb r1, [r1, r2]
-	bl sub_02020838
+	bl GetTextureDataVRAMBuffer
 	add r2, r0, #0
 	ldr r1, [r4, #0x1c]
 	ldr r3, [r4, #0x20]

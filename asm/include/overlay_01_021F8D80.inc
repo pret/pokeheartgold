@@ -17,7 +17,7 @@
 .public MapObjectManager_ClearFlagsBits
 .public MapObjectManager_GetFlagsBitsMask
 .public MapObjectManager_GetPriority
-.public sub_0205F1A0
+.public MapObjectManager_GetUnkStruct18
 .public MapObjectManager_SetMapModelNarc
 .public MapObjectManager_GetMapModelNarc
 .public MapObject_SetFlagsBits

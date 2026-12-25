@@ -4,10 +4,14 @@
 #include "camera.h"
 #include "sys_task_api.h"
 
-typedef struct CameraTranslationPathTemplate {
+typedef struct CameraTranslationPathTemplate_Sub {
     u16 angleX;
     u16 perspectiveAngle;
     VecFx32 position;
+} CameraTranslationPathTemplate_Sub;
+
+typedef struct CameraTranslationPathTemplate {
+    CameraTranslationPathTemplate_Sub sub;
     fx32 distance;
 } CameraTranslationPathTemplate;
 

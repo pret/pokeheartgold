@@ -2762,7 +2762,7 @@ _020646FC:
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x24]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #4
 	str r0, [r4]
 	mov r0, #0
@@ -2825,7 +2825,7 @@ sub_02064764: ; 0x02064764
 	add r4, r0, #0
 	ldr r0, [r4, #0x24]
 	mov r1, #0x65
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #8
 	str r0, [r4]
 	mov r0, #0
@@ -2895,7 +2895,7 @@ sub_020647C0: ; 0x020647C0
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x24]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #0xc
 	str r0, [r4]
 _020647E2:
@@ -2989,7 +2989,7 @@ _02064870:
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	add r0, r4, #0
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #0xf
 	str r0, [r5]
 	b _0206489C
