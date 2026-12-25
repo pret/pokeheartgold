@@ -180,7 +180,7 @@ BOOL ScrCmd_GenderMsgBox(ScriptContext *ctx) {
     u8 messageNumMale = ScriptReadByte(ctx);
     u8 messageNumFemale = ScriptReadByte(ctx);
     u32 gender = PlayerProfile_GetTrainerGender(Save_PlayerData_GetProfile(FieldSystem_GetSaveData(ctx->fieldSystem)));
-    if (gender != PLAYER_GENDER_MALE) {
+    if (gender != GENDER_MALE) {
         ov01_021EF4DC(ctx, ctx->msgdata, messageNumFemale, TRUE, NULL);
     } else {
         ov01_021EF4DC(ctx, ctx->msgdata, messageNumMale, TRUE, NULL);

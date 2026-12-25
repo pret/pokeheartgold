@@ -1236,7 +1236,7 @@ static void ov53_021E6824(OakSpeechData *data, int a1) {
     GfGfxLoader_LoadCharData(NARC_demo_intro_intro, sp10[a1][1], data->bgConfig, GF_BG_LYR_SUB_2, 0, 0, FALSE, data->heapID);
     ScheduleSetBgPosText(data->bgConfig, GF_BG_LYR_SUB_1, BG_POS_OP_SET_Y, 0);
     if (a1 == 1) {
-        if (data->playerGender == PLAYER_GENDER_MALE) {
+        if (data->playerGender == GENDER_MALE) {
             ScheduleSetBgPosText(data->bgConfig, GF_BG_LYR_SUB_0, BG_POS_OP_SET_X, 0x88);
             ScheduleSetBgPosText(data->bgConfig, GF_BG_LYR_SUB_2, BG_POS_OP_SET_X, 0x88);
             ScheduleSetBgPosText(data->bgConfig, GF_BG_LYR_SUB_1, BG_POS_OP_SET_X, 0x88);
@@ -1456,7 +1456,7 @@ static BOOL OakSpeech_PlayerPicShrinkAnim(OakSpeechData *data) {
         ++data->playerPicShrinkAnimStep;
         data->playerPicShrinkAnimDelay = 8;
     }
-    if (data->playerGender == PLAYER_GENDER_MALE) {
+    if (data->playerGender == GENDER_MALE) {
         int sp28[6];
         ARRAY_ASSIGN(sp28, sPlayerPicShrinkGfx_Male);
         gfxId = sp28[data->playerPicShrinkAnimStep];
@@ -1931,7 +1931,7 @@ static BOOL OakSpeech_DoMainTask(OakSpeechData *data) {
         BgCommitTilemapBufferToVram(data->bgConfig, GF_BG_LYR_SUB_3);
         BgClearTilemapBufferAndCommit(data->bgConfig, GF_BG_LYR_SUB_0);
         OakSpeech_SelectedGenderIndicatorSpritesAction(data, data->playerGender);
-        if (data->playerGender == PLAYER_GENDER_MALE) {
+        if (data->playerGender == GENDER_MALE) {
             data->queuedMsgId = msg_0219_00038;
         } else {
             data->queuedMsgId = msg_0219_00039;
@@ -2108,7 +2108,7 @@ static BOOL OakSpeech_DoMainTask(OakSpeechData *data) {
         // 112-119 don't exist
 
     case OAK_SPEECH_MAIN_STATE_FADE_IN_TO_SHRINK_ANIM:
-        if (data->playerGender == PLAYER_GENDER_MALE) {
+        if (data->playerGender == GENDER_MALE) {
             OakSpeech_DrawPicOnBgLayer(data, OAK_SPEECH_PIC_ETHAN, OAK_SPEECH_PIC_NONE);
         } else {
             OakSpeech_DrawPicOnBgLayer(data, OAK_SPEECH_PIC_LYRA, OAK_SPEECH_PIC_NONE);

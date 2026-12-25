@@ -3645,8 +3645,8 @@ BOOL BtlCmd_RapidSpin(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 
     // Stealth Rocks
-    if (ctx->fieldSideConditionFlags[side] & SIDE_CONDITION_STEALTH_ROCKS) {
-        ctx->fieldSideConditionFlags[side] &= ~SIDE_CONDITION_STEALTH_ROCKS;
+    if (ctx->fieldSideConditionFlags[side] & SIDE_CONDITION_STEALTH_ROCK) {
+        ctx->fieldSideConditionFlags[side] &= ~SIDE_CONDITION_STEALTH_ROCK;
         ctx->moveTemp = MOVE_STEALTH_ROCK;
         BattleScriptGotoSubscript(ctx, NARC_a_0_0_1, BATTLE_SUBSCRIPT_BLOW_AWAY_HAZARDS);
         return FALSE;

@@ -9,8 +9,8 @@
 #define PLAYER_NAME_LENGTH  7
 #define POKEMON_NAME_LENGTH 10
 
-#define PLAYER_GENDER_MALE   0
-#define PLAYER_GENDER_FEMALE 1
+#define GENDER_MALE   0
+#define GENDER_FEMALE 1
 
 #define PARTY_SIZE 6
 

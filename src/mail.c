@@ -43,7 +43,7 @@ u32 MailArray_CountMessages(Mail *msgs, int n);
 void Mail_Init(Mail *mail) {
     int i;
     mail->author_otId = 0;
-    mail->author_gender = PLAYER_GENDER_MALE;
+    mail->author_gender = GENDER_MALE;
     mail->author_language = gGameLanguage;
     mail->author_version = gGameVersion;
     mail->mail_type = MAIL_NONE;

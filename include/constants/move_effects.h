@@ -4,7 +4,7 @@
 #define MOVE_EFFECT_HIT                                0
 #define MOVE_EFFECT_STATUS_SLEEP                       1
 #define MOVE_EFFECT_POISON_HIT                         2
-#define MOVE_EFFECT_RECOVER_HALF_DAMAGE_DELT           3
+#define MOVE_EFFECT_RECOVER_HALF_DAMAGE_DEALT          3
 #define MOVE_EFFECT_BURN_HIT                           4
 #define MOVE_EFFECT_FREEZE_HIT                         5
 #define MOVE_EFFECT_PARALYZE_HIT                       6
@@ -38,6 +38,7 @@
 #define MOVE_EFFECT_INCREASE_PRIZE_MONEY               34
 #define MOVE_EFFECT_SET_LIGHT_SCREEN                   35
 #define MOVE_EFFECT_RANDOM_PRIMARY_STATUS_HIT          36 // tri attack
+#define MOVE_EFFECT_REST                               37
 #define MOVE_EFFECT_ONE_HIT_KO                         38
 #define MOVE_EFFECT_CHARGE_TURN_HIGH_CRIT              39
 #define MOVE_EFFECT_HALVE_HP                           40
@@ -48,7 +49,7 @@
 #define MOVE_EFFECT_CRASH_ON_MISS                      45
 #define MOVE_EFFECT_PREVENT_STAT_REDUCTION             46
 #define MOVE_EFFECT_CRIT_UP_2                          47
-#define MOVE_EFFECT_RECOIL_QUARTER_DAMAGE_DELT         48
+#define MOVE_EFFECT_RECOIL_QUARTER                     48
 #define MOVE_EFFECT_STATUS_CONFUSE                     49
 #define MOVE_EFFECT_ATK_UP_2                           50 // 2 refers to increasing atk by 2 stages
 #define MOVE_EFFECT_DEF_UP_2                           51
@@ -62,9 +63,9 @@
 #define MOVE_EFFECT_DEF_DOWN_2                         59
 #define MOVE_EFFECT_SPEED_DOWN_2                       60
 #define MOVE_EFFECT_SP_ATK_DOWN_2                      61
-#define MOVE_EFFECT_ACC_DOWN_2                         62
+#define MOVE_EFFECT_SP_DEF_DOWN_2                      62
 #define MOVE_EFFECT_EVA_DOWN_2                         63
-#define MOVE_EFFECT_SP_DEF_DOWN_2                      64
+#define MOVE_EFFECT_ACC_DOWN_2                         64
 #define MOVE_EFFECT_SET_REFLECT                        65
 #define MOVE_EFFECT_STATUS_POISON                      66
 #define MOVE_EFFECT_STATUS_PARALYZE                    67
@@ -113,7 +114,7 @@
 #define MOVE_EFFECT_UNUSED_110                         110
 #define MOVE_EFFECT_PROTECT                            111
 #define MOVE_EFFECT_SET_SPIKES                         112
-#define MOVE_EFFECT_IGNORE_EVASION_REMOVE_GHOST_IMMUNE 113
+#define MOVE_EFFECT_FORESIGHT                          113
 #define MOVE_EFFECT_ALL_FAINT_3_TURNS                  114
 #define MOVE_EFFECT_WEATHER_SANDSTORM                  115
 #define MOVE_EFFECT_SURVIVE_WITH_1_HP                  116
@@ -126,7 +127,7 @@
 #define MOVE_EFFECT_POWER_BASED_ON_LOW_FRIENDSHIP      123
 #define MOVE_EFFECT_PREVENT_STATUS                     124
 #define MOVE_EFFECT_THAW_AND_BURN_HIT                  125
-#define MOVE_EFFECT_RANDOM_POWER_10_CASES              126
+#define MOVE_EFFECT_PSYWAVE                            126
 #define MOVE_EFFECT_PASS_STATS_AND_STATUS              127
 #define MOVE_EFFECT_HIT_BEFORE_SWITCH                  128
 #define MOVE_EFFECT_REMOVE_HAZARDS_AND_BINDING         129
@@ -192,7 +193,7 @@
 #define MOVE_EFFECT_SET_HP_EQUAL_TO_USER               189
 #define MOVE_EFFECT_DECREASE_POWER_WITH_LESS_USER_HP   190
 #define MOVE_EFFECT_SWITCH_ABILITIES                   191
-#define MOVE_EFFECT_MAKE_SHARED_MOVES_UNUSEABL         192
+#define MOVE_EFFECT_MAKE_SHARED_MOVES_UNUSABLE         192
 #define MOVE_EFFECT_HEAL_STATUS                        193
 #define MOVE_EFFECT_REMOVE_ALL_PP_ON_DEFEAT            194
 #define MOVE_EFFECT_STEAL_STATUS_MOVE                  195

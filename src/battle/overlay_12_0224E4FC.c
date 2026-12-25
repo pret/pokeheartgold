@@ -1093,7 +1093,7 @@ u8 CheckSortSpeed(BattleSystem *battleSystem, BattleContext *ctx, int battlerId1
         }
     }
 
-    if (heldItem1 == HOLD_EFFECT_SPEED_DOWN) {
+    if (heldItem1 == HOLD_EFFECT_PRIORITY_DOWN) {
         loweredPriority1 = 1;
     }
 
@@ -1152,7 +1152,7 @@ u8 CheckSortSpeed(BattleSystem *battleSystem, BattleContext *ctx, int battlerId1
         }
     }
 
-    if (heldItem2 == HOLD_EFFECT_SPEED_DOWN) {
+    if (heldItem2 == HOLD_EFFECT_PRIORITY_DOWN) {
         loweredPriority2 = 1;
     }
 

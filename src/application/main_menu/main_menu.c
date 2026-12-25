@@ -920,7 +920,7 @@ static BOOL MainMenu_PrintContinueButton(MainMenuAppData *data, u32 a1, UnkStruc
 
     msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, msg_0442, HEAP_ID_MAIN_MENU);
     messageFormat = MessageFormat_New(HEAP_ID_MAIN_MENU);
-    u32 textColor = (PlayerProfile_GetTrainerGender(data->profile) == PLAYER_GENDER_FEMALE) ? MAKE_TEXT_COLOR(3, 4, 15) : MAKE_TEXT_COLOR(7, 8, 15);
+    u32 textColor = (PlayerProfile_GetTrainerGender(data->profile) == GENDER_FEMALE) ? MAKE_TEXT_COLOR(3, 4, 15) : MAKE_TEXT_COLOR(7, 8, 15);
 
     ov74_02235568(data->bgConfig, a2, 3, a3, sMainMenuButtons[a1].msgId);
 
