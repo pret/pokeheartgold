@@ -71,7 +71,7 @@ ov01_021F1B38: ; 0x021F1B38
 	bl PlayerAvatar_GetUnk34
 	cmp r0, #0
 	beq _021F1B6C
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021F1B6C:
 	add r0, r4, #0
 	mov r1, #0
@@ -100,7 +100,7 @@ ov01_021F1B78: ; 0x021F1B78
 	bl PlayerAvatar_GetUnk34
 	cmp r0, #0
 	beq _021F1BAC
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021F1BAC:
 	add r0, r4, #0
 	mov r1, #0
@@ -133,7 +133,7 @@ ov01_021F1BC0: ; 0x021F1BC0
 	bl PlayerAvatar_GetUnk34
 	cmp r0, #0
 	beq _021F1BF6
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021F1BF6:
 	add r0, r5, #0
 	mov r1, #0
@@ -180,7 +180,7 @@ ov01_021F1C30: ; 0x021F1C30
 	bl PlayerAvatar_GetUnk34
 	cmp r0, #0
 	beq _021F1C64
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021F1C64:
 	add r0, r4, #0
 	mov r1, #0
@@ -555,13 +555,13 @@ _021F1F0E:
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	add r0, r5, #0
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	ldr r0, [r4, #4]
 	mov r1, #0x20
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	add r0, r6, #0
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	ldr r0, _021F1F88 ; =SEQ_SE_DP_UG_023
 	bl PlaySE
 	ldr r0, [r4]
@@ -741,11 +741,11 @@ CallFieldTask_Surf: ; 0x021F2068
 	b _021F20B0
 _021F2098:
 	add r0, r4, #0
-	bl ov01_02206268
+	bl FieldSystem_IsFollowMonAdjacentToPlayer
 	cmp r0, #0
 	beq _021F20B0
 	add r0, r4, #0
-	bl ov01_022062CC
+	bl FieldSystem_GetIndexOfFirstAliveMonInParty
 	cmp r6, r0
 	bne _021F20B0
 	mov r0, #0
@@ -1002,7 +1002,7 @@ _021F22A0:
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x24]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	ldr r0, [r4]
 	add r0, r0, #1
 	str r0, [r4]
@@ -1033,7 +1033,7 @@ _021F22C2:
 	ldr r0, [r4, #0x1c]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4, #0x1c]
 	bl FollowMon_GetMapObject
 	mov r1, #0x38
@@ -1159,7 +1159,7 @@ _021F23DC:
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x10]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	ldr r0, [r4, #0x14]
 	mov r1, #0
 	bl ov01_021FE9F4
@@ -1175,7 +1175,7 @@ _021F2412:
 	ldr r0, [r4, #0x10]
 	bl MapObject_ClearHeldMovementIfActive
 	ldr r0, [r4, #0x14]
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	bl PlayerAvatar_SetUnk34
@@ -1193,14 +1193,14 @@ _021F2412:
 	ldr r0, [r4, #8]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4, #8]
 	bl FollowMon_GetMapObject
 	mov r1, #1
 	bl sub_02069DC8
 	ldr r0, [r4, #8]
 	mov r1, #1
-	bl ov01_0220609C
+	bl FieldSystem_SetFollowMonFacingDirection
 	ldr r0, [r4, #8]
 	bl FollowMon_GetMapObject
 	mov r1, #0x30
@@ -1375,11 +1375,11 @@ CallFieldTask_RockClimb: ; 0x021F2590
 	b _021F25D8
 _021F25C0:
 	add r0, r4, #0
-	bl ov01_02206268
+	bl FieldSystem_IsFollowMonAdjacentToPlayer
 	cmp r0, #0
 	beq _021F25D8
 	add r0, r4, #0
-	bl ov01_022062CC
+	bl FieldSystem_GetIndexOfFirstAliveMonInParty
 	cmp r6, r0
 	bne _021F25D8
 	mov r0, #0
@@ -1468,14 +1468,14 @@ _021F2656:
 	ldr r0, [r4, #0xc]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	ldr r0, [r4, #0xc]
 	bl FollowMon_GetMapObject
 	mov r1, #1
 	bl sub_02069DC8
 	ldr r0, [r4, #0xc]
 	mov r1, #1
-	bl ov01_0220609C
+	bl FieldSystem_SetFollowMonFacingDirection
 	add r0, r4, #0
 	bl ov01_021F30F4
 _021F2686:
@@ -1656,7 +1656,7 @@ ov01_021F27C0: ; 0x021F27C0
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x14]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	ldrh r0, [r4]
 	add r0, r0, #1
 	strh r0, [r4]
@@ -1697,7 +1697,7 @@ ov01_021F2808: ; 0x021F2808
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x14]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	ldrh r0, [r4]
 	add r0, r0, #1
 	strh r0, [r4]
@@ -1739,7 +1739,7 @@ _021F2868:
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r5, #0x14]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r1, #0
 	str r1, [r5, #8]
 	ldrh r0, [r5]
@@ -1768,7 +1768,7 @@ _021F28A6:
 	ldr r0, [r4, #0x14]
 	bl MapObject_ClearHeldMovementIfActive
 	ldr r0, [r4, #0x18]
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	mov r0, #1
 	pop {r4, pc}
 	.balign 4, 0
@@ -1879,7 +1879,7 @@ _021F296C:
 	ldr r0, [r5, #0x34]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	add r0, r5, #0
 	bl ov01_021F30F4
 	mov r0, #1
@@ -2467,7 +2467,7 @@ _021F2DDA:
 	ldr r0, [r5, #0x34]
 	lsl r1, r1, #0x18
 	lsr r1, r1, #0x18
-	bl ov01_02205790
+	bl FieldSystem_SetFollowMonBesidePlayer
 	add r0, r5, #0
 	bl ov01_021F30F4
 _021F2E00:
@@ -2547,7 +2547,7 @@ ov01_021F2E6C: ; 0x021F2E6C
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x3c]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	ldr r0, [r4]
 	add r0, r0, #1
 	str r0, [r4]

@@ -295,7 +295,7 @@ ov01_022033E4: ; 0x022033E4
 	cmp r0, #0
 	bne _02203408
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 _02203408:
@@ -377,7 +377,7 @@ _02203498:
 	cmp r0, #0
 	beq _022034B2
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _022034B2:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -398,7 +398,7 @@ ov01_022034B8: ; 0x022034B8
 	cmp r0, #0
 	bne _022034DA
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0xc
 	pop {r4, r5, pc}
 _022034DA:
@@ -430,7 +430,7 @@ ov01_022034F8: ; 0x022034F8
 	cmp r0, #0
 	bne _0220351A
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 _0220351A:
@@ -495,7 +495,7 @@ _02203586:
 	cmp r0, #0
 	beq _022035A0
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _022035A0:
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
@@ -515,7 +515,7 @@ ov01_022035A4: ; 0x022035A4
 	cmp r0, #0
 	bne _022035C6
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0xc
 	pop {r4, r5, pc}
 _022035C6:
@@ -602,7 +602,7 @@ ov01_02203654: ; 0x02203654
 	cmp r0, #0
 	bne _02203678
 	add r0, r4, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 _02203678:
@@ -767,7 +767,7 @@ _022037C8:
 	cmp r0, #4
 	blt _022037D8
 	add r0, r4, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _022037D8:
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
@@ -791,7 +791,7 @@ ov01_022037E8: ; 0x022037E8
 	cmp r0, #0
 	bne _0220380A
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0xc
 	pop {r4, r5, pc}
 _0220380A:
@@ -875,7 +875,7 @@ ov01_02203890: ; 0x02203890
 	cmp r0, #0
 	bne _022038B4
 	add r0, r4, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 _022038B4:
@@ -996,7 +996,7 @@ _022039A4:
 	cmp r0, #0x10
 	blt _022039B4
 	add r0, r4, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _022039B4:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}

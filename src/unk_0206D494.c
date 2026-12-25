@@ -175,18 +175,18 @@ static u32 sub_0206D688(UnkStruct_0206D494 *a0) {
                 }
                 if (MapObject_GetSpriteID(object) == SPRITE_ICE) {
                     a0->unk04 = object;
-                    LocalMapObject_SetAnimationCode(a0->unk00, MOVEMENT_UNK_72);
+                    MapObject_SetHeldMovement(a0->unk00, MOVEMENT_UNK_72);
                     a0->unk09 = 2;
                 } else {
                     a0->unk04 = NULL;
-                    LocalMapObject_SetAnimationCode(a0->unk00, MOVEMENT_UNK_72);
+                    MapObject_SetHeldMovement(a0->unk00, MOVEMENT_UNK_72);
                     a0->unk09 = 2;
                 }
             } else {
                 if (flags & 1 || flags & 4) {
                     return TRUE;
                 }
-                LocalMapObject_SetAnimationCode(a0->unk00, MOVEMENT_UNK_71);
+                MapObject_SetHeldMovement(a0->unk00, MOVEMENT_UNK_71);
                 a0->unk09 = 1;
             }
         }
@@ -195,7 +195,7 @@ static u32 sub_0206D688(UnkStruct_0206D494 *a0) {
         if (MapObject_IsMovementPaused(a0->unk00)) {
             u32 movement = sub_0206D81C(a0->unk08);
             if (movement != MOVEMENT_NONE) {
-                LocalMapObject_SetAnimationCode(a0->unk00, movement);
+                MapObject_SetHeldMovement(a0->unk00, movement);
             } else {
                 GF_ASSERT(FALSE);
                 return TRUE;
@@ -207,9 +207,9 @@ static u32 sub_0206D688(UnkStruct_0206D494 *a0) {
         if (MapObject_IsMovementPaused(a0->unk00)) {
             PlaySE(SEQ_SE_GS_HYOUKAI_KETUGOU);
             if (a0->unk04) {
-                LocalMapObject_SetAnimationCode(a0->unk04, MOVEMENT_FACE_UP);
+                MapObject_SetHeldMovement(a0->unk04, MOVEMENT_FACE_UP);
             }
-            LocalMapObject_SetAnimationCode(a0->unk00, MOVEMENT_FACE_UP);
+            MapObject_SetHeldMovement(a0->unk00, MOVEMENT_FACE_UP);
             return TRUE;
         }
         break;

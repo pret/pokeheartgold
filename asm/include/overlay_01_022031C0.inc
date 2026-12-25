@@ -29,7 +29,7 @@
 .public ov01_021F146C
 .public ov01_021F14B4
 .public ov01_021F1620
-.public ov01_021F1640
+.public FieldEffectManager_FinishAnimationManager
 .public ov01_021F771C
 .public ov01_021FBD38
 .public ov01_021FBDFC

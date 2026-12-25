@@ -141,7 +141,7 @@ _02061334: .word sub_02061284
 sub_02061338: ; 0x02061338
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F394
+	bl MapObject_GetUnkD8
 	add r4, r0, #0
 	mov r2, #0
 	ldr r1, [r4, #4]
@@ -250,7 +250,7 @@ sub_020613D0: ; 0x020613D0
 sub_020613F8: ; 0x020613F8
 	push {r4, r5, r6, lr}
 	add r5, r0, #0
-	bl sub_0205F394
+	bl MapObject_GetUnkD8
 	add r4, r0, #0
 	mov r0, #0
 	ldrsh r0, [r4, r0]
@@ -571,7 +571,7 @@ sub_02061648: ; 0x02061648
 sub_0206166C: ; 0x0206166C
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F394
+	bl MapObject_GetUnkD8
 	add r4, r0, #0
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -664,7 +664,7 @@ _020616F8: .word sub_020616C0
 sub_020616FC: ; 0x020616FC
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F394
+	bl MapObject_GetUnkD8
 	ldr r6, _0206171C ; =_020FD5D0
 	add r4, r0, #0
 	mov r7, #2
@@ -855,7 +855,7 @@ _0206184C: .word sub_020616C0
 sub_02061850: ; 0x02061850
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F394
+	bl MapObject_GetUnkD8
 	ldr r6, _02061870 ; =_020FD5A0
 	add r4, r0, #0
 	mov r7, #2
@@ -1039,7 +1039,7 @@ _0206199A:
 sub_0206199C: ; 0x0206199C
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F394
+	bl MapObject_GetUnkD8
 	ldr r6, _020619BC ; =_020FD548
 	add r4, r0, #0
 	mov r7, #0
@@ -1407,7 +1407,7 @@ sub_02061C0C: ; 0x02061C0C
 sub_02061C1C: ; 0x02061C1C
 	push {r4, r5, r6, lr}
 	add r5, r0, #0
-	bl sub_0205F394
+	bl MapObject_GetUnkD8
 	ldr r6, _02061C3C ; =_020FD4EC
 	add r4, r0, #0
 _02061C28:
@@ -1836,7 +1836,7 @@ _02061EFE:
 	add r0, r7, #0
 	add r2, r4, #0
 	add r3, r6, #0
-	bl sub_02061200
+	bl GetDirectionBetweenPoints
 	pop {r3, r4, r5, r6, r7, pc}
 _02061F52:
 	mov r0, #0

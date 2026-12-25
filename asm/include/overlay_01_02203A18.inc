@@ -4,7 +4,7 @@
 .public Heap_AllocAtEnd
 .public Heap_Free
 .public GF_CreateNewVramTransferTask
-.public sub_02020838
+.public GetTextureDataVRAMBuffer
 .public sub_02020888
 .public sub_02020910
 .public sub_020209AC
@@ -38,7 +38,7 @@
 .public ov01_021F146C
 .public ov01_021F14B4
 .public ov01_021F1620
-.public ov01_021F1640
+.public FieldEffectManager_FinishAnimationManager
 .public ov01_021F1740
 .public ov01_021F1758
 .public ov01_021F18C8

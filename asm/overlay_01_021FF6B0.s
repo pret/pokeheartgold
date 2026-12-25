@@ -203,7 +203,7 @@ ov01_021FF800: ; 0x021FF800
 	cmp r0, #9
 	blt _021FF82E
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 _021FF82E:
 	pop {r3, r4, r5, pc}
 	thumb_func_end ov01_021FF800

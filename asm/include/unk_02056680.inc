@@ -42,7 +42,7 @@
 .public MapObject_SetPositionVector
 .public sub_0205FC94
 .public MapObject_AreBitsSetForMovementScriptInit
-.public LocalMapObject_SetAnimationCode
+.public MapObject_SetHeldMovement
 .public MapObject_IsMovementPaused
 .public MapObject_ClearHeldMovementIfActive
 .public FollowMon_GetMapObject
@@ -50,14 +50,14 @@
 .public FollowMon_IsActive
 .public VEC_Subtract
 .public FieldMap_FadeScreen
-.public ov01_021E90C0
-.public ov01_021E90D4
+.public UnkStruct_021E90C0_Alloc
+.public UnkStruct_021E90C0_Free
 .public ov01_021E90DC
 .public ov01_021E971C
 .public ov01_021E9C40
 .public Field_PlayerAvatar_OrrTransitionFlags
 .public Field_PlayerAvatar_ApplyTransitionFlags
-.public ov01_02205790
+.public FieldSystem_SetFollowMonBesidePlayer
 .public ov45_02229EE0
 .public ov45_02229F70
 .public ov45_02229F94

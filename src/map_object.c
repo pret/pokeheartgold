@@ -168,7 +168,7 @@ void sub_0205E104(MapObjectManager *manager, u32 unused, u32 mapId, u32 objectCo
         objects++;
     }
 
-    ov01_021F9FB0(manager, sub_0205F1A0(manager));
+    ov01_021F9FB0(manager, MapObjectManager_GetUnkStruct18(manager));
 }
 
 static MapObjectManager *MapObjectManager_New(u32 objectCount) {
@@ -462,8 +462,8 @@ static void SavedMapObject_InitFromLocalMapObject(FieldSystem *fieldSystem, Loca
         savedObject->vecY = coords.y;
     }
 
-    memcpy(savedObject->unk30, sub_0205F394(localObject), 16);
-    memcpy(savedObject->unk40, sub_0205F3BC(localObject), 16);
+    memcpy(savedObject->unk30, MapObject_GetUnkD8(localObject), 16);
+    memcpy(savedObject->unk40, MapObject_GetUnkE8(localObject), 16);
 }
 
 static void LocalMapObject_InitFromSavedMapObject(LocalMapObject *localObject, SavedMapObject *savedObject) {
@@ -495,8 +495,8 @@ static void LocalMapObject_InitFromSavedMapObject(LocalMapObject *localObject, S
     coords.y = savedObject->vecY;
     MapObject_SetPositionVector(localObject, &coords);
 
-    memcpy(sub_0205F394(localObject), savedObject->unk30, 16);
-    memcpy(sub_0205F3BC(localObject), savedObject->unk40, 16);
+    memcpy(MapObject_GetUnkD8(localObject), savedObject->unk30, 16);
+    memcpy(MapObject_GetUnkE8(localObject), savedObject->unk40, 16);
 }
 
 static void sub_0205E8EC(MapObjectManager *manager, LocalMapObject *object) {
@@ -786,7 +786,7 @@ static void sub_0205EF48(LocalMapObject *object) {
 }
 
 static void sub_0205EF5C(LocalMapObject *object) {
-    MapObject_ClearFlagsBits(object, (MapObjectFlagBits)(MAPOBJECTFLAG_UNK26 | MAPOBJECTFLAG_UNK24 | MAPOBJECTFLAG_UNK20 | MAPOBJECTFLAG_UNK15));
+    MapObject_ClearFlagsBits(object, (MapObjectFlagBits)(MAPOBJECTFLAG_UNK26 | MAPOBJECTFLAG_UNK24 | MAPOBJECTFLAG_HIDE_SHADOW | MAPOBJECTFLAG_UNK15));
 }
 
 static void MapObject_NoOp(LocalMapObject *object) {
@@ -944,9 +944,7 @@ u32 MapObjectManager_GetPriority(MapObjectManager *manager) {
     return manager->priority;
 }
 
-// type of unk18 is unknown, it's a u32 in MapObjectManager, but unsure what it's supposed to be
-// leaving return as a void * to reflect this
-void *sub_0205F1A0(MapObjectManager *manager) {
+UnkStruct_MapObjectManager_18 *MapObjectManager_GetUnkStruct18(MapObjectManager *manager) {
     return &manager->unk18;
 }
 
@@ -1043,7 +1041,7 @@ static void MapObject_SetMapID(LocalMapObject *object, u32 mapId) {
     object->mapId = mapId;
 }
 
-u32 MapObject_GetMapID(LocalMapObject *object) {
+int MapObject_GetMapID(LocalMapObject *object) {
     return object->mapId;
 }
 
@@ -1208,51 +1206,51 @@ static MapObjectManager *MapObject_GetManagerFromManager(LocalMapObject *object)
     return MapObjectManager_Get(object->manager);
 }
 
-u8 *sub_0205F370(LocalMapObject *object, s32 size) {
+void *sub_0205F370(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 16);
 
-    u8 *ret = sub_0205F394(object);
+    void *ret = MapObject_GetUnkD8(object);
     memset(ret, 0, size);
     return ret;
 }
 
-u8 *sub_0205F394(LocalMapObject *object) {
+void *MapObject_GetUnkD8(LocalMapObject *object) {
     return object->unkD8;
 }
 
-u8 *sub_0205F398(LocalMapObject *object, s32 size) {
+void *sub_0205F398(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 16);
 
-    u8 *ret = sub_0205F3BC(object);
+    void *ret = MapObject_GetUnkE8(object);
     memset(ret, 0, size);
     return ret;
 }
 
-u8 *sub_0205F3BC(LocalMapObject *object) {
+void *MapObject_GetUnkE8(LocalMapObject *object) {
     return object->unkE8;
 }
 
-u8 *sub_0205F3C0(LocalMapObject *object, s32 size) {
+void *sub_0205F3C0(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 16);
 
-    u8 *ret = sub_0205F3E4(object);
+    u8 *ret = MapObject_GetUnkF8(object);
     memset(ret, 0, size);
     return ret;
 }
 
-u8 *sub_0205F3E4(LocalMapObject *object) {
+void *MapObject_GetUnkF8(LocalMapObject *object) {
     return object->unkF8;
 }
 
-u8 *sub_0205F3E8(LocalMapObject *object, s32 size) {
+void *sub_0205F3E8(LocalMapObject *object, s32 size) {
     GF_ASSERT(size <= 32);
 
-    u8 *ret = sub_0205F40C(object);
+    u8 *ret = MapObject_GetUnk108(object);
     memset(ret, 0, size);
     return ret;
 }
 
-u8 *sub_0205F40C(LocalMapObject *object) {
+void *MapObject_GetUnk108(LocalMapObject *object) {
     return object->unk108;
 }
 
@@ -1345,12 +1343,12 @@ u32 MapObject_GetMovementStep(LocalMapObject *object) {
     return object->movementStep;
 }
 
-void sub_0205F4FC(LocalMapObject *object, u16 param1) {
-    object->unkAC = param1;
+void MapObject_SetMetatileBehavior(LocalMapObject *object, u16 tileBehavior) {
+    object->metatileBehavior = tileBehavior;
 }
 
 u16 MapObject_GetMetatileBehavior(LocalMapObject *object) {
-    return object->unkAC;
+    return object->metatileBehavior;
 }
 
 void sub_0205F50C(LocalMapObject *object, u16 param1) {

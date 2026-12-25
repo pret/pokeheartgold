@@ -58,8 +58,8 @@ _02062146:
 	.balign 4, 0
 	thumb_func_end MapObject_AreBitsSetForMovementScriptInit
 
-	thumb_func_start LocalMapObject_SetAnimationCode
-LocalMapObject_SetAnimationCode: ; 0x0206214C
+	thumb_func_start MapObject_SetHeldMovement
+MapObject_SetHeldMovement: ; 0x0206214C
 	push {r3, r4, r5, lr}
 	add r4, r1, #0
 	add r5, r0, #0
@@ -80,7 +80,7 @@ _0206215A:
 	mov r1, #0x20
 	bl MapObject_ClearFlagsBits
 	pop {r3, r4, r5, pc}
-	thumb_func_end LocalMapObject_SetAnimationCode
+	thumb_func_end MapObject_SetHeldMovement
 
 	thumb_func_start MapObject_ForceSetHeldMovement
 MapObject_ForceSetHeldMovement: ; 0x0206217C
@@ -290,7 +290,7 @@ MovementScriptMachineSub_SetMovementCommand: ; 0x020622E0
 	ldr r1, [r4, #0x10]
 	ldr r0, [r4, #0xc]
 	ldrh r1, [r1]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #3
 	str r0, [r4]
 	mov r0, #0
@@ -430,8 +430,8 @@ _020623BA:
 _020623C4: .word _020FD198
 	thumb_func_end MovementCommand_GetDirectionFromCommand
 
-	thumb_func_start sub_020623C8
-sub_020623C8: ; 0x020623C8
+	thumb_func_start Movement_IsJumpFar
+Movement_IsJumpFar: ; 0x020623C8
 	sub r0, #0x38
 	cmp r0, #3
 	bhi _020623D2
@@ -441,10 +441,10 @@ _020623D2:
 	mov r0, #0
 	bx lr
 	.balign 4, 0
-	thumb_func_end sub_020623C8
+	thumb_func_end Movement_IsJumpFar
 
-	thumb_func_start sub_020623D8
-sub_020623D8: ; 0x020623D8
+	thumb_func_start GetWalkSlowMovementInDirection
+GetWalkSlowMovementInDirection: ; 0x020623D8
 	push {r4, lr}
 	sub sp, #0x10
 	ldr r3, _020623FC ; =_020FDA28
@@ -465,7 +465,7 @@ _020623F2:
 	pop {r4, pc}
 	.balign 4, 0
 _020623FC: .word _020FDA28
-	thumb_func_end sub_020623D8
+	thumb_func_end GetWalkSlowMovementInDirection
 
 	thumb_func_start sub_02062400
 sub_02062400: ; 0x02062400
@@ -629,7 +629,7 @@ sub_020624CC: ; 0x020624CC
 MapObjectMovementCmd090_Step1: ; 0x02062514
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	add r4, r0, #0
 	ldr r1, [r4, #4]
 	ldr r2, [r4, #8]
@@ -1069,7 +1069,7 @@ sub_020627B0: ; 0x020627B0
 MapObjectMovementCmd040_Step1: ; 0x020627E4
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	mov r1, #2
 	ldrsh r2, [r0, r1]
 	sub r2, r2, #1
@@ -1372,7 +1372,7 @@ MapObjectMovementCmd092_Step1: ; 0x020629CC
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	add r5, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	add r4, r0, #0
 	ldr r2, [r4]
 	cmp r2, #0
@@ -1891,7 +1891,7 @@ sub_02062D54: ; 0x02062D54
 MapObjectMovementCmd064_Step1: ; 0x02062D6C
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	ldr r1, [r0]
 	cmp r1, #0
 	beq _02062D82
@@ -1993,7 +1993,7 @@ MapObjectMovementCmd067_Step1: ; 0x02062E04
 	push {r4, r5, lr}
 	sub sp, #0xc
 	add r5, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	add r4, r0, #0
 	ldr r1, [r4]
 	ldr r0, [r4, #4]
@@ -2053,7 +2053,7 @@ MapObjectMovementCmd068_Step1: ; 0x02062E78
 	push {r4, r5, lr}
 	sub sp, #0xc
 	add r5, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	add r4, r0, #0
 	ldr r1, [r4]
 	ldr r0, [r4, #4]
@@ -2190,7 +2190,7 @@ sub_02062F48: ; 0x02062F48
 MapObjectMovementCmd075_Step1: ; 0x02062F6C
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	add r4, r0, #0
 	ldr r0, [r4, #4]
 	bl ov01_022003F4
@@ -2260,7 +2260,7 @@ sub_02062FEC: ; 0x02062FEC
 	push {r4, r5, r6, lr}
 	add r5, r0, #0
 	add r6, r1, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	add r4, r0, #0
 	mov r2, #6
 	ldrsh r2, [r4, r2]
@@ -2499,7 +2499,7 @@ MapObjectMovementCmd100_Step0: ; 0x02063154
 MapObjectMovementCmd100_Step1: ; 0x02063170
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	ldr r1, [r0]
 	add r1, r1, #1
 	str r1, [r0]
@@ -2561,7 +2561,7 @@ MapObjectMovementCmd101_Step1: ; 0x020631F0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	add r5, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	add r4, r0, #0
 	ldr r0, _02063250 ; =_0210FACC
 	add r1, sp, #0
@@ -2639,7 +2639,7 @@ MapObjectMovementCmd104_Step0: ; 0x02063274
 MapObjectMovementCmd102_Step1: ; 0x02063290
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	ldr r1, [r0]
 	add r1, r1, #1
 	str r1, [r0]

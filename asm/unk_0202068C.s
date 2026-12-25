@@ -241,12 +241,12 @@ _0202081C: .word 0xFFFF0000
 
 	thumb_func_start sub_02020820
 sub_02020820: ; 0x02020820
-	ldr r3, _02020828 ; =sub_02020838
+	ldr r3, _02020828 ; =GetTextureDataVRAMBuffer
 	ldr r0, [r0, #4]
 	ldrb r1, [r1]
 	bx r3
 	.balign 4, 0
-_02020828: .word sub_02020838
+_02020828: .word GetTextureDataVRAMBuffer
 	thumb_func_end sub_02020820
 
 	thumb_func_start sub_0202082C
@@ -259,8 +259,8 @@ sub_0202082C: ; 0x0202082C
 _02020834: .word sub_02020888
 	thumb_func_end sub_0202082C
 
-	thumb_func_start sub_02020838
-sub_02020838: ; 0x02020838
+	thumb_func_start GetTextureDataVRAMBuffer
+GetTextureDataVRAMBuffer: ; 0x02020838
 	push {r3, r4}
 	cmp r0, #0
 	beq _02020864
@@ -305,7 +305,7 @@ _02020870:
 	pop {r3, r4}
 	bx lr
 	.balign 4, 0
-	thumb_func_end sub_02020838
+	thumb_func_end GetTextureDataVRAMBuffer
 
 	thumb_func_start sub_02020888
 sub_02020888: ; 0x02020888
@@ -361,8 +361,8 @@ sub_020208CC: ; 0x020208CC
 	bx lr
 	thumb_func_end sub_020208CC
 
-	thumb_func_start sub_020208DC
-sub_020208DC: ; 0x020208DC
+	thumb_func_start GetTextureDataBufferFromResourceName
+GetTextureDataBufferFromResourceName: ; 0x020208DC
 	push {r4, lr}
 	sub sp, #0x10
 	add r4, r0, #0
@@ -389,7 +389,7 @@ _02020906:
 	bl sub_020208CC
 	add sp, #0x10
 	pop {r4, pc}
-	thumb_func_end sub_020208DC
+	thumb_func_end GetTextureDataBufferFromResourceName
 
 	thumb_func_start sub_02020910
 sub_02020910: ; 0x02020910
@@ -519,8 +519,8 @@ _020209DA:
 	pop {r4, pc}
 	thumb_func_end sub_020209AC
 
-	thumb_func_start sub_020209E0
-sub_020209E0: ; 0x020209E0
+	thumb_func_start CalcTextureDataSizeFromResourceName
+CalcTextureDataSizeFromResourceName: ; 0x020209E0
 	push {r4, lr}
 	sub sp, #0x10
 	add r4, r0, #0
@@ -542,4 +542,4 @@ _02020A00:
 	add sp, #0x10
 	pop {r4, pc}
 	.balign 4, 0
-	thumb_func_end sub_020209E0
+	thumb_func_end CalcTextureDataSizeFromResourceName

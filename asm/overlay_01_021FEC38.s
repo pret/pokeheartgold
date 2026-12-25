@@ -177,7 +177,7 @@ ov01_021FED58: ; 0x021FED58
 	cmp r0, #1
 	bne _021FED70
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	pop {r3, r4, r5, pc}
 _021FED70:
 	mov r1, #1

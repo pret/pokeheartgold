@@ -23,7 +23,7 @@
 .public sub_02068DB8
 .public ov01_021F1430
 .public ov01_021F1448
-.public ov01_021F1640
+.public FieldEffectManager_FinishAnimationManager
 .public ov01_021F1740
 .public ov01_021F1758
 .public ov01_021F18C8

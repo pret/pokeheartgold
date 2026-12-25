@@ -1,7 +1,9 @@
-#include "overlay_01_021FFECC.h"
+#include "field/overlay_01_021FFECC.h"
+
+#include "field/field_effect_manager.h"
 
 #include "map_object.h"
-#include "overlay_01_021F1348.h"
+#include "overworld_animation_manager.h"
 #include "player_avatar.h"
 #include "unk_0205FD20.h"
 #include "unk_020658D4.h"
@@ -12,7 +14,7 @@
 static void ov01_021FFEF8(UnkOv01_021FFECC *a0);
 static void ov01_021FFF38(UnkOv01_021FFECC *a0);
 static BOOL ov01_021FFFCC(void *a0, UnkOv01_021FFFCD *a1);
-static BOOL ov01_021FFFFC(void *a0, UnkOv01_021FFFCD *a1);
+static void ov01_021FFFFC(void *a0, UnkOv01_021FFFCD *a1);
 static void ov01_0220001C(void *a0, UnkOv01_021FFFCD *a1);
 static void ov01_02200020(void *a0, UnkOv01_021FFFCD *a1);
 
@@ -50,7 +52,7 @@ static NNSG3dRenderObj *ov01_021FFF50(UnkOv01_021FFECC *a0, int idx) {
     return &a0->unk54[idx];
 }
 
-void ov01_021FFF5C(LocalMapObject *mapObject, int a1) {
+OverworldAnimationManager *ov01_021FFF5C(LocalMapObject *mapObject, int idx) {
     VecFx32 temp;
     UnkOv01_021FFF5C temp2;
 
@@ -63,16 +65,16 @@ void ov01_021FFF5C(LocalMapObject *mapObject, int a1) {
     sub_020611C8(x, z, &temp);
     MapObject_RecalculatePositionHeight(fieldSystem, &temp);
 
-    temp2.unk0 = a1;
+    temp2.unk0 = idx;
     temp2.fieldEffectManager = fieldEffectManager;
 
     UnkOv01_021FFECC *val1 = ov01_021F1450(fieldEffectManager, 0xe);
     temp2.unk8 = val1;
     temp2.unkC = mapObject;
-    temp2.unk10 = ov01_021FFF50(val1, a1);
+    temp2.unk10 = ov01_021FFF50(val1, idx);
 
     int val3 = MapObject_GetPriorityPlusValue(mapObject, 2);
-    ov01_021F1620(fieldEffectManager, &ov01_02209280, &temp, 0, &temp2, val3);
+    return ov01_021F1620(fieldEffectManager, &ov01_02209280, &temp, 0, &temp2, val3);
 }
 
 static BOOL ov01_021FFFCC(void *a0, UnkOv01_021FFFCD *a1) {
@@ -85,14 +87,12 @@ static BOOL ov01_021FFFCC(void *a0, UnkOv01_021FFFCD *a1) {
     return TRUE;
 }
 
-static BOOL ov01_021FFFFC(void *a0, UnkOv01_021FFFCD *a1) {
+static void ov01_021FFFFC(void *a0, UnkOv01_021FFFCD *a1) {
     LocalMapObject *mapObject = a1->unk10.unkC;
 
-    BOOL val = sub_0205F0A8(mapObject, a1->localMapObjectId, a1->mapId);
-    if (val == TRUE) {
-        return sub_02066420(mapObject, 0);
+    if (sub_0205F0A8(mapObject, a1->localMapObjectId, a1->mapId) == TRUE) {
+        sub_02066420(mapObject, NULL);
     }
-    return val;
 }
 
 static void ov01_0220001C(void *a0, UnkOv01_021FFFCD *a1) {

@@ -1,5 +1,5 @@
-#ifndef POKEHEARTGOLD_FIELD_OVERLAY_01_021EAFD4_H
-#define POKEHEARTGOLD_FIELD_OVERLAY_01_021EAFD4_H
+#ifndef POKEHEARTGOLD_FIELD_FIELD_TEXTURE_MANAGER_H
+#define POKEHEARTGOLD_FIELD_FIELD_TEXTURE_MANAGER_H
 
 #include "field_types_def.h"
 
@@ -33,9 +33,9 @@ struct FieldTextureManager {
 };
 
 FieldTextureManager *FieldTextureManager_Init();
-void FieldTextureManager_LoadTexture(FieldTextureManager *textureManager, NNSG3dResTex *textureResource);
+int FieldTextureManager_LoadTexture(FieldTextureManager *textureManager, NNSG3dResTex *texture);
 void FieldTextureManager_Free(FieldTextureManager *textureManager);
 void FieldTextureManager_FreeAllSlots(FieldTextureManager *textureManager);
 void FieldTextureManager_Destroy(FieldTextureManager *textureManager);
 
-#endif // POKEHEARTGOLD_FIELD_OVERLAY_01_021EAFD4_H
+#endif // POKEHEARTGOLD_FIELD_FIELD_TEXTURE_MANAGER_H

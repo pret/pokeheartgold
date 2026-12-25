@@ -19,5 +19,6 @@ BOOL MapObject_RecalculatePositionHeight(FieldSystem *fieldSystem, VecFx32 *a1);
 void MapObject_UpdateCoords(LocalMapObject *object);
 u32 LocalMapObject_GetNextPositionMetatileBehavior(LocalMapObject *object, int direction);
 u32 sub_02060FE0(LocalMapObject *object, int direction);
+u32 GetDirectionBetweenPoints(u32 x, u32 z, u32 x2, u32 z2);
 
 #endif // POKEHEARTGOLD_UNK_0205FD20_H

@@ -201,7 +201,7 @@ ov01_021FE8C8: ; 0x021FE8C8
 	cmp r0, #0
 	bne _021FE8EA
 	add r0, r6, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 _021FE8EA:

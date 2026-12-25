@@ -1,6 +1,8 @@
 #ifndef POKEHEARTGOLD_MAP_OBJECT_H
 #define POKEHEARTGOLD_MAP_OBJECT_H
 
+#include "field/resource_heap.h"
+
 #include "field_types_def.h"
 
 typedef struct SavedMapObject {
@@ -30,6 +32,30 @@ typedef struct SavedMapObject {
     u8 unk40[16];
 } SavedMapObject;
 
+typedef struct UnkStruct_MapObjectManager_18 {
+    int unk_00;
+    int unk_04;
+    int unk_08;
+    int unk_0C;
+    int unk_10;
+    int unk_14;
+    int unk_18;
+    int unk_1C;
+    int unk_20[8];
+    int unk_40[8];
+    int unk_60[32];
+    void *unk_E0; // BillboardList in pokeplatinum-- we have not defined it yet.
+    void *unk_E4; // BillboardResources
+    void *unk_E8; // ResourceCollection
+    void *unk_EC;
+    void *unk_F0; // TextureResourceManager
+    void *unk_F4; // UnkStruct_ov5_021ED110
+    ResourceHeap *unk_F8;
+    ResourceHeap *unk_FC;
+    void *unk_100; // UnkStruct_ov5_021EDF3C
+    const MapObjectManager *unk_104;
+} UnkStruct_MapObjectManager_18;
+
 struct MapObjectManager { // declared field_system.h
     u32 flags;
     u32 objectCount;
@@ -37,8 +63,8 @@ struct MapObjectManager { // declared field_system.h
     u32 priority;
     u8 unk10[4];
     NARC *mapModelNarc;
-    u32 unk18;
-    u8 unk1C[0x108];
+    UnkStruct_MapObjectManager_18 unk18;
+    void *unk120; // UnkStruct_02061830_sub1 in pokeplatinum
     LocalMapObject *objects;
     FieldSystem *fieldSystem;
 }; // size: 0x12c
@@ -79,7 +105,7 @@ struct LocalMapObject { // declared field_system.h
     /*0x0A0*/ u32 unkA0;
     /*0x0A4*/ u32 movementCmd;
     /*0x0A8*/ u32 movementStep;
-    /*0x0AC*/ u16 unkAC;
+    /*0x0AC*/ u16 metatileBehavior;
     /*0x0AE*/ u16 unkAE;
     /*0x0B0*/ SysTask *unkB0;
     /*0x0B4*/ MapObjectManager *manager;
@@ -136,7 +162,7 @@ typedef enum MapObjectFlagBits {
     MAPOBJECTFLAG_UNK17 = (1 << 17),
     MAPOBJECTFLAG_UNK18 = (1 << 18),
     MAPOBJECTFLAG_UNK19 = (1 << 19),
-    MAPOBJECTFLAG_UNK20 = (1 << 20),
+    MAPOBJECTFLAG_HIDE_SHADOW = (1 << 20),
     MAPOBJECTFLAG_UNK21 = (1 << 21),
     MAPOBJECTFLAG_UNK22 = (1 << 22),
     MAPOBJECTFLAG_IGNORE_HEIGHTS = (1 << 23),
@@ -197,7 +223,7 @@ void MapObjectManager_SetFlagsBits(MapObjectManager *manager, MapObjectFlagBits 
 void MapObjectManager_ClearFlagsBits(MapObjectManager *manager, MapObjectFlagBits bits);
 u32 MapObjectManager_GetFlagsBitsMask(MapObjectManager *manager, MapObjectFlagBits bits);
 u32 MapObjectManager_GetPriority(MapObjectManager *manager);
-void *sub_0205F1A0(MapObjectManager *manager);
+UnkStruct_MapObjectManager_18 *MapObjectManager_GetUnkStruct18(MapObjectManager *manager);
 LocalMapObject *MapObjectManager_GetObjects2(MapObjectManager *manager);
 LocalMapObject *MapObjectManager_GetObjects(MapObjectManager *manager);
 void MapObjectArray_NextObject(LocalMapObject **objects);
@@ -212,7 +238,7 @@ u32 MapObject_GetFlagsBitsMask(LocalMapObject *object, MapObjectFlagBits bits);
 BOOL MapObject_TestFlagsBits(LocalMapObject *object, MapObjectFlagBits bits);
 void MapObject_SetID(LocalMapObject *object, u32 id);
 u32 MapObject_GetID(LocalMapObject *object);
-u32 MapObject_GetMapID(LocalMapObject *object);
+int MapObject_GetMapID(LocalMapObject *object);
 void MapObject_SetSpriteID(LocalMapObject *object, u32 spriteId);
 u32 MapObject_GetSpriteID(LocalMapObject *object);
 u32 MapObject_GetMovement(LocalMapObject *object);
@@ -239,14 +265,14 @@ s32 MapObject_GetYRange(LocalMapObject *object);
 void sub_0205F328(LocalMapObject *object, u32 param1);
 u32 sub_0205F330(LocalMapObject *object);
 MapObjectManager *MapObject_GetManager(LocalMapObject *object);
-u8 *sub_0205F370(LocalMapObject *object, s32 size);
-u8 *sub_0205F394(LocalMapObject *object);
-u8 *sub_0205F398(LocalMapObject *object, s32 size);
-u8 *sub_0205F3BC(LocalMapObject *object);
-u8 *sub_0205F3C0(LocalMapObject *object, s32 size);
-u8 *sub_0205F3E4(LocalMapObject *object);
-u8 *sub_0205F3E8(LocalMapObject *object, s32 size);
-u8 *sub_0205F40C(LocalMapObject *object);
+void *sub_0205F370(LocalMapObject *object, s32 size);
+void *MapObject_GetUnkD8(LocalMapObject *object);
+void *sub_0205F398(LocalMapObject *object, s32 size);
+void *MapObject_GetUnkE8(LocalMapObject *object);
+void *sub_0205F3C0(LocalMapObject *object, s32 size);
+void *MapObject_GetUnkF8(LocalMapObject *object);
+void *sub_0205F3E8(LocalMapObject *object, s32 size);
+void *MapObject_GetUnk108(LocalMapObject *object);
 void sub_0205F41C(LocalMapObject *object);
 void sub_0205F430(LocalMapObject *object);
 void sub_0205F47C(LocalMapObject *object, LocalMapObject_UnkCallback callback);
@@ -257,7 +283,7 @@ u32 MapObject_GetMovementCommand(LocalMapObject *object);
 void MapObject_SetMovementStep(LocalMapObject *object, u32 step);
 void MapObject_IncrementMovementStep(LocalMapObject *object);
 u32 MapObject_GetMovementStep(LocalMapObject *object);
-void sub_0205F4FC(LocalMapObject *object, u16 param1);
+void MapObject_SetMetatileBehavior(LocalMapObject *object, u16 tileBehavior);
 u16 MapObject_GetMetatileBehavior(LocalMapObject *object);
 void sub_0205F50C(LocalMapObject *object, u16 param1);
 u16 sub_0205F514(LocalMapObject *object);

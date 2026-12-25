@@ -288,7 +288,7 @@ ov01_02203BB4: ; 0x02203BB4
 	str r0, [r4, #0x5c]
 	ldr r0, [r4, #0x50]
 	mov r1, #0
-	bl sub_02020838
+	bl GetTextureDataVRAMBuffer
 	add r2, r0, #0
 	ldr r1, [r4, #0x5c]
 	ldr r3, [r4, #0x60]
@@ -461,7 +461,7 @@ _02203DA4:
 	mov r1, #0
 	str r1, [r0, #4]
 	add r0, r6, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x3c
 	pop {r3, r4, r5, r6, pc}
 _02203DB4:
@@ -531,7 +531,7 @@ _02203E24:
 	ldr r1, [r4, #4]
 	ldr r0, [r4, #0x10]
 	ldrb r1, [r1, r2]
-	bl sub_02020838
+	bl GetTextureDataVRAMBuffer
 	add r2, r0, #0
 	ldr r1, [r4, #0x1c]
 	ldr r3, [r4, #0x20]

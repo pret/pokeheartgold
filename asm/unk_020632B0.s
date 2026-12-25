@@ -181,7 +181,7 @@ MapObjectMovementCmd108_Step1: ; 0x02063424
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	add r5, r0, #0
-	bl sub_0205F3E4
+	bl MapObject_GetUnkF8
 	add r4, r0, #0
 	ldrb r0, [r4, #2]
 	cmp r0, #0
@@ -1162,7 +1162,7 @@ sub_02063B08: ; 0x02063B08
 sub_02063B20: ; 0x02063B20
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F3BC
+	bl MapObject_GetUnkE8
 	add r4, r0, #0
 	ldrb r0, [r4]
 	cmp r0, #3
@@ -1232,7 +1232,7 @@ sub_02063B9C: ; 0x02063B9C
 	push {r4, r5, r6, lr}
 	sub sp, #0x20
 	add r5, r0, #0
-	bl sub_0205F3BC
+	bl MapObject_GetUnkE8
 	add r4, r0, #0
 	ldrb r0, [r4, #1]
 	cmp r0, #3
@@ -1380,7 +1380,7 @@ _02063CAE:
 sub_02063CB4: ; 0x02063CB4
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F3BC
+	bl MapObject_GetUnkE8
 	add r4, r0, #0
 	ldrb r0, [r4]
 	cmp r0, #3
@@ -1461,7 +1461,7 @@ sub_02063D30: ; 0x02063D30
 	ldmia r3!, {r0, r1}
 	stmia r2!, {r0, r1}
 	add r0, r7, #0
-	bl sub_0205F3BC
+	bl MapObject_GetUnkE8
 	add r4, r0, #0
 	ldrb r0, [r4, #1]
 	cmp r0, #3
@@ -1620,10 +1620,10 @@ _02063E6C: .word 0x00000106
 sub_02063E70: ; 0x02063E70
 	push {r3, r4, r5, r6, r7, lr}
 	add r5, r0, #0
-	bl sub_0205F394
+	bl MapObject_GetUnkD8
 	add r7, r0, #0
 	add r0, r5, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	bl MapObject_GetFieldSystem
@@ -1785,7 +1785,7 @@ _02063FE0: .word 0x0000FFFF
 sub_02063FE4: ; 0x02063FE4
 	push {r4, lr}
 	add r4, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r2, r0, #0
 	add r1, r2, #0
 	ldr r2, [r2]
@@ -1799,7 +1799,7 @@ sub_02063FE4: ; 0x02063FE4
 sub_02063FFC: ; 0x02063FFC
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	ldr r0, [r4, #8]
 	cmp r0, #0
@@ -1824,7 +1824,7 @@ _02064014:
 sub_0206402C: ; 0x0206402C
 	push {r3, r4, r5, lr}
 	add r5, r0, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	add r4, r0, #0
 	add r0, r5, #0
 	bl ov01_021FA2D4
@@ -1876,7 +1876,7 @@ sub_02064084: ; 0x02064084
 	pop {r4, pc}
 _02064098:
 	add r0, r4, #0
-	bl sub_0205F40C
+	bl MapObject_GetUnk108
 	ldr r0, [r0, #8]
 	pop {r4, pc}
 	.balign 4, 0
@@ -2478,13 +2478,13 @@ MapObject_GetTrainerNum: ; 0x02064508
 	pop {r3, pc}
 	thumb_func_end MapObject_GetTrainerNum
 
-	thumb_func_start sub_02064518
-sub_02064518: ; 0x02064518
+	thumb_func_start MapObject_GetTrainerID
+MapObject_GetTrainerID: ; 0x02064518
 	ldr r3, _0206451C ; =MapObject_GetTrainerNum
 	bx r3
 	.balign 4, 0
 _0206451C: .word MapObject_GetTrainerNum
-	thumb_func_end sub_02064518
+	thumb_func_end MapObject_GetTrainerID
 
 	thumb_func_start sub_02064520
 sub_02064520: ; 0x02064520
@@ -2762,7 +2762,7 @@ _020646FC:
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x24]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #4
 	str r0, [r4]
 	mov r0, #0
@@ -2825,7 +2825,7 @@ sub_02064764: ; 0x02064764
 	add r4, r0, #0
 	ldr r0, [r4, #0x24]
 	mov r1, #0x65
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #8
 	str r0, [r4]
 	mov r0, #0
@@ -2895,7 +2895,7 @@ sub_020647C0: ; 0x020647C0
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	ldr r0, [r4, #0x24]
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #0xc
 	str r0, [r4]
 _020647E2:
@@ -2964,7 +2964,7 @@ sub_02064824: ; 0x02064824
 	ldr r2, [sp]
 	add r0, r6, #0
 	add r1, r7, #0
-	bl sub_02061200
+	bl GetDirectionBetweenPoints
 	add r6, r0, #0
 	ldr r0, [r5, #0x28]
 	bl PlayerAvatar_GetFacingDirection
@@ -2989,7 +2989,7 @@ _02064870:
 	bl MovementCommand_TurnCommandTowardsDirection
 	add r1, r0, #0
 	add r0, r4, #0
-	bl LocalMapObject_SetAnimationCode
+	bl MapObject_SetHeldMovement
 	mov r0, #0xf
 	str r0, [r5]
 	b _0206489C

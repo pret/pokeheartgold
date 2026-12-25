@@ -22,8 +22,10 @@ enum FadeType {
     FADE_TYPE_UNK_7,
     FADE_TYPE_CAMERA_SHUTTER_CLOSE, // Used for camera shutter out.
     FADE_TYPE_CAMERA_SHUTTER_OPEN,  // Used for camera shutter in.
-    FADE_TYPE_UNK_20 = 20,          // Used in Voltorb Flip.
+    FADE_TYPE_CIRCLE_OUT = 16,
+    FADE_TYPE_UNK_20 = 20, // Used in Voltorb Flip.
     FADE_TYPE_UNK_21,
+    FADE_TYPE_UNK_39 = 39,
     FADE_TYPE_UNK_43 = 43,
 };
 

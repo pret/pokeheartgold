@@ -1,6 +1,7 @@
 #include "follow_mon.h"
 
 #include "constants/follow_mon_idx.h"
+#include "constants/movements.h"
 #include "constants/scrcmd.h"
 
 #include "map_header.h"
@@ -1541,11 +1542,11 @@ LocalMapObject *FollowMon_InitMapObject(MapObjectManager *mapObjectManager, int 
             } else if (playerState == PLAYER_STATE_CYCLING) {
                 Save_FollowMon_SetUnused2bitField(2, Save_FollowMon_Get(fieldSystem->saveData));
                 sub_0206A054(fieldSystem);
-                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), 56);
+                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), MOVEMENT_JUMP_FAR_UP);
             } else if (playerState == PLAYER_STATE_SURFING) {
                 Save_FollowMon_SetUnused2bitField(2, Save_FollowMon_Get(fieldSystem->saveData));
                 sub_0206A054(fieldSystem);
-                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), 56);
+                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), MOVEMENT_JUMP_FAR_UP);
             } else {
                 GF_ASSERT(FALSE);
             }
@@ -1687,26 +1688,26 @@ u8 sub_02069E14(LocalMapObject *mapObject) {
     return (MapObject_GetParam(mapObject, 2) >> 1) & 1;
 }
 
-void sub_02069E28(LocalMapObject *mapObject, u32 a1) { // todo: figure out what this does
+void sub_02069E28(LocalMapObject *mapObject, u8 facingDirection) { // todo: figure out what this does
     int param = MapObject_GetParam(mapObject, 2);
 
     u16 b = (u16)(param >> 10) << 10;
     param = (u8)param;
-    param |= b | (a1 << 8);
+    param |= b | (facingDirection << 8);
 
     MapObject_SetParam(mapObject, param, 2);
 }
 
-void sub_02069E50(LocalMapObject *mapObject, u8 a1) {
+void sub_02069E50(LocalMapObject *mapObject, u8 movement) {
     int param;
     u32 b;
 
-    GF_ASSERT(a1 <= 23);
+    GF_ASSERT(movement <= MOVEMENT_WALK_FASTER_RIGHT);
 
     param = MapObject_GetParam(mapObject, 2);
 
     b = param & 0x3FF;
-    param = (a1 << 10) | (u8)b;
+    param = (movement << 10) | (u8)b;
 
     MapObject_SetParam(mapObject, param, 2);
 }
@@ -1771,7 +1772,7 @@ int FollowMon_GetSpecies(LocalMapObject *mapObject) {
 }
 
 BOOL FollowMon_IsActive(FieldSystem *fieldSystem) {
-    if (fieldSystem->followMon.active == 0) {
+    if (fieldSystem->followMon.active == FALSE) {
         return FALSE;
     }
 
@@ -1782,7 +1783,7 @@ BOOL FollowMon_IsActive(FieldSystem *fieldSystem) {
     }
 }
 
-BOOL FollowMon_IsVisible(FieldSystem *fieldSystem) {
+BOOL FollowMon_IsHidden(FieldSystem *fieldSystem) {
     if (FollowMon_IsActive(fieldSystem)) {
         if (!MapObject_CheckVisible(fieldSystem->followMon.mapObject)) {
             return TRUE;
@@ -1840,10 +1841,10 @@ void sub_0206A054(FieldSystem *fieldSystem) {
 static void FollowMon_Clear(FollowMon *followMon) {
     followMon->active = FALSE;
     followMon->mapObject = NULL;
-    followMon->unk4 = 0;
+    followMon->movement = 0;
     followMon->unk1C = 0;
-    followMon->unk8 = 0;
-    followMon->unkC = 0;
+    followMon->x = 0;
+    followMon->z = 0;
     followMon->unk15 = 0;
 }
 

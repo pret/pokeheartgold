@@ -23,7 +23,7 @@
 .public MapObject_GetYRange
 .public sub_0205F328
 .public sub_0205F370
-.public sub_0205F394
+.public MapObject_GetUnkD8
 .public MapObject_GetFieldSystem
 .public MapObject_SetSingleMovement
 .public MapObject_ClearSingleMovement
@@ -38,7 +38,7 @@
 .public GetDeltaZByFacingDirection
 .public MapObject_UpdateCoords
 .public Direction_GetOpposite
-.public sub_02061200
+.public GetDirectionBetweenPoints
 .public sub_020612B4
 .public sub_020612C0
 .public sub_020612CC

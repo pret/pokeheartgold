@@ -16,7 +16,7 @@
 .public sub_0205F328
 .public MapObject_GetManager
 .public sub_0205F3C0
-.public sub_0205F3E4
+.public MapObject_GetUnkF8
 .public sub_0205F484
 .public MapObject_SetMovementCommand
 .public MapObject_GetMovementCommand
@@ -30,7 +30,7 @@
 .public sub_0206101C
 .public sub_02061070
 .public MapObject_AreBitsSetForMovementScriptInit
-.public LocalMapObject_SetAnimationCode
+.public MapObject_SetHeldMovement
 .public MapObject_ForceSetHeldMovement
 .public MapObject_IsMovementPaused
 .public MapObject_ClearHeldMovementIfActive
@@ -40,8 +40,8 @@
 .public EventObjectMovementMan_Delete
 .public MovementCommand_TurnCommandTowardsDirection
 .public MovementCommand_GetDirectionFromCommand
-.public sub_020623C8
-.public sub_020623D8
+.public Movement_IsJumpFar
+.public GetWalkSlowMovementInDirection
 .public sub_02062400
 .public sub_02062428
 .public MapObjectMovementCmd098_Step2

@@ -22,7 +22,7 @@
 .public sub_0205F330
 .public MapObject_GetManager
 .public sub_0205F3E8
-.public sub_0205F40C
+.public MapObject_GetUnk108
 .public sub_0205F484
 .public MapObject_SetPreviousX
 .public MapObject_SetPreviousY
@@ -47,7 +47,7 @@
 .public MonIsShiny
 .public SaveArray_Party_Get
 .public _s32_div_f
-.public ov01_021F1640
+.public FieldEffectManager_FinishAnimationManager
 .public ov01_021F72DC
 .public ov01_021F73CC
 .public ov01_021F73F4

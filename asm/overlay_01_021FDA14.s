@@ -196,7 +196,7 @@ ov01_021FDB44: ; 0x021FDB44
 	bne _021FDB7C
 _021FDB72:
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 _021FDB7C:
@@ -267,7 +267,7 @@ ov01_021FDBCC: ; 0x021FDBCC
 	bne _021FDC06
 _021FDBFC:
 	add r0, r7, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 _021FDC06:
@@ -842,7 +842,7 @@ ov01_021FE058: ; 0x021FE058
 	bne _021FE090
 _021FE086:
 	add r0, r5, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 _021FE090:
@@ -917,7 +917,7 @@ ov01_021FE0EC: ; 0x021FE0EC
 	bne _021FE124
 _021FE11A:
 	add r0, r6, #0
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 _021FE124:

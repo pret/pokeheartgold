@@ -407,11 +407,11 @@ void PlayerAvatar_SetFaceDirection(PlayerAvatar *avatar, int faceLeftOrRight, in
     PlayerAvatar_SetFaceUpOrDown(avatar, faceUpOrDown);
 }
 
-void PlayerAvatar_SetUnk34(PlayerAvatar *avatar, u32 param1) {
-    avatar->unk34 = param1;
+void PlayerAvatar_SetUnk34(PlayerAvatar *avatar, void *unk34) {
+    avatar->unk34 = unk34;
 }
 
-u32 PlayerAvatar_GetUnk34(PlayerAvatar *avatar) {
+void *PlayerAvatar_GetUnk34(PlayerAvatar *avatar) {
     return avatar->unk34;
 }
 

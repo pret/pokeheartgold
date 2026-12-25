@@ -155,7 +155,7 @@ ov01_0220093C: ; 0x0220093C
 	cmp r0, #0
 	bne _02200964
 	ldr r0, [sp]
-	bl ov01_021F1640
+	bl FieldEffectManager_FinishAnimationManager
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 _02200964:

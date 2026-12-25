@@ -2552,7 +2552,7 @@ _0206115A:
 	bl sub_0205F50C
 	add r0, r5, #0
 	add r1, r4, #0
-	bl sub_0205F4FC
+	bl MapObject_SetMetatileBehavior
 	add r0, r4, #0
 	bl MetatileBehavior_IsNone
 	cmp r0, #1
@@ -2649,8 +2649,8 @@ Direction_GetOpposite: ; 0x020611F4
 _020611FC: .word _020FD4DC
 	thumb_func_end Direction_GetOpposite
 
-	thumb_func_start sub_02061200
-sub_02061200: ; 0x02061200
+	thumb_func_start GetDirectionBetweenPoints
+GetDirectionBetweenPoints: ; 0x02061200
 	cmp r0, r2
 	ble _02061208
 	mov r0, #2
@@ -2668,7 +2668,7 @@ _02061210:
 _02061218:
 	mov r0, #0
 	bx lr
-	thumb_func_end sub_02061200
+	thumb_func_end GetDirectionBetweenPoints
 
 	thumb_func_start MapObject_RecalculatePositionHeight
 MapObject_RecalculatePositionHeight: ; 0x0206121C

@@ -49,7 +49,7 @@
 .public MapObject_GetPriorityPlusValue
 .public MapObjectManager_GetObjectCount
 .public MapObjectManager_GetPriority
-.public sub_0205F1A0
+.public MapObjectManager_GetUnkStruct18
 .public MapObjectManager_GetObjects2
 .public MapObjectArray_NextObject
 .public MapObjectManager_GetMapModelNarc
@@ -71,7 +71,7 @@
 .public NNS_G3dMdlSetMdlFogEnableFlagAll
 .public NNS_G3dGetTex
 .public memset
-.public ov01_021EA3B0
+.public AreaLight_UseGlobalModelAttributes
 .public ov01_021F146C
 .public ov01_021F72DC
 .public GetMoveModelNoBySpriteId
@@ -99,12 +99,12 @@
 .public ov01_021FA458
 .public ov01_021FA464
 .public ov01_021FA930
-.public ov01_021FC4C4
-.public ov01_021FC520
-.public ov01_021FC588
-.public ov01_021FC5A4
-.public ov01_021FC5B8
-.public ov01_021FC5CC
+.public ResourceHeap_New
+.public ResourceHeap_Free
+.public ResourceHeap_FreeItem
+.public ResourceHeap_GetItemData
+.public ResourceHeap_HasItem
+.public ResourceHeap_LoadMemberFromNARC
 .public ov01_021FDE64
 .public ov01_02206CF0
 .public ov01_02207260
