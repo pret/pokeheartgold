@@ -5,13 +5,13 @@
 #include "particle_system.h"
 #include "unk_02026E30.h"
 
-void sub_0207741C(void);
-u32 sub_02077504(u32 size, BOOL is4x4comp);
-u32 sub_02077520(u32 size, BOOL is4pltt);
-ParticleSystem *sub_0207753C(enum HeapID heapId);
-ParticleSystem *sub_02077584(enum HeapID heapId, NarcId narcId, int fileId);
-void sub_020775AC(ParticleSystem *particleSystem);
-void sub_020775C4(SPLEmitter *particleSystem);
+static void sub_0207741C(void);
+static u32 sub_02077504(u32 size, BOOL is4x4comp);
+static u32 sub_02077520(u32 size, BOOL is4pltt);
+static ParticleSystem *sub_0207753C(enum HeapID heapId);
+static ParticleSystem *sub_02077584(enum HeapID heapId, NarcId narcId, int fileId);
+static void sub_020775AC(ParticleSystem *particleSystem);
+static void sub_020775C4(SPLEmitter *emitter);
 
 void sub_020773AC(void) {
     GfGfx_DisableEngineAPlanes();
@@ -29,7 +29,7 @@ GF3DVramMan *sub_02077400(enum HeapID heapId) {
     return GF_3DVramMan_Create(heapId, 0, 2, 0, 2, sub_0207741C);
 }
 
-void sub_0207741C(void) {
+static void sub_0207741C(void) {
     GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG0, GF_PLANE_TOGGLE_ON);
     G2_SetBG0Priority(1);
     G3X_SetShading(GX_SHADING_TOON);
@@ -62,19 +62,19 @@ void sub_020774E0(void) {
     RequestSwap3DBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
 }
 
-u32 sub_02077504(u32 size, BOOL is4x4comp) {
+static u32 sub_02077504(u32 size, BOOL is4x4comp) {
     NNSGfdTexKey texKey = NNS_GfdAllocTexVram(size, is4x4comp, 0);
     ParticleSystem_RegisterTextureKey(texKey);
     return ((u16)texKey) * 8;
 }
 
-u32 sub_02077520(u32 size, BOOL is4pltt) {
+static u32 sub_02077520(u32 size, BOOL is4pltt) {
     NNSGfdPlttKey plttKey = NNS_GfdAllocPlttVram(size, is4pltt, 0);
     ParticleSystem_RegisterPaletteKey(plttKey);
     return ((u16)plttKey) * 8;
 }
 
-ParticleSystem *sub_0207753C(enum HeapID heapId) {
+static ParticleSystem *sub_0207753C(enum HeapID heapId) {
     ParticleSystem *particleSystem = ParticleSystem_New(sub_02077504, sub_02077520, Heap_Alloc(heapId, 0x4800), 0x4800, TRUE, heapId);
     Camera *camera = ParticleSystem_GetCamera(particleSystem);
     if (camera != NULL) {
@@ -83,19 +83,19 @@ ParticleSystem *sub_0207753C(enum HeapID heapId) {
     return particleSystem;
 }
 
-ParticleSystem *sub_02077584(enum HeapID heapId, NarcId narcId, int fileId) {
+static ParticleSystem *sub_02077584(enum HeapID heapId, NarcId narcId, int fileId) {
     ParticleSystem *particleSystem = sub_0207753C(heapId);
     ParticleSystem_SetResource(particleSystem, ParticleSystem_LoadResourceFromNARC(narcId, fileId, heapId), 0xA, TRUE);
     return particleSystem;
 }
 
-void sub_020775AC(ParticleSystem *particleSystem) {
+static void sub_020775AC(ParticleSystem *particleSystem) {
     void *r4 = ParticleSystem_GetHeapStart(particleSystem);
     ParticleSystem_Free(particleSystem);
     Heap_Free(r4);
 }
 
-void sub_020775C4(SPLEmitter *emitter) {
+static void sub_020775C4(SPLEmitter *emitter) {
     VecFx32 sp0 = { 0 };
 
     VEC_Set(&sp0, 0, FX32_CONST(0.3359375), 0);
@@ -107,7 +107,7 @@ UnkStruct_02077604 *sub_02077604(const UnkSplTemplate_02077604 *tmplate) {
     UnkStruct_02077604 *ret = Heap_Alloc(tmplate->heapId, sizeof(UnkStruct_02077604));
     GF_ASSERT(ret != NULL);
     ret->tmplate = *tmplate;
-    ret->particleSystem = sub_02077584(ret->tmplate.heapId, NARC_a_1_1_9, ret->tmplate.fileId);
+    ret->particleSystem = sub_02077584(ret->tmplate.heapId, NARC_demo_shinka_data_particle_shinka_demo_particle, ret->tmplate.fileId);
     ParticleSystem_SetCameraProjection(ret->particleSystem, CAMERA_PERSPECTIVE_TYPE_ORTHOGRAPHIC);
     return ret;
 }
