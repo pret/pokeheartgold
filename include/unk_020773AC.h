@@ -1,9 +1,8 @@
 #ifndef POKEHEARTGOLD_UNK_020773AC_H
 #define POKEHEARTGOLD_UNK_020773AC_H
 
-#include "library/spl_emitter.h"
-
 #include "gf_3d_vramman.h"
+#include "particle_system.h"
 
 typedef struct UnkSplTemplate_02077604 {
     enum HeapID heapId;
@@ -13,7 +12,7 @@ typedef struct UnkSplTemplate_02077604 {
 typedef struct UnkStruct_02077604 {
     UnkSplTemplate_02077604 tmplate;
     u8 filler_08[4];
-    SPLEmitter *emitter;
+    ParticleSystem *particleSystem;
 } UnkStruct_02077604;
 
 void sub_020773AC(void);

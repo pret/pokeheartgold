@@ -224,7 +224,7 @@ void InitKeypadAndTouchpad(void) {
     gSystem.touchHeld = 0;
     gSystem.touchpadReadAuto = FALSE;
     TP_Init();
-    GF_TouchpadInit();
+    ResetTouchPadState();
     if (TP_GetUserInfo(&tp_calibrate) == TRUE) {
         TP_SetCalibrateParam(&tp_calibrate);
     }

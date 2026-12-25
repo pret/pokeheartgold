@@ -28,7 +28,7 @@ enum AutoSamplingOperationResult {
 
 #include "global.h"
 
-void GF_TouchpadInit(void);
+void ResetTouchPadState(void);
 void EnableTouchPad(void);
 BOOL InitializeTouchPadWithExternalBuffer(TPData *externalBuffer, u32 externalBufferSize, u32 autoSamplingFrequency);
 BOOL InitializeTouchPad(u32 autoSamplingFrequency);

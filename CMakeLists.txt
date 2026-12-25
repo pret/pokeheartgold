@@ -41,6 +41,7 @@ target_include_directories(PokeHeartGold PUBLIC
     build/files
     build/heartgold.us/files
     lib/include
+    lib/spl/include
     ${CMAKE_SOURCE_DIR}/files
     ${CMAKE_SOURCE_DIR}/tools/metroskrew/lib/metroskrew/sdk/ds/2.0/sp2p3/msl/MSL_C/MSL_ARM/Include
     ${CMAKE_SOURCE_DIR}/tools/metroskrew/lib/metroskrew/sdk/ds/2.0/sp2p3/msl/MSL_C/MSL_Common_Embedded/Math/Include
