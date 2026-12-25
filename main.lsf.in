@@ -77,7 +77,7 @@ Static main
     Object src/bg_window.c
     Object src/gf_3d_render.c
     Object src/sys_task.c
-    Object asm/unk_0201F990.s
+    Object src/gfx_box_test.c
     Object src/string_control_code.c
     Object src/math_util.c
     Object src/text.c
