@@ -117,7 +117,7 @@ _020962A2:
 	b _02096314
 _020962B8:
 	ldr r0, [r4]
-	bl sub_020505C8
+	bl FieldSystem_IsRunningFieldOverlay
 	cmp r0, #0
 	beq _02096314
 	mov r0, #1

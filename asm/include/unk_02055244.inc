@@ -3,11 +3,11 @@
 .public BeginNormalPaletteFade
 .public IsPaletteFadeFinished
 .public GF_AssertFail
-.public sub_0203DF34
-.public sub_0203DF7C
+.public FieldSystem_FlagNotRunningFieldMap
+.public FieldSystem_HasParentProcess
 .public TaskManager_Call
 .public FieldSystem_LoadFieldOverlay
-.public sub_020505C8
+.public FieldSystem_IsRunningFieldOverlay
 .public TaskManager_GetFieldSystem
 .public TaskManager_GetStatePtr
 .public CallTask_LeaveOverworld

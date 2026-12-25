@@ -31,7 +31,7 @@
 .public sub_02037454
 .public sub_0203A1C4
 .public sub_0203A280
-.public sub_0203E30C
+.public FieldSystem_ResumeProcessing
 .public FieldSystem_CreateTask
 .public TaskManager_Call
 .public TaskManager_GetFieldSystem

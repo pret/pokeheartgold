@@ -42,7 +42,7 @@ static void Task_Bag_SellMenu_Return(TaskManager *taskman) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskman);
     MartData *martData = TaskManager_GetEnvironment(taskman);
 
-    if (sub_020505C8(fieldSystem)) {
+    if (FieldSystem_IsRunningFieldOverlay(fieldSystem)) {
         FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_IN);
         TaskManager_Jump(taskman, Task_Mart, martData);
         martData->state = TASK_MART_SELLMENU_RETURN;
