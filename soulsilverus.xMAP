@@ -15175,7 +15175,7 @@
                                                        54](BugContest_RestoreParty_RetrieveCaughtPokemon,func) found in global src_overlay_bug_contest.c.o
                                                         55](PCStorage_PlaceMonInFirstEmptySlotInAnyBox,func) found in global src_pokemon_storage_system.c.o
                                                      52](ScrCmd_ScriptOverlayCmd,func) found in global src_scrcmd_c.c.o
-                                                      53](_020FACB0$27827,object) found in local src_scrcmd_c.c.o
+                                                      53](_020FACB0$27822,object) found in local src_scrcmd_c.c.o
                                                      52](ScrCmd_SetFollowMonInhibitState,func) found in global src_scrcmd_c.c.o
                                                      52](ScrCmd_MartSell,func) found in global src_scrcmd_mart.c.o
                                                       53](Mart_Init,func) found in global src_overlay_03_shop_menu.c.o
@@ -15670,31 +15670,21 @@
                                                      52](ScrCmd_630,func) found in global src_scrcmd_c.c.o
                                                       53](sub_02029084,func) found in global src_player_data.c.o
                                                      52](ScrCmd_629,func) found in global src_scrcmd_c.c.o
-                                                      53](sub_0209707C,func) found in global src_unk_02097024.c.o
+                                                      53](sub_0209707C,func) found in global asm_unk_02097024.s.o
+                                                       54](PartyMenu_LaunchApp_Unk5,func) found in global src_launch_application.c.o
+                                                       54](.rodata,section) found in local asm_unk_02097024.s.o
+                                                        55](ov85_021E5A34,func) found in global asm_overlay_85.s.o
+                                                         56](sub_02096D4C,func) found in global asm_unk_02096C88.s.o
+                                                          57](ov85_021E8748,func) found in global asm_overlay_85.s.o
+                                                          57](.rodata,section) found in local asm_unk_02096C88.s.o
+                                                           58](.text,section) found in local asm_unk_02096C88.s.o
+                                                         56](.rodata,section) found in local asm_overlay_85.s.o
+                                                         56](sub_0203897C,func) found in global src_unk_02037C94.c.o
+                                                         56](.data,section) found in local asm_overlay_85.s.o
+                                                        55](.text,section) found in local asm_unk_02097024.s.o
+                                                       54](PokemonSummary_CreateArgs,func) found in global src_launch_application.c.o
+                                                        55](_020FA1B0$22246,object) found in local src_launch_application.c.o
                                                       53](sub_020429D4,func) found in local src_scrcmd_c.c.o
-                                                       54](sub_020970C0,func) found in global src_unk_02097024.c.o
-                                                        55](_02108EC0,object) found in local src_unk_02097024.c.o
-                                                         56](ov85_021E8B08,func) found in global asm_overlay_85.s.o
-                                                          57](sub_02096D4C,func) found in global asm_unk_02096C88.s.o
-                                                           58](ov85_021E8748,func) found in global asm_overlay_85.s.o
-                                                           58](.rodata,section) found in local asm_unk_02096C88.s.o
-                                                            59](.text,section) found in local asm_unk_02096C88.s.o
-                                                          57](.rodata,section) found in local asm_overlay_85.s.o
-                                                          57](sub_0203897C,func) found in global src_unk_02037C94.c.o
-                                                          57](.data,section) found in local asm_overlay_85.s.o
-                                                         56](sub_020971EC,func) found in local src_unk_02097024.c.o
-                                                          57](sub_02097060,func) found in local src_unk_02097024.c.o
-                                                         56](sub_020971D4,func) found in local src_unk_02097024.c.o
-                                                         56](sub_020971AC,func) found in local src_unk_02097024.c.o
-                                                          57](PartyMenu_LaunchApp_Unk5,func) found in global src_launch_application.c.o
-                                                         56](sub_02097148,func) found in local src_unk_02097024.c.o
-                                                          57](PokemonSummary_CreateArgs,func) found in global src_launch_application.c.o
-                                                           58](_020FA1B0$22246,object) found in local src_launch_application.c.o
-                                                          57](_02108EB0,object) found in local src_unk_02097024.c.o
-                                                         56](sub_02097108,func) found in local src_unk_02097024.c.o
-                                                          57](sub_02097078,func) found in local src_unk_02097024.c.o
-                                                         56](sub_020970E4,func) found in local src_unk_02097024.c.o
-                                                          57](sub_02097024,func) found in local src_unk_02097024.c.o
                                                      52](ScrCmd_628,func) found in global src_scrcmd_20.c.o
                                                      52](ScrCmd_627,func) found in global src_scrcmd_c.c.o
                                                       53](gOverlayTemplate_Frontier,notype) found in global asm_frontier.s.o
@@ -49812,31 +49802,63 @@
   02096FFC 0000001C .text   sub_02096FFC	(asm_unk_02096C88.s.o)
   02097004 00000000 .text   $b	(asm_unk_02096C88.s.o)
   02097018 0000000C .text   sub_02097018	(asm_unk_02096C88.s.o)
-  02097024 0000003A .text   sub_02097024	(src_unk_02097024.c.o)
-  02097024 00000000 .text   $t	(src_unk_02097024.c.o)
-  02097060 00000018 .text   sub_02097060	(src_unk_02097024.c.o)
-  02097060 00000000 .text   $t	(src_unk_02097024.c.o)
-  02097078 00000004 .text   sub_02097078	(src_unk_02097024.c.o)
-  02097078 00000000 .text   $t	(src_unk_02097024.c.o)
-  0209707C 00000042 .text   sub_0209707C	(src_unk_02097024.c.o)
-  0209707C 00000000 .text   $t	(src_unk_02097024.c.o)
-  020970C0 00000000 .text   $t	(src_unk_02097024.c.o)
-  020970C0 00000024 .text   sub_020970C0	(src_unk_02097024.c.o)
-  020970E0 00000000 .text   $d	(src_unk_02097024.c.o)
-  020970E4 00000000 .text   $t	(src_unk_02097024.c.o)
-  020970E4 00000024 .text   sub_020970E4	(src_unk_02097024.c.o)
-  02097104 00000000 .text   $d	(src_unk_02097024.c.o)
-  02097108 0000003E .text   sub_02097108	(src_unk_02097024.c.o)
-  02097108 00000000 .text   $t	(src_unk_02097024.c.o)
-  02097148 00000000 .text   $t	(src_unk_02097024.c.o)
-  02097148 00000064 .text   sub_02097148	(src_unk_02097024.c.o)
-  020971A8 00000000 .text   $d	(src_unk_02097024.c.o)
-  020971AC 00000026 .text   sub_020971AC	(src_unk_02097024.c.o)
-  020971AC 00000000 .text   $t	(src_unk_02097024.c.o)
-  020971D4 00000016 .text   sub_020971D4	(src_unk_02097024.c.o)
-  020971D4 00000000 .text   $t	(src_unk_02097024.c.o)
-  020971EC 0000000C .text   sub_020971EC	(src_unk_02097024.c.o)
-  020971EC 00000000 .text   $t	(src_unk_02097024.c.o)
+  02097024 0000003C .text   sub_02097024	(asm_unk_02097024.s.o)
+  02097024 000001D4 .text   .text	(asm_unk_02097024.s.o)
+  02097024 00000000 .text   $t	(asm_unk_02097024.s.o)
+  0209702E 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097038 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097054 00000000 .text   $b	(asm_unk_02097024.s.o)
+  0209705E 00000000 .text   $d	(asm_unk_02097024.s.o)
+  02097060 00000000 .text   $t	(asm_unk_02097024.s.o)
+  02097060 00000018 .text   sub_02097060	(asm_unk_02097024.s.o)
+  02097066 00000000 .text   $b	(asm_unk_02097024.s.o)
+  0209706C 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097072 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097078 00000004 .text   sub_02097078	(asm_unk_02097024.s.o)
+  0209707C 00000044 .text   sub_0209707C	(asm_unk_02097024.s.o)
+  02097084 00000000 .text   $b	(asm_unk_02097024.s.o)
+  0209708E 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020970A2 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020970AA 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020970B2 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020970BE 00000000 .text   $d	(asm_unk_02097024.s.o)
+  020970C0 00000024 .text   sub_020970C0	(asm_unk_02097024.s.o)
+  020970C0 00000000 .text   $t	(asm_unk_02097024.s.o)
+  020970D4 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020970E0 00000000 .text   $d	(asm_unk_02097024.s.o)
+  020970E4 00000024 .text   sub_020970E4	(asm_unk_02097024.s.o)
+  020970E4 00000000 .text   $t	(asm_unk_02097024.s.o)
+  020970EC 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020970FC 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097104 00000000 .text   $d	(asm_unk_02097024.s.o)
+  02097108 00000000 .text   $t	(asm_unk_02097024.s.o)
+  02097108 00000040 .text   sub_02097108	(asm_unk_02097024.s.o)
+  0209710E 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097118 00000000 .text   $b	(asm_unk_02097024.s.o)
+  0209712A 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097132 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097146 00000000 .text   $d	(asm_unk_02097024.s.o)
+  02097148 00000000 .text   $t	(asm_unk_02097024.s.o)
+  02097148 00000064 .text   sub_02097148	(asm_unk_02097024.s.o)
+  0209714E 00000000 .text   $b	(asm_unk_02097024.s.o)
+  0209715E 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097172 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097182 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097196 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020971A8 00000000 .text   $d	(asm_unk_02097024.s.o)
+  020971AC 00000028 .text   sub_020971AC	(asm_unk_02097024.s.o)
+  020971AC 00000000 .text   $t	(asm_unk_02097024.s.o)
+  020971B2 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020971BC 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020971C4 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020971D2 00000000 .text   $d	(asm_unk_02097024.s.o)
+  020971D4 00000018 .text   sub_020971D4	(asm_unk_02097024.s.o)
+  020971D4 00000000 .text   $t	(asm_unk_02097024.s.o)
+  020971DA 00000000 .text   $b	(asm_unk_02097024.s.o)
+  020971EA 00000000 .text   $d	(asm_unk_02097024.s.o)
+  020971EC 0000000C .text   sub_020971EC	(asm_unk_02097024.s.o)
+  020971EC 00000000 .text   $t	(asm_unk_02097024.s.o)
+  020971F0 00000000 .text   $b	(asm_unk_02097024.s.o)
   020971F8 0000001A .text   sub_020971F8	(src_unk_020971F8.c.o)
   020971F8 00000000 .text   $t	(src_unk_020971F8.c.o)
   02097214 00000018 .text   sub_02097214	(src_unk_020971F8.c.o)
@@ -56621,9 +56643,9 @@
   020FAC94 00000000 .rodata .rodata	(src_scrcmd_c.c.o)
   020FAC94 00000008 .rodata _020FAC94	(src_scrcmd_c.c.o)
   020FAC9C 00000012 .rodata sConditionTable	(src_scrcmd_c.c.o)
-  020FACB0 00000014 .rodata _020FACB0$27827	(src_scrcmd_c.c.o)
-  020FACC4 00000018 .rodata @26629	(src_scrcmd_c.c.o)
-  020FACDC 00000024 .rodata @27449	(src_scrcmd_c.c.o)
+  020FACB0 00000014 .rodata _020FACB0$27822	(src_scrcmd_c.c.o)
+  020FACC4 00000018 .rodata @26624	(src_scrcmd_c.c.o)
+  020FACDC 00000024 .rodata @27444	(src_scrcmd_c.c.o)
   020FAD00 00000D54 .rodata gScriptCmdTable	(src_scrcmd_c.c.o)
   020FBA54 00000000 .rodata .rodata	(src_scrcmd_mart.c.o)
   020FBA54 00000006 .rodata _020FBA54	(src_scrcmd_mart.c.o)
@@ -57127,10 +57149,7 @@
   02108584 00000010 .rodata .rodata	(asm_frontier.s.o)
   02108594 00000270 .rodata .rodata	(asm_unk_02096910.s.o)
   02108804 0000069C .rodata .rodata	(asm_unk_02096C88.s.o)
-  02108EA0 00000010 .rodata _02108EA0	(src_unk_02097024.c.o)
-  02108EA0 00000000 .rodata .rodata	(src_unk_02097024.c.o)
-  02108EB0 00000010 .rodata _02108EB0	(src_unk_02097024.c.o)
-  02108EC0 00000018 .rodata _02108EC0	(src_unk_02097024.c.o)
+  02108EA0 00000038 .rodata .rodata	(asm_unk_02097024.s.o)
   02108ED8 00000002 .rodata ffff$17068	(src_unk_02097268.c.o)
   02108ED8 00000000 .rodata .rodata	(src_unk_02097268.c.o)
   02108EDA 00000014 .rodata sObjectLevelBoosts	(src_unk_02097268.c.o)
@@ -57960,9 +57979,9 @@
   021D4158 00000004 .bss    sFieldSysPtr	(src_field_system.c.o)
   021D415C 00000000 .bss    .bss	(src_scrcmd_c.c.o)
   021D415C 00000001 .bss    _021D415C	(src_scrcmd_c.c.o)
-  021D4160 00000004 .bss    sHeap4Size$27100	(src_scrcmd_c.c.o)
-  021D4164 00000004 .bss    sHeap11Size$27102	(src_scrcmd_c.c.o)
-  021D4168 00000004 .bss    sHeap32Size$27101	(src_scrcmd_c.c.o)
+  021D4160 00000004 .bss    sHeap4Size$27095	(src_scrcmd_c.c.o)
+  021D4164 00000004 .bss    sHeap11Size$27097	(src_scrcmd_c.c.o)
+  021D4168 00000004 .bss    sHeap32Size$27096	(src_scrcmd_c.c.o)
   021D416C 00000000 .bss    .bss	(src_scrcmd_lottery.c.o)
   021D416C 00000002 .bss    sLotoId	(src_scrcmd_lottery.c.o)
   021D416E 00000002 .bss    sOtId	(src_scrcmd_lottery.c.o)
