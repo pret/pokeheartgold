@@ -1,6 +1,7 @@
 #ifndef POKEHEARTGOLD_FIELD_LAUNCH_APPLICATION_INTERNAL_H
 #define POKEHEARTGOLD_FIELD_LAUNCH_APPLICATION_INTERNAL_H
 
+#include "global_trade.h"
 #include "launch_application.h"
 #include "naming_screen.h"
 #include "unk_0202C034.h"
@@ -125,7 +126,7 @@ typedef struct NamingScreenData {
 } NamingScreenData;
 
 typedef struct UnkStruct_0203F844 {
-    int unk0;
+    GlobalTrade *unk0;
     SysInfo *sysInfo;
     Party *party;
     PCStorage *pcStorage;

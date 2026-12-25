@@ -21,3 +21,8 @@ tools/dataproc/src/*.h
 tools/dataproc/lib/*.c
 tools/dataproc/lib/*.h
 tools/dataproc/lib/include/*.h
+
+# Please for the love of god, stop formatting the .inc files
+*.inc
+*/*.inc
+*/*/*.inc
