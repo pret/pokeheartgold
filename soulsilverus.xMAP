@@ -2488,15 +2488,15 @@
                                       37](NNSi_FndFinalizeHeap,func) found in global libnnsfnd.a
                                     35](OverlayManager_FreeData,func) found in global src_overlay_manager.c.o
                                     35](OverlayManager_GetData,func) found in global src_overlay_manager.c.o
-                                    35](DisableTouchPad,func) found in global asm_unk_020210A0.s.o
-                                     36](TP_CheckError,func) found in global libspi.a
-                                      37](.bss,section) found in local libspi.a
-                                     36](TP_WaitBusy,func) found in global libspi.a
-                                     36](TP_RequestAutoSamplingStartAsync,func) found in global libspi.a
-                                     36](TP_GetCalibratedPoint,func) found in global libspi.a
-                                     36](TP_GetLatestIndexInAuto,func) found in global libspi.a
-                                     36](TP_RequestAutoSamplingStopAsync,func) found in global libspi.a
-                                     36](.bss,section) found in local asm_unk_020210A0.s.o
+                                    35](DisableTouchPad,func) found in global src_touch_pad.c.o
+                                     36](UpdateTouchScreenState,func) found in local src_touch_pad.c.o
+                                      37](ResetTouchPadData,func) found in local src_touch_pad.c.o
+                                      37](.bss,section) found in local src_touch_pad.c.o
+                                     36](GF_TouchpadStopAutoSampling,func) found in local src_touch_pad.c.o
+                                      37](TP_RequestAutoSamplingStopAsync,func) found in global libspi.a
+                                       38](.bss,section) found in local libspi.a
+                                      37](TP_WaitBusy,func) found in global libspi.a
+                                      37](TP_CheckError,func) found in global libspi.a
                                     35](ManagedSprite_SetAnimNoRestart,func) found in global src_sprite_system.c.o
                                      36](Sprite_TryChangeAnimSeq,func) found in global src_sprite.c.o
                                     35](OverlayManager_GetArgs,func) found in global src_overlay_manager.c.o
@@ -2505,6 +2505,10 @@
                                      36](CreateHeapInternal,func) found in local src_heap.c.o
                                       37](FindFirstAvailableHeapHandle,func) found in local src_heap.c.o
                                     35](SpriteManager_GetSpriteList,func) found in global src_sprite_system.c.o
+                                    35](InitializeTouchPad,func) found in global src_touch_pad.c.o
+                                     36](GF_TouchpadStartAutoSampling,func) found in local src_touch_pad.c.o
+                                      37](TP_RequestAutoSamplingStartAsync,func) found in global libspi.a
+                                    35](EnableTouchPad,func) found in global src_touch_pad.c.o
                                    34](ov49_02259EF8,func) found in global asm_overlay_49.s.o
                                     35](GF_DegreeToSinCosIdx,func) found in global src_math_util.c.o
                                     35](.rodata,section) found in local asm_overlay_49.s.o
@@ -2865,6 +2869,7 @@
                                                 47](InitScreenBrightnessData,func) found in global src_brightness.c.o
                                                  48](sMainScreenBrightnessData,object) found in local src_brightness.c.o
                                                46](HandleDSLidAction,func) found in global src_main.c.o
+                                                47](GF_TouchpadPauseOnLidClose,func) found in global src_touch_pad.c.o
                                                 47](CTRDG_IsPulledOut,func) found in global libctrdg.a
                                                  48](CTRDG_IsExisting,func) found in global libctrdg.a
                                                   49](CTRDGi_LockByProcessor,func) found in global libctrdg.a
@@ -2911,6 +2916,7 @@
                                                    50](PM_SetLCDPower,func) found in global libspi.a
                                                 47](CARD_IsPulledOut,func) found in global libcard.a
                                                  48](.bss,section) found in local libcard.a
+                                                47](GF_TouchpadResumeOnLidOpen,func) found in global src_touch_pad.c.o
                                                 47](.bss,section) found in local src_main.c.o
                                                46](OS_WaitIrq,func) found in global libos.a
                                                46](sDataWriteErrorBanksConfig,object) found in local src_save_data_write_error.c.o
@@ -3230,7 +3236,17 @@
                                     35](SetWindowX,func) found in global src_bg_window.c.o
                                     35](Sprite_GetDrawFlag,func) found in global src_sprite.c.o
                                     35](Sprite_GetDrawPriority,func) found in global src_sprite.c.o
+                                    35](WriteAutoSamplingDataToBuffer,func) found in global src_touch_pad.c.o
+                                     36](TouchPad_ResetDataBuffer,func) found in local src_touch_pad.c.o
+                                     36](TP_GetLatestIndexInAuto,func) found in global libspi.a
+                                     36](ConvertTouchPadDataToScreenSpace,func) found in global src_touch_pad.c.o
+                                      37](TP_GetCalibratedPoint,func) found in global libspi.a
+                                     36](OutputAutoSamplingData,func) found in local src_touch_pad.c.o
+                                     36](WriteAutoSamplingData,func) found in local src_touch_pad.c.o
+                                      37](WriteAutoSamplingTouchDataToExternalBuffer,func) found in local src_touch_pad.c.o
+                                      37](WriteAutoSamplingDataToExternalBuffer,func) found in local src_touch_pad.c.o
                                     35](.bss,section) found in local asm_overlay_91.s.o
+                                    35](InitializeTouchPadWithExternalBuffer,func) found in global src_touch_pad.c.o
                                     35](GfGfxLoader_LoadFromNarc_GetSizeOut,func) found in global src_gf_gfx_loader.c.o
                                    34](ov47_022589A8,func) found in global asm_overlay_47.s.o
                                     35](.rodata,section) found in local asm_overlay_47.s.o
@@ -10168,6 +10184,7 @@
       5](SysTaskQueue_RunTasks,func) found in global src_sys_task.c.o
     3](InitGraphicMemory,func) found in global src_system.c.o
     3](InitKeypadAndTouchpad,func) found in global src_system.c.o
+     4](ResetTouchPadState,func) found in global src_touch_pad.c.o
     3](sub_0201A4B0,func) found in global src_system.c.o
     3](Init3DBufferSwapRequestState,func) found in global src_unk_02026E30.c.o
     3](GF_InitRTCWork,func) found in global src_gf_rtc.c.o
@@ -14282,8 +14299,8 @@
                                                               61](FlyMap_LoadGFX,func) found in global src_application_pokegear_map_overlay_101_021EDCE0.c.o
                                                                62](FlyMap_InitBGs,func) found in local src_application_pokegear_map_overlay_101_021EDCE0.c.o
                                                                 63](PokegearApp_SetGraphicsBanks,func) found in global src_application_pokegear_main_overlay_100_021E5900.c.o
-                                                                 64](@17178,object) found in local src_application_pokegear_main_overlay_100_021E5900.c.o
-                                                                63](@17486,object) found in local src_application_pokegear_map_overlay_101_021EDCE0.c.o
+                                                                 64](@17187,object) found in local src_application_pokegear_main_overlay_100_021E5900.c.o
+                                                                63](@17495,object) found in local src_application_pokegear_map_overlay_101_021EDCE0.c.o
                                                                62](FlyMap_LoadBGGraphics,func) found in local src_application_pokegear_map_overlay_101_021EDCE0.c.o
                                                                62](FlyMap_CreateWindows,func) found in local src_application_pokegear_map_overlay_101_021EDCE0.c.o
                                                                62](FlyMap_LoadStrings,func) found in local src_application_pokegear_map_overlay_101_021EDCE0.c.o
@@ -14427,8 +14444,8 @@
                                                                 63](PokegearCursorManager_SetSpecIndexAndCursorPos,func) found in global src_application_pokegear_main_pokegear_cursor.c.o
                                                                  64](PokegearCursorManager_UpdateCursorSpritePosition,func) found in local src_application_pokegear_main_pokegear_cursor.c.o
                                                                 63](PokegearApp_AppIdToButtonIndex,func) found in global src_application_pokegear_main_overlay_100_021E5900.c.o
-                                                                63](sAppSwitchButtonSpecs$17248,object) found in local src_application_pokegear_main_overlay_100_021E5900.c.o
-                                                                63](sAppSwitchButtonCounts$17249,object) found in local src_application_pokegear_main_overlay_100_021E5900.c.o
+                                                                63](sAppSwitchButtonSpecs$17257,object) found in local src_application_pokegear_main_overlay_100_021E5900.c.o
+                                                                63](sAppSwitchButtonCounts$17258,object) found in local src_application_pokegear_main_overlay_100_021E5900.c.o
                                                              60](Pokegear_MainStep_Teardown,func) found in local src_application_pokegear_main_pokegear_main.c.o
                                                               61](PokegearApp_UnloadGFX,func) found in global src_application_pokegear_main_overlay_100_021E5900.c.o
                                                                62](Pokegear_RemoveAppSwitchButtons,func) found in local src_application_pokegear_main_overlay_100_021E5900.c.o
@@ -15158,7 +15175,7 @@
                                                        54](BugContest_RestoreParty_RetrieveCaughtPokemon,func) found in global src_overlay_bug_contest.c.o
                                                         55](PCStorage_PlaceMonInFirstEmptySlotInAnyBox,func) found in global src_pokemon_storage_system.c.o
                                                      52](ScrCmd_ScriptOverlayCmd,func) found in global src_scrcmd_c.c.o
-                                                      53](_020FACB0$27822,object) found in local src_scrcmd_c.c.o
+                                                      53](_020FACB0$27827,object) found in local src_scrcmd_c.c.o
                                                      52](ScrCmd_SetFollowMonInhibitState,func) found in global src_scrcmd_c.c.o
                                                      52](ScrCmd_MartSell,func) found in global src_scrcmd_mart.c.o
                                                       53](Mart_Init,func) found in global src_overlay_03_shop_menu.c.o
@@ -15653,21 +15670,31 @@
                                                      52](ScrCmd_630,func) found in global src_scrcmd_c.c.o
                                                       53](sub_02029084,func) found in global src_player_data.c.o
                                                      52](ScrCmd_629,func) found in global src_scrcmd_c.c.o
-                                                      53](sub_0209707C,func) found in global asm_unk_02097024.s.o
-                                                       54](PartyMenu_LaunchApp_Unk5,func) found in global src_launch_application.c.o
-                                                       54](.rodata,section) found in local asm_unk_02097024.s.o
-                                                        55](ov85_021E5A34,func) found in global asm_overlay_85.s.o
-                                                         56](sub_02096D4C,func) found in global asm_unk_02096C88.s.o
-                                                          57](ov85_021E8748,func) found in global asm_overlay_85.s.o
-                                                          57](.rodata,section) found in local asm_unk_02096C88.s.o
-                                                           58](.text,section) found in local asm_unk_02096C88.s.o
-                                                         56](.rodata,section) found in local asm_overlay_85.s.o
-                                                         56](sub_0203897C,func) found in global src_unk_02037C94.c.o
-                                                         56](.data,section) found in local asm_overlay_85.s.o
-                                                        55](.text,section) found in local asm_unk_02097024.s.o
-                                                       54](PokemonSummary_CreateArgs,func) found in global src_launch_application.c.o
-                                                        55](_020FA1B0$22246,object) found in local src_launch_application.c.o
+                                                      53](sub_0209707C,func) found in global src_unk_02097024.c.o
                                                       53](sub_020429D4,func) found in local src_scrcmd_c.c.o
+                                                       54](sub_020970C0,func) found in global src_unk_02097024.c.o
+                                                        55](_02108EC0,object) found in local src_unk_02097024.c.o
+                                                         56](ov85_021E8B08,func) found in global asm_overlay_85.s.o
+                                                          57](sub_02096D4C,func) found in global asm_unk_02096C88.s.o
+                                                           58](ov85_021E8748,func) found in global asm_overlay_85.s.o
+                                                           58](.rodata,section) found in local asm_unk_02096C88.s.o
+                                                            59](.text,section) found in local asm_unk_02096C88.s.o
+                                                          57](.rodata,section) found in local asm_overlay_85.s.o
+                                                          57](sub_0203897C,func) found in global src_unk_02037C94.c.o
+                                                          57](.data,section) found in local asm_overlay_85.s.o
+                                                         56](sub_020971EC,func) found in local src_unk_02097024.c.o
+                                                          57](sub_02097060,func) found in local src_unk_02097024.c.o
+                                                         56](sub_020971D4,func) found in local src_unk_02097024.c.o
+                                                         56](sub_020971AC,func) found in local src_unk_02097024.c.o
+                                                          57](PartyMenu_LaunchApp_Unk5,func) found in global src_launch_application.c.o
+                                                         56](sub_02097148,func) found in local src_unk_02097024.c.o
+                                                          57](PokemonSummary_CreateArgs,func) found in global src_launch_application.c.o
+                                                           58](_020FA1B0$22246,object) found in local src_launch_application.c.o
+                                                          57](_02108EB0,object) found in local src_unk_02097024.c.o
+                                                         56](sub_02097108,func) found in local src_unk_02097024.c.o
+                                                          57](sub_02097078,func) found in local src_unk_02097024.c.o
+                                                         56](sub_020970E4,func) found in local src_unk_02097024.c.o
+                                                          57](sub_02097024,func) found in local src_unk_02097024.c.o
                                                      52](ScrCmd_628,func) found in global src_scrcmd_20.c.o
                                                      52](ScrCmd_627,func) found in global src_scrcmd_c.c.o
                                                       53](gOverlayTemplate_Frontier,notype) found in global asm_frontier.s.o
@@ -17609,7 +17636,7 @@
                                                           57](CapsuleGraphics_PipelineInit,func) found in global src_application_capsule_menu_graphics.c.o
                                                            58](CapsuleGraphics_G3DSetupCB,func) found in local src_application_capsule_menu_graphics.c.o
                                                           57](CapsuleManager_InitBgConfig,func) found in global src_application_capsule_menu_main_overlay.c.o
-                                                           58](@15638,object) found in local src_application_capsule_menu_main_overlay.c.o
+                                                           58](@15647,object) found in local src_application_capsule_menu_main_overlay.c.o
                                                           57](CapsuleGraphics_AllocTexPlttVram,func) found in global src_application_capsule_menu_graphics.c.o
                                                           57](CapsuleGraphics_LoadMainWindow,func) found in global src_application_capsule_menu_graphics.c.o
                                                           57](CapsuleGraphics_LoadSubWindow,func) found in global src_application_capsule_menu_graphics.c.o
@@ -25219,91 +25246,56 @@
   02020F4C 00000000 .text   $t	(src_unk_02020E80.c.o)
   02020F4C 00000154 .text   sub_02020F4C	(src_unk_02020E80.c.o)
   0202109C 00000000 .text   $d	(src_unk_02020E80.c.o)
-  020210A0 00000500 .text   .text	(asm_unk_020210A0.s.o)
-  020210A0 0000001C .text   GF_TouchpadInit	(asm_unk_020210A0.s.o)
-  020210A0 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020210B8 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020210BC 0000001C .text   EnableTouchPad	(asm_unk_020210A0.s.o)
-  020210BC 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020210C6 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020210D4 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020210D8 00000070 .text   InitializeTouchPadWithExternalBuffer	(asm_unk_020210A0.s.o)
-  020210D8 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020210FA 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021120 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021138 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021144 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  02021148 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  02021148 00000064 .text   InitializeTouchPad	(asm_unk_020210A0.s.o)
-  02021164 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021188 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  0202119E 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020211A8 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020211AC 00000034 .text   sub_020211AC	(asm_unk_020210A0.s.o)
-  020211AC 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020211C8 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020211D0 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020211E0 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020211E0 00000014 .text   sub_020211E0	(asm_unk_020210A0.s.o)
-  020211F4 00000044 .text   GF_TouchpadStopAutoSampling	(asm_unk_020210A0.s.o)
-  02021208 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  0202120E 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021214 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021234 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  02021238 00000048 .text   DisableTouchPad	(asm_unk_020210A0.s.o)
-  02021238 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  02021250 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  0202125A 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021270 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  0202127C 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  02021280 0000006C .text   sub_02021280	(asm_unk_020210A0.s.o)
-  02021280 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  02021296 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020212AC 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020212B6 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020212C2 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020212D4 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020212E4 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020212EC 0000003C .text   sub_020212EC	(asm_unk_020210A0.s.o)
-  020212EC 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  02021302 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021326 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  02021328 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  02021328 00000034 .text   GF_TouchpadResumeOnLidOpen	(asm_unk_020210A0.s.o)
-  0202133E 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021346 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021354 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  0202135C 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  0202135C 00000028 .text   GF_TouchpadPauseOnLidClose	(asm_unk_020210A0.s.o)
-  0202136C 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021374 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021380 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  02021384 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  02021384 00000044 .text   GF_TouchpadStartAutoSampling	(asm_unk_020210A0.s.o)
-  02021398 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  0202139E 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020213A4 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020213C4 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020213C8 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020213C8 00000030 .text   sub_020213C8	(asm_unk_020210A0.s.o)
-  020213DA 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020213E6 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020213E6 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020213EC 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020213F6 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020213F8 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020213F8 000000B8 .text   sub_020213F8	(asm_unk_020210A0.s.o)
-  02021486 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  020214A8 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  020214B0 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  020214B0 00000078 .text   sub_020214B0	(asm_unk_020210A0.s.o)
-  02021502 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021520 00000000 .text   $d	(asm_unk_020210A0.s.o)
-  02021528 00000018 .text   sub_02021528	(asm_unk_020210A0.s.o)
-  02021528 00000000 .text   $t	(asm_unk_020210A0.s.o)
-  02021540 00000060 .text   sub_02021540	(asm_unk_020210A0.s.o)
-  02021546 00000000 .text   $b	(asm_unk_020210A0.s.o)
-  02021598 00000000 .text   $d	(asm_unk_020210A0.s.o)
+  020210A0 00000000 .text   $t	(src_touch_pad.c.o)
+  020210A0 0000001C .text   ResetTouchPadState	(src_touch_pad.c.o)
+  020210B8 00000000 .text   $d	(src_touch_pad.c.o)
+  020210BC 00000000 .text   $t	(src_touch_pad.c.o)
+  020210BC 0000001C .text   EnableTouchPad	(src_touch_pad.c.o)
+  020210D4 00000000 .text   $d	(src_touch_pad.c.o)
+  020210D8 00000000 .text   $t	(src_touch_pad.c.o)
+  020210D8 00000070 .text   InitializeTouchPadWithExternalBuffer	(src_touch_pad.c.o)
+  02021144 00000000 .text   $d	(src_touch_pad.c.o)
+  02021148 00000000 .text   $t	(src_touch_pad.c.o)
+  02021148 00000064 .text   InitializeTouchPad	(src_touch_pad.c.o)
+  020211A8 00000000 .text   $d	(src_touch_pad.c.o)
+  020211AC 00000000 .text   $t	(src_touch_pad.c.o)
+  020211AC 00000034 .text   UpdateTouchScreenState	(src_touch_pad.c.o)
+  020211D0 00000000 .text   $d	(src_touch_pad.c.o)
+  020211E0 00000014 .text   ResetTouchPadData	(src_touch_pad.c.o)
+  020211E0 00000000 .text   $t	(src_touch_pad.c.o)
+  020211F4 00000000 .text   $t	(src_touch_pad.c.o)
+  020211F4 00000044 .text   GF_TouchpadStopAutoSampling	(src_touch_pad.c.o)
+  02021234 00000000 .text   $d	(src_touch_pad.c.o)
+  02021238 00000000 .text   $t	(src_touch_pad.c.o)
+  02021238 00000048 .text   DisableTouchPad	(src_touch_pad.c.o)
+  0202127C 00000000 .text   $d	(src_touch_pad.c.o)
+  02021280 00000000 .text   $t	(src_touch_pad.c.o)
+  02021280 0000006C .text   WriteAutoSamplingDataToBuffer	(src_touch_pad.c.o)
+  020212E4 00000000 .text   $d	(src_touch_pad.c.o)
+  020212EC 0000003A .text   ConvertTouchPadDataToScreenSpace	(src_touch_pad.c.o)
+  020212EC 00000000 .text   $t	(src_touch_pad.c.o)
+  02021328 00000000 .text   $t	(src_touch_pad.c.o)
+  02021328 00000034 .text   GF_TouchpadResumeOnLidOpen	(src_touch_pad.c.o)
+  02021354 00000000 .text   $d	(src_touch_pad.c.o)
+  0202135C 00000000 .text   $t	(src_touch_pad.c.o)
+  0202135C 00000028 .text   GF_TouchpadPauseOnLidClose	(src_touch_pad.c.o)
+  02021380 00000000 .text   $d	(src_touch_pad.c.o)
+  02021384 00000000 .text   $t	(src_touch_pad.c.o)
+  02021384 00000044 .text   GF_TouchpadStartAutoSampling	(src_touch_pad.c.o)
+  020213C4 00000000 .text   $d	(src_touch_pad.c.o)
+  020213C8 0000002E .text   WriteAutoSamplingData	(src_touch_pad.c.o)
+  020213C8 00000000 .text   $t	(src_touch_pad.c.o)
+  020213F8 00000000 .text   $t	(src_touch_pad.c.o)
+  020213F8 000000B8 .text   WriteAutoSamplingTouchDataToExternalBuffer	(src_touch_pad.c.o)
+  020214A8 00000000 .text   $d	(src_touch_pad.c.o)
+  020214B0 00000000 .text   $t	(src_touch_pad.c.o)
+  020214B0 00000078 .text   WriteAutoSamplingDataToExternalBuffer	(src_touch_pad.c.o)
+  02021520 00000000 .text   $d	(src_touch_pad.c.o)
+  02021528 00000018 .text   TouchPad_ResetDataBuffer	(src_touch_pad.c.o)
+  02021528 00000000 .text   $t	(src_touch_pad.c.o)
+  02021540 00000000 .text   $t	(src_touch_pad.c.o)
+  02021540 00000060 .text   OutputAutoSamplingData	(src_touch_pad.c.o)
+  02021598 00000000 .text   $d	(src_touch_pad.c.o)
   020215A0 00000000 .text   $t	(src_obj_char_transfer.c.o)
   020215A0 00000020 .text   ObjCharTransfer_Init	(src_obj_char_transfer.c.o)
   020215B4 00000000 .text   $d	(src_obj_char_transfer.c.o)
@@ -49820,63 +49812,31 @@
   02096FFC 0000001C .text   sub_02096FFC	(asm_unk_02096C88.s.o)
   02097004 00000000 .text   $b	(asm_unk_02096C88.s.o)
   02097018 0000000C .text   sub_02097018	(asm_unk_02096C88.s.o)
-  02097024 0000003C .text   sub_02097024	(asm_unk_02097024.s.o)
-  02097024 000001D4 .text   .text	(asm_unk_02097024.s.o)
-  02097024 00000000 .text   $t	(asm_unk_02097024.s.o)
-  0209702E 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097038 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097054 00000000 .text   $b	(asm_unk_02097024.s.o)
-  0209705E 00000000 .text   $d	(asm_unk_02097024.s.o)
-  02097060 00000000 .text   $t	(asm_unk_02097024.s.o)
-  02097060 00000018 .text   sub_02097060	(asm_unk_02097024.s.o)
-  02097066 00000000 .text   $b	(asm_unk_02097024.s.o)
-  0209706C 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097072 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097078 00000004 .text   sub_02097078	(asm_unk_02097024.s.o)
-  0209707C 00000044 .text   sub_0209707C	(asm_unk_02097024.s.o)
-  02097084 00000000 .text   $b	(asm_unk_02097024.s.o)
-  0209708E 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020970A2 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020970AA 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020970B2 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020970BE 00000000 .text   $d	(asm_unk_02097024.s.o)
-  020970C0 00000024 .text   sub_020970C0	(asm_unk_02097024.s.o)
-  020970C0 00000000 .text   $t	(asm_unk_02097024.s.o)
-  020970D4 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020970E0 00000000 .text   $d	(asm_unk_02097024.s.o)
-  020970E4 00000024 .text   sub_020970E4	(asm_unk_02097024.s.o)
-  020970E4 00000000 .text   $t	(asm_unk_02097024.s.o)
-  020970EC 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020970FC 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097104 00000000 .text   $d	(asm_unk_02097024.s.o)
-  02097108 00000000 .text   $t	(asm_unk_02097024.s.o)
-  02097108 00000040 .text   sub_02097108	(asm_unk_02097024.s.o)
-  0209710E 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097118 00000000 .text   $b	(asm_unk_02097024.s.o)
-  0209712A 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097132 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097146 00000000 .text   $d	(asm_unk_02097024.s.o)
-  02097148 00000000 .text   $t	(asm_unk_02097024.s.o)
-  02097148 00000064 .text   sub_02097148	(asm_unk_02097024.s.o)
-  0209714E 00000000 .text   $b	(asm_unk_02097024.s.o)
-  0209715E 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097172 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097182 00000000 .text   $b	(asm_unk_02097024.s.o)
-  02097196 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020971A8 00000000 .text   $d	(asm_unk_02097024.s.o)
-  020971AC 00000028 .text   sub_020971AC	(asm_unk_02097024.s.o)
-  020971AC 00000000 .text   $t	(asm_unk_02097024.s.o)
-  020971B2 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020971BC 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020971C4 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020971D2 00000000 .text   $d	(asm_unk_02097024.s.o)
-  020971D4 00000018 .text   sub_020971D4	(asm_unk_02097024.s.o)
-  020971D4 00000000 .text   $t	(asm_unk_02097024.s.o)
-  020971DA 00000000 .text   $b	(asm_unk_02097024.s.o)
-  020971EA 00000000 .text   $d	(asm_unk_02097024.s.o)
-  020971EC 0000000C .text   sub_020971EC	(asm_unk_02097024.s.o)
-  020971EC 00000000 .text   $t	(asm_unk_02097024.s.o)
-  020971F0 00000000 .text   $b	(asm_unk_02097024.s.o)
+  02097024 0000003A .text   sub_02097024	(src_unk_02097024.c.o)
+  02097024 00000000 .text   $t	(src_unk_02097024.c.o)
+  02097060 00000018 .text   sub_02097060	(src_unk_02097024.c.o)
+  02097060 00000000 .text   $t	(src_unk_02097024.c.o)
+  02097078 00000004 .text   sub_02097078	(src_unk_02097024.c.o)
+  02097078 00000000 .text   $t	(src_unk_02097024.c.o)
+  0209707C 00000042 .text   sub_0209707C	(src_unk_02097024.c.o)
+  0209707C 00000000 .text   $t	(src_unk_02097024.c.o)
+  020970C0 00000000 .text   $t	(src_unk_02097024.c.o)
+  020970C0 00000024 .text   sub_020970C0	(src_unk_02097024.c.o)
+  020970E0 00000000 .text   $d	(src_unk_02097024.c.o)
+  020970E4 00000000 .text   $t	(src_unk_02097024.c.o)
+  020970E4 00000024 .text   sub_020970E4	(src_unk_02097024.c.o)
+  02097104 00000000 .text   $d	(src_unk_02097024.c.o)
+  02097108 0000003E .text   sub_02097108	(src_unk_02097024.c.o)
+  02097108 00000000 .text   $t	(src_unk_02097024.c.o)
+  02097148 00000000 .text   $t	(src_unk_02097024.c.o)
+  02097148 00000064 .text   sub_02097148	(src_unk_02097024.c.o)
+  020971A8 00000000 .text   $d	(src_unk_02097024.c.o)
+  020971AC 00000026 .text   sub_020971AC	(src_unk_02097024.c.o)
+  020971AC 00000000 .text   $t	(src_unk_02097024.c.o)
+  020971D4 00000016 .text   sub_020971D4	(src_unk_02097024.c.o)
+  020971D4 00000000 .text   $t	(src_unk_02097024.c.o)
+  020971EC 0000000C .text   sub_020971EC	(src_unk_02097024.c.o)
+  020971EC 00000000 .text   $t	(src_unk_02097024.c.o)
   020971F8 0000001A .text   sub_020971F8	(src_unk_020971F8.c.o)
   020971F8 00000000 .text   $t	(src_unk_020971F8.c.o)
   02097214 00000018 .text   sub_02097214	(src_unk_020971F8.c.o)
@@ -56661,9 +56621,9 @@
   020FAC94 00000000 .rodata .rodata	(src_scrcmd_c.c.o)
   020FAC94 00000008 .rodata _020FAC94	(src_scrcmd_c.c.o)
   020FAC9C 00000012 .rodata sConditionTable	(src_scrcmd_c.c.o)
-  020FACB0 00000014 .rodata _020FACB0$27822	(src_scrcmd_c.c.o)
-  020FACC4 00000018 .rodata @26624	(src_scrcmd_c.c.o)
-  020FACDC 00000024 .rodata @27444	(src_scrcmd_c.c.o)
+  020FACB0 00000014 .rodata _020FACB0$27827	(src_scrcmd_c.c.o)
+  020FACC4 00000018 .rodata @26629	(src_scrcmd_c.c.o)
+  020FACDC 00000024 .rodata @27449	(src_scrcmd_c.c.o)
   020FAD00 00000D54 .rodata gScriptCmdTable	(src_scrcmd_c.c.o)
   020FBA54 00000000 .rodata .rodata	(src_scrcmd_mart.c.o)
   020FBA54 00000006 .rodata _020FBA54	(src_scrcmd_mart.c.o)
@@ -56983,18 +56943,18 @@
   0210125C 00000054 .rodata .rodata	(asm_unk_02078834.s.o)
   021012B0 00000000 .rodata .rodata	(src_party_menu.c.o)
   021012B0 0000000C .rodata _021012B0	(src_party_menu.c.o)
-  021012BC 00000010 .rodata @17959	(src_party_menu.c.o)
+  021012BC 00000010 .rodata @17968	(src_party_menu.c.o)
   021012CC 00000018 .rodata _021012CC	(src_party_menu.c.o)
-  021012E4 0000001C .rodata @17967	(src_party_menu.c.o)
-  02101300 0000001C .rodata @17973	(src_party_menu.c.o)
-  0210131C 0000001C .rodata @17965	(src_party_menu.c.o)
-  02101338 0000001C .rodata @17969	(src_party_menu.c.o)
-  02101354 0000001C .rodata @17961	(src_party_menu.c.o)
-  02101370 0000001C .rodata @17953	(src_party_menu.c.o)
-  0210138C 0000001C .rodata @17971	(src_party_menu.c.o)
-  021013A8 0000001C .rodata @17963	(src_party_menu.c.o)
+  021012E4 0000001C .rodata @17976	(src_party_menu.c.o)
+  02101300 0000001C .rodata @17982	(src_party_menu.c.o)
+  0210131C 0000001C .rodata @17974	(src_party_menu.c.o)
+  02101338 0000001C .rodata @17978	(src_party_menu.c.o)
+  02101354 0000001C .rodata @17970	(src_party_menu.c.o)
+  02101370 0000001C .rodata @17962	(src_party_menu.c.o)
+  0210138C 0000001C .rodata @17980	(src_party_menu.c.o)
+  021013A8 0000001C .rodata @17972	(src_party_menu.c.o)
   021013C4 00000020 .rodata sFieldMoves	(src_party_menu.c.o)
-  021013E4 00000028 .rodata @17947	(src_party_menu.c.o)
+  021013E4 00000028 .rodata @17956	(src_party_menu.c.o)
   0210140C 00000040 .rodata _0210140C	(src_party_menu.c.o)
   0210144C 00000040 .rodata _0210144C	(src_party_menu.c.o)
   0210148C 00000040 .rodata _0210148C	(src_party_menu.c.o)
@@ -57167,7 +57127,10 @@
   02108584 00000010 .rodata .rodata	(asm_frontier.s.o)
   02108594 00000270 .rodata .rodata	(asm_unk_02096910.s.o)
   02108804 0000069C .rodata .rodata	(asm_unk_02096C88.s.o)
-  02108EA0 00000038 .rodata .rodata	(asm_unk_02097024.s.o)
+  02108EA0 00000010 .rodata _02108EA0	(src_unk_02097024.c.o)
+  02108EA0 00000000 .rodata .rodata	(src_unk_02097024.c.o)
+  02108EB0 00000010 .rodata _02108EB0	(src_unk_02097024.c.o)
+  02108EC0 00000018 .rodata _02108EC0	(src_unk_02097024.c.o)
   02108ED8 00000002 .rodata ffff$17068	(src_unk_02097268.c.o)
   02108ED8 00000000 .rodata .rodata	(src_unk_02097268.c.o)
   02108EDA 00000014 .rodata sObjectLevelBoosts	(src_unk_02097268.c.o)
@@ -57957,7 +57920,8 @@
   021D1F94 00000200 .bss    sFontHalfRowLookupTable	(src_text.c.o)
   021D2194 00000000 .bss    .bss	(src_vram_transfer_manager.c.o)
   021D2194 00000004 .bss    sVramTransferManager	(src_vram_transfer_manager.c.o)
-  021D2198 0000005C .bss    .bss	(asm_unk_020210A0.s.o)
+  021D2198 00000000 .bss    .bss	(src_touch_pad.c.o)
+  021D2198 0000005C .bss    touchPadState	(src_touch_pad.c.o)
   021D21F4 00000000 .bss    .bss	(src_obj_char_transfer.c.o)
   021D21F4 00000004 .bss    sObjCharTransferTasksManager	(src_obj_char_transfer.c.o)
   021D21F8 00000000 .bss    .bss	(src_obj_pltt_transfer.c.o)
@@ -57996,9 +57960,9 @@
   021D4158 00000004 .bss    sFieldSysPtr	(src_field_system.c.o)
   021D415C 00000000 .bss    .bss	(src_scrcmd_c.c.o)
   021D415C 00000001 .bss    _021D415C	(src_scrcmd_c.c.o)
-  021D4160 00000004 .bss    sHeap4Size$27095	(src_scrcmd_c.c.o)
-  021D4164 00000004 .bss    sHeap11Size$27097	(src_scrcmd_c.c.o)
-  021D4168 00000004 .bss    sHeap32Size$27096	(src_scrcmd_c.c.o)
+  021D4160 00000004 .bss    sHeap4Size$27100	(src_scrcmd_c.c.o)
+  021D4164 00000004 .bss    sHeap11Size$27102	(src_scrcmd_c.c.o)
+  021D4168 00000004 .bss    sHeap32Size$27101	(src_scrcmd_c.c.o)
   021D416C 00000000 .bss    .bss	(src_scrcmd_lottery.c.o)
   021D416C 00000002 .bss    sLotoId	(src_scrcmd_lottery.c.o)
   021D416E 00000002 .bss    sOtId	(src_scrcmd_lottery.c.o)
@@ -103714,25 +103678,25 @@
   022004DC 00000000 .text   $t	(src_application_bag_bag_app_sprite.c.o)
   022004DC 00000010 .text   BagApp_SetBButtonSpriteDrawFlag	(src_application_bag_bag_app_sprite.c.o)
   022004E8 00000000 .text   $d	(src_application_bag_bag_app_sprite.c.o)
-  022004EC 00000005 .rodata @17279	(src_application_bag_bag_app_main.c.o)
+  022004EC 00000005 .rodata @17288	(src_application_bag_bag_app_main.c.o)
   022004EC 00000000 .rodata .rodata	(src_application_bag_bag_app_main.c.o)
-  022004F4 0000000C .rodata @18173	(src_application_bag_bag_app_main.c.o)
+  022004F4 0000000C .rodata @18182	(src_application_bag_bag_app_main.c.o)
   02200500 0000000C .rodata sCameraTargetVec	(src_application_bag_bag_app_main.c.o)
   0220050C 0000000C .rodata sTranslationVec	(src_application_bag_bag_app_main.c.o)
-  02200518 00000010 .rodata @16607	(src_application_bag_bag_app_main.c.o)
+  02200518 00000010 .rodata @16616	(src_application_bag_bag_app_main.c.o)
   02200528 00000014 .rodata sContextMenuDPadDestinations	(src_application_bag_bag_app_main.c.o)
   0220053C 00000014 .rodata sCameraParam	(src_application_bag_bag_app_main.c.o)
   02200550 00000018 .rodata sTouchscreenHitboxes_ContextMenu	(src_application_bag_bag_app_main.c.o)
   02200568 0000001C .rodata sTouchscreenHitboxes_2DigitQuantitySelect	(src_application_bag_bag_app_main.c.o)
   02200584 00000024 .rodata sMoveItemDPadDestinations	(src_application_bag_bag_app_main.c.o)
   022005A8 00000024 .rodata sTouchscreenHitboxes_3DigitQuantitySelect	(src_application_bag_bag_app_main.c.o)
-  022005CC 00000024 .rodata @18171	(src_application_bag_bag_app_main.c.o)
+  022005CC 00000024 .rodata @18180	(src_application_bag_bag_app_main.c.o)
   022005F0 00000028 .rodata sTouchscreenHitboxes_ItemsOnly	(src_application_bag_bag_app_main.c.o)
-  02200618 00000028 .rodata @16601	(src_application_bag_bag_app_main.c.o)
+  02200618 00000028 .rodata @16610	(src_application_bag_bag_app_main.c.o)
   02200640 00000044 .rodata sMainListDPadDestinations	(src_application_bag_bag_app_main.c.o)
   02200684 00000048 .rodata sTouchscreenHitboxes_NormalMenu	(src_application_bag_bag_app_main.c.o)
-  022006CC 00000054 .rodata sBgTemplates_Main$16608	(src_application_bag_bag_app_main.c.o)
-  02200720 00000070 .rodata sBgTemplates_Sub$16609	(src_application_bag_bag_app_main.c.o)
+  022006CC 00000054 .rodata sBgTemplates_Main$16617	(src_application_bag_bag_app_main.c.o)
+  02200720 00000070 .rodata sBgTemplates_Sub$16618	(src_application_bag_bag_app_main.c.o)
   02200790 00000120 .rodata sCameraAnchors	(src_application_bag_bag_app_main.c.o)
   022008B0 00000008 .rodata sPocketCapacities	(src_application_bag_bag_app_main.c.o)
   022008B8 00000010 .rodata gOverlayManagerTemplate_Bag	(src_application_bag_bag_app_main.c.o)
@@ -103758,10 +103722,10 @@
 #>022012FC          SDK_OVERLAY.OVY_15.SINIT_END (linker command file)
 #>02201300          SDK_OVERLAY.OVY_15.TEXT_END (linker command file)
 #>02201300          SDK_OVERLAY.OVY_15.DATA_START (linker command file)
-  02201300 00000004 .data   sDebugVar2$17010	(src_application_bag_bag_app_main.c.o)
+  02201300 00000004 .data   sDebugVar2$17019	(src_application_bag_bag_app_main.c.o)
   02201300 00000000 .data   .data	(src_application_bag_bag_app_main.c.o)
   02201304 00000010 .data   sEdgeColorTable	(src_application_bag_bag_app_main.c.o)
-  02201314 00000014 .data   sTouchscreenHitboxes$17161	(src_application_bag_bag_app_main.c.o)
+  02201314 00000014 .data   sTouchscreenHitboxes$17170	(src_application_bag_bag_app_main.c.o)
   02201328 00000018 .data   sMoveModeDrawSelectedItemButtonParam	(src_application_bag_bag_app_main.c.o)
   02201340 00000028 .data   sMoveModeFillBgParam	(src_application_bag_bag_app_main.c.o)
   02201368 00000040 .data   sContextMenuFuncs	(src_application_bag_bag_app_main.c.o)
@@ -103776,7 +103740,7 @@
 # .OVY_15.bss
 #>02201480          SDK_OVERLAY.OVY_15.BSS_START (linker command file)
   02201480 00000000 .bss    .bss	(src_application_bag_bag_app_main.c.o)
-  02201480 00000004 .bss    sDebugVar1$17009	(src_application_bag_bag_app_main.c.o)
+  02201480 00000004 .bss    sDebugVar1$17018	(src_application_bag_bag_app_main.c.o)
 #>022014A0          SDK_OVERLAY.OVY_15.BSS_END (linker command file)
 #>00000020          SDK_OVERLAY.OVY_15.BSS_SIZE (linker command file)
 
@@ -126407,7 +126371,7 @@
   02235508 00000020 .rodata ov44_02235508	(src_overlay_44_0222CDAC.c.o)
   02235528 00000020 .rodata ov44_02235528	(src_overlay_44_0222CDAC.c.o)
   02235548 00000028 .rodata ov44_02235548	(src_overlay_44_0222CDAC.c.o)
-  02235570 00000090 .rodata @22920	(src_overlay_44_0222CDAC.c.o)
+  02235570 00000090 .rodata @22929	(src_overlay_44_0222CDAC.c.o)
   02235600 00000000 .rodata .rodata	(src_overlay_44_02231A14.c.o)
   02235600 00000004 .rodata ov44_02235600	(src_overlay_44_02231A14.c.o)
   02235604 0000000B .rodata @18029	(src_overlay_44_02231A14.c.o)
@@ -139717,10 +139681,10 @@
   0223BC4C 00000032 .text   CapsuleManager_AssignCapsuleMon	(src_application_capsule_menu_touchscreen_hitboxes.c.o)
   0223BC4C 00000000 .text   $t	(src_application_capsule_menu_touchscreen_hitboxes.c.o)
   0223BC80 00000000 .rodata .rodata	(src_application_capsule_menu_main_overlay.c.o)
-  0223BC80 00000010 .rodata @15640	(src_application_capsule_menu_main_overlay.c.o)
-  0223BC90 00000028 .rodata @15638	(src_application_capsule_menu_main_overlay.c.o)
-  0223BCB8 00000054 .rodata @15642	(src_application_capsule_menu_main_overlay.c.o)
-  0223BD0C 00000070 .rodata @15644	(src_application_capsule_menu_main_overlay.c.o)
+  0223BC80 00000010 .rodata @15649	(src_application_capsule_menu_main_overlay.c.o)
+  0223BC90 00000028 .rodata @15647	(src_application_capsule_menu_main_overlay.c.o)
+  0223BCB8 00000054 .rodata @15651	(src_application_capsule_menu_main_overlay.c.o)
+  0223BD0C 00000070 .rodata @15653	(src_application_capsule_menu_main_overlay.c.o)
   0223BD7C 00000000 .rodata .rodata	(src_application_capsule_menu_graphics.c.o)
   0223BD7C 0000000C .rodata @16343	(src_application_capsule_menu_graphics.c.o)
   0223BD88 00000014 .rodata @16441	(src_application_capsule_menu_graphics.c.o)
@@ -198338,17 +198302,17 @@
   021E7414 00000000 .text   $t	(src_application_pokegear_main_pokegear_cursor.c.o)
   021E7414 0000008C .text   PokegearCursorManager_SetCursorSpritesAnimateFlag	(src_application_pokegear_main_pokegear_cursor.c.o)
   021E749C 00000000 .text   $d	(src_application_pokegear_main_pokegear_cursor.c.o)
-  021E74A0 00000004 .rodata sAppSwitchButtonCounts$17249	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E74A0 00000004 .rodata sAppSwitchButtonCounts$17258	(src_application_pokegear_main_overlay_100_021E5900.c.o)
   021E74A4 00000000 .rodata .rodata	(src_application_pokegear_main_overlay_100_021E5900.c.o)
-  021E74A4 00000010 .rodata @17184	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E74A4 00000010 .rodata @17193	(src_application_pokegear_main_overlay_100_021E5900.c.o)
   021E74B4 00000010 .rodata sAppToButtonIndex	(src_application_pokegear_main_overlay_100_021E5900.c.o)
   021E74C4 00000018 .rodata sTouchscreenButtonHitboxes	(src_application_pokegear_main_overlay_100_021E5900.c.o)
-  021E74DC 00000024 .rodata sAppButtonSpec_NoCards$17244	(src_application_pokegear_main_overlay_100_021E5900.c.o)
-  021E7500 00000028 .rodata @17178	(src_application_pokegear_main_overlay_100_021E5900.c.o)
-  021E7528 00000030 .rodata sAppButtonSpec_MapOnly$17245	(src_application_pokegear_main_overlay_100_021E5900.c.o)
-  021E7558 00000030 .rodata sAppButtonSpec_RadioOnly$17246	(src_application_pokegear_main_overlay_100_021E5900.c.o)
-  021E7588 00000038 .rodata @17186	(src_application_pokegear_main_overlay_100_021E5900.c.o)
-  021E75C0 0000003C .rodata sAppButtonSpec_BothCards$17247	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E74DC 00000024 .rodata sAppButtonSpec_NoCards$17253	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E7500 00000028 .rodata @17187	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E7528 00000030 .rodata sAppButtonSpec_MapOnly$17254	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E7558 00000030 .rodata sAppButtonSpec_RadioOnly$17255	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E7588 00000038 .rodata @17195	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E75C0 0000003C .rodata sAppButtonSpec_BothCards$17256	(src_application_pokegear_main_overlay_100_021E5900.c.o)
   021E75FC 00000000 .rodata .rodata	(src_application_pokegear_main_pokegear_main.c.o)
   021E75FC 00000010 .rodata sOverlayTemplate_GearPhone$17123	(src_application_pokegear_main_pokegear_main.c.o)
   021E760C 00000010 .rodata sOverlayTemplate_GearConfigure$17106	(src_application_pokegear_main_pokegear_main.c.o)
@@ -198370,7 +198334,7 @@
 #>021E7720          SDK_OVERLAY.pokegear.TEXT_END (linker command file)
 #>021E7720          SDK_OVERLAY.pokegear.DATA_START (linker command file)
   021E7720 00000000 .data   .data	(src_application_pokegear_main_overlay_100_021E5900.c.o)
-  021E7720 00000010 .data   sAppSwitchButtonSpecs$17248	(src_application_pokegear_main_overlay_100_021E5900.c.o)
+  021E7720 00000010 .data   sAppSwitchButtonSpecs$17257	(src_application_pokegear_main_overlay_100_021E5900.c.o)
 #>021E7740          SDK_OVERLAY.pokegear.DATA_END (linker command file)
 #>021E7740          SDK_OVERLAY.pokegear.END (linker command file)
 #>00001E20          SDK_OVERLAY.pokegear.TEXT_SIZE (linker command file)
@@ -199660,10 +199624,10 @@
   021F7EF4 00000048 .rodata hitboxes$17713	(src_application_pokegear_map_overlay_101_021EB568.c.o)
   021F7F3C 00000000 .rodata .rodata	(src_application_pokegear_map_fly_map.c.o)
   021F7F3C 00000006 .rodata sMapXScrollLimits	(src_application_pokegear_map_fly_map.c.o)
-  021F7F44 00000010 .rodata @17486	(src_application_pokegear_map_overlay_101_021EDCE0.c.o)
+  021F7F44 00000010 .rodata @17495	(src_application_pokegear_map_overlay_101_021EDCE0.c.o)
   021F7F44 00000000 .rodata .rodata	(src_application_pokegear_map_overlay_101_021EDCE0.c.o)
   021F7F54 00000048 .rodata sWindowTemplates	(src_application_pokegear_map_overlay_101_021EDCE0.c.o)
-  021F7F9C 000000E0 .rodata @17488	(src_application_pokegear_map_overlay_101_021EDCE0.c.o)
+  021F7F9C 000000E0 .rodata @17497	(src_application_pokegear_map_overlay_101_021EDCE0.c.o)
   021F807C 00000190 .rodata sSpriteTemplates	(src_application_pokegear_map_overlay_101_021EDCE0.c.o)
   021F820C 00000048 .rodata sCursorButtons	(src_application_pokegear_configure_overlay_101_021EED44.c.o)
   021F820C 00000000 .rodata .rodata	(src_application_pokegear_configure_overlay_101_021EED44.c.o)
