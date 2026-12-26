@@ -3,4 +3,5 @@
 **/*.json
 lib/
 tools/**/*.c
+tools/**/*.cpp
 tools/**/*.h
