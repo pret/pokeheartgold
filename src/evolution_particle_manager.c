@@ -5,7 +5,7 @@
 #include "particle_system.h"
 #include "unk_02026E30.h"
 
-#define SHINKA_PARTICLE_HEAP_SIZE 0x4800
+#define EFVOLUTION_PARTICLE_HEAP_SIZE 0x4800
 
 static void EvolutionParticleManager_Init3DVramMan(void);
 static u32 EvolutionParticleManager_AllocTex(u32 size, BOOL is4x4comp);
@@ -77,7 +77,7 @@ static u32 EvolutionParticleManager_AllocPal(u32 size, BOOL is4pltt) {
 }
 
 static ParticleSystem *EvolutionParticleManager_CreateParticleSystem(enum HeapID heapId) {
-    ParticleSystem *particleSystem = ParticleSystem_New(EvolutionParticleManager_AllocTex, EvolutionParticleManager_AllocPal, Heap_Alloc(heapId, SHINKA_PARTICLE_HEAP_SIZE), SHINKA_PARTICLE_HEAP_SIZE, TRUE, heapId);
+    ParticleSystem *particleSystem = ParticleSystem_New(EvolutionParticleManager_AllocTex, EvolutionParticleManager_AllocPal, Heap_Alloc(heapId, EFVOLUTION_PARTICLE_HEAP_SIZE), EFVOLUTION_PARTICLE_HEAP_SIZE, TRUE, heapId);
     Camera *camera = ParticleSystem_GetCamera(particleSystem);
     if (camera != NULL) {
         Camera_SetPerspectiveClippingPlane(FX32_CONST(1), FX32_CONST(900), camera);
