@@ -7,6 +7,7 @@
 #include "bg_window.h"
 #include "evolution_particle_manager.h"
 #include "gf_3d_vramman.h"
+#include "gf_gfx_loader.h"
 #include "mail.h"
 #include "msgdata.h"
 #include "overlay_manager.h"
@@ -93,6 +94,7 @@ void sub_02076C90(EvolutionTaskData *evolutionData);
 void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig);
 void sub_020771E8(EvolutionTaskData *evolutionData);
 void sub_020771A0(BgConfig *bgConfig);
+void sub_02077270(void *cbData);
 u8 sub_020772F8(EvolutionTaskData *evolutionData, int msgId);
 void sub_02077394(EvolutionTaskData *evolutionData);
 
@@ -1061,4 +1063,83 @@ void sub_02076C90(EvolutionTaskData *evolutionData) {
         SetMonData(evolutionData->unk_28, MON_DATA_HELD_ITEM, &i);
         break;
     }
+}
+
+void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig) {
+    GfGfx_DisableEngineAPlanes();
+
+    extern const GraphicsBanks _020FFF34;
+    GraphicsBanks sp20 = _020FFF34;
+    GfGfx_SetBanks(&sp20);
+
+    MI_CpuClear32((void *)HW_BG_VRAM, HW_BG_VRAM_SIZE);
+    MI_CpuClear32((void *)HW_DB_BG_VRAM, HW_DB_BG_VRAM_SIZE);
+    MI_CpuClear32((void *)HW_OBJ_VRAM, HW_OBJ_VRAM_SIZE);
+    MI_CpuClear32((void *)HW_DB_OBJ_VRAM, HW_DB_OBJ_VRAM_SIZE);
+
+    extern const GraphicsModes _020FFED8;
+    GraphicsModes sp10 = _020FFED8;
+    SetBothScreensModesAndDisable(&sp10);
+
+    extern const BgTemplate _020FFF90[3];
+    BgTemplate sp9C[3];
+    ARRAY_ASSIGN(sp9C, _020FFF90);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_1, &sp9C[0], GF_BG_TYPE_TEXT);
+    BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_MAIN_1);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_2, &sp9C[1], GF_BG_TYPE_TEXT);
+    BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_MAIN_2);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_3, &sp9C[2], GF_BG_TYPE_TEXT);
+    BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_MAIN_3);
+    G2_SetBG0Priority(1);
+    GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG0, GF_PLANE_TOGGLE_ON);
+
+    extern const BgTemplate _020FFFE4[3];
+    BgTemplate sp48[3];
+    ARRAY_ASSIGN(sp48, _020FFFE4);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_0, &sp48[0], GF_BG_TYPE_TEXT);
+    BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_SUB_0);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_1, &sp48[1], GF_BG_TYPE_TEXT);
+    BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_SUB_1);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_2, &sp48[2], GF_BG_TYPE_TEXT);
+    BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_SUB_2);
+
+    int frame = Options_GetFrame(evolutionData->unk_2C);
+    ReplaceTransparentTiles(bgConfig, GF_BG_LYR_MAIN_1, 0x001, 10, frame, evolutionData->unk_5C);
+
+    GfGfxLoader_LoadCharData(NARC_a_1_1_5, 0, bgConfig, GF_BG_LYR_MAIN_3, 0, 0, TRUE, evolutionData->unk_5C);
+    GfGfxLoader_LoadScrnData(NARC_a_1_1_5, 1, bgConfig, GF_BG_LYR_MAIN_3, 0, 0, TRUE, evolutionData->unk_5C);
+    PaletteData_LoadNarc(evolutionData->unk_14, NARC_a_1_1_5, 8, evolutionData->unk_5C, PLTTBUF_MAIN_BG, 0x40, 0);
+    PaletteData_LoadNarc(evolutionData->unk_14, NARC_graphic_gs_winframe, GetMessageBoxPaletteNARCMember(frame), evolutionData->unk_5C, PLTTBUF_MAIN_BG, 0x20, 0xA0);
+    PaletteData_LoadNarc(evolutionData->unk_14, NARC_graphic_font, 8, evolutionData->unk_5C, PLTTBUF_MAIN_BG, 0x20, 0xB0);
+
+    LoadStandardWindowTiles(evolutionData->unk_00, GF_BG_LYR_MAIN_2, 0x001, 0, evolutionData->unk_5C);
+    PaletteData_LoadNarc(evolutionData->unk_14, NARC_graphic_gs_winframe, GetStandardWindowPaletteNARCMember(), evolutionData->unk_5C, PLTTBUF_MAIN_BG, 0x20, 0x80);
+
+    PaletteData_LoadNarc(evolutionData->unk_14, NARC_a_2_3_7, 0, evolutionData->unk_5C, PLTTBUF_SUB_BG, 0xA0, 0);
+    PaletteData_LoadNarc(evolutionData->unk_14, NARC_a_2_3_7, 15, evolutionData->unk_5C, PLTTBUF_SUB_BG, 0x20, 0x90);
+    PaletteData_LoadNarc(evolutionData->unk_14, NARC_graphic_font, 9, evolutionData->unk_5C, PLTTBUF_SUB_BG, 0x20, 0xF0);
+
+    NARC *narc = NARC_New(NARC_a_2_3_7, evolutionData->unk_5C);
+    GfGfxLoader_LoadCharDataFromOpenNarc(narc, 16, bgConfig, GF_BG_LYR_SUB_0, 0, 0, FALSE, evolutionData->unk_5C);
+    GfGfxLoader_LoadScrnDataFromOpenNarc(narc, 17, bgConfig, GF_BG_LYR_SUB_0, 0, 0, FALSE, evolutionData->unk_5C);
+    GfGfxLoader_LoadCharDataFromOpenNarc(narc, 1, bgConfig, GF_BG_LYR_SUB_1, 0, 0, FALSE, evolutionData->unk_5C);
+    GfGfxLoader_LoadScrnDataFromOpenNarc(narc, 10, bgConfig, GF_BG_LYR_SUB_1, 0, 0, FALSE, evolutionData->unk_5C);
+    NARC_Delete(narc);
+
+    ToggleBgLayer(GF_BG_LYR_SUB_1, GF_PLANE_TOGGLE_OFF);
+    ToggleBgLayer(GF_BG_LYR_SUB_2, GF_PLANE_TOGGLE_OFF);
+
+    GX_SetVisibleWnd(GX_WNDMASK_W0);
+    GXS_SetVisibleWnd(GX_WNDMASK_NONE);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, NULL);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_OBJ, NULL);
+
+    evolutionData->unk_72 = 0;
+    evolutionData->unk_73 = 0;
+    evolutionData->unk_74 = 0xFF;
+    evolutionData->unk_75 = 0xA0;
+    GfGfx_BothDispOn();
+    GfGfx_EngineATogglePlanes(GX_PLANEMASK_OBJ, GF_PLANE_TOGGLE_ON);
+    GfGfx_EngineBTogglePlanes(GX_PLANEMASK_OBJ, GF_PLANE_TOGGLE_ON);
+    Main_SetVBlankIntrCB(sub_02077270, evolutionData);
 }
