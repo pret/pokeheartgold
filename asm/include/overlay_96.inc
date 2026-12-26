@@ -27,7 +27,7 @@
 .public sub_02006190
 .public sub_020061D0
 .public PlayCry
-.public IsCryFinished
+.public Cry_IsPlaying
 .public PlayFanfare
 .public IsFanfarePlaying
 .public sub_02006E3C

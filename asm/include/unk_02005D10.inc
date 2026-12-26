@@ -74,7 +74,7 @@
 .public PlayCry
 .public sub_020062E0
 .public sub_02006300
-.public IsCryFinished
+.public Cry_IsPlaying
 .public PlayCryEx
 .public sub_02006920
 .public PlayFanfare

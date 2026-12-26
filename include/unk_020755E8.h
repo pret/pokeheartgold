@@ -8,6 +8,14 @@
 #include "pokedex.h"
 #include "pokemon.h"
 
+typedef enum EvolutionFlags {
+    EVO_FLAG_CAN_CANCEL_F = 0,
+    EVO_FLAG_PRINT_WHAT_F,
+
+    EVO_FLAG_CAN_CANCEL = (1 << EVO_FLAG_CAN_CANCEL_F),
+    EVO_FLAG_PRINT_WHAT = (1 << EVO_FLAG_PRINT_WHAT_F),
+} EvolutionFlags;
+
 // This file is related to handling evolutions of Pokemon
 typedef struct EvolutionTaskData EvolutionTaskData;
 

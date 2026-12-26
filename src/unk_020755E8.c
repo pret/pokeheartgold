@@ -7,6 +7,7 @@
 #include "evolution_particle_manager.h"
 #include "gf_3d_vramman.h"
 #include "msgdata.h"
+#include "overlay_manager.h"
 #include "render_text.h"
 #include "render_window.h"
 #include "screen_fade.h"
@@ -32,9 +33,9 @@ struct EvolutionTaskData {
     Party *unk_24;
     Pokemon *unk_28;
     Options *unk_2C;
-    u8 filler_30[4];
+    EvolutionParticleManager *unk_30;
     GF3DVramMan *unk_34;
-    int unk_38;
+    OverlayManager *unk_38;
     PokemonSummaryArgs *unk_3C;
     u8 filler_40[4];
     PokepicAnimManager *unk_44;
@@ -85,11 +86,15 @@ BOOL sub_020758D0(EvolutionTaskData *evolutionData);
 BOOL sub_020759CC(EvolutionTaskData *evolutionData);
 YesNoResponse sub_02075A04(EvolutionTaskData *evolutionData);
 void sub_02075D08(SysTask *sysTask, void *taskData);
-void sub_02075E14(EvolutionTaskData *taskData);
+void sub_02075E14(EvolutionTaskData *evolutionData);
 void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig);
 void sub_020771E8(EvolutionTaskData *evolutionData);
 void sub_020771A0(BgConfig *bgConfig);
+u8 sub_020772F8(EvolutionTaskData *evolutionData, int msgId);
+void sub_02077394(EvolutionTaskData *evolutionData);
+void sub_02076C90(EvolutionTaskData *evolutionData);
 
+extern const u8 _020FFEC0[];
 extern const s16 _020FFEC4[2][2];
 extern const TouchscreenHitbox _020FFECC[];
 
@@ -417,4 +422,571 @@ void sub_02075D4C(EvolutionTaskData *evolutionData) {
     TextFlags_SetCanTouchSpeedUpPrint(FALSE);
     gSystem.screensFlipped = TRUE;
     GfGfx_SwapDisplay();
+}
+
+typedef enum EvolutionTaskState {
+    EVOLUTION_STATE_START_DELAY,
+    EVOLUTION_STATE_START_RESET_SCREEN_BRIGHTNESS,
+    EVOLUTION_STATE_PRINT_WHAT,
+    EVOLUTION_STATE_WAIT_PRINT_WHAT,
+    EVOLUTION_STATE_PRINT_POKEMON_IS_EVOLVING,
+    EVOLUTION_STATE_WAIT_PRINT_POKEMON_IS_EVOLVING,
+    EVOLUTION_STATE_START_FADE,
+    EVOLUTION_STATE_CLAMP_IN,
+    EVOLUTION_STATE_ANIMATION_ALTERNATE_POKEMON,
+    EVOLUTION_STATE_CLAMP_OUT_AND_FADE,
+    EVOLUTION_STATE_PLAY_EVOLVED_POKEMON_ANIMATION_AND_CRY,
+    EVOLUTION_STATE_SET_POKEMON_VALUES_AND_PRINT_CONGRATULATIONS,
+    EVOLUTION_STATE_LOG_EVOLVED_POKEMON,
+    EVOLUTION_STATE_CHECK_LEARN_MOVE,
+    EVOLUTION_STATE_PRINT_WANTS_TO_LEARN_MOVE,
+    EVOLUTION_STATE_WAIT_PRINT_WANTS_TO_LEARN_MOVE,
+    EVOLUTION_STATE_PRINT_ALREADY_KNOWS_FOUR_MOVES,
+    EVOLUTION_STATE_WAIT_PRINT_ALREADY_KNOWS_FOUR_MOVES,
+    EVOLUTION_STATE_PRINT_SHOULD_A_MOVE_BE_DELETED,
+    EVOLUTION_STATE_WAIT_PRINT_SHOULD_A_MOVE_BE_DELETED,
+    EVOLUTION_STATE_PRINT_YES_NO_SHOULD_A_MOVE_BE_DELETED,
+    EVOLUTION_STATE_PROCESS_INPUT_SHOULD_A_MOVE_BE_DELETED,
+    EVOLUTION_STATE_SET_SUMMARY_DATA,
+    EVOLUTION_STATE_CHOOSE_MOVE_TO_DELETE,
+    EVOLUTION_STATE_WAIT_FADE_FROM_SUMMARY_SCREEN,
+    EVOLUTION_STATE_PRINT_ONE_TWO_THREE_POOF,
+    EVOLUTION_STATE_WAIT_PRINT_ONE_TWO_THREE_POOF,
+    EVOLUTION_STATE_PRINT_FORGOT_HOW_TO_USE_MOVE,
+    EVOLUTION_STATE_WAIT_PRINT_FORGOT_HOW_TO_USE_MOVE,
+    EVOLUTION_STATE_PRINT_AND_DOT_DOT_DOT,
+    EVOLUTION_STATE_WAIT_PRINT_AND_DOT_DOT_DOT,
+    EVOLUTION_STATE_PRINT_POKEMON_LEARNED_MOVE,
+    EVOLUTION_STATE_PRINT_STOP_TRYING_TO_TEACH_MOVE,
+    EVOLUTION_STATE_WAIT_PRINT_STOP_TRYING_TO_TEACH_MOVE,
+    EVOLUTION_STATE_PRINT_YES_NO_STOP_TRYING_TO_TEACH_MOVE,
+    EVOLUTION_STATE_PROCESS_INPUT_STOP_TRYING_TO_TEACH_MOVE,
+    EVOLUTION_STATE_WAIT_PRINT_DID_NOT_LEARN_MOVE,
+    EVOLUTION_STATE_WAIT_PRINT_POKEMON_LEARNED_MOVE,
+    EVOLUTION_STATE_WAIT_LEARNED_MOVE_FANFARE,
+    EVOLUTION_STATE_NO_MOVE_TO_LEARN,
+    EVOLUTION_STATE_END,
+    EVOLUTION_STATE_CANCEL_EVOLUTION,
+    EVOLUTION_STATE_CANCEL_EVOLUTION_ANIMATION,
+    EVOLUTION_STATE_PRINT_POKEMON_STOPPED_EVOLVING,
+    EVOLUTION_STATE_FADE_CANCELED_EVOLUTION,
+    EVOLUTION_STATE_END_CANCELED_EVOLUTION,
+} EvolutionTaskState;
+
+void sub_02075E14(EvolutionTaskData *evolutionData) {
+    // Alternating grow/shink animation cycle
+    if (evolutionData->unk_70) {
+        if ((evolutionData->unk_70 & 1) == 0) {
+            Pokepic_AddAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEW, -evolutionData->unk_71);
+            Pokepic_AddAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEH, -evolutionData->unk_71);
+            Pokepic_AddAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEW, evolutionData->unk_71);
+            Pokepic_AddAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEH, evolutionData->unk_71);
+            if (Pokepic_GetAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEW) == 0) {
+                evolutionData->unk_70 ^= 1;
+            }
+        } else {
+            Pokepic_AddAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEW, evolutionData->unk_71);
+            Pokepic_AddAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEH, evolutionData->unk_71);
+            Pokepic_AddAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEW, -evolutionData->unk_71);
+            Pokepic_AddAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEH, -evolutionData->unk_71);
+            if (Pokepic_GetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEW) == 0) {
+                evolutionData->unk_70 ^= 1;
+                // Double speed until max of 8 frames per cycle
+                if (evolutionData->unk_71 < 0x40) {
+                    evolutionData->unk_71 *= 2;
+                }
+            }
+        }
+    }
+
+    if (evolutionData->unk_7C & EVO_FLAG_CAN_CANCEL && evolutionData->unk_64 == EVOLUTION_STATE_ANIMATION_ALTERNATE_POKEMON && (gSystem.newKeys & PAD_BUTTON_B)) {
+        PaletteData_BeginPaletteFade(evolutionData->unk_14, 0xF, 0xF3FF, 0, 0, 16, RGB_WHITE);
+        evolutionData->unk_64 = EVOLUTION_STATE_CANCEL_EVOLUTION;
+    }
+
+    switch (evolutionData->unk_64) {
+    case EVOLUTION_STATE_START_DELAY:
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            ++evolutionData->unk_64;
+        }
+        break;
+    case EVOLUTION_STATE_START_RESET_SCREEN_BRIGHTNESS:
+        SetMasterBrightnessNeutral(PM_LCD_TOP);
+        SetMasterBrightnessNeutral(PM_LCD_BOTTOM);
+        sub_0201649C(evolutionData->unk_58, 0);
+        if (evolutionData->unk_7C & EVO_FLAG_PRINT_WHAT) {
+            evolutionData->unk_64 = EVOLUTION_STATE_PRINT_WHAT;
+        } else {
+            evolutionData->unk_64 = EVOLUTION_STATE_PRINT_POKEMON_IS_EVOLVING;
+        }
+        break;
+    case EVOLUTION_STATE_PRINT_WHAT:
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_00916); // What?
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_WAIT_PRINT_WHAT:
+        if (TextPrinterCheckActive(evolutionData->unk_65)) {
+            break;
+        }
+
+        evolutionData->unk_64 = EVOLUTION_STATE_PRINT_POKEMON_IS_EVOLVING;
+        break;
+    case EVOLUTION_STATE_PRINT_POKEMON_IS_EVOLVING:
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+
+        PokepicAnimScript sp68[10];
+        sub_0207294C(evolutionData->unk_84, evolutionData->unk_44, evolutionData->unk_1C[0], evolutionData->unk_60, 2, 0, 0);
+        NARC_ReadPokepicAnimScript(evolutionData->unk_84, sp68, evolutionData->unk_60, 1);
+        Pokepic_SetAnimScript(evolutionData->unk_1C[0], sp68);
+        Pokepic_StartAnim(evolutionData->unk_1C[0], 0);
+        PlayCry(evolutionData->unk_60, evolutionData->unk_80);
+        BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+        if (evolutionData->unk_7C & EVO_FLAG_PRINT_WHAT) {
+            evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_00917); // %s is evolving!
+        } else {
+            evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_00915); // What? %s is evolving!
+        }
+        evolutionData->unk_64 = EVOLUTION_STATE_WAIT_PRINT_POKEMON_IS_EVOLVING;
+        break;
+    case EVOLUTION_STATE_WAIT_PRINT_POKEMON_IS_EVOLVING:
+        if (TextPrinterCheckActive(evolutionData->unk_65)) {
+            break;
+        }
+        if (Cry_IsPlaying()) {
+            break;
+        }
+        if (sub_02017068(evolutionData->unk_44, 0) != TRUE) {
+            break;
+        }
+        if (Pokepic_IsAnimActive(evolutionData->unk_1C[0])) {
+            break;
+        }
+
+        sub_0201649C(evolutionData->unk_58, 1);
+        sub_02005D10(SEQ_GS_SHINKA);
+        evolutionData->unk_66 = 20;
+        evolutionData->unk_64 = EVOLUTION_STATE_START_FADE;
+        break;
+    case EVOLUTION_STATE_START_FADE:
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            EvolutionParticleManagerTemplate sp10;
+
+            sp10.heapId = evolutionData->unk_5C;
+            sp10.fileId = 0;
+            evolutionData->unk_30 = EvolutionParticleManager_Create(&sp10);
+            EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 0);
+            Pokepic_StartPaletteFade(evolutionData->unk_1C[0], 0, 16, 4, RGB_WHITE);
+            Pokepic_StartPaletteFade(evolutionData->unk_1C[1], 0, 16, 4, RGB_WHITE);
+            GF_ASSERT(HeapExp_FndGetTotalFreeSize(evolutionData->unk_5C) > 0x8000);
+            PlaySE(SEQ_SE_DP_W025);
+            evolutionData->unk_66 = 40;
+            ++evolutionData->unk_64;
+        }
+        break;
+    case EVOLUTION_STATE_CLAMP_IN:
+        if (evolutionData->unk_73 < 40) {
+            evolutionData->unk_73 += 2;
+            evolutionData->unk_75 -= 2;
+        }
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 1);
+            EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 2);
+            EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 7);
+            EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 8);
+            EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 9);
+            EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 11);
+            PlaySE(SEQ_SE_DP_W060C);
+            evolutionData->unk_70 = 16;
+            evolutionData->unk_71 = 8;
+            ++evolutionData->unk_64;
+        }
+        break;
+    case EVOLUTION_STATE_ANIMATION_ALTERNATE_POKEMON:
+        if (EvolutionParticleManager_IsEmittingParticles(evolutionData->unk_30)) {
+            break;
+        }
+        EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 3);
+        EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 4);
+        EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 5);
+        EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 6);
+        EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 10);
+        PaletteData_BeginPaletteFade(evolutionData->unk_14, 0xF, 0xF3FF, 2, 0, 16, RGB_WHITE);
+        Pokepic_SetAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEW, 0);
+        Pokepic_SetAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEH, 0);
+        Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEW, 0x100);
+        Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEH, 0x100);
+        PlaySE(SEQ_SE_DP_W062);
+        evolutionData->unk_70 = 0;
+        evolutionData->unk_66 = 8;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_CLAMP_OUT_AND_FADE:
+        if (evolutionData->unk_73 != 0) {
+            evolutionData->unk_73 -= 2;
+            evolutionData->unk_75 += 2;
+        }
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            EvolutionParticleManager_EmitParticle(evolutionData->unk_30, 12);
+            PaletteData_BeginPaletteFade(evolutionData->unk_14, 0xF, 0xF3FF, 4, 16, 0, RGB_WHITE);
+            Pokepic_StartPaletteFadeAll(evolutionData->unk_18, 16, 0, 3, RGB_WHITE);
+            PlaySE(SEQ_SE_DP_W080);
+            ++evolutionData->unk_64;
+        }
+        break;
+    case EVOLUTION_STATE_PLAY_EVOLVED_POKEMON_ANIMATION_AND_CRY:
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+        if (EvolutionParticleManager_IsEmittingParticles(evolutionData->unk_30)) {
+            break;
+        }
+
+        PokepicAnimScript sp40[10];
+        sub_0207294C(evolutionData->unk_84, evolutionData->unk_44, evolutionData->unk_1C[1], evolutionData->unk_62, 2, 0, 0);
+        NARC_ReadPokepicAnimScript(evolutionData->unk_84, sp40, evolutionData->unk_62, 1);
+        Pokepic_SetAnimScript(evolutionData->unk_1C[1], sp40);
+        Pokepic_StartAnim(evolutionData->unk_1C[1], 0);
+        PlayCry(evolutionData->unk_62, evolutionData->unk_80);
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_SET_POKEMON_VALUES_AND_PRINT_CONGRATULATIONS:
+        if (Cry_IsPlaying()) {
+            break;
+        }
+        if (sub_02017068(evolutionData->unk_44, 0) != TRUE) {
+            break;
+        }
+        if (Pokepic_IsAnimActive(evolutionData->unk_1C[1])) {
+            break;
+        }
+        SetMonData(evolutionData->unk_28, MON_DATA_SPECIES, &evolutionData->unk_62);
+        UpdateMonAbility(evolutionData->unk_28);
+        CalcMonLevelAndStats(evolutionData->unk_28);
+        BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+        BufferBoxMonSpeciesName(evolutionData->unk_0C, 1, Mon_GetBoxMon(evolutionData->unk_28));
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_00918); // Congratulations! Your %s evolved into %s!
+        evolutionData->unk_66 = 40;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_LOG_EVOLVED_POKEMON:
+        if (TextPrinterCheckActive(evolutionData->unk_65)) {
+            break;
+        }
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            Pokedex_SetMonCaughtFlag(evolutionData->unk_48, evolutionData->unk_28);
+            GameStats_Inc(evolutionData->unk_50, GAME_STAT_UNIQUE_MONS_CAUGHT);
+            GameStats_AddScore(evolutionData->unk_50, SCORE_EVENT_REGISTER_SPECIES_CAUGHT);
+            if (!GetMonData(evolutionData->unk_28, MON_DATA_HAS_NICKNAME, NULL)) {
+                SetMonData(evolutionData->unk_28, MON_DATA_SPECIES_NAME, NULL);
+            }
+            ++evolutionData->unk_64;
+        }
+        break;
+    case EVOLUTION_STATE_CHECK_LEARN_MOVE: {
+        u16 spC;
+        switch (MonTryLearnMoveOnLevelUp(evolutionData->unk_28, &evolutionData->unk_68, &spC)) {
+        case 0:
+            evolutionData->unk_64 = EVOLUTION_STATE_NO_MOVE_TO_LEARN;
+            break;
+        case MOVE_APPEND_FULL:
+            evolutionData->unk_6C = spC;
+            evolutionData->unk_64 = EVOLUTION_STATE_PRINT_WANTS_TO_LEARN_MOVE;
+            break;
+        case MOVE_APPEND_KNOWN:
+            break;
+        default:
+            BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+            BufferMoveName(evolutionData->unk_0C, 1, spC);
+            evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_00004); // %s learned %s!
+            evolutionData->unk_66 = 30;
+            evolutionData->unk_64 = EVOLUTION_STATE_WAIT_PRINT_POKEMON_LEARNED_MOVE;
+            break;
+        }
+        break;
+    }
+    case EVOLUTION_STATE_PRINT_WANTS_TO_LEARN_MOVE:
+        BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+        BufferMoveName(evolutionData->unk_0C, 1, evolutionData->unk_6C);
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01193); // %s is trying to learn %s.
+        evolutionData->unk_66 = 30;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PRINT_ALREADY_KNOWS_FOUR_MOVES:
+        BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01194); // However, %s already knows four moves.
+        evolutionData->unk_66 = 30;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PRINT_SHOULD_A_MOVE_BE_DELETED:
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01195); // Should a move be deleted?
+        evolutionData->unk_66 = 1;
+        ++evolutionData->unk_64;
+        break;
+
+    // these states are together
+    case EVOLUTION_STATE_WAIT_PRINT_WANTS_TO_LEARN_MOVE:
+    case EVOLUTION_STATE_WAIT_PRINT_ALREADY_KNOWS_FOUR_MOVES:
+    case EVOLUTION_STATE_WAIT_PRINT_SHOULD_A_MOVE_BE_DELETED:
+    case EVOLUTION_STATE_WAIT_PRINT_ONE_TWO_THREE_POOF:
+    case EVOLUTION_STATE_WAIT_PRINT_FORGOT_HOW_TO_USE_MOVE:
+    case EVOLUTION_STATE_WAIT_PRINT_AND_DOT_DOT_DOT:
+    case EVOLUTION_STATE_WAIT_PRINT_STOP_TRYING_TO_TEACH_MOVE:
+        if (TextPrinterCheckActive(evolutionData->unk_65)) {
+            break;
+        }
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            ++evolutionData->unk_64;
+        }
+        break;
+
+    case EVOLUTION_STATE_PRINT_YES_NO_SHOULD_A_MOVE_BE_DELETED:
+        sub_0207584C(evolutionData, TRUE);
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PROCESS_INPUT_SHOULD_A_MOVE_BE_DELETED:
+        switch (sub_02075A04(evolutionData)) {
+        case YESNORESPONSE_YES:
+            evolutionData->unk_64 = EVOLUTION_STATE_SET_SUMMARY_DATA;
+            PaletteData_BeginPaletteFade(evolutionData->unk_14, 0xF, 0xFFFF, 1, 0, 16, RGB_BLACK);
+            Pokepic_StartPaletteFadeAll(evolutionData->unk_18, 0, 16, 0, RGB_BLACK);
+            break;
+        case YESNORESPONSE_NO:
+            evolutionData->unk_64 = EVOLUTION_STATE_PRINT_STOP_TRYING_TO_TEACH_MOVE;
+            break;
+        default:
+            break;
+        }
+        break;
+    case EVOLUTION_STATE_SET_SUMMARY_DATA:
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+
+        sub_0200FBF4(PM_LCD_TOP, RGB_BLACK);
+        sub_0200FBF4(PM_LCD_BOTTOM, RGB_BLACK);
+        sub_020771A0(evolutionData->unk_00);
+        sub_02075770(evolutionData);
+        Pokepic_SetAttr(evolutionData->unk_1C[0], POKEPIC_VANISHED, TRUE);
+        Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_VANISHED, TRUE);
+        evolutionData->unk_3C->pokemon = evolutionData->unk_28;
+        evolutionData->unk_3C->options = evolutionData->unk_2C;
+        evolutionData->unk_3C->unk11 = 0;
+        evolutionData->unk_3C->partySlot = 0;
+        evolutionData->unk_3C->partyCount = 1;
+        evolutionData->unk_3C->moveToLearn = evolutionData->unk_6C;
+        evolutionData->unk_3C->unk12 = 2;
+        evolutionData->unk_3C->unk28 = 0;
+        evolutionData->unk_3C->menuInputStatePtr = NULL;
+        sub_02089D40(evolutionData->unk_3C, _020FFEC0);
+        sub_02077394(evolutionData);
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_CHOOSE_MOVE_TO_DELETE:
+        if (!OverlayManager_Run(evolutionData->unk_38)) {
+            break;
+        }
+        OverlayManager_Delete(evolutionData->unk_38);
+        evolutionData->unk_38 = NULL;
+        sub_02076E64(evolutionData, evolutionData->unk_00);
+        sub_02075630(evolutionData);
+        Window_DrawMessageBoxWithScrollCursor(&evolutionData->unk_04[0], FALSE, 0x001, 10);
+        Pokepic_SetAttr(evolutionData->unk_1C[0], POKEPIC_VANISHED, FALSE);
+        Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_VANISHED, FALSE);
+        Pokepic_ScheduleReloadFromNarc(evolutionData->unk_1C[0]);
+        Pokepic_ScheduleReloadFromNarc(evolutionData->unk_1C[1]);
+        PaletteData_BeginPaletteFade(evolutionData->unk_14, 0xF, 0xFFFF, 1, 16, 0, RGB_BLACK);
+        Pokepic_StartPaletteFadeAll(evolutionData->unk_18, 16, 0, 0, RGB_BLACK);
+        sub_0203A880();
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_WAIT_FADE_FROM_SUMMARY_SCREEN:
+        SetMasterBrightnessNeutral(PM_LCD_TOP);
+        SetMasterBrightnessNeutral(PM_LCD_BOTTOM);
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+        if (evolutionData->unk_3C->unk16 == 4) {
+            evolutionData->unk_64 = 32;
+        } else {
+            evolutionData->unk_6E = evolutionData->unk_3C->unk16;
+            evolutionData->unk_64 = 25;
+        }
+        break;
+
+    case EVOLUTION_STATE_PRINT_STOP_TRYING_TO_TEACH_MOVE:
+        BufferMoveName(evolutionData->unk_0C, 0, evolutionData->unk_6C);
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01197); // Stop trying to teach %s?
+        evolutionData->unk_66 = 1;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PRINT_YES_NO_STOP_TRYING_TO_TEACH_MOVE:
+        sub_0207584C(evolutionData, FALSE);
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PROCESS_INPUT_STOP_TRYING_TO_TEACH_MOVE:
+        switch (sub_02075A04(evolutionData)) {
+        case YESNORESPONSE_YES:
+            BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+            BufferMoveName(evolutionData->unk_0C, 1, evolutionData->unk_6C);
+            evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01198); // %s did not learn the move %s.
+            evolutionData->unk_66 = 30;
+            evolutionData->unk_64 = EVOLUTION_STATE_WAIT_PRINT_DID_NOT_LEARN_MOVE;
+            break;
+        case YESNORESPONSE_NO:
+            evolutionData->unk_64 = EVOLUTION_STATE_PRINT_WANTS_TO_LEARN_MOVE;
+            break;
+        default:
+            break;
+        }
+        break;
+    case EVOLUTION_STATE_WAIT_PRINT_DID_NOT_LEARN_MOVE:
+        if (TextPrinterCheckActive(evolutionData->unk_65)) {
+            break;
+        }
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            evolutionData->unk_64 = EVOLUTION_STATE_CHECK_LEARN_MOVE;
+        }
+        break;
+
+    case EVOLUTION_STATE_PRINT_ONE_TWO_THREE_POOF:
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01199); // 1, 2, and... ... Poof!
+        evolutionData->unk_66 = 30;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PRINT_FORGOT_HOW_TO_USE_MOVE:
+        BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+        BufferMoveName(evolutionData->unk_0C, 1, GetMonData(evolutionData->unk_28, MON_DATA_MOVE1 + evolutionData->unk_6E, NULL));
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01200); // %s forgot how to use %s.
+        evolutionData->unk_66 = 30;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PRINT_AND_DOT_DOT_DOT:
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01201); // And...
+        evolutionData->unk_66 = 30;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PRINT_POKEMON_LEARNED_MOVE:
+        BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+        BufferMoveName(evolutionData->unk_0C, 1, evolutionData->unk_6C);
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_01202); // %s learned %s!
+        evolutionData->unk_66 = 0;
+        SetMonData(evolutionData->unk_28, MON_DATA_MOVE1_PP_UPS + evolutionData->unk_6E, &evolutionData->unk_66);
+        MonSetMoveInSlot(evolutionData->unk_28, evolutionData->unk_6C, evolutionData->unk_6E);
+        evolutionData->unk_66 = 30;
+        evolutionData->unk_64 = EVOLUTION_STATE_WAIT_PRINT_POKEMON_LEARNED_MOVE;
+        break;
+
+    case EVOLUTION_STATE_WAIT_PRINT_POKEMON_LEARNED_MOVE:
+        if (TextPrinterCheckActive(evolutionData->unk_65)) {
+            break;
+        }
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_WAIT_LEARNED_MOVE_FANFARE:
+        if (IsFanfarePlaying()) {
+            break;
+        }
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            evolutionData->unk_64 = EVOLUTION_STATE_CHECK_LEARN_MOVE;
+        }
+        break;
+    case EVOLUTION_STATE_NO_MOVE_TO_LEARN:
+        PaletteData_BeginPaletteFade(evolutionData->unk_14, 0xF, 0xFFFF, 1, 0, 16, RGB_BLACK);
+        Pokepic_StartPaletteFadeAll(evolutionData->unk_18, 0, 16, 0, RGB_BLACK);
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_END:
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+        EvolutionParticleManager_Free(evolutionData->unk_30);
+        sub_02076C90(evolutionData);
+        evolutionData->unk_67 = 1;
+        break;
+
+    case EVOLUTION_STATE_CANCEL_EVOLUTION:
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+        Pokepic_SetAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEW, 0x100);
+        Pokepic_SetAttr(evolutionData->unk_1C[0], POKEPIC_AFFINEH, 0x100);
+        Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEW, 0);
+        Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEH, 0);
+        Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_VANISHED, TRUE);
+        PaletteData_BeginPaletteFade(evolutionData->unk_14, 0xF, 0xF3FF, 0, 16, 0, RGB_WHITE);
+        Pokepic_StartPaletteFadeAll(evolutionData->unk_18, 16, 0, 0, RGB_WHITE);
+        evolutionData->unk_72 = 0;
+        evolutionData->unk_73 = 0;
+        evolutionData->unk_74 = 0xFF;
+        evolutionData->unk_75 = 0xA0;
+        evolutionData->unk_70 = 0;
+        StopBGM(SEQ_GS_SHINKA, 0);
+        EvolutionParticleManager_Free(evolutionData->unk_30);
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_CANCEL_EVOLUTION_ANIMATION:
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+
+        PokepicAnimScript sp18[10];
+        sub_0207294C(evolutionData->unk_84, evolutionData->unk_44, evolutionData->unk_1C[0], evolutionData->unk_60, 2, 0, 0);
+        NARC_ReadPokepicAnimScript(evolutionData->unk_84, sp18, evolutionData->unk_60, 1);
+        Pokepic_SetAnimScript(evolutionData->unk_1C[0], sp18);
+        Pokepic_StartAnim(evolutionData->unk_1C[0], 0);
+        PlayCry(evolutionData->unk_60, evolutionData->unk_80);
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_PRINT_POKEMON_STOPPED_EVOLVING:
+        if (Cry_IsPlaying()) {
+            break;
+        }
+        if (sub_02017068(evolutionData->unk_44, 0) != TRUE) {
+            break;
+        }
+        if (Pokepic_IsAnimActive(evolutionData->unk_1C[0])) {
+            break;
+        }
+
+        BufferBoxMonNickname(evolutionData->unk_0C, 0, Mon_GetBoxMon(evolutionData->unk_28));
+        evolutionData->unk_65 = sub_020772F8(evolutionData, msg_0197_00919); // Huh? %s stopped evolving!
+        evolutionData->unk_66 = 20;
+        ++evolutionData->unk_64;
+        break;
+    case EVOLUTION_STATE_FADE_CANCELED_EVOLUTION:
+        if (TextPrinterCheckActive(evolutionData->unk_65)) {
+            break;
+        }
+        --evolutionData->unk_66;
+        if (evolutionData->unk_66 == 0) {
+            PaletteData_BeginPaletteFade(evolutionData->unk_14, 0xF, 0xFFFF, 1, 0, 16, RGB_BLACK);
+            Pokepic_StartPaletteFadeAll(evolutionData->unk_18, 0, 16, 0, RGB_BLACK);
+            ++evolutionData->unk_64;
+        }
+        break;
+    case EVOLUTION_STATE_END_CANCELED_EVOLUTION:
+        if (PaletteData_GetSelectedBuffersBitmask(evolutionData->unk_14) != 0) {
+            break;
+        }
+
+        evolutionData->unk_67 = 1;
+        break;
+    }
 }

@@ -1,7 +1,7 @@
 
 #pragma once
 .public PlayCry
-.public IsCryFinished
+.public Cry_IsPlaying
 .public Heap_Alloc
 .public Heap_AllocAtEnd
 .public Heap_Free

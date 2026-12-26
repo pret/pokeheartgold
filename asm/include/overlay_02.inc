@@ -7,7 +7,7 @@
 .public StopSE
 .public IsSEPlaying
 .public PlayCry
-.public IsCryFinished
+.public Cry_IsPlaying
 .public PlayCryEx
 .public PlayFanfare
 .public IsFanfarePlaying

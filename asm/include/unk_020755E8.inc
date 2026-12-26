@@ -18,7 +18,7 @@
 .public PlaySE
 .public GF_IsAnySEPlaying
 .public PlayCry
-.public IsCryFinished
+.public Cry_IsPlaying
 .public PlayFanfare
 .public IsFanfarePlaying
 .public OverlayManager_New

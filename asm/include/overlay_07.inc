@@ -19,7 +19,7 @@
 .public sub_020061B4
 .public sub_020061EC
 .public sub_02006300
-.public IsCryFinished
+.public Cry_IsPlaying
 .public ReadWholeNarcMemberByIdPair
 .public AllocAndReadWholeNarcMemberByIdPair
 .public NARC_New
@@ -114,7 +114,7 @@
 .public ParticleSystem_GetCameraUp
 .public ParticleSystem_SetCameraUp
 .public ParticleSystem_GetEmitterCallbackParam
-.public ParticleSystem_GetDefaultCameraUp	
+.public ParticleSystem_GetDefaultCameraUp
 .public ParticleSystem_GetCamera
 .public ParticleSystem_SetCameraProjection
 .public ParticleSystem_GetCameraProjection

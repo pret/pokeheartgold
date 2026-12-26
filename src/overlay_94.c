@@ -106,7 +106,7 @@ BOOL PartyMenu_AnimateIconFormChange(PartyMenu *partyMenu) {
         work->state++;
         break;
     case 8:
-        if (IsCryFinished() == FALSE) {
+        if (Cry_IsPlaying() == FALSE) {
             work->state++;
         }
         break;

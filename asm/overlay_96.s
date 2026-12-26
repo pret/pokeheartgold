@@ -13132,7 +13132,7 @@ _021EC25A:
 	bl ov96_021EAD78
 	cmp r0, #0
 	bne _021EC294
-	bl IsCryFinished
+	bl Cry_IsPlaying
 	cmp r0, #0
 	bne _021EC294
 	add r0, r4, #0

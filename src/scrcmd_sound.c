@@ -125,7 +125,7 @@ BOOL ScrCmd_WaitCry(ScriptContext *ctx) {
 }
 
 BOOL ScrNative_WaitCry(ScriptContext *ctx) {
-    if (!IsCryFinished()) {
+    if (!Cry_IsPlaying()) {
         return TRUE;
     } else {
         return FALSE;

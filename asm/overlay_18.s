@@ -21033,7 +21033,7 @@ ov18_021F8A66:
 	strh r1, [r4, r0]
 	b _021F8AA0
 ov18_021F8A8A:
-	bl IsCryFinished
+	bl Cry_IsPlaying
 	cmp r0, #0
 	bne _021F8AA0
 	mov r0, #0x95

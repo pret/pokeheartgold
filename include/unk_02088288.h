@@ -10,7 +10,10 @@
 extern struct OverlayManagerTemplate gOverlayTemplate_PokemonSummary;
 
 typedef struct PokemonSummaryArgs {
-    Party *party;
+    union {
+        Party *party;
+        Pokemon *pokemon;
+    };
     Options *options;
     u8 unk8[0x8];
     u8 unk10;

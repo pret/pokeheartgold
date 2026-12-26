@@ -369,7 +369,7 @@ _02067CF2:
 	strh r0, [r4, #4]
 	b _02067DE4
 _02067D1E:
-	bl IsCryFinished
+	bl Cry_IsPlaying
 	cmp r0, #0
 	bne _02067DE4
 	ldrh r0, [r4, #4]

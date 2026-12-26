@@ -1476,7 +1476,7 @@ _021E643C:
 	str r0, [r4, #0x60]
 	b _021E6586
 _021E648C:
-	bl IsCryFinished
+	bl Cry_IsPlaying
 	cmp r0, #0
 	bne _021E6586
 	ldr r0, _021E659C ; =0x000004A4
@@ -1757,7 +1757,7 @@ _021E66D8:
 	bl GF_AssertFail
 	b _021E67D8
 _021E66DE:
-	bl IsCryFinished
+	bl Cry_IsPlaying
 	cmp r0, #0
 	bne _021E67D8
 	ldr r0, _021E67EC ; =0x000004A4

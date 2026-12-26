@@ -16,7 +16,7 @@
 .public Sound_Stop
 .public PlaySE
 .public PlayCry
-.public IsCryFinished
+.public Cry_IsPlaying
 .public PlayFanfare
 .public IsFanfarePlaying
 .public OverlayManager_CreateAndGetData
