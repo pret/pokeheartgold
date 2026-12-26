@@ -3,9 +3,11 @@
 #include "msgdata/msg.naix"
 #include "msgdata/msg/msg_0197.h"
 
+#include "bag.h"
 #include "bg_window.h"
 #include "evolution_particle_manager.h"
 #include "gf_3d_vramman.h"
+#include "mail.h"
 #include "msgdata.h"
 #include "overlay_manager.h"
 #include "render_text.h"
@@ -87,12 +89,12 @@ BOOL sub_020759CC(EvolutionTaskData *evolutionData);
 YesNoResponse sub_02075A04(EvolutionTaskData *evolutionData);
 void sub_02075D08(SysTask *sysTask, void *taskData);
 void sub_02075E14(EvolutionTaskData *evolutionData);
+void sub_02076C90(EvolutionTaskData *evolutionData);
 void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig);
 void sub_020771E8(EvolutionTaskData *evolutionData);
 void sub_020771A0(BgConfig *bgConfig);
 u8 sub_020772F8(EvolutionTaskData *evolutionData, int msgId);
 void sub_02077394(EvolutionTaskData *evolutionData);
-void sub_02076C90(EvolutionTaskData *evolutionData);
 
 extern const u8 _020FFEC0[];
 extern const s16 _020FFEC4[2][2];
@@ -987,6 +989,76 @@ void sub_02075E14(EvolutionTaskData *evolutionData) {
         }
 
         evolutionData->unk_67 = 1;
+        break;
+    }
+}
+
+void sub_02076C90(EvolutionTaskData *evolutionData) {
+    int i;
+
+    switch (evolutionData->unk_78) {
+    case EVO_LEVEL_NINJASK:
+    case EVO_LEVEL_SHEDINJA:
+        if (Bag_GetQuantity(evolutionData->unk_4C, ITEM_POKE_BALL, evolutionData->unk_5C) == 0 || Party_GetCount(evolutionData->unk_24) >= Party_GetMaxCount(evolutionData->unk_24)) {
+            break;
+        }
+
+        Pokemon *mon = AllocMonZeroed(evolutionData->unk_5C);
+        CopyPokemonToPokemon(evolutionData->unk_28, mon);
+
+        int monData;
+
+        monData = SPECIES_SHEDINJA;
+        SetMonData(mon, MON_DATA_SPECIES, &monData);
+
+        monData = ITEM_POKE_BALL;
+        SetMonData(mon, MON_DATA_POKEBALL, &monData);
+
+        monData = ITEM_NONE;
+        SetMonData(mon, MON_DATA_HELD_ITEM, &monData);
+
+        SetMonData(mon, MON_DATA_MARKINGS, &monData);
+
+        for (i = MON_DATA_SINNOH_CHAMP_RIBBON; i < MON_DATA_UNUSED_RIBBON_53 + 1; ++i) {
+            SetMonData(mon, i, &monData);
+        }
+        for (i = MON_DATA_COOL_RIBBON; i < MON_DATA_WORLD_RIBBON + 1; ++i) {
+            SetMonData(mon, i, &monData);
+        }
+        for (i = MON_DATA_SUPER_COOL_RIBBON; i < MON_DATA_UNUSED_RIBBON_143 + 1; ++i) {
+            SetMonData(mon, i, &monData);
+        }
+        SetMonData(mon, MON_DATA_SHINY_LEAF_A, &monData);
+        SetMonData(mon, MON_DATA_SHINY_LEAF_B, &monData);
+        SetMonData(mon, MON_DATA_SHINY_LEAF_C, &monData);
+        SetMonData(mon, MON_DATA_SHINY_LEAF_D, &monData);
+        SetMonData(mon, MON_DATA_SHINY_LEAF_E, &monData);
+        SetMonData(mon, MON_DATA_SHINY_LEAF_CROWN, &monData);
+        SetMonData(mon, MON_DATA_MOOD, &monData);
+        SetMonData(mon, MON_DATA_SPECIES_NAME, NULL);
+        SetMonData(mon, MON_DATA_HAS_NICKNAME, &monData);
+        SetMonData(mon, MON_DATA_STATUS, &monData);
+        Mail *mail = Mail_New(evolutionData->unk_5C);
+        SetMonData(mon, MON_DATA_MAIL, mail);
+        Heap_Free(mail);
+        SetMonData(mon, MON_DATA_BALL_CAPSULE_ID, &monData);
+        BallCapsule capsule;
+        MI_CpuClearFast(&capsule, sizeof(BallCapsule));
+        SetMonData(mon, MON_DATA_BALL_CAPSULE, &capsule);
+        UpdateMonAbility(mon);
+        CalcMonLevelAndStats(mon);
+        Party_AddMon(evolutionData->unk_24, mon);
+        Pokedex_SetMonCaughtFlag(evolutionData->unk_48, mon);
+        GameStats_Inc(evolutionData->unk_50, GAME_STAT_UNIQUE_MONS_CAUGHT);
+        GameStats_AddScore(evolutionData->unk_50, SCORE_EVENT_REGISTER_SPECIES_CAUGHT);
+        Heap_Free(mon);
+        Bag_TakeItem(evolutionData->unk_4C, ITEM_POKE_BALL, 1, evolutionData->unk_5C);
+        break;
+    case EVO_TRADE_ITEM:
+    case EVO_ITEM_DAY:
+    case EVO_ITEM_NIGHT:
+        i = ITEM_NONE;
+        SetMonData(evolutionData->unk_28, MON_DATA_HELD_ITEM, &i);
         break;
     }
 }
