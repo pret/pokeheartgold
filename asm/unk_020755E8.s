@@ -758,11 +758,11 @@ sub_02075A7C: ; 0x02075A7C
 	ldr r0, [sp, #0x18]
 	str r0, [r4, #0x2c]
 	add r0, r5, #0
-	bl sub_02077400
+	bl EvolutionParticleManager_Create3DVramMan
 	str r0, [r4, #0x34]
-	bl sub_020773AC
-	bl sub_020773D4
-	bl sub_020774A0
+	bl EvolutionParticleManager_Disable2DEnginePlanes
+	bl EvolutionParticleManager_SetG2BlendAlpha
+	bl EvolutionParticleManager_AllocGfdSpace
 	ldr r1, [r4]
 	add r0, r4, #0
 	bl sub_02076E64
@@ -1425,10 +1425,10 @@ _02076136:
 	mov r0, #0
 	str r0, [sp, #0x14]
 	add r0, sp, #0x10
-	bl sub_02077604
+	bl EvolutionParticleManager_Create
 	mov r1, #0
 	str r0, [r4, #0x30]
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, _02076214 ; =0x00007FFF
 	mov r1, #0
 	str r0, [sp]
@@ -1500,22 +1500,22 @@ _020761C2:
 	bne _0207625E
 	ldr r0, [r4, #0x30]
 	mov r1, #1
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #2
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #7
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #8
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #9
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #0xb
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, _0207622C ; =0x000005F9
 	b _02076230
 	nop
@@ -1547,7 +1547,7 @@ _02076230:
 	pop {r4, pc}
 _02076254:
 	ldr r0, [r4, #0x30]
-	bl sub_02077650
+	bl EvolutionParticleManager_IsEmittingParticles
 	cmp r0, #0
 	beq _02076262
 _0207625E:
@@ -1555,19 +1555,19 @@ _0207625E:
 _02076262:
 	ldr r0, [r4, #0x30]
 	mov r1, #3
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #4
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #5
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #6
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	ldr r0, [r4, #0x30]
 	mov r1, #0xa
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	mov r0, #0
 	str r0, [sp]
 	mov r0, #0x10
@@ -1654,7 +1654,7 @@ _0207631A:
 	bne _02076396
 	ldr r0, [r4, #0x30]
 	mov r1, #0xc
-	bl sub_02077634
+	bl EvolutionParticleManager_EmitParticle
 	mov r0, #0x10
 	str r0, [sp]
 	mov r0, #0
@@ -1689,7 +1689,7 @@ _02076382:
 	cmp r0, #0
 	bne _02076396
 	ldr r0, [r4, #0x30]
-	bl sub_02077650
+	bl EvolutionParticleManager_IsEmittingParticles
 	cmp r0, #0
 	beq _0207639A
 _02076396:
@@ -2525,7 +2525,7 @@ _02076A84:
 	cmp r0, #0
 	bne _02076B54
 	ldr r0, [r4, #0x30]
-	bl sub_02077664
+	bl EvolutionParticleManager_Free
 	add r0, r4, #0
 	bl sub_02076C90
 	mov r0, #1
@@ -2598,7 +2598,7 @@ _02076AA4:
 	ldr r0, _02076C88 ; =0x000003F3
 	bl StopBGM
 	ldr r0, [r4, #0x30]
-	bl sub_02077664
+	bl EvolutionParticleManager_Free
 	add r0, r4, #0
 	add r0, #0x64
 	ldrb r0, [r0]

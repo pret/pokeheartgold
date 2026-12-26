@@ -6,7 +6,6 @@ prebuilt_files = [
     '5',
     '6',
     '8',
-    '9',
 ]
 
 foreach f : prebuilt_files
