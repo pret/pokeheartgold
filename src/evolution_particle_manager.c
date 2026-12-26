@@ -98,11 +98,11 @@ static void EvolutionParticleSystem_FreeParticleSystem(ParticleSystem *particleS
 }
 
 static void EvolutionParticleSystem_SetEmitterPos(SPLEmitter *emitter) {
-    VecFx32 sp0 = { 0 };
+    VecFx32 pos = { 0 };
 
-    VEC_Set(&sp0, 0, FX32_CONST(0.3359375), 0);
+    VEC_Set(&pos, 0, FX32_CONST(0.3359375), 0);
 
-    SPLEmitter_SetPos(emitter, &sp0);
+    SPLEmitter_SetPos(emitter, &pos);
 }
 
 EvolutionParticleManager *EvolutionParticleManager_Create(const EvolutionParticleManagerTemplate *tmplate) {
