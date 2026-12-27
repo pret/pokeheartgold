@@ -146,7 +146,7 @@ BOOL Battle_Run(OverlayManager *man, int *state) {
         if (evolutionSpecies) {
             Heap_Create(HEAP_ID_3, HEAP_ID_EVOLUTION, 0x30000);
             mon = Party_GetMonByIndex(setup->party[BATTLER_PLAYER], selectedMonIndex);
-            setup->evolutionTaskData = sub_02075A7C(setup->party[BATTLER_PLAYER], mon, evolutionSpecies, setup->options, setup->unk_164, setup->pokedex, setup->bag, setup->gameStats, evolutionCondition, 3, HEAP_ID_EVOLUTION);
+            setup->evolutionTaskData = Evolution_Begin(setup->party[BATTLER_PLAYER], mon, evolutionSpecies, setup->options, setup->unk_164, setup->pokedex, setup->bag, setup->gameStats, evolutionCondition, EVO_FLAG_CAN_CANCEL | EVO_FLAG_PRINT_WHAT, HEAP_ID_EVOLUTION);
             *state = BSTATE_EVOLUTION_MAIN;
         } else {
             *state = BSTATE_EXIT;
@@ -155,8 +155,8 @@ BOOL Battle_Run(OverlayManager *man, int *state) {
     }
     case BSTATE_EVOLUTION_MAIN: {
         void *data = setup->evolutionTaskData;
-        if (sub_02075D3C(data) == TRUE) {
-            sub_02075D4C(data);
+        if (Evolution_IsDone(data) == TRUE) {
+            Evolution_Free(data);
             Heap_Destroy(HEAP_ID_EVOLUTION);
             *state = BSTATE_EVOLUTION_INIT;
         }

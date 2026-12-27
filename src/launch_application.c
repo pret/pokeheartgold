@@ -956,18 +956,18 @@ static BOOL Task_WirelessTrade(TaskManager *taskman) {
         int species = GetMonEvolution(NULL, data->wirelessTradeSelectMon.unk3C, EVOCTX_TRADE, heldItem, (int *)&evolutionCondition);
         if (species != SPECIES_NONE) {
             Heap_Create(HEAP_ID_3, HEAP_ID_26, 0x30000);
-            data->tradeSequence.evolutionTaskData = sub_02075A7C(NULL, data->wirelessTradeSelectMon.unk3C, species, Save_PlayerData_GetOptionsAddr(fieldSystem->saveData), sub_02088288(fieldSystem->saveData), Save_Pokedex_Get(fieldSystem->saveData), Save_Bag_Get(fieldSystem->saveData), Save_GameStats_Get(fieldSystem->saveData), evolutionCondition, 4, HEAP_ID_26);
+            data->tradeSequence.evolutionTaskData = Evolution_Begin(NULL, data->wirelessTradeSelectMon.unk3C, species, Save_PlayerData_GetOptionsAddr(fieldSystem->saveData), sub_02088288(fieldSystem->saveData), Save_Pokedex_Get(fieldSystem->saveData), Save_Bag_Get(fieldSystem->saveData), Save_GameStats_Get(fieldSystem->saveData), evolutionCondition, EVO_FLAG_UNK_2, HEAP_ID_26);
             data->state = WIRELESS_TRADE_STATE_6;
         } else {
             data->state = WIRELESS_TRADE_STATE_7;
         }
         break;
     case WIRELESS_TRADE_STATE_6:
-        if (sub_02075D3C(data->tradeSequence.evolutionTaskData)) {
+        if (Evolution_IsDone(data->tradeSequence.evolutionTaskData)) {
             CopyPokemonToPokemon(
                 data->wirelessTradeSelectMon.unk3C,
                 Party_GetMonByIndex(data->wirelessTradeSelectMon.party, data->wirelessTradeSelectMon.unk28));
-            sub_02075D4C(data->tradeSequence.evolutionTaskData);
+            Evolution_Free(data->tradeSequence.evolutionTaskData);
             Heap_Destroy(HEAP_ID_26);
             data->state = WIRELESS_TRADE_STATE_7;
         }

@@ -257,9 +257,9 @@
 .public Party_GetCount
 .public Party_GetMonByIndex
 .public Party_HasMon
-.public sub_02075A7C
-.public sub_02075D3C
-.public sub_02075D4C
+.public Evolution_Begin
+.public Evolution_IsDone
+.public Evolution_Free
 .public GetItemNameIntoString
 .public ItemIdIsMail
 .public sub_02088288
