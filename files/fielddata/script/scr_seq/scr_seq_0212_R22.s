@@ -84,8 +84,8 @@ scr_seq_R22_003:
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _03DC
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _03DC
 	WaitMovement
 	FadeOutBGM 0, 30
 	ApplyMovement obj_R22_gsrivel, _03F4
@@ -127,10 +127,10 @@ scr_seq_R22_003:
 	NPCMsg msg_0360_R22_00006
 	CloseMsg
 	CallStd std_play_rival_intro_music
-	ApplyMovement 241, _03E8
+	ApplyMovement obj_camera_target, _03E8
 	ApplyMovement obj_R22_gsrivel, _0404
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	BufferRivalsName 0
 	NPCMsg msg_0360_R22_00007
 	CloseMsg

@@ -50,7 +50,7 @@ _009F:
 _00A9:
 	ClearFlag FLAG_HIDE_CAMERON
 _00AD:
-	ScrCmd_379 VAR_TEMP_x4000
+	GetTimeOfDay VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 3
 	GoToIfEq _00D5
 	Compare VAR_TEMP_x4000, 4

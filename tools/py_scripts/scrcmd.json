@@ -630,14 +630,14 @@
       ]
     },
     {
-      "name": "ScrCmd_102",
+      "name": "CreateCameraTargetObj",
       "args": [
         "var",
         "var"
       ]
     },
     {
-      "name": "ScrCmd_103",
+      "name": "RemoveCameraTargetObj",
       "args": []
     },
     {
@@ -2303,7 +2303,7 @@
       ]
     },
     {
-      "name": "ScrCmd_379",
+      "name": "GetTimeOfDay",
       "args": [
         "var"
       ]

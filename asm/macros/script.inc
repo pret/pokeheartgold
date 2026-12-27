@@ -645,13 +645,13 @@
 	.short \arg0
 	.endm
 
-	.macro ScrCmd_102 arg0, arg1
+	.macro CreateCameraTargetObj arg0, arg1
 	.short 102
 	.short \arg0
 	.short \arg1
 	.endm
 
-	.macro ScrCmd_103
+	.macro RemoveCameraTargetObj
 	.short 103
 	.endm
 
@@ -2164,7 +2164,7 @@
 	.short \record
 	.endm
 
-	.macro ScrCmd_379 arg0
+	.macro GetTimeOfDay arg0
 	.short 379
 	.short \arg0
 	.endm

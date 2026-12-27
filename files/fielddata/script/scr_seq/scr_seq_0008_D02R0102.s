@@ -8,7 +8,7 @@
 	ScrDefEnd
 
 scr_seq_D02R0102_000:
-	GoToIfSet FLAG_UNK_AB5, _004D
+	GoToIfSet FLAG_DAILY_MT_MOON_CLEFAIRY, _004D
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _002E
@@ -32,7 +32,7 @@ _004D:
 	End
 
 _004F:
-	ScrCmd_379 VAR_TEMP_x4001
+	GetTimeOfDay VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 3
 	GoToIfNe _0086
 	MoveWarp 1, 1, 7
@@ -48,7 +48,7 @@ _008C:
 	End
 
 _008E:
-	ScrCmd_379 VAR_TEMP_x4001
+	GetTimeOfDay VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 4
 	GoToIfNe _00C5
 	MoveWarp 1, 1, 7

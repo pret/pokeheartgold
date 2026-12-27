@@ -1198,9 +1198,9 @@ BOOL ScrCmd_563(ScriptContext *ctx) {
 }
 
 LocalMapObject *sub_02041C70(FieldSystem *fieldSystem, u16 person) {
-    if (person == 0xF2) {
+    if (person == obj_follower) {
         return MapObjectManager_GetFirstActiveObjectWithMovement(fieldSystem->mapObjectManager, 0x30);
-    } else if (person == 0xF1) {
+    } else if (person == obj_camera_target) {
         LocalMapObject **attr = FieldSysGetAttrAddr(fieldSystem, SCRIPTENV_CAMERA_TARGET);
         return *attr;
     } else {
@@ -1435,7 +1435,7 @@ BOOL ScrCmd_HidePerson(ScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL ScrCmd_102(ScriptContext *ctx) {
+BOOL ScrCmd_CreateCameraTargetObj(ScriptContext *ctx) {
     u16 x = ScriptGetVar(ctx);
     u16 y = ScriptGetVar(ctx);
     LocalMapObject **p_cameraObj = FieldSysGetAttrAddr(ctx->fieldSystem, SCRIPTENV_CAMERA_TARGET);
@@ -1450,7 +1450,7 @@ BOOL ScrCmd_102(ScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL ScrCmd_103(ScriptContext *ctx) {
+BOOL ScrCmd_RemoveCameraTargetObj(ScriptContext *ctx) {
     LocalMapObject **p_cameraObj = FieldSysGetAttrAddr(ctx->fieldSystem, SCRIPTENV_CAMERA_TARGET);
     VecFx32 *pos;
     MapObject_Remove(*p_cameraObj);
@@ -3249,7 +3249,7 @@ BOOL ScrCmd_ViewRankings(ScriptContext *ctx) {
     return TRUE;
 }
 
-BOOL ScrCmd_379(ScriptContext *ctx) {
+BOOL ScrCmd_GetTimeOfDay(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
     *p_ret = Field_GetTimeOfDay(ctx->fieldSystem);
     return FALSE;

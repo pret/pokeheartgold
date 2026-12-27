@@ -196,14 +196,14 @@ _033E:
 	NPCMsg msg_0137_D49_00002
 	CloseMsg
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _0400
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _0400
 	WaitMovement
 	NPCMsg msg_0137_D49_00003
 	CloseMsg
-	ApplyMovement 241, _0408
+	ApplyMovement obj_camera_target, _0408
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	NPCMsg msg_0137_D49_00004
 	CloseMsg
 	ApplyMovement obj_D49_thlonowner, _06C8

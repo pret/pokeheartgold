@@ -258,7 +258,7 @@
 #define VAR_UNK_40F3                       0x40F3
 #define VAR_UNK_40F4                       0x40F4
 #define VAR_UNK_40F5                       0x40F5
-#define VAR_UNK_40F6                       0x40F6
+#define VAR_SCENE_MT_MOON_SQUARE           0x40F6
 #define VAR_UNK_40F7                       0x40F7
 #define VAR_UNK_40F8                       0x40F8
 #define VAR_SCENE_EMBEDDED_TOWER           0x40F9

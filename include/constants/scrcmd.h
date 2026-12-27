@@ -35,6 +35,8 @@
 #define ge 4
 #define ne 5
 
+#define obj_camera_target  241
+#define obj_follower       242 // For NPC followers, holdover from Plat
 #define obj_photo_subject  249
 #define obj_daycare_poke_1 250
 #define obj_daycare_poke_2 251

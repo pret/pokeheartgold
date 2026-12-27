@@ -77,8 +77,8 @@ scr_seq_T27R0501_015:
 	ApplyMovement obj_T27R0501_rocketm, _01CC
 	WaitMovement
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _01D4
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _01D4
 	WaitMovement
 	Wait 10, VAR_SPECIAL_RESULT
 	ApplyMovement obj_T27R0501_rocketm, _01F0
@@ -100,9 +100,9 @@ scr_seq_T27R0501_015:
 	ApplyMovement obj_T27R0501_rocketm, _0218
 	WaitMovement
 	ApplyMovement obj_T27R0501_rocketm, _0220
-	ApplyMovement 241, _01DC
+	ApplyMovement obj_camera_target, _01DC
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	ReleaseAll
 	SetVar VAR_UNK_410C, 1
 	End

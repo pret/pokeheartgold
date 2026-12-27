@@ -144,9 +144,9 @@ _0193:
 	NPCMsg msg_0122_D39R0101_00005
 	CloseMsg
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
 	ApplyMovement obj_D39R0101_dancer, _021C
-	ApplyMovement 241, _0244
+	ApplyMovement obj_camera_target, _0244
 	WaitMovement
 	NPCMsg msg_0122_D39R0101_00007
 	CloseMsg
@@ -158,9 +158,9 @@ _0193:
 	CallStd std_fade_end_kimono_girl_music
 	SetFlag FLAG_UNK_239
 	SetVar VAR_UNK_40E8, 1
-	ApplyMovement 241, _024C
+	ApplyMovement obj_camera_target, _024C
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	ReleaseAll
 	End
 

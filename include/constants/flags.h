@@ -641,7 +641,7 @@
 #define FLAG_HIDE_FUCHSIA_GYM_CAMPER_BARRY_DISGUISED              0x26B
 #define FLAG_HIDE_FUCHSIA_GYM_LASS_ALICE_DISGUISED                0x26C
 #define FLAG_HIDE_FUCHSIA_GYM_PICNICKER_CINDY_DISGUISED           0x26D
-#define FLAG_UNK_26E                                              0x26E
+#define FLAG_HIDE_MT_MOON_SQUARE_CLEFAIRY                         0x26E
 #define FLAG_UNK_26F                                              0x26F
 #define FLAG_UNK_270                                              0x270
 #define FLAG_AZALEA_ROCKET_HARASSING_CIVILIAN                     0x271
@@ -683,7 +683,7 @@
 #define FLAG_HIDE_TRAINER_HOUSE_CAL_8                             0x295
 #define FLAG_HIDE_TRAINER_HOUSE_CAL_9                             0x296
 #define FLAG_HIDE_ROUTE_10_ZAPDOS                                 0x297
-#define FLAG_UNK_298                                              0x298
+#define FLAG_HIDE_MT_MOON_SQUARE_ITEM_MOON_STONE                  0x298
 #define FLAG_HIDE_ROUTE_19_WORKMEN_CLOSED                         0x299
 #define FLAG_HIDE_ROUTE_19_WORKMEN_OPEN                           0x29A
 #define FLAG_HIDE_ILEX_FOREST_SPIKY_EAR_PICHU                     0x29B
@@ -2048,7 +2048,7 @@
 #define FLAG_DAILY_TRAINER_HOUSE_8                  0xAB2
 #define FLAG_DAILY_TRAINER_HOUSE_9                  0xAB3
 #define FLAG_DAILY_TRAINER_HOUSE_10                 0xAB4
-#define FLAG_UNK_AB5                                0xAB5
+#define FLAG_DAILY_MT_MOON_CLEFAIRY                 0xAB5
 #define FLAG_DAILY_HEARD_BUENAS_PASSWORD            0xAB6
 #define FLAG_UNK_AB7                                0xAB7
 #define FLAG_DAILY_CAUGHT_LAPRAS                    0xAB8
