@@ -1,5 +1,8 @@
 {
-    "header": "fielddata/script/scr_seq/event_R12.h",
+    "header": [
+        "fielddata/script/scr_seq/event_R12.h",
+        "fielddata/script/scr_seq/event_T05.h"
+    ],
     "bgs": [
         {
             "scriptId": "_EV_scr_seq_R12_003 + 1",
@@ -266,12 +269,13 @@
             "y": 0
         },
         {
-            "id": "obj_R12_gswoman1",
+            "clone": {
+                "map": "MAP_LAVENDER",
+                "id": "obj_T05_gswoman1"
+            },
             "spriteId": "SPRITE_GSWOMAN1",
             "movement": 2,
             "type": 0,
-            "eventFlag": "MAP_LAVENDER",
-            "scriptId": 65535,
             "facingDirection": 1,
             "param0": 0,
             "param1": 0,
