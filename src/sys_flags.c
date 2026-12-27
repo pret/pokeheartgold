@@ -13,19 +13,19 @@ struct MusicOverride {
 };
 
 static const struct MusicOverride sMusicOverrideMap[] = {
-    { MAP_NATIONAL_PARK,                                FLAG_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE_D5 },
-    { MAP_ROUTE_35_NATIONAL_PARK_POKEATHALON_GATEHOUSE, FLAG_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE    },
-    { MAP_ROUTE_36_NATIONAL_PARK_GATEHOUSE,             FLAG_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE    },
-    { MAP_CERULEAN_GYM,                                 FLAG_UNK_994,                SEQ_GS_EYE_ROCKET   },
-    { MAP_ROUTE_24,                                     FLAG_UNK_995,                SEQ_GS_EYE_ROCKET   },
-    { MAP_PAL_PARK,                                     FLAG_UNK_999,                SEQ_GS_SAFARI_FIELD },
-    { MAP_GOLDENROD_RADIO_TOWER_1F,                     FLAG_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_2F,                     FLAG_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_3F,                     FLAG_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_4F,                     FLAG_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_5F,                     FLAG_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_OBSERVATION_DECK,       FLAG_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_ELEVATOR,               FLAG_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
+    { MAP_NATIONAL_PARK,                                FLAG_SYS_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE_D5 },
+    { MAP_ROUTE_35_NATIONAL_PARK_POKEATHALON_GATEHOUSE, FLAG_SYS_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE    },
+    { MAP_ROUTE_36_NATIONAL_PARK_GATEHOUSE,             FLAG_SYS_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE    },
+    { MAP_CERULEAN_GYM,                                 FLAG_UNK_994,                    SEQ_GS_EYE_ROCKET   },
+    { MAP_ROUTE_24,                                     FLAG_UNK_995,                    SEQ_GS_EYE_ROCKET   },
+    { MAP_PAL_PARK,                                     FLAG_UNK_999,                    SEQ_GS_SAFARI_FIELD },
+    { MAP_GOLDENROD_RADIO_TOWER_1F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_2F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_3F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_4F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_5F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_OBSERVATION_DECK,       FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_ELEVATOR,               FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
 };
 
 void SetScriptFlag(SaveVarsFlags *state, u16 flag_id) {
@@ -66,23 +66,23 @@ BOOL CheckFlag960(SaveVarsFlags *state) {
 }
 
 void SetGameClearFlag(SaveVarsFlags *state) {
-    SetScriptFlag(state, FLAG_GAME_CLEAR);
+    SetScriptFlag(state, FLAG_SYS_GAME_CLEAR);
 }
 
 BOOL CheckGameClearFlag(SaveVarsFlags *state) {
-    return CheckScriptFlag(state, FLAG_GAME_CLEAR);
+    return CheckScriptFlag(state, FLAG_SYS_GAME_CLEAR);
 }
 
 void Save_VarsFlags_SetHaveFollowerFlag(SaveVarsFlags *state) {
-    SetScriptFlag(state, FLAG_HAVE_FOLLOWER);
+    SetScriptFlag(state, FLAG_SYS_HAVE_FOLLOWER);
 }
 
 void Save_VarsFlags_ClearHaveFollowerFlag(SaveVarsFlags *state) {
-    ClearScriptFlag(state, FLAG_HAVE_FOLLOWER);
+    ClearScriptFlag(state, FLAG_SYS_HAVE_FOLLOWER);
 }
 
 BOOL Save_VarsFlags_CheckHaveFollower(SaveVarsFlags *state) {
-    return CheckScriptFlag(state, FLAG_HAVE_FOLLOWER);
+    return CheckScriptFlag(state, FLAG_SYS_HAVE_FOLLOWER);
 }
 
 void SetFlag99C(SaveVarsFlags *state) {
@@ -234,7 +234,7 @@ void ClearFlag972(SaveVarsFlags *state) {
 }
 
 BOOL StrengthFlagAction(SaveVarsFlags *state, u32 action) {
-    return FlagAction(state, action, FLAG_STRENGTH_ACTIVE);
+    return FlagAction(state, action, FLAG_SYS_STRENGTH_ACTIVE);
 }
 
 void SysFlagFlashSet(SaveVarsFlags *state) {

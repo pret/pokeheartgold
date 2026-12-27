@@ -53,7 +53,7 @@ _006A:
 	GetStaticEncounterOutcome VAR_TEMP_x4005
 	Compare VAR_TEMP_x4005, 4
 	CallIfEq _00BA
-	SetFlag FLAG_UNK_998
+	SetFlag FLAG_SYS_QUEUE_IRWIN_CALL
 	SetFlag FLAG_SNORLAX_MEET
 	ReleaseAll
 	End

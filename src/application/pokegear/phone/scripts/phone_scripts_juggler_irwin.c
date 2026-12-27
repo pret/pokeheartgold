@@ -38,10 +38,10 @@ u16 PhoneCall_GetScriptId_Irwin(PokegearPhoneCallContext *ctx, PokegearPhoneCall
 }
 
 u16 ov101_021F42E4(PokegearPhoneCallContext *ctx, PokegearPhoneCallState *state, u8 badgeCount, u8 hasPlainBadge) {
-    if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_998)) {
+    if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_QUEUE_IRWIN_CALL)) {
         return 0xFFFF;
     }
-    Save_VarsFlags_ClearFlagInArray(ctx->saveVarsFlags, FLAG_UNK_998);
+    Save_VarsFlags_ClearFlagInArray(ctx->saveVarsFlags, FLAG_SYS_QUEUE_IRWIN_CALL);
     if (badgeCount >= 16) {
         if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A4)) {
             Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A4);

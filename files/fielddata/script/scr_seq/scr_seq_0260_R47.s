@@ -38,7 +38,7 @@ _0067:
 	End
 
 _009F:
-	GoToIfSet FLAG_GAME_CLEAR, _00B2
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _00B2
 	GoTo _00E6
 	End
 

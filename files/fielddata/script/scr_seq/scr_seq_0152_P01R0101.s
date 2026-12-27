@@ -115,7 +115,7 @@ scr_seq_P01R0101_000:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfUnset FLAG_GAME_CLEAR, _0361
+	GoToIfUnset FLAG_SYS_GAME_CLEAR, _0361
 	Compare VAR_TEMP_x4002, 1
 	GoToIfGe _0356
 	GetPlayerFacing VAR_TEMP_x4001

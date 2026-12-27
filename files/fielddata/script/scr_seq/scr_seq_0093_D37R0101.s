@@ -84,7 +84,7 @@ _0100:
 	HidePerson obj_D37R0101_tsure_poke_static_marill
 	WaitSE SEQ_SE_DP_KAIDAN2
 	CallStd std_fade_end_friend_music
-	SetVar VAR_UNK_40F8, 1
+	SetVar VAR_SCENE_GOLDENROD_UNDERGROUND_ENTRANCE, 1
 	SetFlag FLAG_UNK_14C
 	ReleaseAll
 	End
@@ -202,7 +202,7 @@ _0228:
 	HidePerson obj_D37R0101_tsure_poke_static_marill
 	WaitSE SEQ_SE_DP_KAIDAN2
 	CallStd std_fade_end_friend_music
-	SetVar VAR_UNK_40F8, 1
+	SetVar VAR_SCENE_GOLDENROD_UNDERGROUND_ENTRANCE, 1
 	SetFlag FLAG_UNK_14C
 	ReleaseAll
 	End

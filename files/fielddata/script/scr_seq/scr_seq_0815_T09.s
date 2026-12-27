@@ -118,7 +118,7 @@ _018C:
 	NPCMsg msg_0519_T09_00002
 	CloseMsg
 	GetPlayerFacing VAR_TEMP_x4000
-	GetPersonCoords 253, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	GetPersonCoords obj_partner_poke, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
 	Compare VAR_TEMP_x4000, 0
 	GoToIfNe _01C7
 	Compare VAR_SPECIAL_x8004, 1035

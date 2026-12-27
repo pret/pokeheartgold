@@ -136,7 +136,7 @@ _03C9:
 	End
 
 scr_seq_D37R0103_001:
-	GetPersonCoords 4, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_D37R0103_gsfighter_2, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 15
 	GoToIfNe _03FD
 	GoTo _041C

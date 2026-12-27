@@ -10,7 +10,7 @@
 	InitScriptEntryEnd
 
 scr_seq_T23R0501_map_scripts_2:
-	InitScriptGoToIfEqual VAR_UNK_4080, 2, _EV_scr_seq_T23R0501_005 + 1
+	InitScriptGoToIfEqual VAR_SCENE_KURTS_HOUSE, 2, _EV_scr_seq_T23R0501_005 + 1
 	InitScriptFrameTableEnd
 
 	InitScriptEnd

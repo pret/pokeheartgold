@@ -12,7 +12,7 @@ scr_seq_D46R0101_001:
 	CheckRegisteredPhoneNumber PHONE_CONTACT_BUGSY, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 1
 	GoToIfEq _0047
-	GoToIfSet FLAG_GAME_CLEAR, _0030
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _0030
 	GoTo _0047
 	End
 

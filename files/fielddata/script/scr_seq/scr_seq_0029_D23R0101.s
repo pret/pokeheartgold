@@ -304,7 +304,7 @@ scr_seq_D23R0101_009:
 	LockAll
 	MovePersonFacing obj_D23R0101_gsrivel, 13, 1, 6, DIR_EAST
 	CallStd std_play_rival_intro_music
-	GetPersonCoords 6, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_D23R0101_rocketm, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 5
 	GoToIfNe _03D0
 	ApplyMovement obj_D23R0101_gsrivel, _0670

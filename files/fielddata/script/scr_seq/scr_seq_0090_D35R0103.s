@@ -433,7 +433,7 @@ _0436:
 	ReleaseAll
 	SetVar VAR_UNK_40AC, 9
 	SetVar VAR_UNK_40A9, 4
-	SetFlag FLAG_UNK_998
+	SetFlag FLAG_SYS_QUEUE_IRWIN_CALL
 	End
 
 _0620:

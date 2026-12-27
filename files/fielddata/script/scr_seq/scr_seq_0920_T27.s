@@ -328,7 +328,7 @@ scr_seq_T27_009:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_GAME_CLEAR, _0440
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _0440
 	NPCMsg msg_0612_T27_00000
 	WaitButton
 	CloseMsg
@@ -363,7 +363,7 @@ scr_seq_T27_006:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_GAME_CLEAR, _04A8
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _04A8
 	Compare VAR_UNK_40A1, 0
 	GoToIfNe _049D
 	NPCMsg msg_0612_T27_00005

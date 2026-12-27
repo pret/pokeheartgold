@@ -25,21 +25,21 @@ _002F:
 scr_seq_T23R0501_005:
 	ScrCmd_609
 	LockAll
-	SetVar VAR_UNK_4080, 3
+	SetVar VAR_SCENE_KURTS_HOUSE, 3
 	ApplyMovement obj_T23R0501_gantetsu, _02B0
 	WaitMovement
 	BufferPlayersName 0
 	NPCMsg msg_0571_T23R0501_00001
-	SetVar VAR_SPECIAL_x8004, 492
+	SetVar VAR_SPECIAL_x8004, ITEM_FAST_BALL
 	SetVar VAR_SPECIAL_x8005, 1
 	CallStd std_obtain_item_verbose
-	SetFlag FLAG_UNK_07C
+	SetFlag FLAG_GOT_FAST_BALL_FROM_KURT
 	ReleaseAll
 	GoTo _011A
 	End
 
 scr_seq_T23R0501_001:
-	GoToIfSet FLAG_UNK_07C, _011A
+	GoToIfSet FLAG_GOT_FAST_BALL_FROM_KURT, _011A
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
@@ -63,16 +63,16 @@ _00B1:
 	ReleaseAll
 	HidePerson obj_T23R0501_gantetsu
 	WaitFanfare
-	SetFlag FLAG_UNK_077
-	SetFlag FLAG_UNK_19E
-	SetFlag FLAG_UNK_19F
+	SetFlag FLAG_KURT_RAN_TO_SLOWPOKE_WELL
+	SetFlag FLAG_HIDE_KURTS_HOUSE_KURT
+	SetFlag FLAG_HIDE_AZALEA_ROCKET_IN_FRONT_OF_WELL
 	End
 
 _00C7:
 	ToggleFollowingPokemonMovement 0
 	WaitFollowingPokemonMovement
 	FollowingPokemonMovement 56
-	GetPersonCoords 253, VAR_TEMP_x4002, VAR_TEMP_x4003
+	GetPersonCoords obj_partner_poke, VAR_TEMP_x4002, VAR_TEMP_x4003
 	Compare VAR_TEMP_x4002, 5
 	GoToIfNe _00F4
 	ApplyMovement obj_T23R0501_gantetsu, _02E8
@@ -121,7 +121,7 @@ _0189:
 _0190:
 	WaitButton
 	CloseMsg
-	Compare VAR_UNK_4080, 3
+	Compare VAR_SCENE_KURTS_HOUSE, 3
 	GoToIfEq _022D
 	ReleaseAll
 	End
@@ -157,7 +157,7 @@ _0204:
 
 _020F:
 	NPCMsg msg_0571_T23R0501_00003
-	Compare VAR_UNK_4080, 3
+	Compare VAR_SCENE_KURTS_HOUSE, 3
 	GoToIfEq _022D
 _021F:
 	WaitButton
@@ -170,7 +170,7 @@ _0227:
 	Return
 
 _022D:
-	SetVar VAR_UNK_4080, 4
+	SetVar VAR_SCENE_KURTS_HOUSE, 4
 	ApplyMovement obj_T23R0501_gsbabygirl1, _02FC
 	WaitMovement
 	ApplyMovement obj_player, _02D4
@@ -269,7 +269,7 @@ scr_seq_T23R0501_002:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_077, _0332
+	GoToIfSet FLAG_KURT_RAN_TO_SLOWPOKE_WELL, _0332
 	NPCMsg msg_0571_T23R0501_00011
 	WaitButton
 	CloseMsg
@@ -288,7 +288,7 @@ _0348:
 	CheckRegisteredPhoneNumber PHONE_CONTACT_KURT, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 0
 	GoToIfEq _02A2
-	GoToIfSet FLAG_GAME_CLEAR, _0371
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _0371
 	NPCMsg msg_0571_T23R0501_00013
 	WaitButton
 	CloseMsg

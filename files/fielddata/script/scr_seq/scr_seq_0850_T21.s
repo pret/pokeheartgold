@@ -591,7 +591,7 @@ _07A2:
 	WaitMovement
 	NPCMsg msg_0550_T21_00015
 	CloseMsg
-	GetPersonCoords 4, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	GetPersonCoords obj_T21_gsrivel, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
 	Compare VAR_SPECIAL_x8005, 401
 	GoToIfNe _07D4
 	ApplyMovement obj_T21_gsrivel, _0880

@@ -140,7 +140,7 @@
 #define VAR_UNK_407D                                  0x407D
 #define VAR_SCENE_NEW_BARK_WEST_EXIT                  0x407E
 #define VAR_UNK_407F                                  0x407F
-#define VAR_UNK_4080                                  0x4080
+#define VAR_SCENE_KURTS_HOUSE                         0x4080
 #define VAR_SCENE_NEW_BARK_EAST_EXIT                  0x4081
 #define VAR_UNK_4082                                  0x4082
 #define VAR_UNK_4083                                  0x4083
@@ -260,7 +260,7 @@
 #define VAR_UNK_40F5                                  0x40F5
 #define VAR_SCENE_MT_MOON_SQUARE                      0x40F6
 #define VAR_UNK_40F7                                  0x40F7
-#define VAR_UNK_40F8                                  0x40F8
+#define VAR_SCENE_GOLDENROD_UNDERGROUND_ENTRANCE      0x40F8
 #define VAR_SCENE_EMBEDDED_TOWER                      0x40F9
 #define VAR_UNK_40FA                                  0x40FA
 #define VAR_SCENE_SINJOH_MYSTRI_ROOM                  0x40FB

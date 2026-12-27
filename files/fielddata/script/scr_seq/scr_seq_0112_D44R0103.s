@@ -179,7 +179,7 @@ _02D6:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	SetFlag FLAG_UNK_998
+	SetFlag FLAG_SYS_QUEUE_IRWIN_CALL
 	SetFlag FLAG_UNK_0EA
 	ClearFlag FLAG_HIDE_VICTORY_ROAD_CLAIR
 	SetVar VAR_UNK_40C4, 1

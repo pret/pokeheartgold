@@ -123,7 +123,7 @@ _01A0:
 	ScrCmd_729 VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _01D8
-	GetPersonCoords 253, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	GetPersonCoords obj_partner_poke, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
 	Compare VAR_SPECIAL_x8005, 5
 	GoToIfNe _01D8
 	Release obj_partner_poke

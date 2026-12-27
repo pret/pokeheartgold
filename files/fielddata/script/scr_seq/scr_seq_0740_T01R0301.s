@@ -500,7 +500,7 @@ scr_seq_T01R0301_007:
 	GoToIfEq _097D
 	Compare VAR_UNK_4131, 5
 	GoToIfEq _097D
-	GetPersonCoords 0, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_T01R0301_ookido, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 8
 	GoToIfNe _0663
 	ApplyMovement obj_T01R0301_ookido, _09C4
@@ -537,7 +537,7 @@ scr_seq_T01R0301_008:
 	GoToIfEq _097D
 	Compare VAR_UNK_4131, 5
 	GoToIfEq _097D
-	GetPersonCoords 0, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_T01R0301_ookido, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 8
 	GoToIfNe _0711
 	ApplyMovement obj_T01R0301_ookido, _09C4
@@ -574,7 +574,7 @@ scr_seq_T01R0301_009:
 	GoToIfEq _097D
 	Compare VAR_UNK_4131, 4
 	GoToIfEq _097D
-	GetPersonCoords 0, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_T01R0301_ookido, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 8
 	GoToIfNe _07BF
 	ApplyMovement obj_T01R0301_ookido, _09C4
@@ -634,7 +634,7 @@ _0852:
 	Compare VAR_SPECIAL_RESULT, 0
 	CallIfEq _0929
 	TouchscreenMenuShow
-	GetPersonCoords 0, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_T01R0301_ookido, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 8
 	GoToIfEq _0908
 	ToggleFollowingPokemonMovement 0

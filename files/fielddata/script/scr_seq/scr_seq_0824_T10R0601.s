@@ -153,7 +153,7 @@ _0234:
 	WaitMovement
 	WaitABPress
 	CloseMsg
-	GoToIfSet FLAG_GAME_CLEAR, _0268
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _0268
 	ClearFlag FLAG_HIDE_OLIVINE_PORT_OAK
 	SetVar VAR_UNK_411A, 1
 _0268:

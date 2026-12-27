@@ -286,7 +286,7 @@ scr_seq_T20R0101_000:
 	LockAll
 	FacePlayer
 	GoToIfSet FLAG_GOT_SS_TICKET_FROM_ELM, _03BA
-	GoToIfSet FLAG_GAME_CLEAR, _0526
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _0526
 _03BA:
 	GetPartyCount VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
@@ -1028,7 +1028,7 @@ _0CDC:
 	WaitMovement
 	NPCMsg msg_0543_T20R0101_00079
 	CloseMsg
-	GetPersonCoords 0, VAR_SPECIAL_x8006, VAR_SPECIAL_x8007
+	GetPersonCoords obj_T20R0101_doctor, VAR_SPECIAL_x8006, VAR_SPECIAL_x8007
 	Compare VAR_SPECIAL_x8006, 4
 	GoToIfNe _0D81
 	ApplyMovement obj_T20R0101_doctor, _0F98
@@ -1075,7 +1075,7 @@ _0DE3:
 	ToggleFollowingPokemonMovement 0
 	WaitFollowingPokemonMovement
 	FollowingPokemonMovement 55
-	GetPersonCoords 0, VAR_SPECIAL_x8006, VAR_SPECIAL_x8007
+	GetPersonCoords obj_T20R0101_doctor, VAR_SPECIAL_x8006, VAR_SPECIAL_x8007
 	Compare VAR_TEMP_x4005, 0
 	GoToIfNe _0E27
 	ApplyMovement obj_player, _0EB8

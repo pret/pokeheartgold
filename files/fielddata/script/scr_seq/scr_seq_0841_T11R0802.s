@@ -81,7 +81,7 @@ _00E9:
 	CloseMsg
 	ReleaseAll
 	SetFlag FLAG_UNK_087
-	SetFlag FLAG_UNK_998
+	SetFlag FLAG_SYS_QUEUE_IRWIN_CALL
 	SetVar VAR_UNK_40FF, 2
 	End
 

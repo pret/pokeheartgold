@@ -162,7 +162,7 @@ _0268:
 	ApplyMovement obj_player, _0298
 	WaitMovement
 	HidePerson obj_D24R0208_babyboy1_12
-	SetFlag FLAG_OPENED_ALPH_HO_OH_SECRET_ROOM
+	SetFlag FLAG_HIDE_ALPH_OH_OH_SECRET_ROOM_DOOR
 	PlaySE SEQ_SE_DP_UG_008
 	ReleaseAll
 	End
