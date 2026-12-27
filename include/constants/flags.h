@@ -583,7 +583,7 @@
 #define FLAG_UNK_231                                              0x231
 #define FLAG_UNK_232                                              0x232
 #define FLAG_UNK_233                                              0x233
-#define FLAG_UNK_234                                              0x234
+#define FLAG_HIDE_BATTLE_HALL_RANDOM_NPC                          0x234
 #define FLAG_HIDE_RUINS_OF_ALPH_ASSISTANTS                        0x235
 #define FLAG_HIDE_RUINS_OF_ALPH_TOURISTS                          0x236
 #define FLAG_HIDE_UNDERGROUND_KIMONO_GIRL                         0x237
@@ -2028,7 +2028,7 @@
 #define NUM_DAILY_FLAGS 192
 
 #define FLAG_DAILY_GOT_HAIRCUT                        0xAA0
-#define FLAG_UNK_AA1                                  0xAA1
+#define FLAG_DAILY_SET_BATTLE_HALL_NPCS               0xAA1
 #define FLAG_DAILY_KURT_MAKING_BALLS                  0xAA2
 #define FLAG_DAILY_BUENAS_PASSWORD                    0xAA3
 #define FLAG_UNK_AA4                                  0xAA4
