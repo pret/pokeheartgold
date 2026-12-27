@@ -92,8 +92,8 @@ void sub_02075D08(SysTask *sysTask, void *taskData);
 void sub_02075E14(EvolutionTaskData *evolutionData);
 void sub_02076C90(EvolutionTaskData *evolutionData);
 void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig);
-void sub_020771E8(EvolutionTaskData *evolutionData);
 void sub_020771A0(BgConfig *bgConfig);
+void sub_020771E8(EvolutionTaskData *evolutionData);
 void sub_02077270(void *cbData);
 u8 sub_020772F8(EvolutionTaskData *evolutionData, int msgId);
 void sub_02077394(EvolutionTaskData *evolutionData);
@@ -1274,4 +1274,32 @@ void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig) {
     GfGfx_EngineATogglePlanes(GX_PLANEMASK_OBJ, GF_PLANE_TOGGLE_ON);
     GfGfx_EngineBTogglePlanes(GX_PLANEMASK_OBJ, GF_PLANE_TOGGLE_ON);
     Main_SetVBlankIntrCB(sub_02077270, evolutionData);
+}
+
+void sub_020771A0(BgConfig *bgConfig) {
+    GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG0, GF_PLANE_TOGGLE_OFF);
+    GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG1, GF_PLANE_TOGGLE_OFF);
+    FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_MAIN_1);
+    FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_MAIN_2);
+    FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_MAIN_3);
+    FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_SUB_0);
+    FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_SUB_1);
+    FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_SUB_2);
+}
+
+void sub_020771E8(EvolutionTaskData *evolutionData) {
+    PokepicTemplate pokepicTemplate;
+
+    GetPokemonSpriteCharAndPlttNarcIds(&pokepicTemplate, evolutionData->unk_28, MON_PIC_FACING_FRONT);
+    evolutionData->unk_1C[0] = PokepicManager_CreatePokepic(evolutionData->unk_18, &pokepicTemplate, 128, 80, 0, 0, NULL, NULL);
+
+    Pokemon *mon = AllocMonZeroed(evolutionData->unk_5C);
+    CopyPokemonToPokemon(evolutionData->unk_28, mon);
+    SetMonData(mon, MON_DATA_SPECIES, &evolutionData->unk_62);
+    CalcMonLevelAndStats(mon);
+    GetPokemonSpriteCharAndPlttNarcIds(&pokepicTemplate, mon, MON_PIC_FACING_FRONT);
+    Heap_Free(mon);
+    evolutionData->unk_1C[1] = PokepicManager_CreatePokepic(evolutionData->unk_18, &pokepicTemplate, 128, 80, 0, 0, NULL, NULL);
+    Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEW, 0);
+    Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEH, 0);
 }
