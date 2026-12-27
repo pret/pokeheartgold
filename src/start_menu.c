@@ -12,6 +12,7 @@
 #include "msgdata/msg/msg_0196.h"
 
 #include "bag_view.h"
+#include "evolution.h"
 #include "field_bgm.h"
 #include "field_move.h"
 #include "field_move_environment.h"
@@ -43,7 +44,6 @@
 #include "unk_02066EDC.h"
 #include "unk_02067A60.h"
 #include "unk_02068FC8.h"
-#include "unk_020755E8.h"
 #include "unk_02092BE8.h"
 
 typedef enum StartMenuAction {

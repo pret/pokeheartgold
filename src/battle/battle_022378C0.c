@@ -5,6 +5,7 @@
 #include "battle/battle_input.h"
 #include "battle/battle_system.h"
 
+#include "evolution.h"
 #include "filesystem_files_def.h"
 #include "gf_gfx_planes.h"
 #include "poke_overlay.h"
@@ -14,7 +15,6 @@
 #include "unk_02026E84.h"
 #include "unk_020379A0.h"
 #include "unk_02037C94.h"
-#include "unk_020755E8.h"
 #include "vram_transfer_manager.h"
 
 FS_EXTERN_OVERLAY(OVY_5);
