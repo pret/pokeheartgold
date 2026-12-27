@@ -5,6 +5,7 @@
 #include "battle/battle_input.h"
 #include "battle/battle_system.h"
 
+#include "evolution.h"
 #include "filesystem_files_def.h"
 #include "gf_gfx_planes.h"
 #include "poke_overlay.h"
@@ -14,7 +15,6 @@
 #include "unk_02026E84.h"
 #include "unk_020379A0.h"
 #include "unk_02037C94.h"
-#include "unk_020755E8.h"
 #include "vram_transfer_manager.h"
 
 FS_EXTERN_OVERLAY(OVY_5);
@@ -146,7 +146,7 @@ BOOL Battle_Run(OverlayManager *man, int *state) {
         if (evolutionSpecies) {
             Heap_Create(HEAP_ID_3, HEAP_ID_EVOLUTION, 0x30000);
             mon = Party_GetMonByIndex(setup->party[BATTLER_PLAYER], selectedMonIndex);
-            setup->evolutionTaskData = sub_02075A7C(setup->party[BATTLER_PLAYER], mon, evolutionSpecies, setup->options, setup->unk_164, setup->pokedex, setup->bag, setup->gameStats, evolutionCondition, 3, HEAP_ID_EVOLUTION);
+            setup->evolutionTaskData = Evolution_Begin(setup->party[BATTLER_PLAYER], mon, evolutionSpecies, setup->options, setup->unk_164, setup->pokedex, setup->bag, setup->gameStats, evolutionCondition, EVO_FLAG_CAN_CANCEL | EVO_FLAG_PRINT_WHAT, HEAP_ID_EVOLUTION);
             *state = BSTATE_EVOLUTION_MAIN;
         } else {
             *state = BSTATE_EXIT;
@@ -155,8 +155,8 @@ BOOL Battle_Run(OverlayManager *man, int *state) {
     }
     case BSTATE_EVOLUTION_MAIN: {
         void *data = setup->evolutionTaskData;
-        if (sub_02075D3C(data) == TRUE) {
-            sub_02075D4C(data);
+        if (Evolution_IsDone(data) == TRUE) {
+            Evolution_Free(data);
             Heap_Destroy(HEAP_ID_EVOLUTION);
             *state = BSTATE_EVOLUTION_INIT;
         }

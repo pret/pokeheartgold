@@ -19917,7 +19917,7 @@ _0224166E:
 	str r0, [sp, #0x18]
 	ldr r3, [r3, #0x24]
 	mov r0, #0
-	bl sub_02075A7C
+	bl Evolution_Begin
 	mov r1, #0x11
 	lsl r1, r1, #4
 	str r0, [r5, r1]
@@ -20005,7 +20005,7 @@ _02241742:
 	str r0, [sp, #0x18]
 	ldr r3, [r3, #0x24]
 	mov r0, #0
-	bl sub_02075A7C
+	bl Evolution_Begin
 	mov r1, #0x11
 	lsl r1, r1, #4
 	str r0, [r5, r1]
@@ -20040,13 +20040,13 @@ _022417C8:
 	mov r0, #0x11
 	lsl r0, r0, #4
 	ldr r0, [r5, r0]
-	bl sub_02075D3C
+	bl Evolution_IsDone
 	cmp r0, #0
 	beq _022417FE
 	mov r0, #0x11
 	lsl r0, r0, #4
 	ldr r0, [r5, r0]
-	bl sub_02075D4C
+	bl Evolution_Free
 	add r0, r5, #0
 	bl ov70_022418A4
 	mov r2, #1

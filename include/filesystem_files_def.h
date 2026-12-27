@@ -123,7 +123,7 @@ typedef enum NarcId {
     NARC_a_1_1_6 = 116,
     NARC_poketool_pokegra_height_o = 117,
     NARC_a_1_1_8 = 118,
-    NARC_a_1_1_9 = 119,
+    NARC_demo_shinka_data_particle_shinka_demo_particle = 119,
     NARC_demo_intro_intro = 120,
     NARC_a_1_2_1 = 121,
     NARC_a_1_2_2 = 122,

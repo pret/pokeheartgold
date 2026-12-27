@@ -6,10 +6,11 @@
 #include "constants/sndseq.h"
 
 void PlaySE(u16 sndseq);
+void sub_02005D10(u16 sndseq);
 void StopBGM(u16 sndseq, int a1);
 void sub_02006088(u16 sndseq);
 void sub_0200615C(int, int);
-BOOL IsCryFinished(void);
+BOOL Cry_IsPlaying(void);
 void sub_02006300(int);
 void PlaySE_SetPitch(int, int);
 BOOL IsSEPlaying(u16 sndseq);

@@ -919,7 +919,7 @@ _021F21D2:
 	str r0, [r4]
 	b _021F2324
 _021F21FC:
-	bl IsCryFinished
+	bl Cry_IsPlaying
 	cmp r0, #0
 	bne _021F221C
 	add r0, r5, #0
@@ -1581,7 +1581,7 @@ ov01_021F2734: ; 0x021F2734
 	push {r3, r4, r5, lr}
 	add r4, r0, #0
 	add r5, r1, #0
-	bl IsCryFinished
+	bl Cry_IsPlaying
 	cmp r0, #0
 	beq _021F2746
 	mov r0, #0

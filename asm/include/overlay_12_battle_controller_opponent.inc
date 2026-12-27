@@ -11,7 +11,7 @@
 .public sub_0200602C
 .public PlaySE
 .public StopSE
-.public IsCryFinished
+.public Cry_IsPlaying
 .public NARC_New
 .public NARC_Delete
 .public Pokepic_StartAnim

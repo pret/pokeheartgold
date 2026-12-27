@@ -22,7 +22,7 @@
 .public GF_SndHandleSetPlayerVolume
 .public PlaySE
 .public PlayCry
-.public IsCryFinished
+.public Cry_IsPlaying
 .public PlayCryEx
 .public sub_02006E3C
 .public OverlayManager_CreateAndGetData

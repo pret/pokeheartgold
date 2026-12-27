@@ -167,9 +167,9 @@
 .public sub_02075350
 .public sub_020753A8
 .public sub_020753D4
-.public sub_02075A7C
-.public sub_02075D3C
-.public sub_02075D4C
+.public Evolution_Begin
+.public Evolution_IsDone
+.public Evolution_Free
 .public Save_Bag_New
 .public Save_Bag_Copy
 .public BagCursor_Battle_Init

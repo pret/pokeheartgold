@@ -19,11 +19,11 @@ SET(GAME_ASM_DIR ${CMAKE_SOURCE_DIR}/asm/)
 SET(LIBS_SRC_DIR ${CMAKE_SOURCE_DIR}/lib/)
 SET(LIBS_ASM_DIR ${CMAKE_SOURCE_DIR}/lib/)
 file(GLOB_RECURSE C_SOURCES_GAME "${GAME_SRC_DIR}/*.c")
-# file(GLOB_RECURSE C_SOURCES_LIBS "${LIBS_SRC_DIR}/*.c")
+file(GLOB_RECURSE C_SOURCES_LIBS "${LIBS_SRC_DIR}/*.c")
 # file(GLOB_RECURSE CXX_SOURCES_LIBS "${LIBS_SRC_DIR}/*.cpp")
 file(GLOB_RECURSE ASM_SOURCES_GAME "${GAME_ASM_DIR}/*.s")
 # file(GLOB_RECURSE ASM_SOURCES_LIBS "${LIBS_ASM_DIR}/*.s")
-set(SOURCES ${C_SOURCES_GAME} ${ASM_SOURCES_GAME})
+set(SOURCES ${C_SOURCES_GAME} ${C_SOURCES_LIB} ${ASM_SOURCES_GAME})
 
 list(JOIN SOURCES "\n" sources_join)
 
@@ -41,6 +41,7 @@ target_include_directories(PokeHeartGold PUBLIC
     build/files
     build/heartgold.us/files
     lib/include
+    lib/spl/include
     ${CMAKE_SOURCE_DIR}/files
     ${CMAKE_SOURCE_DIR}/tools/metroskrew/lib/metroskrew/sdk/ds/2.0/sp2p3/msl/MSL_C/MSL_ARM/Include
     ${CMAKE_SOURCE_DIR}/tools/metroskrew/lib/metroskrew/sdk/ds/2.0/sp2p3/msl/MSL_C/MSL_Common_Embedded/Math/Include

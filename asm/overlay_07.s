@@ -7983,7 +7983,7 @@ ov07_0221F81C: ; 0x0221F81C
 ov07_0221F880: ; 0x0221F880
 	push {r4, lr}
 	add r4, r0, #0
-	bl IsCryFinished
+	bl Cry_IsPlaying
 	cmp r0, #0
 	bne _0221F8A4
 	ldr r0, [r4, #0x18]
@@ -45194,7 +45194,7 @@ ov07_02231DE8: ; 0x02231DE8
 	cmp r0, #0
 	bne _02231DF8
 	add r0, r3, #0
-	bl ParticleSystem_GetDefaultCameraUp	
+	bl ParticleSystem_GetDefaultCameraUp
 	pop {r3, pc}
 _02231DF8:
 	ldr r2, _02231E04 ; =ov07_02236858

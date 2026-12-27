@@ -35,3 +35,4 @@ naix_headers += legend_narc[1]
 subdir('intro')
 subdir('opening')
 subdir('title')
+subdir('shinka')

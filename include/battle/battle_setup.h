@@ -4,6 +4,7 @@
 #include "constants/battle.h"
 
 #include "bag.h"
+#include "evolution.h"
 #include "field_types_def.h"
 #include "game_stats.h"
 #include "gf_rtc.h"
@@ -17,7 +18,6 @@
 #include "save_wifi_history.h"
 #include "trainer_data.h"
 #include "unk_02067A60.h"
-#include "unk_020755E8.h"
 
 struct BattleSetupSub_138 {
     int unk_0;
