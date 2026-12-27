@@ -1,6 +1,7 @@
 #include "constants/scrcmd.h"
 #include "fielddata/script/scr_seq/event_D37R0102.h"
 #include "msgdata/msg/msg_0117_D37R0102.h"
+#include "msgdata/msg/msg_0191.h"
 #include "macros/script.inc"
 
 
@@ -377,7 +378,7 @@ scr_seq_D37R0102_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_AB7, _0895
+	GoToIfSet FLAG_DAILY_GOLDENROD_UNDERGROUND_BARGAIN_SHOP, _0895
 	ShowMoneyBox 20, 2
 	NPCMsg msg_0117_D37R0102_00001
 	SetVar VAR_TEMP_x4003, 0
@@ -388,12 +389,12 @@ scr_seq_D37R0102_003:
 _0522:
 	TouchscreenMenuHide
 	MenuInitStdGmm 1, 1, 0, 1, VAR_SPECIAL_RESULT
-	MenuItemAdd 445, 255, 0
-	MenuItemAdd 446, 255, 1
-	MenuItemAdd 447, 255, 2
-	MenuItemAdd 448, 255, 3
-	MenuItemAdd 449, 255, 4
-	MenuItemAdd 450, 255, 7
+	MenuItemAdd msg_0191_00445, 255, 0
+	MenuItemAdd msg_0191_00446, 255, 1
+	MenuItemAdd msg_0191_00447, 255, 2
+	MenuItemAdd msg_0191_00448, 255, 3
+	MenuItemAdd msg_0191_00449, 255, 4
+	MenuItemAdd msg_0191_00450, 255, 7
 	MenuExec
 	Switch VAR_SPECIAL_RESULT
 	Case 0, _05AB
@@ -406,7 +407,7 @@ _0522:
 _05AB:
 	Compare VAR_TEMP_x4003, 1
 	GoToIfEq _086B
-	SetVar VAR_SPECIAL_x8004, 92
+	SetVar VAR_SPECIAL_x8004, ITEM_NUGGET
 	SetVar VAR_SPECIAL_x8005, 1
 	SetVar VAR_SPECIAL_x8006, 4500
 	GoTo _0664
@@ -414,7 +415,7 @@ _05AB:
 _05D0:
 	Compare VAR_TEMP_x4004, 1
 	GoToIfEq _086B
-	SetVar VAR_SPECIAL_x8004, 88
+	SetVar VAR_SPECIAL_x8004, ITEM_PEARL
 	SetVar VAR_SPECIAL_x8005, 1
 	SetVar VAR_SPECIAL_x8006, 650
 	GoTo _0664
@@ -422,7 +423,7 @@ _05D0:
 _05F5:
 	Compare VAR_TEMP_x4005, 1
 	GoToIfEq _086B
-	SetVar VAR_SPECIAL_x8004, 89
+	SetVar VAR_SPECIAL_x8004, ITEM_BIG_PEARL
 	SetVar VAR_SPECIAL_x8005, 1
 	SetVar VAR_SPECIAL_x8006, 3500
 	GoTo _0664
@@ -430,7 +431,7 @@ _05F5:
 _061A:
 	Compare VAR_TEMP_x4006, 1
 	GoToIfEq _086B
-	SetVar VAR_SPECIAL_x8004, 90
+	SetVar VAR_SPECIAL_x8004, ITEM_STARDUST
 	SetVar VAR_SPECIAL_x8005, 1
 	SetVar VAR_SPECIAL_x8006, 900
 	GoTo _0664
@@ -438,7 +439,7 @@ _061A:
 _063F:
 	Compare VAR_TEMP_x4007, 1
 	GoToIfEq _086B
-	SetVar VAR_SPECIAL_x8004, 91
+	SetVar VAR_SPECIAL_x8004, ITEM_STAR_PIECE
 	SetVar VAR_SPECIAL_x8005, 1
 	SetVar VAR_SPECIAL_x8006, 4600
 	GoTo _0664
@@ -518,35 +519,35 @@ _07C6:
 	NPCMsg msg_0117_D37R0102_00003
 	NPCMsg msg_0117_D37R0102_00004
 	GiveItem VAR_SPECIAL_x8004, 1, VAR_SPECIAL_RESULT
-	Compare VAR_SPECIAL_x8004, 92
+	Compare VAR_SPECIAL_x8004, ITEM_NUGGET
 	GoToIfNe _0803
 	SetVar VAR_TEMP_x4003, 1
 	GoTo _0861
 
 _0803:
-	Compare VAR_SPECIAL_x8004, 88
+	Compare VAR_SPECIAL_x8004, ITEM_PEARL
 	GoToIfNe _081C
 	SetVar VAR_TEMP_x4004, 1
 	GoTo _0861
 
 _081C:
-	Compare VAR_SPECIAL_x8004, 89
+	Compare VAR_SPECIAL_x8004, ITEM_BIG_PEARL
 	GoToIfNe _0835
 	SetVar VAR_TEMP_x4005, 1
 	GoTo _0861
 
 _0835:
-	Compare VAR_SPECIAL_x8004, 90
+	Compare VAR_SPECIAL_x8004, ITEM_STARDUST
 	GoToIfNe _084E
 	SetVar VAR_TEMP_x4006, 1
 	GoTo _0861
 
 _084E:
-	Compare VAR_SPECIAL_x8004, 91
+	Compare VAR_SPECIAL_x8004, ITEM_STAR_PIECE
 	GoToIfNe _0861
 	SetVar VAR_TEMP_x4007, 1
 _0861:
-	SetFlag FLAG_UNK_AB7
+	SetFlag FLAG_DAILY_GOLDENROD_UNDERGROUND_BARGAIN_SHOP
 	GoTo _0522
 
 _086B:
