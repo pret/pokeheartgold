@@ -465,9 +465,9 @@ BOOL ChooseStarter_Main(OverlayManager *ovy, int *state) {
         {
             struct CameraTranslationPathTemplate template;
 
-            template.angleX = CAM_ANGLE_X_OUT;
-            template.perspectiveAngle = CAM_PERSP_OUT;
-            template.position = CAM_POSITION_OUT;
+            template.sub.angleX = CAM_ANGLE_X_OUT;
+            template.sub.perspectiveAngle = CAM_PERSP_OUT;
+            template.sub.position = CAM_POSITION_OUT;
             template.distance = CAM_DISTANCE_OUT;
 
             SetCameraTranslationPath(work->cameraTranslation, &template, 8);
@@ -494,15 +494,15 @@ BOOL ChooseStarter_Main(OverlayManager *ovy, int *state) {
 
         if (cameraPathSel != CAMERA_PATH_NULL) {
             if (cameraPathSel == CAMERA_PATH_OUT) {
-                template.angleX = CAM_ANGLE_X_OUT;
-                template.perspectiveAngle = CAM_PERSP_OUT;
-                template.position = CAM_POSITION_OUT;
+                template.sub.angleX = CAM_ANGLE_X_OUT;
+                template.sub.perspectiveAngle = CAM_PERSP_OUT;
+                template.sub.position = CAM_POSITION_OUT;
                 template.distance = CAM_DISTANCE_OUT;
                 work->ballWobbleState = BALL_ROCK_AMPLITUDE_BOTH;
             } else {
-                template.angleX = CAM_ANGLE_X_IN;
-                template.perspectiveAngle = CAM_PERSP_IN;
-                template.position = CAM_POSITION_IN;
+                template.sub.angleX = CAM_ANGLE_X_IN;
+                template.sub.perspectiveAngle = CAM_PERSP_IN;
+                template.sub.position = CAM_POSITION_IN;
                 template.distance = CAM_DISTANCE_IN;
                 work->ballWobbleState = BALL_ROCK_AMPLITUDE_SMALL;
             }

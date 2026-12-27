@@ -4,6 +4,7 @@
 #include "constants/sndseq.h"
 
 #include "field/fieldmap.h"
+#include "field/overlay_01_022053EC.h"
 #include "fielddata/script/scr_seq/event_D24R0202.h"
 #include "fielddata/script/scr_seq/event_D24R0206.h"
 #include "msgdata/msg.naix"
@@ -268,18 +269,18 @@ static BOOL ItemFieldUseFunc_Bicycle(struct ItemFieldUseData *data) {
 static BOOL Task_MountOrDismountBicycle(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     u32 *state_p = TaskManager_GetStatePtr(taskManager);
-    int r6;
+    int movement;
 
     switch (*state_p) {
     case 0:
         if (FollowMon_IsActive(fieldSystem)) {
             if (MapObject_IsMovementPaused(FollowMon_GetMapObject(fieldSystem))) {
                 if (PlayerAvatar_GetState(fieldSystem->playerAvatar) == PLAYER_STATE_CYCLING) {
-                    r6 = 0x30;
+                    movement = MOVEMENT_JUMP_IN_PLACE_FAST_FACE_UP;
                 } else {
-                    r6 = 0x38;
+                    movement = MOVEMENT_JUMP_FAR_UP;
                 }
-                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), r6);
+                sub_0205FC94(FollowMon_GetMapObject(fieldSystem), movement);
                 (*state_p)++;
             }
         } else {
@@ -295,7 +296,7 @@ static BOOL Task_MountOrDismountBicycle(TaskManager *taskManager) {
             if (SndRadio_GetSeqNo() == 0) {
                 FieldBGM_TryFadeOut(fieldSystem, FieldBGM_GetEffective(fieldSystem, fieldSystem->location->mapId), 1);
             }
-            ov01_02205790(fieldSystem, PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
+            FieldSystem_SetFollowMonBesidePlayer(fieldSystem, PlayerAvatar_GetFacingDirection(fieldSystem->playerAvatar));
             if (FollowMon_IsActive(fieldSystem)) {
                 sub_02069E84(FollowMon_GetMapObject(fieldSystem), 1);
                 sub_02069DC8(FollowMon_GetMapObject(fieldSystem), TRUE);

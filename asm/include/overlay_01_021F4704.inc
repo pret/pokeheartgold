@@ -38,7 +38,7 @@
 .public MI_CpuFill8
 .public _s32_div_f
 .public _u32_div_f
-.public ov01_021EA3B0
+.public AreaLight_UseGlobalModelAttributes
 .public MapPropManager_New
 .public MapPropManager_Free
 .public MapPropManager_Reset

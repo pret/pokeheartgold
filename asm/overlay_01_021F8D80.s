@@ -668,7 +668,7 @@ _021F9212:
 	sub r0, r0, #1
 	str r0, [sp, #0x10]
 	add r0, r5, #0
-	bl sub_0205F1A0
+	bl MapObjectManager_GetUnkStruct18
 	str r4, [sp]
 	str r6, [sp, #4]
 	ldr r1, [sp, #0x30]
@@ -695,7 +695,7 @@ ov01_021F9250: ; 0x021F9250
 	bl GF_AssertFail
 _021F9260:
 	add r0, r4, #0
-	bl sub_0205F1A0
+	bl MapObjectManager_GetUnkStruct18
 	bl ov01_021F94A0
 	add r0, r4, #0
 	mov r1, #1

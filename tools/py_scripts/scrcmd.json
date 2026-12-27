@@ -5067,7 +5067,7 @@
       ]
     },
     {
-      "name": "ScrCmd_808",
+      "name": "ScrCmd_StartTrainerHouseBattle",
       "args": [
         "var"
       ]

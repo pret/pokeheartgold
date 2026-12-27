@@ -52,7 +52,7 @@
 .public sub_02067BE8
 .public sub_02067BF8
 .public sub_02067C30
-.public FollowMon_IsVisible
+.public FollowMon_IsHidden
 .public FieldSystem_UnkSub108_AddMonMood
 .public GetMonData
 .public SaveArray_Party_Get

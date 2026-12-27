@@ -168,7 +168,7 @@ void sub_0205E104(MapObjectManager *manager, u32 unused, u32 mapId, u32 objectCo
         objects++;
     }
 
-    ov01_021F9FB0(manager, sub_0205F1A0(manager));
+    ov01_021F9FB0(manager, MapObjectManager_GetUnkStruct18(manager));
 }
 
 static MapObjectManager *MapObjectManager_New(u32 objectCount) {
@@ -944,9 +944,7 @@ u32 MapObjectManager_GetPriority(MapObjectManager *manager) {
     return manager->priority;
 }
 
-// type of unk18 is unknown, it's a u32 in MapObjectManager, but unsure what it's supposed to be
-// leaving return as a void * to reflect this
-void *sub_0205F1A0(MapObjectManager *manager) {
+UnkStruct_MapObjectManager_18 *MapObjectManager_GetUnkStruct18(MapObjectManager *manager) {
     return &manager->unk18;
 }
 

@@ -26,7 +26,7 @@ void FieldSystem_SetFollowerPokeParam(FieldSystem *fieldSystem, int species, u8 
 u8 FollowMon_GetSizeParamBySpecies(int species);
 int FollowMon_GetSpecies(LocalMapObject *mapObject);
 BOOL FollowMon_IsActive(FieldSystem *fieldSystem);
-BOOL FollowMon_IsVisible(FieldSystem *fieldSystem);
+BOOL FollowMon_IsHidden(FieldSystem *fieldSystem);
 BOOL FollowMon_GetPermission(FieldSystem *fieldSystem);
 BOOL FollowMon_GetPermissionBySpeciesAndMap(int species, u32 mapNo);
 void sub_0206A040(LocalMapObject *mapObject, BOOL enableBit);

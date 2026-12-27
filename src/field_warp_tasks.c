@@ -4,6 +4,8 @@
 #include "constants/init_script_types.h"
 #include "constants/maps.h"
 
+#include "field/overlay_01_022053EC.h"
+
 #include "field_bgm.h"
 #include "field_system_rtc_weather.h"
 #include "follow_mon.h"
@@ -885,7 +887,7 @@ static BOOL sub_02053CCC(TaskManager *taskManager) {
     case 0:
         env->unk1C = 0;
         if (FollowMon_IsActive(fieldSystem)
-            && !ov01_022057C4(fieldSystem)
+            && !FollowMon_IsVisible(fieldSystem)
             && PlayerAvatar_GetState(fieldSystem->playerAvatar) != 1) {
             env->unk1C = ov01_0220329C(FollowMon_GetMapObject(fieldSystem), 1);
         }
@@ -923,7 +925,7 @@ static BOOL sub_02053CCC(TaskManager *taskManager) {
             follow_mon_obj = FollowMon_GetMapObject(fieldSystem);
             if (FollowMon_GetPermissionBySpeciesAndMap(FollowMon_GetSpecies(follow_mon_obj), location->mapId)) {
                 sub_02069E84(follow_mon_obj, 1);
-                ov01_02205790(fieldSystem, 1);
+                FieldSystem_SetFollowMonBesidePlayer(fieldSystem, 1);
             }
         }
         env->unk0++;

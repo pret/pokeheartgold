@@ -1,10 +1,10 @@
 #include "field/map_load_manager.h"
 #include "field/overlay_01_021FB878.h"
 #include "field/overlay_01_02204004.h"
+#include "field/overlay_01_022053EC.h"
 
 #include "field_system.h"
 #include "follow_mon.h"
-#include "overlay_01_022053EC.h"
 #include "overlay_04.h"
 #include "task.h"
 #include "unk_02005D10.h"
@@ -455,19 +455,19 @@ static void SysTask_DoSpinarakRide(SysTask *sysTask, void *taskData) {
             LocalMapObject *followMonObject = FollowMon_GetMapObject(fieldSystem);
 
             if (localData->spinarakDirection) {
-                LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_STEP_DOWN);
-                LocalMapObject_SetAnimationCode(followMonObject, MOVEMENT_STEP_DOWN);
+                MapObject_SetHeldMovement(playerObject, MOVEMENT_STEP_DOWN);
+                MapObject_SetHeldMovement(followMonObject, MOVEMENT_STEP_DOWN);
             } else {
-                LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_STEP_UP);
-                LocalMapObject_SetAnimationCode(followMonObject, MOVEMENT_STEP_UP);
+                MapObject_SetHeldMovement(playerObject, MOVEMENT_STEP_UP);
+                MapObject_SetHeldMovement(followMonObject, MOVEMENT_STEP_UP);
             }
         } else {
             LocalMapObject *playerObject = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
 
             if (localData->spinarakDirection) {
-                LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_STEP_DOWN);
+                MapObject_SetHeldMovement(playerObject, MOVEMENT_STEP_DOWN);
             } else {
-                LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_STEP_UP);
+                MapObject_SetHeldMovement(playerObject, MOVEMENT_STEP_UP);
             }
         }
         ++rideData->state;
@@ -476,13 +476,13 @@ static void SysTask_DoSpinarakRide(SysTask *sysTask, void *taskData) {
         if (FollowMon_IsActive(fieldSystem)) {
             LocalMapObject *followMonObject = FollowMon_GetMapObject(fieldSystem);
             if (MapObject_AreBitsSetForMovementScriptInit(playerObject) && MapObject_AreBitsSetForMovementScriptInit(followMonObject)) {
-                LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_UNK_73);
+                MapObject_SetHeldMovement(playerObject, MOVEMENT_PAUSE_ANIMATION);
                 localData->terminalWaitCounter = 0;
                 ++rideData->state;
             }
         } else {
             if (MapObject_AreBitsSetForMovementScriptInit(playerObject)) {
-                LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_UNK_73);
+                MapObject_SetHeldMovement(playerObject, MOVEMENT_PAUSE_ANIMATION);
                 localData->terminalWaitCounter = 0;
                 ++rideData->state;
             }
@@ -492,7 +492,7 @@ static void SysTask_DoSpinarakRide(SysTask *sysTask, void *taskData) {
     case 4:
         if (localData->terminalWaitCounter++ >= 4) {
             MapProp *mapProp = MapPropManager_GetMapPropByIndex(fieldSystem->mapPropManager, localData->spiderIdx);
-            NNSG3dResTex *tex = ov01_021FB9E0(fieldSystem->areaDataManager);
+            NNSG3dResTex *tex = AreaDataManager_GetMapPropTexture(fieldSystem->areaDataManager);
             NNSG3dRenderObj *renderObj = MapProp_GetRenderSurface(mapProp);
             NNSG3dResMdl *mdl = MapProp_GetResModel(mapProp);
             MapPropOneShotAnimationManager_LoadPropAnimations(fieldSystem->mapPropAnimationManager, fieldSystem->mapPropOneShotAnimationManager, 1, 118, renderObj, mdl, tex, 1, 255, FALSE);
@@ -595,7 +595,7 @@ static void SysTask_DoSpinarakRide(SysTask *sysTask, void *taskData) {
         MapObject_SetCurrentY(playerObject, 0);
         MapObject_SetCurrentZ(playerObject, localData->node->z + localData->playerZOffset);
         MapObject_UpdateCoords(playerObject);
-        LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_UNK_74);
+        MapObject_SetHeldMovement(playerObject, MOVEMENT_RESUME_ANIMATION);
         if (FollowMon_IsActive(fieldSystem)) {
             LocalMapObject *followMonObject = FollowMon_GetMapObject(fieldSystem);
             MapObject_SetCurrentX(followMonObject, localData->node->x);
@@ -635,17 +635,17 @@ static void SysTask_DoSpinarakRide(SysTask *sysTask, void *taskData) {
             if (FollowMon_IsActive(fieldSystem)) {
                 LocalMapObject *followMonObject = FollowMon_GetMapObject(fieldSystem);
                 if (localData->spinarakDirection) {
-                    LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_STEP_DOWN);
-                    LocalMapObject_SetAnimationCode(followMonObject, MOVEMENT_STEP_DOWN);
+                    MapObject_SetHeldMovement(playerObject, MOVEMENT_STEP_DOWN);
+                    MapObject_SetHeldMovement(followMonObject, MOVEMENT_STEP_DOWN);
                 } else {
-                    LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_STEP_UP);
-                    LocalMapObject_SetAnimationCode(followMonObject, MOVEMENT_STEP_UP);
+                    MapObject_SetHeldMovement(playerObject, MOVEMENT_STEP_UP);
+                    MapObject_SetHeldMovement(followMonObject, MOVEMENT_STEP_UP);
                 }
             } else {
                 if (localData->spinarakDirection) {
-                    LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_STEP_DOWN);
+                    MapObject_SetHeldMovement(playerObject, MOVEMENT_STEP_DOWN);
                 } else {
-                    LocalMapObject_SetAnimationCode(playerObject, MOVEMENT_STEP_UP);
+                    MapObject_SetHeldMovement(playerObject, MOVEMENT_STEP_UP);
                 }
             }
             ++rideData->state;

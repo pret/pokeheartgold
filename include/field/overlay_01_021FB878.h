@@ -44,7 +44,7 @@ void Field3dObject_Draw(Field3dObject *object);
 void Field3dObject_SetActiveFlag(Field3dObject *object, BOOL active);
 BOOL Field3dObject_GetActiveFlag(Field3dObject *object);
 void Field3dObject_SetPosEx(Field3dObject *object, fx32 x, fx32 y, fx32 z);
-NNSG3dResTex *ov01_021FB9E0(AreaDataManager *areaDataManager);
+NNSG3dResTex *AreaDataManager_GetMapPropTexture(AreaDataManager *areaDataManager);
 fx32 Field3dModelAnimation_FrameGet(Field3DModelAnimation *anim);
 
 #endif // POKEHEARTGOLD_FIELD_OVERLAY_01_021FB878_H

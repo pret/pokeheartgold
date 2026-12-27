@@ -4546,7 +4546,7 @@
 	.short \arg1
 	.endm
 
-	.macro ScrCmd_808 arg0
+	.macro ScrCmd_StartTrainerHouseBattle arg0
 	.short 808
 	.short \arg0
 	.endm

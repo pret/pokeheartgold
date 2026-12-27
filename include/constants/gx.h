@@ -10,6 +10,11 @@
 #define RGB_WHITE RGB(31, 31, 31)
 #endif
 
+#define GX_LIGHTS_COUNT 4
+
+#define GX_COLOR_DIMS  3
+#define GX_VEC_FX_DIMS 3
+
 #define GF_GX_CLEARCOLORDEPTH_MAX 0x7FFF
 
 #endif // POKEHEARTGOLD_CONSTANTS_GX_H

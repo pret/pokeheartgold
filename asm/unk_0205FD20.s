@@ -1394,13 +1394,13 @@ _02060828:
 	str r0, [sp, #4]
 	add r0, r5, #0
 	mov r1, #4
-	bl ov01_022056C4
+	bl MapObject_GetMetatileBehaviorInDirection
 	lsl r0, r0, #0x18
 	lsr r0, r0, #0x18
 	str r0, [sp]
 	add r0, r5, #0
 	mov r1, #5
-	bl ov01_022056C4
+	bl MapObject_GetMetatileBehaviorInDirection
 	lsl r0, r0, #0x18
 	lsr r7, r0, #0x18
 	ldr r0, [sp, #0xc]
@@ -1619,12 +1619,12 @@ sub_020609D4: ; 0x020609D4
 	str r0, [sp]
 	add r0, r5, #0
 	mov r1, #4
-	bl ov01_022056C4
+	bl MapObject_GetMetatileBehaviorInDirection
 	lsl r0, r0, #0x18
 	lsr r7, r0, #0x18
 	add r0, r5, #0
 	mov r1, #5
-	bl ov01_022056C4
+	bl MapObject_GetMetatileBehaviorInDirection
 	lsl r0, r0, #0x18
 	lsr r6, r0, #0x18
 	ldr r0, [sp, #8]

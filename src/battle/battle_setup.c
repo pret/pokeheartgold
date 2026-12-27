@@ -215,7 +215,7 @@ void sub_02051D18(BattleSetup *setup, FieldSystem *fieldSystem, SaveData *saveDa
         if (forceNite) {
             setup->timeOfDay = RTC_TIMEOFDAY_NITE;
         }
-        if (FollowMon_IsActive(fieldSystem) && FollowMon_IsVisible(fieldSystem)) {
+        if (FollowMon_IsActive(fieldSystem) && FollowMon_IsHidden(fieldSystem)) {
             setup->unk1CC[BATTLER_PLAYER] = Save_GetPartyLeadAlive(saveData);
         }
     } else {

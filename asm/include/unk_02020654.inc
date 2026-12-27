@@ -11,12 +11,12 @@
 .public sub_020206E0
 .public sub_02020738
 .public sub_02020764
-.public sub_02020838
+.public GetTextureDataVRAMBuffer
 .public sub_02020888
-.public sub_020208DC
+.public GetTextureDataBufferFromResourceName
 .public sub_02020910
 .public sub_020209AC
-.public sub_020209E0
+.public CalcTextureDataSizeFromResourceName
 .public DpadMenuBox_GetPosition
 .public DpadMenuBox_GetDimensions
 .public DpadMenuBox_GetNeighborInDirection

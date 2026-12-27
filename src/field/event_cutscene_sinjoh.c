@@ -1,4 +1,5 @@
 #include "field/overlay_01_021FB878.h"
+#include "field/overlay_01_022053EC.h"
 #include "files/demo/legend.naix"
 #include "overlay_2/event_cutscene.h"
 
@@ -6,7 +7,6 @@
 #include "math_util.h"
 #include "overlay_01_021F467C.h"
 #include "overlay_01_021F944C.h"
-#include "overlay_01_022053EC.h"
 #include "screen_fade.h"
 #include "script_manager.h"
 #include "script_pokemon_util.h"
