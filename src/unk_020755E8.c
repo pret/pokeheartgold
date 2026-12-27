@@ -98,19 +98,38 @@ void sub_02077270(void *cbData);
 u8 sub_020772F8(EvolutionTaskData *evolutionData, int msgId);
 void sub_02077394(EvolutionTaskData *evolutionData);
 
-extern const u8 _020FFEC0[];
-extern const s16 _020FFEC4[2][2];
-extern const TouchscreenHitbox _020FFECC[];
+static const u8 sSummaryScreenPages[] = { 1, 4 };
+
+static const s16 sYesNoMenuCursorPos[2][2] = {
+    { 128, 72  },
+    { 128, 120 },
+};
+
+static const TouchscreenHitbox sYesNoButtonsTouchHitboxes[] = {
+    { .rect = { 50, 92, 3, 251 } },
+    { .rect = { 99, 140, 3, 251 } },
+    { .rect = { TOUCHSCREEN_RECTLIST_END } },
+};
 
 ManagedSprite *sub_020755E8(SpriteSystem *spriteSystem, SpriteManager *spriteManager, s16 x, s16 y, u8 animation) {
-    extern const ManagedSpriteTemplate _020FFF5C;
-    ManagedSpriteTemplate sp0 = _020FFF5C;
+    ManagedSpriteTemplate spriteTemplate = {
+        .x = 0,
+        .y = 0,
+        .z = 0,
+        .animation = 0,
+        .drawPriority = 0,
+        .pal = 0xFFFF,
+        .vram = NNS_G2D_VRAM_TYPE_2DSUB,
+        .resIdList = { 0, 0, 0, 0, 0, 0 },
+        .bgPriority = 0,
+        .vramTransfer = 0,
+    };
 
-    sp0.x = x;
-    sp0.y = y;
-    sp0.animation = animation;
+    spriteTemplate.x = x;
+    spriteTemplate.y = y;
+    spriteTemplate.animation = animation;
 
-    ManagedSprite *sprite = SpriteSystem_NewSprite(spriteSystem, spriteManager, &sp0);
+    ManagedSprite *sprite = SpriteSystem_NewSprite(spriteSystem, spriteManager, &spriteTemplate);
     ManagedSprite_SetAnimateFlag(sprite, TRUE);
     return sprite;
 }
@@ -119,29 +138,46 @@ void sub_02075630(EvolutionTaskData *evolutionData) {
     evolutionData->unk_AC = SpriteSystem_Alloc(evolutionData->unk_5C);
     evolutionData->unk_B0 = SpriteManager_New(evolutionData->unk_AC);
 
-    extern const OamManagerParam _020FFF14;
-    OamManagerParam sp3C = _020FFF14;
+    OamManagerParam oamMgrParam = {
+        .fromOBJmain = 0,
+        .numOBJmain = 128,
+        .fromAffineMain = 0,
+        .numAffineMain = 32,
+        .fromOBJsub = 0,
+        .numOBJsub = 128,
+        .fromAffineSub = 0,
+        .numAffineSub = 32,
+    };
 
-    extern const OamCharTransferParam _020FFEE8;
-    OamCharTransferParam sp28 = _020FFEE8;
-    sp28.maxTasks = 16;
+    OamCharTransferParam oamCharXferParam = {
+        .maxTasks = 0,
+        .sizeMain = 0,
+        .sizeSub = 0x4000,
+        .charModeMain = GX_OBJVRAMMODE_CHAR_1D_32K,
+        .charModeSub = GX_OBJVRAMMODE_CHAR_1D_32K,
+    };
+    oamCharXferParam.maxTasks = 16;
 
-    SpriteSystem_Init(evolutionData->unk_AC, &sp3C, &sp28, 32);
+    SpriteSystem_Init(evolutionData->unk_AC, &oamMgrParam, &oamCharXferParam, 32);
     SpriteSystem_InitSprites(evolutionData->unk_AC, evolutionData->unk_B0, 16);
 
-    extern const SpriteResourceCountsListUnion _020FFEFC;
-    SpriteResourceCountsListUnion sp10 = _020FFEFC;
+    SpriteResourceCountsListUnion spriteResourceCounts = {
+        .numChar = 1,
+        .numPltt = 1,
+        .numCell = 1,
+        .numAnim = 1,
+    };
 
-    SpriteSystem_InitManagerWithCapacities(evolutionData->unk_AC, evolutionData->unk_B0, &sp10);
+    SpriteSystem_InitManagerWithCapacities(evolutionData->unk_AC, evolutionData->unk_B0, &spriteResourceCounts);
 
-    SpriteSystem *r6 = evolutionData->unk_AC;
-    SpriteManager *r4 = evolutionData->unk_B0;
-    NARC *r7 = NARC_New(NARC_a_2_3_7, evolutionData->unk_5C);
-    SpriteSystem_LoadPlttResObjFromOpenNarc(r6, r4, r7, 11, FALSE, 1, NNS_G2D_VRAM_TYPE_2DSUB, 0);
-    SpriteSystem_LoadCharResObjFromOpenNarc(r6, r4, r7, 12, FALSE, NNS_G2D_VRAM_TYPE_2DSUB, 0);
-    SpriteSystem_LoadCellResObjFromOpenNarc(r6, r4, r7, 13, FALSE, 0);
-    SpriteSystem_LoadAnimResObjFromOpenNarc(r6, r4, r7, 14, FALSE, 0);
-    NARC_Delete(r7);
+    SpriteSystem *spriteSystem = evolutionData->unk_AC;
+    SpriteManager *spriteManager = evolutionData->unk_B0;
+    NARC *narc = NARC_New(NARC_a_2_3_7, evolutionData->unk_5C);
+    SpriteSystem_LoadPlttResObjFromOpenNarc(spriteSystem, spriteManager, narc, 11, FALSE, 1, NNS_G2D_VRAM_TYPE_2DSUB, 0);
+    SpriteSystem_LoadCharResObjFromOpenNarc(spriteSystem, spriteManager, narc, 12, FALSE, NNS_G2D_VRAM_TYPE_2DSUB, 0);
+    SpriteSystem_LoadCellResObjFromOpenNarc(spriteSystem, spriteManager, narc, 13, FALSE, 0);
+    SpriteSystem_LoadAnimResObjFromOpenNarc(spriteSystem, spriteManager, narc, 14, FALSE, 0);
+    NARC_Delete(narc);
 
     evolutionData->unk_B4 = sub_020755E8(evolutionData->unk_AC, evolutionData->unk_B0, 0x80, 0x48, 1);
     ManagedSprite_SetDrawFlag(evolutionData->unk_B4, FALSE);
@@ -181,7 +217,7 @@ void sub_020757AC(EvolutionTaskData *evolutionData) {
         break;
     }
 
-    ManagedSprite_SetPositionXY(evolutionData->unk_B4, _020FFEC4[r4][0], _020FFEC4[r4][1]);
+    ManagedSprite_SetPositionXY(evolutionData->unk_B4, sYesNoMenuCursorPos[r4][0], sYesNoMenuCursorPos[r4][1]);
 }
 #ifndef __MWERKS__
 #pragma clang diagnostic pop
@@ -217,7 +253,7 @@ void sub_0207584C(EvolutionTaskData *evolutionData, BOOL a1) {
 
 BOOL sub_020758D0(EvolutionTaskData *evolutionData) {
     BOOL r4 = FALSE;
-    int r6 = TouchscreenHitbox_FindRectAtTouchNew(_020FFECC);
+    int r6 = TouchscreenHitbox_FindRectAtTouchNew(sYesNoButtonsTouchHitboxes);
 
     GF_ASSERT(evolutionData->unk_B8);
 
@@ -796,7 +832,7 @@ void sub_02075E14(EvolutionTaskData *evolutionData) {
         evolutionData->unk_3C->unk12 = 2;
         evolutionData->unk_3C->unk28 = 0;
         evolutionData->unk_3C->menuInputStatePtr = NULL;
-        sub_02089D40(evolutionData->unk_3C, _020FFEC0);
+        sub_02089D40(evolutionData->unk_3C, sSummaryScreenPages);
         sub_02077394(evolutionData);
         ++evolutionData->unk_64;
         break;
@@ -1068,39 +1104,135 @@ void sub_02076C90(EvolutionTaskData *evolutionData) {
 void sub_02076E64(EvolutionTaskData *evolutionData, BgConfig *bgConfig) {
     GfGfx_DisableEngineAPlanes();
 
-    extern const GraphicsBanks _020FFF34;
-    GraphicsBanks sp20 = _020FFF34;
-    GfGfx_SetBanks(&sp20);
+    GraphicsBanks graphicsBanks = {
+        .bg = GX_VRAM_BG_128_C,
+        .bgextpltt = GX_VRAM_BGEXTPLTT_NONE,
+        .subbg = GX_VRAM_SUB_BG_32_H,
+        .subbgextpltt = GX_VRAM_SUB_BGEXTPLTT_NONE,
+        .obj = GX_VRAM_OBJ_64_E,
+        .objextpltt = GX_VRAM_OBJEXTPLTT_NONE,
+        .subobj = GX_VRAM_SUB_OBJ_16_I,
+        .subobjextpltt = GX_VRAM_SUB_OBJEXTPLTT_NONE,
+        .tex = GX_VRAM_TEX_01_AB,
+        .texpltt = GX_VRAM_TEXPLTT_01_FG,
+    };
+    GfGfx_SetBanks(&graphicsBanks);
 
     MI_CpuClear32((void *)HW_BG_VRAM, HW_BG_VRAM_SIZE);
     MI_CpuClear32((void *)HW_DB_BG_VRAM, HW_DB_BG_VRAM_SIZE);
     MI_CpuClear32((void *)HW_OBJ_VRAM, HW_OBJ_VRAM_SIZE);
     MI_CpuClear32((void *)HW_DB_OBJ_VRAM, HW_DB_OBJ_VRAM_SIZE);
 
-    extern const GraphicsModes _020FFED8;
-    GraphicsModes sp10 = _020FFED8;
-    SetBothScreensModesAndDisable(&sp10);
+    GraphicsModes graphicsModes = {
+        .dispMode = GX_DISPMODE_GRAPHICS,
+        .bgMode = GX_BGMODE_0,
+        .subMode = GX_BGMODE_0,
+        ._2d3dMode = GX_BG0_AS_3D,
+    };
+    SetBothScreensModesAndDisable(&graphicsModes);
 
-    extern const BgTemplate _020FFF90[3];
-    BgTemplate sp9C[3];
-    ARRAY_ASSIGN(sp9C, _020FFF90);
-    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_1, &sp9C[0], GF_BG_TYPE_TEXT);
+    BgTemplate bgTemplates_Main[3] = {
+        {
+         .x = 0,
+         .y = 0,
+         .bufferSize = GF_BG_BUF_SIZE_256x256_4BPP,
+         .baseTile = 0,
+         .size = GF_BG_SCR_SIZE_256x256,
+         .colorMode = GX_BG_COLORMODE_16,
+         .screenBase = GX_BG_SCRBASE_0x0000,
+         .charBase = GX_BG_CHARBASE_0x04000,
+         .bgExtPltt = GX_BG_EXTPLTT_01,
+         .priority = 0,
+         .areaOver = GX_BG_AREAOVER_XLU,
+         .mosaic = 0,
+         },
+        {
+         .x = 0,
+         .y = 0,
+         .bufferSize = GF_BG_BUF_SIZE_512x512_4BPP,
+         .baseTile = 0,
+         .size = GF_BG_SCR_SIZE_512x512,
+         .colorMode = GX_BG_COLORMODE_16,
+         .screenBase = GX_BG_SCRBASE_0x1000,
+         .charBase = GX_BG_CHARBASE_0x0c000,
+         .bgExtPltt = GX_BG_EXTPLTT_01,
+         .priority = 1,
+         .areaOver = GX_BG_AREAOVER_XLU,
+         .mosaic = 0,
+         },
+        {
+         .x = 0,
+         .y = 0,
+         .bufferSize = GF_BG_BUF_SIZE_512x256_4BPP,
+         .baseTile = 0,
+         .size = GF_BG_SCR_SIZE_512x256,
+         .colorMode = GX_BG_COLORMODE_16,
+         .screenBase = GX_BG_SCRBASE_0x3000,
+         .charBase = GX_BG_CHARBASE_0x10000,
+         .bgExtPltt = GX_BG_EXTPLTT_01,
+         .priority = 3,
+         .areaOver = GX_BG_AREAOVER_XLU,
+         .mosaic = 0,
+         },
+    };
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_1, &bgTemplates_Main[0], GF_BG_TYPE_TEXT);
     BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_MAIN_1);
-    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_2, &sp9C[1], GF_BG_TYPE_TEXT);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_2, &bgTemplates_Main[1], GF_BG_TYPE_TEXT);
     BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_MAIN_2);
-    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_3, &sp9C[2], GF_BG_TYPE_TEXT);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_MAIN_3, &bgTemplates_Main[2], GF_BG_TYPE_TEXT);
     BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_MAIN_3);
     G2_SetBG0Priority(1);
     GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG0, GF_PLANE_TOGGLE_ON);
 
-    extern const BgTemplate _020FFFE4[3];
-    BgTemplate sp48[3];
-    ARRAY_ASSIGN(sp48, _020FFFE4);
-    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_0, &sp48[0], GF_BG_TYPE_TEXT);
+    BgTemplate bgTemplates_Sub[3] = {
+        {
+         .x = 0,
+         .y = 0,
+         .bufferSize = GF_BG_BUF_SIZE_256x256_4BPP,
+         .baseTile = 0,
+         .size = GF_BG_SCR_SIZE_256x256,
+         .colorMode = GX_BG_COLORMODE_16,
+         .screenBase = GX_BG_SCRBASE_0x7000,
+         .charBase = GX_BG_CHARBASE_0x04000,
+         .bgExtPltt = GX_BG_EXTPLTT_01,
+         .priority = 2,
+         .areaOver = GX_BG_AREAOVER_XLU,
+         .mosaic = 0,
+         },
+        {
+         .x = 0,
+         .y = 0,
+         .bufferSize = GF_BG_BUF_SIZE_256x256_4BPP,
+         .baseTile = 0,
+         .size = GF_BG_SCR_SIZE_256x256,
+         .colorMode = GX_BG_COLORMODE_16,
+         .screenBase = GX_BG_SCRBASE_0x6800,
+         .charBase = GX_BG_CHARBASE_0x00000,
+         .bgExtPltt = GX_BG_EXTPLTT_01,
+         .priority = 1,
+         .areaOver = GX_BG_AREAOVER_XLU,
+         .mosaic = 0,
+         },
+        {
+         .x = 0,
+         .y = 0,
+         .bufferSize = GF_BG_BUF_SIZE_256x256_4BPP,
+         .baseTile = 0,
+         .size = GF_BG_SCR_SIZE_256x256,
+         .colorMode = GX_BG_COLORMODE_16,
+         .screenBase = GX_BG_SCRBASE_0x6000,
+         .charBase = GX_BG_CHARBASE_0x00000,
+         .bgExtPltt = GX_BG_EXTPLTT_01,
+         .priority = 0,
+         .areaOver = GX_BG_AREAOVER_XLU,
+         .mosaic = 0,
+         },
+    };
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_0, &bgTemplates_Sub[0], GF_BG_TYPE_TEXT);
     BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_SUB_0);
-    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_1, &sp48[1], GF_BG_TYPE_TEXT);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_1, &bgTemplates_Sub[1], GF_BG_TYPE_TEXT);
     BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_SUB_1);
-    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_2, &sp48[2], GF_BG_TYPE_TEXT);
+    InitBgFromTemplate(bgConfig, GF_BG_LYR_SUB_2, &bgTemplates_Sub[2], GF_BG_TYPE_TEXT);
     BgClearTilemapBufferAndCommit(bgConfig, GF_BG_LYR_SUB_2);
 
     int frame = Options_GetFrame(evolutionData->unk_2C);
