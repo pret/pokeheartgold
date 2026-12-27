@@ -143,7 +143,7 @@
             "spriteId": "SPRITE_GANTETSU",
             "movement": 15,
             "type": 0,
-            "eventFlag": "FLAG_UNK_1AA",
+            "eventFlag": "FLAG_HIDE_POST_SLOWPOKE_WELL_MISC_PEOPLE",
             "scriptId": 0,
             "facingDirection": 1,
             "param0": 0,

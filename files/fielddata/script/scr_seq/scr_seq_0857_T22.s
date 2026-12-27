@@ -252,7 +252,7 @@ _0343:
 	ScrCmd_308 77
 	ScrCmd_309 77
 	HidePerson obj_T22_gsbigman
-	SetFlag FLAG_UNK_19A
+	SetFlag FLAG_HIDE_VIOLET_CITY_EARL
 	ClearFlag FLAG_HIDE_EARL_IN_SCHOOL
 	ReleaseAll
 	End

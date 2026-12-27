@@ -10,18 +10,18 @@
 	ScrDefEnd
 
 scr_seq_D15R0103_000:
-	ClearFlag FLAG_UNK_1A3
-	GoToIfSet FLAG_UNK_078, _001F
+	ClearFlag FLAG_HIDE_SPROUT_TOWER_RIVAL
+	GoToIfSet FLAG_SAW_RIVAL_IN_SPROUT_TOWER, _001F
 	End
 
 _001F:
-	SetFlag FLAG_UNK_1A3
+	SetFlag FLAG_HIDE_SPROUT_TOWER_RIVAL
 	End
 
 scr_seq_D15R0103_001:
 	ScrCmd_609
 	LockAll
-	SetVar VAR_UNK_40A4, 1
+	SetVar VAR_SCENE_SPROUT_TOWER_3F, 1
 	ApplyMovement obj_player, _00B4
 	WaitMovement
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
@@ -48,7 +48,7 @@ scr_seq_D15R0103_001:
 	ApplyMovement obj_D15R0103_gsrivel, _00E0
 	WaitMovement
 	HidePerson obj_D15R0103_gsrivel
-	SetFlag FLAG_UNK_078
+	SetFlag FLAG_SAW_RIVAL_IN_SPROUT_TOWER
 	CallStd std_fade_end_rival_outro_music
 	ApplyMovement obj_camera_target, _00C8
 	WaitMovement
