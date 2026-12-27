@@ -22,6 +22,7 @@
 #include "unk_02026E84.h"
 #include "unk_0203A3B0.h"
 #include "unk_02088288.h"
+#include "vram_transfer_manager.h"
 #include "yes_no_prompt.h"
 
 struct EvolutionTaskData {
@@ -96,6 +97,7 @@ void sub_020771A0(BgConfig *bgConfig);
 void sub_020771E8(EvolutionTaskData *evolutionData);
 void sub_02077270(void *cbData);
 u8 sub_020772F8(EvolutionTaskData *evolutionData, int msgId);
+BOOL sub_02077340(TextPrinterTemplate *template, u16 glyphId);
 void sub_02077394(EvolutionTaskData *evolutionData);
 
 static const u8 sSummaryScreenPages[] = { 1, 4 };
@@ -1302,4 +1304,58 @@ void sub_020771E8(EvolutionTaskData *evolutionData) {
     evolutionData->unk_1C[1] = PokepicManager_CreatePokepic(evolutionData->unk_18, &pokepicTemplate, 128, 80, 0, 0, NULL, NULL);
     Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEW, 0);
     Pokepic_SetAttr(evolutionData->unk_1C[1], POKEPIC_AFFINEH, 0);
+}
+
+void sub_02077270(void *cbData) {
+    EvolutionTaskData *evolutionData = cbData;
+
+    G2_SetWnd0Position(evolutionData->unk_72, evolutionData->unk_73, evolutionData->unk_74, evolutionData->unk_75);
+    PokepicManager_HandleLoadImgAndOrPltt(evolutionData->unk_18);
+    if (evolutionData->unk_B8) {
+        GF_ASSERT(evolutionData->unk_B0 != NULL);
+        SpriteSystem_DrawSprites(evolutionData->unk_B0);
+        SpriteSystem_TransferOam();
+    }
+    GF_RunVramTransferTasks();
+    PaletteData_PushTransparentBuffers(evolutionData->unk_14);
+    DoScheduledBgGpuUpdates(evolutionData->unk_00);
+    OS_SetIrqCheckFlag(OS_IE_V_BLANK);
+}
+
+u8 sub_020772F8(EvolutionTaskData *evolutionData, int msgId) {
+    String *string = NewString_ReadMsgData(evolutionData->unk_08, msgId);
+    StringExpandPlaceholders(evolutionData->unk_0C, evolutionData->unk_10, string);
+    Heap_Free(string);
+    FillWindowPixelBuffer(&evolutionData->unk_04[0], 0xFF);
+    return AddTextPrinterParameterized(&evolutionData->unk_04[0], FONT_MESSAGE, evolutionData->unk_10, 0, 0, Options_GetTextFrameDelay(evolutionData->unk_2C), sub_02077340);
+}
+
+BOOL sub_02077340(TextPrinterTemplate *template, u16 glyphId) {
+    BOOL ret = FALSE;
+
+    switch (glyphId) {
+    case 0:
+        break;
+    case 1:
+        ret = GF_IsAnySEPlaying();
+        break;
+    case 2:
+        ret = IsFanfarePlaying();
+        break;
+    case 3:
+        PlayFanfare(SEQ_ME_SHINKAOME);
+        break;
+    case 4:
+        PlaySE(SEQ_SE_DP_KON);
+        break;
+    case 5:
+        PlayFanfare(SEQ_ME_LVUP);
+        break;
+    }
+
+    return ret;
+}
+
+void sub_02077394(EvolutionTaskData *evolutionData) {
+    evolutionData->unk_38 = OverlayManager_New(&gOverlayTemplate_PokemonSummary, evolutionData->unk_3C, evolutionData->unk_5C);
 }
