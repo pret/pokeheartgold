@@ -55,7 +55,7 @@ _00A9:
 	End
 
 _00AB:
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 7
 	GoToIfNe _00C6
 	SetFlag FLAG_UNK_2DA

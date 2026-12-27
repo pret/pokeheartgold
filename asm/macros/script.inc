@@ -2994,7 +2994,7 @@
 	.short 521
 	.endm
 
-	.macro ScrCmd_522 arg0
+	.macro GetHour arg0
 	.short 522
 	.short \arg0
 	.endm

@@ -451,11 +451,11 @@
 #define FLAG_HIDE_ILEX_APPRENTICE                                 0x1AD
 #define FLAG_UNK_1AE                                              0x1AE
 #define FLAG_HIDE_ILEX_CUT_MASTER                                 0x1AF
-#define FLAG_UNK_1B0                                              0x1B0
+#define FLAG_HIDE_GOLDENROD_UNDERGROUND_BARGAIN_SHOP_GUY          0x1B0
 #define FLAG_UNK_1B1                                              0x1B1
 #define FLAG_UNK_1B2                                              0x1B2
 #define FLAG_UNK_1B3                                              0x1B3
-#define FLAG_UNK_1B4                                              0x1B4
+#define FLAG_HIDE_GOLDENROD_UNDERGROUND_DISGUISED_MAN             0x1B4
 #define FLAG_UNK_1B5                                              0x1B5
 #define FLAG_UNK_1B6                                              0x1B6
 #define FLAG_HIDE_ROCKET_TAKEOVER_1                               0x1B7
@@ -2032,8 +2032,8 @@
 #define FLAG_DAILY_KURT_MAKING_BALLS                  0xAA2
 #define FLAG_DAILY_BUENAS_PASSWORD                    0xAA3
 #define FLAG_UNK_AA4                                  0xAA4
-#define FLAG_UNK_AA5                                  0xAA5
-#define FLAG_UNK_AA6                                  0xAA6
+#define FLAG_DAILY_PICKED_LOTO_NUMBER                 0xAA5
+#define FLAG_DAILY_PLAYED_LOTO                        0xAA6
 #define FLAG_DAILY_DID_BUG_CONTEST                    0xAA7
 #define FLAG_UNK_AA8                                  0xAA8
 #define FLAG_UNK_AA9                                  0xAA9

@@ -3764,7 +3764,7 @@ BOOL ScrCmd_521(ScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL ScrCmd_522(ScriptContext *ctx) {
+BOOL ScrCmd_GetHour(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
     *p_ret = Field_GetHour(ctx->fieldSystem);
     return FALSE;

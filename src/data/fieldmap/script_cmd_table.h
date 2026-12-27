@@ -525,7 +525,7 @@ const ScrCmdFunc gScriptCmdTable[] = {
     ScrCmd_519,
     ScrCmd_520,
     ScrCmd_521,
-    ScrCmd_522,
+    ScrCmd_GetHour,
     ScrCmd_523,
     ScrCmd_524,
     ScrCmd_525,

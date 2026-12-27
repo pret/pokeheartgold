@@ -538,7 +538,7 @@ BOOL ScrCmd_518(ScriptContext *ctx);
 BOOL ScrCmd_519(ScriptContext *ctx);
 BOOL ScrCmd_520(ScriptContext *ctx);
 BOOL ScrCmd_521(ScriptContext *ctx);
-BOOL ScrCmd_522(ScriptContext *ctx);
+BOOL ScrCmd_GetHour(ScriptContext *ctx);
 BOOL ScrCmd_523(ScriptContext *ctx);
 BOOL ScrCmd_524(ScriptContext *ctx);
 BOOL ScrCmd_525(ScriptContext *ctx);

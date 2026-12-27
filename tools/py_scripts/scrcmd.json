@@ -3302,7 +3302,7 @@
       "args": []
     },
     {
-      "name": "ScrCmd_522",
+      "name": "GetHour",
       "args": [
         "var"
       ]

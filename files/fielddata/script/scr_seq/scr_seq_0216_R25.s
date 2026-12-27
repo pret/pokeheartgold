@@ -40,7 +40,7 @@ _0050:
 	CheckRegisteredPhoneNumber PHONE_CONTACT_MISTY, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 1
 	GoToIfEq _00DD
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 16
 	GoToIfNe _00BE
 	ClearFlag FLAG_UNK_2CD
@@ -59,7 +59,7 @@ _00DB:
 	End
 
 _00DD:
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 14
 	GoToIfNe _00F8
 	ClearFlag FLAG_UNK_2CD
