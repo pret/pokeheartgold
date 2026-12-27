@@ -2,6 +2,8 @@
 
 #include "global.h"
 
+#include "constants/scrcmd.h"
+
 #include "billboard.h"
 #include "field_system.h"
 #include "follow_mon.h"
@@ -99,9 +101,9 @@ fx32 ov01_022054E0(LocalMapObject *mapObject) {
     return ov01_02209750[temp_r5][temp_r0];
 }
 
-BOOL ov01_0220553C(LocalMapObject *mapObject) { // Possibly following pokemon?
+BOOL ov01_0220553C(LocalMapObject *mapObject) {
     int id = MapObject_GetID(mapObject);
-    if (id != 253 && id != 250 && id != 251) {
+    if (id != obj_partner_poke && id != obj_daycare_poke_1 && id != obj_daycare_poke_2) {
         return FALSE;
     }
 
@@ -193,29 +195,29 @@ void ov01_02205664(LocalMapObject *mapObject, int *x, int *z) {
     }
 }
 
-u8 ov01_022056C4(LocalMapObject *mapObject, u32 arg1) {
+u8 MapObject_GetMetatileBehaviorInDirection(LocalMapObject *mapObject, u32 direction) {
     FieldSystem *fieldSystem = MapObject_GetFieldSystem(mapObject);
     u32 x = MapObject_GetXCoord(mapObject);
     u32 z = MapObject_GetZCoord(mapObject);
 
-    switch (arg1) {
-    case 0:
+    switch (direction) {
+    case DIR_NORTH:
         z--;
         break;
-    case 1:
+    case DIR_SOUTH:
         z++;
         break;
-    case 3:
+    case DIR_EAST:
         x--;
         break;
-    case 2:
+    case DIR_WEST:
         x++;
         break;
-    case 4:
+    case DIR_SOUTHEAST:
         x++;
         z++;
         break;
-    case 5:
+    case DIR_SOUTHWEST:
         x--;
         z++;
         break;
@@ -224,26 +226,26 @@ u8 ov01_022056C4(LocalMapObject *mapObject, u32 arg1) {
     return GetMetatileBehavior(fieldSystem, x, z);
 }
 
-void ov01_02205720(LocalMapObject *playerMapObject, LocalMapObject *followMonMapObject, u32 arg2, u32 direction) {
+void ov01_02205720(LocalMapObject *playerMapObject, LocalMapObject *followMonMapObject, u32 direction1, u32 direction2) {
     VecFx32 positionVector;
     MapObject_CopyPositionVector(playerMapObject, &positionVector);
 
-    switch (arg2) {
-    case 0:
+    switch (direction1) {
+    case DIR_NORTH:
         positionVector.z -= FX32_CONST(16);
         break;
-    case 1:
+    case DIR_SOUTH:
         positionVector.z += FX32_CONST(16);
         break;
-    case 3:
+    case DIR_EAST:
         positionVector.x += FX32_CONST(16);
         break;
-    case 2:
+    case DIR_WEST:
         positionVector.x -= FX32_CONST(16);
         break;
     }
 
-    MapObject_SetPositionFromVectorAndDirection(followMonMapObject, &positionVector, direction);
+    MapObject_SetPositionFromVectorAndDirection(followMonMapObject, &positionVector, direction2);
 }
 
 void ov01_02205784(LocalMapObject *mapObject) {
@@ -377,6 +379,12 @@ void FieldSystem_SetFollowMonY(FieldSystem *fieldSystem, fx32 y) {
     }
 }
 
+enum {
+    STATE_02205A60_START = 0,
+    STATE_02205A60_1,
+    STATE_02205A60_2,
+};
+
 BOOL ov01_02205A60(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     u32 *state = TaskManager_GetStatePtr(taskManager);
@@ -388,21 +396,21 @@ BOOL ov01_02205A60(TaskManager *taskManager) {
     LocalMapObject *followMonMapObject = fieldSystem->followMon.mapObject;
 
     switch (*state) {
-    case 0:
+    case STATE_02205A60_START:
         if (MapObject_CheckMovementPaused(followMonMapObject)) {
             MapObject_UnpauseMovement(followMonMapObject);
-            *state = 1;
+            *state = STATE_02205A60_1;
         } else {
-            *state = 2;
+            *state = STATE_02205A60_2;
         }
         break;
-    case 1:
+    case STATE_02205A60_1:
         if (MapObject_IsMovementPaused(followMonMapObject) && MapObject_AreBitsSetForMovementScriptInit(followMonMapObject)) {
             MapObject_PauseMovement(followMonMapObject);
             return TRUE;
         }
         break;
-    case 2:
+    case STATE_02205A60_2:
         if (MapObject_IsMovementPaused(followMonMapObject) && MapObject_AreBitsSetForMovementScriptInit(followMonMapObject)) {
             return TRUE;
         }
@@ -422,12 +430,23 @@ void ov01_02205AEC(FieldSystem *fieldSystem) {
     TaskManager_Call(fieldSystem->taskman, ov01_02205B14, unkStruct);
 }
 
+enum {
+    STATE_02205B14_START = 0,
+    STATE_02205B14_1,
+    STATE_02205B14_2,
+    STATE_02205B14_3,
+    STATE_02205B14_4,
+    STATE_02205B14_5,
+    STATE_02205B14_6,
+    STATE_02205B14_DONE,
+};
+
 static BOOL ov01_02205B14(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     UnkStruct_02205AEC *env = TaskManager_GetEnvironment(taskManager);
 
     switch (env->state) {
-    case 0:
+    case STATE_02205B14_START:
         if (!FollowMon_IsActive(fieldSystem)) {
             Heap_Free(env);
             return TRUE;
@@ -440,12 +459,12 @@ static BOOL ov01_02205B14(TaskManager *taskManager) {
 
         MapObject_UnpauseMovement(FollowMon_GetMapObject(fieldSystem));
         env->state++;
-    case 1:
+    case STATE_02205B14_1:
         if (MapObject_IsMovementPaused(FollowMon_GetMapObject(fieldSystem))) {
             env->state = ov01_02205CF0(fieldSystem, env);
         }
         break;
-    case 2:
+    case STATE_02205B14_2:
         u32 movements[2] = { MOVEMENT_STEP_LEFT, MOVEMENT_STEP_UP };
         LocalMapObject *followMonMapObject = FollowMon_GetMapObject(fieldSystem);
         if (MapObject_IsMovementPaused(followMonMapObject)) {
@@ -455,14 +474,14 @@ static BOOL ov01_02205B14(TaskManager *taskManager) {
             }
         }
         break;
-    case 3:
+    case STATE_02205B14_3:
         followMonMapObject = FollowMon_GetMapObject(fieldSystem);
         if (MapObject_IsMovementPaused(followMonMapObject)) {
             MapObject_SetHeldMovement(followMonMapObject, MOVEMENT_FACE_UP);
             env->state++;
         }
         break;
-    case 4:
+    case STATE_02205B14_4:
         s8 sp8[8] = { 4, 4, 4, 2, 2, 2, 0, 0 };
 
         s8 sp0[8] = { 1, 2, 2, 3, 3, 2, 2, 0 };
@@ -486,25 +505,25 @@ static BOOL ov01_02205B14(TaskManager *taskManager) {
             env->state++;
         }
         break;
-    case 5:
+    case STATE_02205B14_5:
         ov01_0220329C(FollowMon_GetMapObject(fieldSystem), 3);
         env->state++;
         break;
-    case 6:
+    case STATE_02205B14_6:
         env->unk2++;
         if (env->unk2 >= 20) {
             FieldSystem_SetFollowMonBesidePlayer(fieldSystem, DIR_NORTH);
             VecFx32 coords = {
-                .x = 0x1000,
-                .y = 0x1000,
-                .z = 0x1000,
+                .x = FX32_ONE,
+                .y = FX32_ONE,
+                .z = FX32_ONE,
             };
             sub_02023E78(ov01_021F771C(fieldSystem->mapObjectManager), &coords);
             sub_02069E84(fieldSystem->followMon.mapObject, 1);
             env->state++;
         }
         break;
-    case 7:
+    case STATE_02205B14_DONE:
         Heap_Free(env);
         return TRUE;
     }
@@ -549,11 +568,19 @@ BOOL ov01_02205D68(FieldSystem *fieldSystem) {
     }
 
     UnkStruct_02205D68 *unkStruct = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(UnkStruct_02205D68));
-    unkStruct->unk0 = 0;
+    unkStruct->count = 0;
     TaskManager_Call(fieldSystem->taskman, ov01_02205DB4, unkStruct);
 
     return TRUE;
 }
+
+enum {
+    STATE_02205DB4_START = 0,
+    STATE_02205DB4_1,
+    STATE_02205DB4_2,
+    STATE_02205DB4_3,
+    STATE_02205DB4_FREE,
+};
 
 static BOOL ov01_02205DB4(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
@@ -561,15 +588,15 @@ static BOOL ov01_02205DB4(TaskManager *taskManager) {
 
     u32 *state = TaskManager_GetStatePtr(taskManager);
     switch (*state) {
-    case 0:
+    case STATE_02205DB4_START:
         MapObject_UnpauseMovement(FollowMon_GetMapObject(fieldSystem));
         (*state)++;
-    case 1:
+    case STATE_02205DB4_1:
         if (MapObject_IsMovementPaused(FollowMon_GetMapObject(fieldSystem))) {
             (*state)++;
         }
         break;
-    case 2:
+    case STATE_02205DB4_2:
         LocalMapObject *followMonMapObject = FollowMon_GetMapObject(fieldSystem);
         u32 moveModelID = thunk_GetMoveModelNoBySpriteId(MapObject_GetSpriteID(followMonMapObject));
         NNSG3dResFileHeader *resFileHeader = NARC_AllocAndReadWholeMember(MapObjectManager_GetMapModelNarc(fieldSystem->mapObjectManager), moveModelID, HEAP_ID_FIELD2);
@@ -578,15 +605,15 @@ static BOOL ov01_02205DB4(TaskManager *taskManager) {
         ov01_0220329C(followMonMapObject, 1);
         (*state)++;
         break;
-    case 3:
-        env->unk0++;
-        if (env->unk0 >= 20) {
+    case STATE_02205DB4_3:
+        env->count++;
+        if (env->count >= 20) {
             FieldSystem_SetFollowMonBesidePlayer(fieldSystem, DIR_NORTH);
 
             VecFx32 coords = {
-                .x = 0x1000,
-                .y = 0x1000,
-                .z = 0x1000,
+                .x = FX32_ONE,
+                .y = FX32_ONE,
+                .z = FX32_ONE,
             };
 
             void *temp_r0 = ov01_021F771C(fieldSystem->mapObjectManager);
@@ -598,7 +625,7 @@ static BOOL ov01_02205DB4(TaskManager *taskManager) {
             (*state)++;
         }
         break;
-    case 4:
+    case STATE_02205DB4_FREE:
         Heap_Free(env);
         return TRUE;
     }
@@ -612,50 +639,60 @@ void ov01_02205EE0(TaskManager *taskManager) {
     TaskManager_Call(taskManager, ov01_02205F00, waitFrame);
 }
 
+enum {
+    STATE_02205F00_START = 0,
+    STATE_02205F00_1,
+    STATE_02205F00_2,
+    STATE_02205F00_3,
+    STATE_02205F00_4,
+    STATE_02205F00_5,
+    STATE_02205F00_DONE,
+};
+
 static BOOL ov01_02205F00(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     int *waitFrame = TaskManager_GetEnvironment(taskManager);
 
     u32 *state = TaskManager_GetStatePtr(taskManager);
     switch (*state) {
-    case 0:
+    case STATE_02205F00_START:
         sub_020659CC(fieldSystem->followMon.mapObject);
         sub_0205F484(fieldSystem->followMon.mapObject);
         (*state)++;
         break;
-    case 1:
+    case STATE_02205F00_1:
         if (MapObject_AreBitsSetForMovementScriptInit(fieldSystem->followMon.mapObject) == TRUE) {
             ov01_02206028(PlayerAvatar_GetMapObject(fieldSystem->playerAvatar), fieldSystem->followMon.mapObject);
             (*state)++;
         }
         break;
-    case 2:
+    case STATE_02205F00_2:
         if (MapObject_AreBitsSetForMovementScriptInit(fieldSystem->followMon.mapObject) == TRUE) {
             MapObject_SetFacingDirection(fieldSystem->followMon.mapObject, MapObject_GetFacingDirection(PlayerAvatar_GetMapObject(fieldSystem->playerAvatar)));
             (*state)++;
         }
         break;
-    case 3:
+    case STATE_02205F00_3:
         (*waitFrame)++;
         if (*waitFrame > 10) {
             (*state)++;
         }
         break;
-    case 4:
+    case STATE_02205F00_4:
         if (MapObject_AreBitsSetForMovementScriptInit(fieldSystem->followMon.mapObject) == TRUE) {
             sub_0206A040(fieldSystem->followMon.mapObject, FALSE);
             MapObject_SetHeldMovement(fieldSystem->followMon.mapObject, MovementCommand_TurnCommandTowardsDirection(MapObject_GetFacingDirection(PlayerAvatar_GetMapObject(fieldSystem->playerAvatar)), MOVEMENT_JUMP_NEAR_FAST_UP));
             (*state)++;
         }
         break;
-    case 5:
+    case STATE_02205F00_5:
         if (MapObject_AreBitsSetForMovementScriptInit(fieldSystem->followMon.mapObject) == TRUE) {
             ov01_0220329C(fieldSystem->followMon.mapObject, 2);
             sub_0206A054(fieldSystem);
             (*state)++;
         }
         break;
-    case 6:
+    case STATE_02205F00_DONE:
         Heap_Free(waitFrame);
         return TRUE;
     }
@@ -723,6 +760,13 @@ BOOL ov01_022060B8(FieldSystem *fieldSystem, u8 arg1, u8 arg2) {
     return TRUE;
 }
 
+enum {
+    STATE_0220610C_START = 0,
+    STATE_0220610C_1,
+    STATE_0220610C_2,
+    STATE_0220610C_DONE,
+};
+
 static BOOL ov01_0220610C(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     UnkStruct_022060B8 *env = TaskManager_GetEnvironment(taskManager);
@@ -730,7 +774,7 @@ static BOOL ov01_0220610C(TaskManager *taskManager) {
     int temp_r5;
 
     switch (*state) {
-    case 0:
+    case STATE_0220610C_START:
         u32 moveModelID = thunk_GetMoveModelNoBySpriteId(MapObject_GetSpriteID(FollowMon_GetMapObject(fieldSystem)));
         NNSG3dResFileHeader *resFileHeader = NARC_AllocAndReadWholeMember(MapObjectManager_GetMapModelNarc(fieldSystem->mapObjectManager), moveModelID, HEAP_ID_FIELD2);
         NNSG3dResTex *resTex = NNS_G3dGetTex(resFileHeader);
@@ -738,40 +782,40 @@ static BOOL ov01_0220610C(TaskManager *taskManager) {
         Heap_Free(resFileHeader);
         (*state)++;
         break;
-    case 1:
+    case STATE_0220610C_1:
         if (env->unk2) {
             env->unk2--;
         } else {
-            env->unk0 += env->unk1;
-            if (env->unk0 >= 16) {
-                env->unk0 = 16;
+            env->count += env->unk1;
+            if (env->count >= 16) {
+                env->count = 16;
                 (*state)++;
             }
 
-            BlendPalette(env->unk4, env->unk44, 32, env->unk0, 0xFFFF);
+            BlendPalette(env->unk4, env->unk44, 32, env->count, GX_RGBA(31, 31, 31, 1));
             void *temp_r0_6 = ov01_021F771C(fieldSystem->mapObjectManager);
             temp_r5 = sub_02023FB0(temp_r0_6);
             GF_CreateNewVramTransferTask(NNS_GFD_DST_3D_TEX_PLTT, ((u16)sub_02023FB0(temp_r0_6)) * 8, env->unk44, ((u32)(0xFFFF0000 & temp_r5) >> 0x10) * 8);
             env->unk2 = env->unk3;
         }
         break;
-    case 2:
+    case STATE_0220610C_2:
         if (env->unk2 != 0) {
             env->unk2--;
         } else {
-            env->unk0 -= env->unk1;
-            if (env->unk0 <= 0) {
+            env->count -= env->unk1;
+            if (env->count <= 0) {
                 (*state)++;
             }
 
-            BlendPalette(env->unk4, env->unk44, 32, env->unk0, 0xFFFF);
+            BlendPalette(env->unk4, env->unk44, 32, env->count, GX_RGBA(31, 31, 31, 1));
             void *temp_r0_8 = ov01_021F771C(fieldSystem->mapObjectManager);
             temp_r5 = sub_02023FB0(temp_r0_8);
             GF_CreateNewVramTransferTask(NNS_GFD_DST_3D_TEX_PLTT, ((u16)sub_02023FB0(temp_r0_8)) * 8, env->unk44, ((u32)(0xFFFF0000 & temp_r5) >> 0x10) * 8);
             env->unk2 = env->unk3;
         }
         break;
-    case 3:
+    case STATE_0220610C_DONE:
         Heap_Free(env);
         return TRUE;
     }

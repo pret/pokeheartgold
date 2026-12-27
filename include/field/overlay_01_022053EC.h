@@ -23,12 +23,12 @@ typedef struct UnkStruct_02205AEC {
 } UnkStruct_02205AEC;
 
 typedef struct UnkStruct_02205D68 {
-    s32 unk0;
+    int count;
     void *unk4[16];
 } UnkStruct_02205D68;
 
 typedef struct UnkStruct_022060B8 {
-    s8 unk0;
+    s8 count;
     u8 unk1;
     u8 unk2;
     u8 unk3;
@@ -50,8 +50,8 @@ u8 ov01_022055B0(LocalMapObject *mapObject);
 u8 ov01_022055DC(LocalMapObject *mapObject);
 void ov01_02205604(LocalMapObject *obj, int *x, int *z);
 void ov01_02205664(LocalMapObject *obj, int *x, int *z);
-u8 ov01_022056C4(LocalMapObject *mapObject, u32 arg1);
-void ov01_02205720(LocalMapObject *playerMapObject, LocalMapObject *followMonMapObject, u32 arg2, u32 direction);
+u8 MapObject_GetMetatileBehaviorInDirection(LocalMapObject *mapObject, u32 direction);
+void ov01_02205720(LocalMapObject *playerMapObject, LocalMapObject *followMonMapObject, u32 direction1, u32 direction2);
 void ov01_02205784(LocalMapObject *mapObject);
 void FieldSystem_SetFollowMonBesidePlayer(FieldSystem *fieldSystem, u8 direction);
 BOOL FollowMon_IsVisible(FieldSystem *fieldSystem);

@@ -9,6 +9,9 @@
 #define DIR_MAX   4
 #define DIR_NONE  -1
 
+#define DIR_SOUTHEAST 4
+#define DIR_SOUTHWEST 5
+
 // BG event type
 #define BG_TYPE_NORMAL      0
 #define BG_TYPE_SIGNPOST    1

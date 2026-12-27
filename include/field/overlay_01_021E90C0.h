@@ -22,7 +22,7 @@ typedef struct UnkStruct_021E90C0 {
     u32 z;
     u8 unkC;
     u8 unkD;
-    u16 unkE;
+    u16 cameraAngle;
     u32 unk10;
     u32 unk14;
     GFCameraTranslationWrapper *camTransWrap;
@@ -50,7 +50,7 @@ void ov01_021E9BDC(FieldSystem *fieldSystem, u8 tag);
 void FieldSystem_WaitForAnimation(FieldSystem *fieldSystem, u8 tag);
 void FieldSystem_UnloadAnimation(FieldSystem *fieldSystem, u8 tag);
 UnkStruct_021E9EEC *ov01_021E9C30(void);
-BOOL ov01_021E9C40(TaskManager *taskManager);
+BOOL Task_ExitDoor(TaskManager *taskManager);
 BOOL ov01_021E9EEC(TaskManager *taskManager);
 BOOL ov01_021E9F78(TaskManager *taskManager);
 BOOL ov01_021E9FF8(TaskManager *taskManager);

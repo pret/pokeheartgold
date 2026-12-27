@@ -4531,12 +4531,12 @@ static BOOL NativeScript_WaitFollowingPokemonMovement(ScriptContext *ctx) {
 }
 
 BOOL ScrCmd_605(ScriptContext *ctx) {
-    u8 r6 = ScriptReadByte(ctx);
-    u8 r4 = ScriptReadByte(ctx);
+    u8 direction1 = ScriptReadByte(ctx);
+    u8 direction2 = ScriptReadByte(ctx);
     if (FollowMon_IsActive(ctx->fieldSystem)) {
-        LocalMapObject *playerObj = PlayerAvatar_GetMapObject(ctx->fieldSystem->playerAvatar);
-        LocalMapObject *tsurePokeObj = MapObjectManager_GetFirstActiveObjectByID(ctx->fieldSystem->mapObjectManager, obj_partner_poke);
-        ov01_02205720(playerObj, tsurePokeObj, r6, r4);
+        LocalMapObject *playerMapObject = PlayerAvatar_GetMapObject(ctx->fieldSystem->playerAvatar);
+        LocalMapObject *followMonMapObject = MapObjectManager_GetFirstActiveObjectByID(ctx->fieldSystem->mapObjectManager, obj_partner_poke);
+        ov01_02205720(playerMapObject, followMonMapObject, direction1, direction2);
     }
     return FALSE;
 }

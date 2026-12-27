@@ -191,7 +191,7 @@ _020567D8:
 	ldr r0, [sp]
 	add r2, r7, #0
 	bl ov01_021E90DC
-	ldr r1, _02056818 ; =ov01_021E9C40
+	ldr r1, _02056818 ; =Task_ExitDoor
 	add r0, r6, #0
 	add r2, r7, #0
 	bl TaskManager_Call
@@ -208,7 +208,7 @@ _02056814:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
-_02056818: .word ov01_021E9C40
+_02056818: .word Task_ExitDoor
 	thumb_func_end sub_020567B4
 
 	thumb_func_start sub_0205681C

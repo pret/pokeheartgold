@@ -54,7 +54,7 @@
 .public UnkStruct_021E90C0_Free
 .public ov01_021E90DC
 .public ov01_021E971C
-.public ov01_021E9C40
+.public Task_ExitDoor
 .public Field_PlayerAvatar_OrrTransitionFlags
 .public Field_PlayerAvatar_ApplyTransitionFlags
 .public FieldSystem_SetFollowMonBesidePlayer

@@ -323,7 +323,7 @@ static void ov01_021EAE50(Camera *camera, u16 *unk2C, u16 *angleX, u8 unk5, u8 u
     u16 angle0 = *unk2C;
     u16 angle1 = *angleX;
 
-    u32 adjustment;
+    int adjustment;
     if (angle1 >= angle0) {
         u16 angleDiff = angle1 - angle0;
         adjustment = (angleDiff * unk5) / unk4;
