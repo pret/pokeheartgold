@@ -39,7 +39,7 @@ scr_seq_P01R0303_000:
 	WaitMovement
 	SetVar VAR_SCENE_SS_AQUA, 3
 	HidePerson obj_P01R0303_seaman_2
-	SetFlag FLAG_UNK_21A
+	SetFlag FLAG_HIDE_SS_AQUA_SOUTHEAST_ROOMS_SAILOR_STANLY
 	ReleaseAll
 	End
 
@@ -67,7 +67,7 @@ _009D:
 	WaitMovement
 	SetVar VAR_SCENE_SS_AQUA, 3
 	HidePerson obj_P01R0303_seaman_2
-	SetFlag FLAG_UNK_21A
+	SetFlag FLAG_HIDE_SS_AQUA_SOUTHEAST_ROOMS_SAILOR_STANLY
 	ReleaseAll
 	End
 

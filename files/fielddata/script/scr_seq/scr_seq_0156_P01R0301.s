@@ -190,7 +190,7 @@ _023C:
 	ApplyMovement obj_P01R0301_gsgentleman, _02C0
 	WaitMovement
 	HidePerson obj_P01R0301_gsgentleman
-	SetFlag FLAG_UNK_215
+	SetFlag FLAG_HIDE_SS_AQUA_MAIN_CABIN_GRANDPA
 	SetVar VAR_SCENE_SS_AQUA, 2
 	StopSE SEQ_SE_GS_N_UMIBE
 	ReleaseAll
