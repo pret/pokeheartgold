@@ -2,6 +2,7 @@
 
 #include "global.h"
 
+#include "constants/roamer.h"
 #include "constants/species.h"
 
 #include "friend_group.h"
@@ -13,10 +14,10 @@ static const u16 _020FE4A4[] = {
 };
 
 static const u16 _020FE4A8[] = {
-    0x6208,
-    0xF229,
-    0x0382,
-    0x1228,
+    0x6208, // ???
+    0xF229, // Lake of Rage low tide
+    0x0382, // ???
+    0x1228, // ???
 };
 
 BOOL SetScriptVar(SaveVarsFlags *state, u16 var_id, u16 value) {
@@ -121,7 +122,7 @@ BOOL sub_02066BC0(SaveVarsFlags *state, u32 a1) {
 }
 
 void sub_02066BE8(SaveVarsFlags *state, u32 a1, u16 value) {
-    if (a1 < NELEMS(_020FE4A8)) {
+    if (a1 < ROAMER_MAX) {
         SetScriptVar(state, VAR_ROAMER_RAIKOU_STATUS + a1, value);
     }
 }

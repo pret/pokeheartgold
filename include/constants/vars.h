@@ -282,7 +282,7 @@
 #define VAR_UNK_410B                                  0x410B
 #define VAR_UNK_410C                                  0x410C
 #define VAR_UNK_410D                                  0x410D
-#define VAR_UNK_410E                                  0x410E
+#define VAR_SCENE_OLIVINE_GYM                         0x410E
 #define VAR_UNK_410F                                  0x410F
 #define VAR_UNK_4110                                  0x4110
 #define VAR_UNK_4111                                  0x4111

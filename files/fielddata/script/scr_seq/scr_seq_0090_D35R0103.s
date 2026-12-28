@@ -111,7 +111,7 @@ scr_seq_D35R0103_000:
 	WaitMovement
 	HidePerson obj_D35R0103_wataru
 	HidePerson obj_D35R0103_tsure_poke_static_dragonite
-	SetFlag FLAG_UNK_1E5
+	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B2F_LANCE
 	ReleaseAll
 	SetVar VAR_UNK_40A9, 1
 	End
@@ -346,7 +346,7 @@ _0436:
 	WaitMovement
 	NPCMsg msg_0113_D35R0103_00004
 	CloseMsg
-	ClearFlag FLAG_UNK_1E5
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B2F_LANCE
 	ShowPerson obj_D35R0103_wataru
 	ShowPerson obj_D35R0103_tsure_poke_static_dragonite
 	MovePersonFacing obj_D35R0103_wataru, 20, 1, 25, DIR_EAST
@@ -391,7 +391,7 @@ _0436:
 	HidePerson obj_D35R0103_rocketm
 	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B2F_ARIANA
 	SetFlag FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN
-	SetFlag FLAG_UNK_1E8
+	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
 	ApplyMovement obj_D35R0103_wataru, _06BC
@@ -439,7 +439,7 @@ _0436:
 _0620:
 	WhiteOut
 	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B2F_ARIANA
-	SetFlag FLAG_UNK_1E5
+	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B2F_LANCE
 	ReleaseAll
 	End
 
@@ -703,13 +703,13 @@ _08F0:
 	WaitMovement
 	HidePerson obj_D35R0103_wataru
 	HidePerson obj_D35R0103_tsure_poke_static_dragonite
-	SetFlag FLAG_UNK_1E5
+	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B2F_LANCE
 	ReleaseAll
 	StopSE SEQ_SE_GS_N_MOTER
 	SetFlag FLAG_ROCKET_HIDEOUT_CLEARED
 	ClearFlag FLAG_HIDE_ROUTE_43_GATE_GUARD
 	SetFlag FLAG_HIDE_ROUTE_43_GATE_ROCKETS
-	SetFlag FLAG_UNK_1F9
+	SetFlag FLAG_HIDE_MAHOGANY_GUY_IN_FRONT_OF_GYM
 	SetVar VAR_UNK_40AC, 10
 	SetVar VAR_UNK_410F, 1
 	ScrCmd_530 0, 1

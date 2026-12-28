@@ -36,7 +36,7 @@ scr_seq_T27PC0101_001:
 	ApplyMovement obj_player, _00C0
 	WaitMovement
 	HidePerson obj_T27PC0101_masaki
-	SetFlag FLAG_UNK_1C5
+	SetFlag FLAG_HIDE_ECRUTEAK_POKEMON_CENTER_BILL
 	ClearFlag FLAG_HIDE_GOLDENROD_BILL
 	SetFlag FLAG_SYS_MET_BILL
 	SetVar VAR_UNK_410D, 1

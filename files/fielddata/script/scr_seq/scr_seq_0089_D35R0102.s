@@ -170,7 +170,7 @@ _02C4:
 
 _02D0:
 	MovePerson obj_D35R0102_rocketm, 33, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 33, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _0460
@@ -200,7 +200,7 @@ _02D0:
 
 _036C:
 	MovePerson obj_D35R0102_rocketm, 33, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 33, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _046C
@@ -228,7 +228,7 @@ _036C:
 	WaitMovement
 _0402:
 	MovePersonFacing obj_D35R0102_rocketm, 37, 0, 0, DIR_WEST
-	SetFlag FLAG_UNK_1E8
+	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	SetVar VAR_UNK_40AD, 2
 	ApplyMovement obj_D35R0102_aji_peru, _049C
 	WaitMovement
@@ -324,7 +324,7 @@ _04F7:
 
 _0503:
 	MovePerson obj_D35R0102_rocketm, 27, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 27, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _0668
@@ -356,7 +356,7 @@ _0503:
 
 _05A9:
 	MovePerson obj_D35R0102_rocketm, 27, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 27, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _0674
@@ -386,7 +386,7 @@ _05A9:
 	WaitMovement
 _0649:
 	HidePerson obj_D35R0102_rocketm
-	SetFlag FLAG_UNK_1E8
+	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	SetVar VAR_UNK_40AE, 2
 	ApplyMovement obj_D35R0102_aji_peru_2, _049C
 	WaitMovement
@@ -489,7 +489,7 @@ _073B:
 
 _0747:
 	MovePerson obj_D35R0102_rocketm, 33, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 33, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _0680
@@ -521,7 +521,7 @@ _0747:
 
 _07ED:
 	MovePerson obj_D35R0102_rocketm, 33, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 33, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _068C
@@ -551,7 +551,7 @@ _07ED:
 	WaitMovement
 _088D:
 	HidePerson obj_D35R0102_rocketm
-	SetFlag FLAG_UNK_1E8
+	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	SetVar VAR_UNK_40AF, 2
 	ApplyMovement obj_D35R0102_aji_peru_3, _049C
 	WaitMovement
@@ -582,7 +582,7 @@ _08EC:
 
 _08F8:
 	MovePerson obj_D35R0102_rocketm, 33, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 33, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _0698
@@ -614,7 +614,7 @@ _08F8:
 
 _099E:
 	MovePerson obj_D35R0102_rocketm, 33, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 33, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _06A4
@@ -674,7 +674,7 @@ _0A99:
 
 _0AA5:
 	MovePerson obj_D35R0102_rocketm, 27, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 27, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _06B0
@@ -706,7 +706,7 @@ _0AA5:
 
 _0B4B:
 	MovePerson obj_D35R0102_rocketm, 27, 0
-	ClearFlag FLAG_UNK_1E8
+	ClearFlag FLAG_HIDE_ROCKET_HIDEOUT_B1F_SECURITY_ROCKETS
 	ShowPerson obj_D35R0102_rocketm
 	MovePersonFacing obj_D35R0102_rocketm, 27, 0, VAR_TEMP_x4001, DIR_WEST
 	ApplyMovement obj_D35R0102_rocketm, _06BC

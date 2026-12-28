@@ -21,7 +21,7 @@ scr_seq_T10R0601_001:
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
 	PlaySE SEQ_SE_DP_KI_GASYAN
-	ClearFlag FLAG_UNK_210
+	ClearFlag FLAG_HIDE_LANCES_ROOM_RETREAT
 	ShowPerson obj_T10R0601_babyboy1_11
 	SetVar VAR_UNK_40C8, 1
 	ReleaseAll
@@ -33,7 +33,7 @@ _0048:
 	EndMovement
 
 scr_seq_T10R0601_002:
-	SetFlag FLAG_UNK_210
+	SetFlag FLAG_HIDE_LANCES_ROOM_RETREAT
 	SetVar VAR_UNK_40C8, 0
 	End
 

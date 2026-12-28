@@ -106,7 +106,7 @@
             "h": 1,
             "y": 0,
             "val": 2,
-            "var": "VAR_UNK_410E"
+            "var": "VAR_SCENE_OLIVINE_GYM"
         },
         {
             "scriptId": "_EV_scr_seq_T26GYM0101_001 + 1",
@@ -116,7 +116,7 @@
             "h": 1,
             "y": 0,
             "val": 1,
-            "var": "VAR_UNK_410E"
+            "var": "VAR_SCENE_OLIVINE_GYM"
         }
     ]
 }

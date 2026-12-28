@@ -288,7 +288,7 @@ BOOL CheckGotMenuIconI(SaveVarsFlags *state, s32 icon_idx) {
 }
 
 BOOL CheckFlag96A(SaveVarsFlags *state) {
-    return CheckScriptFlag(state, FLAG_UNK_96A);
+    return CheckScriptFlag(state, FLAG_SYS_HEALED_AMPHAROS);
 }
 
 BOOL sub_020669B4(SaveVarsFlags *state, u32 a1) {

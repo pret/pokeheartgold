@@ -90,7 +90,7 @@ u16 ov101_021F42E4(PokegearPhoneCallContext *ctx, PokegearPhoneCallState *state,
         } else {
             return 0xFFFF;
         }
-    } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_96A)) {
+    } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_HEALED_AMPHAROS)) {
         if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_99F)) {
             Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_99F);
             return PHONE_SCRIPT_159;

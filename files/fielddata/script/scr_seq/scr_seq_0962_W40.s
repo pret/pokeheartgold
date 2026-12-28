@@ -20,11 +20,11 @@ scr_seq_W40_000:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _0045
-	ClearFlag FLAG_UNK_206
+	ClearFlag FLAG_HIDE_ROUTE_40_MONICA
 	GoTo _0049
 
 _0045:
-	SetFlag FLAG_UNK_206
+	SetFlag FLAG_HIDE_ROUTE_40_MONICA
 _0049:
 	End
 
