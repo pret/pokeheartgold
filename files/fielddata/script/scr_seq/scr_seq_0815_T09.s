@@ -18,7 +18,7 @@ scr_seq_T09_003:
 
 _0027:
 	GoToIfSet FLAG_UNK_129, _0038
-	SetFlag FLAG_UNK_27D
+	SetFlag FLAG_HIDE_CINNABAR_BLAINE
 	End
 
 _0038:
@@ -50,7 +50,7 @@ _00A9:
 	GetWeekday VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 2
 	GoToIfNe _00C4
-	ClearFlag FLAG_UNK_27D
+	ClearFlag FLAG_HIDE_CINNABAR_BLAINE
 	GoTo _00CA
 
 _00C4:
@@ -66,7 +66,7 @@ _00CC:
 	GetWeekday VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 4
 	GoToIfNe _00FA
-	ClearFlag FLAG_UNK_27D
+	ClearFlag FLAG_HIDE_CINNABAR_BLAINE
 	GoTo _0100
 
 _00FA:
@@ -76,7 +76,7 @@ _0100:
 	End
 
 _0102:
-	SetFlag FLAG_UNK_27D
+	SetFlag FLAG_HIDE_CINNABAR_BLAINE
 	End
 
 scr_seq_T09_000:
@@ -307,7 +307,7 @@ _03CA:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_27D
+	SetFlag FLAG_HIDE_CINNABAR_BLAINE
 	HidePerson obj_T09_gsleader15
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2

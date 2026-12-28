@@ -43,13 +43,13 @@ _0050:
 	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 16
 	GoToIfNe _00BE
-	ClearFlag FLAG_UNK_2CD
+	ClearFlag FLAG_HIDE_ROUTE_11_MISTY
 	GoTo _00DB
 
 _00BE:
 	Compare VAR_TEMP_x4000, 17
 	GoToIfNe _00D5
-	ClearFlag FLAG_UNK_2CD
+	ClearFlag FLAG_HIDE_ROUTE_11_MISTY
 	GoTo _00DB
 
 _00D5:
@@ -62,26 +62,26 @@ _00DD:
 	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 14
 	GoToIfNe _00F8
-	ClearFlag FLAG_UNK_2CD
+	ClearFlag FLAG_HIDE_ROUTE_11_MISTY
 	GoTo _0113
 
 _00F8:
 	Compare VAR_TEMP_x4000, 15
 	GoToIfNe _010F
-	ClearFlag FLAG_UNK_2CD
+	ClearFlag FLAG_HIDE_ROUTE_11_MISTY
 	GoTo _0113
 
 _010F:
-	SetFlag FLAG_UNK_2CD
+	SetFlag FLAG_HIDE_ROUTE_11_MISTY
 _0113:
 	End
 
 _0115:
-	SetFlag FLAG_UNK_2CD
+	SetFlag FLAG_HIDE_ROUTE_11_MISTY
 	End
 
 _011B:
-	SetFlag FLAG_UNK_2CD
+	SetFlag FLAG_HIDE_ROUTE_11_MISTY
 	End
 
 scr_seq_R25_008:
@@ -313,7 +313,7 @@ _03F7:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_2CD
+	SetFlag FLAG_HIDE_ROUTE_11_MISTY
 	HidePerson obj_R25_gsleader11_2
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2

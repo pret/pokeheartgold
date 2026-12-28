@@ -41,7 +41,7 @@ _0080:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 5
 	GoToIfNe _00C1
-	ClearFlag FLAG_UNK_2C9
+	ClearFlag FLAG_HIDE_OLIVINE_PORT_SABRINA
 	End
 
 _0097:
@@ -51,11 +51,11 @@ _0097:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _00C1
-	ClearFlag FLAG_UNK_2C9
+	ClearFlag FLAG_HIDE_OLIVINE_PORT_SABRINA
 	End
 
 _00C1:
-	SetFlag FLAG_UNK_2C9
+	SetFlag FLAG_HIDE_OLIVINE_PORT_SABRINA
 	End
 
 scr_seq_P01R0102_002:
@@ -238,7 +238,7 @@ _02C3:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_2C9
+	SetFlag FLAG_HIDE_OLIVINE_PORT_SABRINA
 	HidePerson obj_P01R0102_gsleader10
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2
