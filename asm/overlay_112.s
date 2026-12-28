@@ -1,4 +1,5 @@
 #include "config.h"
+#include "constants/flags.h"
 	.include "macros.inc"
 	.include "overlay_112.inc"
 	.include "global.inc"
@@ -31713,8 +31714,16 @@ ov112_021FF4C8: ; 0x021FF4C8
 	.byte 0x00, 0x6F, 0x00, 0x00
 
 ov112_021FF4D4: ; 0x021FF4D4
-	.byte 0xAA, 0x0A, 0xAB, 0x0A, 0xAC, 0x0A, 0xAD, 0x0A, 0xAE, 0x0A, 0xAF, 0x0A
-	.byte 0xB0, 0x0A, 0xB1, 0x0A, 0xB2, 0x0A, 0xB3, 0x0A
+	.short FLAG_DAILY_TRAINER_HOUSE_0
+	.short FLAG_DAILY_TRAINER_HOUSE_1
+	.short FLAG_DAILY_TRAINER_HOUSE_2
+	.short FLAG_DAILY_TRAINER_HOUSE_3
+	.short FLAG_DAILY_TRAINER_HOUSE_4
+	.short FLAG_DAILY_TRAINER_HOUSE_5
+	.short FLAG_DAILY_TRAINER_HOUSE_6
+	.short FLAG_DAILY_TRAINER_HOUSE_7
+	.short FLAG_DAILY_TRAINER_HOUSE_8
+	.short FLAG_DAILY_TRAINER_HOUSE_9
 
 	.data
 

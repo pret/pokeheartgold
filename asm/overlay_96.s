@@ -1,3 +1,4 @@
+#include "constants/flags.h"
 	.include "macros.inc"
 	.include "overlay_96.inc"
 	.include "global.inc"
@@ -3060,7 +3061,7 @@ ov96_021E7718: ; 0x021E7718
 	add r0, r5, #0
 	bl ov96_021E7FA8
 	ldr r0, [sp]
-	mov r1, #0xf0
+	mov r1, #FLAG_POKEATHLON_UNLOCKED_POTENTIAL_ROOM
 	bl Save_VarsFlags_CheckFlagInArray
 	cmp r0, #0
 	bne _021E7772
@@ -3069,7 +3070,7 @@ ov96_021E7718: ; 0x021E7718
 	cmp r0, #0
 	beq _021E7772
 	ldr r0, [sp]
-	mov r1, #0xf0
+	mov r1, #FLAG_POKEATHLON_UNLOCKED_POTENTIAL_ROOM
 	bl Save_VarsFlags_SetFlagInArray
 _021E7772:
 	ldr r0, _021E7868 ; =0x000001D2
@@ -3114,22 +3115,22 @@ _021E77A8:
 	lsr r0, r0, #0x1f
 	beq _021E77FC
 	add r0, r6, #0
-	bl PokeathlonSave_dummy2
+	bl PokeathlonSave_GetUnk000
 	add r1, r0, #0
 	add r0, r5, #0
 	bl ov96_021E786C
 	ldr r0, [sp]
-	mov r1, #0xef
+	mov r1, #FLAG_POKEATHLON_UNLOCKED_TRUST_ROOM
 	bl Save_VarsFlags_CheckFlagInArray
 	cmp r0, #0
 	bne _021E77FC
 	add r0, r6, #0
-	bl PokeathlonSave_dummy2
+	bl PokeathlonSave_GetUnk000
 	bl ov96_021E8060
 	cmp r0, #0
 	beq _021E77FC
 	ldr r0, [sp]
-	mov r1, #0xef
+	mov r1, #FLAG_POKEATHLON_UNLOCKED_TRUST_ROOM
 	bl Save_VarsFlags_SetFlagInArray
 _021E77FC:
 	add r0, r6, #0
@@ -3150,7 +3151,7 @@ _021E780A:
 	cmp r0, #0
 	bne _021E7842
 	ldr r0, [sp]
-	mov r1, #0xf1
+	mov r1, #FLAG_POKEATHLON_UNLOCKED_FRIENDSHIP_ROOM
 	bl Save_VarsFlags_CheckFlagInArray
 	cmp r0, #0
 	bne _021E7842
@@ -3159,7 +3160,7 @@ _021E780A:
 	cmp r0, #0
 	beq _021E7842
 	ldr r0, [sp]
-	mov r1, #0xf1
+	mov r1, #FLAG_POKEATHLON_UNLOCKED_FRIENDSHIP_ROOM
 	bl Save_VarsFlags_SetFlagInArray
 _021E7842:
 	ldr r1, _021E7868 ; =0x000001D2
@@ -3204,12 +3205,12 @@ ov96_021E786C: ; 0x021E786C
 	bls _021E7914
 	strh r1, [r4, #6]
 	ldrh r1, [r4, #6]
-	ldr r0, _021E791C ; =0x000003E7
+	ldr r0, _021E791C ; =999
 	cmp r1, r0
 	bls _021E7896
 	strh r0, [r4, #6]
 _021E7896:
-	ldr r1, _021E791C ; =0x000003E7
+	ldr r1, _021E791C ; =999
 	ldr r5, [sp]
 	ldr r7, _021E7920 ; =0x000008B4
 	mov r3, #0
@@ -3277,7 +3278,7 @@ _021E7914:
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
 _021E7918: .word 0x000008FE
-_021E791C: .word 0x000003E7
+_021E791C: .word 999
 _021E7920: .word 0x000008B4
 _021E7924: .word 0xFFFEFFFF
 _021E7928: .word 0xFFFFFE00
@@ -3316,7 +3317,7 @@ _021E7944:
 	add r1, r2, #1
 	str r1, [r7, #0x28]
 _021E796C:
-	ldr r1, _021E7A24 ; =_0221A7D8
+	ldr r1, _021E7A24 ; =ov96_0221A7D8
 	mov r3, #0
 	ldrb r0, [r1, r0]
 	add r2, sp, #0x30
@@ -3407,7 +3408,7 @@ _021E79DC:
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
 _021E7A20: .word 0x0098967F
-_021E7A24: .word _0221A7D8
+_021E7A24: .word ov96_0221A7D8
 _021E7A28: .word 0x000008D4
 	thumb_func_end ov96_021E7938
 
@@ -3447,7 +3448,7 @@ _021E7A42:
 	add r2, r2, #1
 	str r2, [r1, #0x28]
 _021E7A6E:
-	ldr r1, _021E7BA0 ; =_0221A7D8
+	ldr r1, _021E7BA0 ; =ov96_0221A7D8
 	add r4, sp, #0x40
 	ldrb r0, [r1, r0]
 	mov r1, #0
@@ -3600,7 +3601,7 @@ _021E7B96:
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
 _021E7B9C: .word 0x0098967F
-_021E7BA0: .word _0221A7D8
+_021E7BA0: .word ov96_0221A7D8
 _021E7BA4: .word 0x000008D4
 	thumb_func_end ov96_021E7A2C
 
@@ -3618,7 +3619,7 @@ _021E7BB4:
 	mov r0, #0xf6
 	lsl r0, r0, #2
 	ldr r0, [r1, r0]
-	ldr r2, _021E7BF8 ; =_0221A7D8
+	ldr r2, _021E7BF8 ; =ov96_0221A7D8
 	lsl r0, r0, #0x18
 	lsr r5, r0, #0x18
 	lsl r0, r4, #1
@@ -3648,7 +3649,7 @@ _021E7BEA:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
-_021E7BF8: .word _0221A7D8
+_021E7BF8: .word ov96_0221A7D8
 _021E7BFC: .word 0x000008D4
 _021E7C00: .word 0x000008B4
 	thumb_func_end ov96_021E7BA8
@@ -4315,7 +4316,7 @@ ov96_021E80C4: ; 0x021E80C4
 	bl Save_Pokeathlon_Get
 	bl PokeathlonSave_GetRecordsSolo2
 	ldr r6, _021E8110 ; =ov96_0221A894
-	ldr r7, _021E8114 ; =_0221A7D8
+	ldr r7, _021E8114 ; =ov96_0221A7D8
 	add r5, r0, #0
 	mov r4, #0
 _021E80DE:
@@ -4346,7 +4347,7 @@ _021E8100:
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
 _021E8110: .word ov96_0221A894
-_021E8114: .word _0221A7D8
+_021E8114: .word ov96_0221A7D8
 _021E8118: .word 0x0000FFFF
 	thumb_func_end ov96_021E80C4
 
@@ -4745,7 +4746,7 @@ _021E83E6:
 	mov r0, #1
 	pop {r4, r5, r6, pc}
 _021E83F6:
-	ldr r1, _021E8420 ; =_0221A7D8
+	ldr r1, _021E8420 ; =ov96_0221A7D8
 	ldrb r1, [r1, r4]
 	cmp r1, #0
 	ldr r1, _021E8418 ; =0x00000D2A
@@ -4767,7 +4768,7 @@ _021E8414:
 	.balign 4, 0
 _021E8418: .word 0x00000D2A
 _021E841C: .word 0x0000FFFF
-_021E8420: .word _0221A7D8
+_021E8420: .word ov96_0221A7D8
 	thumb_func_end ov96_021E839C
 
 	thumb_func_start ov96_021E8424
@@ -12922,7 +12923,7 @@ _021EC0B0:
 	add r0, r6, #0
 	bl PokeathlonCourse_GetSaveData
 	bl Save_Pokeathlon_Get
-	bl PokeathlonSave_dummy2
+	bl PokeathlonSave_GetUnk000
 	add r1, r4, #0
 	add r1, #0x9c
 	ldr r1, [r1]
@@ -14529,7 +14530,7 @@ ov96_021ECD24: ; 0x021ECD24
 	beq _021ECDBA
 	ldr r0, [r6, #0x14]
 	add r1, r0, #1
-	ldr r0, _021ECDBC ; =0x000003E7
+	ldr r0, _021ECDBC ; =999
 	cmp r1, r0
 	bls _021ECD3A
 	add r1, r0, #0
@@ -14594,7 +14595,7 @@ _021ECDAE:
 _021ECDBA:
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
-_021ECDBC: .word 0x000003E7
+_021ECDBC: .word 999
 _021ECDC0: .word 0x000008E3
 	thumb_func_end ov96_021ECD24
 
@@ -14615,7 +14616,7 @@ _021ECDCE:
 ov96_021ECDD4: ; 0x021ECDD4
 	ldr r2, [r0, #0x10]
 	add r2, r2, r1
-	ldr r1, _021ECDE8 ; =0x000003E7
+	ldr r1, _021ECDE8 ; =999
 	cmp r2, r1
 	bls _021ECDE0
 	add r2, r1, #0
@@ -14625,7 +14626,7 @@ _021ECDE0:
 	str r1, [r0, #0x18]
 	bx lr
 	.balign 4, 0
-_021ECDE8: .word 0x000003E7
+_021ECDE8: .word 999
 	thumb_func_end ov96_021ECDD4
 
 	thumb_func_start ov96_021ECDEC
@@ -16780,7 +16781,7 @@ ov96_021EDE64: ; 0x021EDE64
 	orr r0, r2
 	strh r0, [r7, r1]
 _021EDEA2:
-	ldr r5, _021EDF34 ; =0x000003E7
+	ldr r5, _021EDF34 ; =999
 	mov r4, #0
 _021EDEA6:
 	lsl r1, r4, #0x18
@@ -16853,7 +16854,7 @@ _021EDF1A:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
-_021EDF34: .word 0x000003E7
+_021EDF34: .word 999
 _021EDF38: .word 0x000001D2
 	thumb_func_end ov96_021EDE64
 
@@ -19405,7 +19406,7 @@ ov96_021EF2AC: ; 0x021EF2AC
 	push {r3, lr}
 	bl PokeathlonCourse_GetSaveData
 	bl Save_VarsFlags_Get
-	mov r1, #0xef
+	mov r1, #FLAG_POKEATHLON_UNLOCKED_TRUST_ROOM
 	bl Save_VarsFlags_CheckFlagInArray
 	pop {r3, pc}
 	.balign 4, 0
@@ -32050,7 +32051,7 @@ _021F5762:
 	add r2, r2, r0
 	cmp r1, #3
 	blt _021F5762
-	ldr r0, _021F5848 ; =0x000003E7
+	ldr r0, _021F5848 ; =999
 	cmp r2, r0
 	ble _021F577A
 	add r2, r0, #0
@@ -32151,7 +32152,7 @@ _021F5842:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.balign 4, 0
-_021F5848: .word 0x000003E7
+_021F5848: .word 999
 	thumb_func_end ov96_021F5730
 
 	thumb_func_start ov96_021F584C
@@ -32472,7 +32473,7 @@ _021F5AE6:
 	add r5, r5, r0
 	cmp r1, #3
 	blt _021F5AE6
-	ldr r0, _021F5B5C ; =0x000003E7
+	ldr r0, _021F5B5C ; =999
 	cmp r5, r0
 	ble _021F5AFE
 	add r5, r0, #0
@@ -32515,7 +32516,7 @@ _021F5B1C:
 	pop {r4, r5, r6, pc}
 	nop
 _021F5B58: .word 0x00000142
-_021F5B5C: .word 0x000003E7
+_021F5B5C: .word 999
 	thumb_func_end ov96_021F5A88
 
 	thumb_func_start ov96_021F5B60
@@ -33857,7 +33858,7 @@ _021F65E2:
 	add r1, r2, r1
 	strh r1, [r0, #0x20]
 	ldrh r2, [r0, #0x20]
-	ldr r1, _021F65FC ; =0x000003E7
+	ldr r1, _021F65FC ; =999
 	cmp r2, r1
 	bls _021F65F4
 	strh r1, [r0, #0x20]
@@ -33867,7 +33868,7 @@ _021F65F4:
 	lsr r0, r0, #0x18
 	bx lr
 	.balign 4, 0
-_021F65FC: .word 0x000003E7
+_021F65FC: .word 999
 	thumb_func_end ov96_021F65D8
 
 	thumb_func_start ov96_021F6600
@@ -34929,7 +34930,7 @@ _021F6E40:
 	lsr r1, r1, #0x10
 	cmp r2, #3
 	blt _021F6E40
-	ldr r2, _021F6E64 ; =0x000003E7
+	ldr r2, _021F6E64 ; =999
 	cmp r1, r2
 	bls _021F6E5C
 	add r1, r2, #0
@@ -34937,7 +34938,7 @@ _021F6E5C:
 	bl ov96_021F6E68
 	pop {r4, pc}
 	nop
-_021F6E64: .word 0x000003E7
+_021F6E64: .word 999
 	thumb_func_end ov96_021F6E38
 
 	thumb_func_start ov96_021F6E68
@@ -37096,7 +37097,7 @@ _021F7F96:
 	add r2, r5, #0
 	bl ov96_021E95D8
 	add r1, r0, #0
-	ldr r0, _021F808C ; =0x000003E7
+	ldr r0, _021F808C ; =999
 	cmp r1, r0
 	ble _021F7FB6
 	add r1, r0, #0
@@ -37203,7 +37204,7 @@ _021F8080:
 	pop {r4, r5, r6, r7, pc}
 	nop
 _021F8088: .word 0x04000052
-_021F808C: .word 0x000003E7
+_021F808C: .word 999
 _021F8090: .word 0x00007FFF
 	thumb_func_end ov96_021F7E74
 
@@ -58195,7 +58196,7 @@ _022027D2:
 	add r1, sp, #0x24
 	strh r2, [r1, r0]
 	ldrh r2, [r1, r0]
-	ldr r1, _022028B8 ; =0x000003E7
+	ldr r1, _022028B8 ; =999
 	cmp r2, r1
 	bls _0220283C
 	add r2, r1, #0
@@ -58261,7 +58262,7 @@ _0220285E:
 _022028AC: .word 0x00000433
 _022028B0: .word 0x00000431
 _022028B4: .word 0x0000042C
-_022028B8: .word 0x000003E7
+_022028B8: .word 999
 	thumb_func_end ov96_02202738
 
 	thumb_func_start ov96_022028BC
@@ -59880,7 +59881,7 @@ _022035C6:
 	sub r0, #0x45
 	cmp r1, r0
 	bls _02203606
-	ldr r1, _0220373C ; =0x000003E7
+	ldr r1, _0220373C ; =999
 	add r0, r1, #0
 	add r0, #0x45
 	strh r1, [r6, r0]
@@ -60040,7 +60041,7 @@ _0220372A:
 _02203730: .word ov96_0221C98C
 _02203734: .word 0x00000433
 _02203738: .word 0x0000042C
-_0220373C: .word 0x000003E7
+_0220373C: .word 999
 _02203740: .word 0x41A00000
 _02203744: .word 0x42480000
 _02203748: .word 0x42C80000
@@ -63707,7 +63708,7 @@ _02205564:
 	add r0, r0, r1
 	lsl r0, r0, #0x10
 	lsr r2, r0, #0x10
-	ldr r0, _022055A8 ; =0x000003E7
+	ldr r0, _022055A8 ; =999
 	cmp r2, r0
 	bls _0220558A
 	add r2, r0, #0
@@ -63725,7 +63726,7 @@ _0220558A:
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
 _022055A4: .word 0x000003FF
-_022055A8: .word 0x000003E7
+_022055A8: .word 999
 	thumb_func_end ov96_02205520
 
 	thumb_func_start ov96_022055AC
@@ -64931,7 +64932,7 @@ _02205EFA:
 	add r0, r5, #0
 	add r0, #0xac
 	ldrh r1, [r0]
-	ldr r0, _0220615C ; =0x000003E7
+	ldr r0, _0220615C ; =999
 	cmp r1, r0
 	bls _02205F42
 	add r1, r5, #0
@@ -65205,7 +65206,7 @@ _02206140:
 _02206150: .word 0x00000519
 _02206154: .word 0x000006BC
 _02206158: .word 0x33333333
-_0220615C: .word 0x000003E7
+_0220615C: .word 999
 _02206160: .word 0xBFD33333
 _02206164:
 	add r2, r7, #0
@@ -86053,7 +86054,7 @@ _02210352:
 	ldrb r0, [r0]
 	lsl r0, r0, #7
 	add r1, r4, r0
-	ldr r0, _0221038C ; =0x000003E7
+	ldr r0, _0221038C ; =999
 	cmp r1, r0
 	ble _02210366
 	add r1, r0, #0
@@ -86080,7 +86081,7 @@ _02210386:
 	lsr r0, r0, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
-_0221038C: .word 0x000003E7
+_0221038C: .word 999
 	thumb_func_end ov96_02210324
 
 	thumb_func_start ov96_02210390
@@ -106592,7 +106593,7 @@ _0221A214:
 	bne _0221A302
 	mov r7, #0
 	mvn r7, r7
-	ldr r0, _0221A310 ; =0x000003E7
+	ldr r0, _0221A310 ; =999
 	str r7, [sp, #8]
 	str r0, [sp, #4]
 	mov r4, #0
@@ -106696,7 +106697,7 @@ _0221A302:
 	nop
 _0221A308: .word ov96_0221D97C
 _0221A30C: .word ov96_0221D978
-_0221A310: .word 0x000003E7
+_0221A310: .word 999
 	thumb_func_end ov96_0221A08C
 
 	thumb_func_start ov96_0221A314
@@ -107325,10 +107326,20 @@ _0221A7D4: .word 0x40690000
 
 	.rodata
 
-_0221A7D8:
-	.byte 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.word 0
+	// Whether the lowest score should be recorded for each event (def. highest)
+ov96_0221A7D8:
+	.byte 1 // Hurdle Dash
+	.byte 0 // Pennant Capture
+	.byte 0 // Circle Push
+	.byte 0 // Block Smash
+	.byte 0 // Disc Catch
+	.byte 0 // Lamp Jump
+	.byte 0 // Relay Run
+	.byte 0 // Ring Drop
+	.byte 0 // Snow Throw
+	.byte 0 // Goal Roll
 
+	.balign 4, 0
 	.global subOverlayTemplate
 subOverlayTemplate: ; 0x0221A7E4
 	.word ov97_0221E5C0
@@ -107392,9 +107403,18 @@ ov96_0221A880:
 	.word ov96_02215D4C
 	.word 0
 
+	// High score thresholds for each event
 ov96_0221A894: ; 0x0221A894
-	.byte 0xB8, 0x0B, 0x23, 0x00, 0x28, 0x00, 0x50, 0x00, 0x28, 0x00, 0x5E, 0x01
-	.byte 0x00, 0x30, 0x46, 0x00, 0x1E, 0x00, 0x03, 0x00
+	.short 3000       // Hurdle Dash
+	.short 35         // Pennant Capture
+	.short 40         // Circle Push
+	.short 80         // Block Smash
+	.short 40         // Disc Catch
+	.short 350        // Lamp Jump
+	.short 0x400 * 12 // Relay Run
+	.short 70         // Ring Drop
+	.short 30         // Snow Throw
+	.short 3          // Goal Roll
 
 ov96_0221A8A8:
 	.word ov96_0220E3F0

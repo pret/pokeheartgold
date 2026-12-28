@@ -1,6 +1,6 @@
 #include "pokeathlon/pokeathlon_save.h"
 
-u32 PokeathlonSave_sizeof() {
+u32 PokeathlonSave_sizeof(void) {
     return sizeof(PokeathlonSave);
 }
 
@@ -43,8 +43,8 @@ Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00(PokeathlonSave *pokeathlon
     return &pokeathlonSave->unk_B00;
 }
 
-PokeathlonSave *PokeathlonSave_dummy2(PokeathlonSave *pokeathlon) {
-    return pokeathlon;
+Pokeathlon_UnkSub0 *PokeathlonSave_GetUnk000(PokeathlonSave *pokeathlon) {
+    return pokeathlon->unk_0;
 }
 
 BOOL PokeathlonSave_GetUnkDC_AtIndex(PokeathlonSave *pokeathlonSave, int shift, int index) {

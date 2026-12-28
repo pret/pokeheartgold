@@ -259,9 +259,9 @@
 #define FLAG_UNK_0EC                                        0xEC
 #define FLAG_WAS_ASKED_TO_FIND_SAILOR_STANLY                0xED
 #define FLAG_GOT_ELMS_PANIC_CALL                            0xEE
-#define FLAG_UNK_0EF                                        0xEF
-#define FLAG_UNK_0F0                                        0xF0
-#define FLAG_UNK_0F1                                        0xF1
+#define FLAG_POKEATHLON_UNLOCKED_TRUST_ROOM                 0xEF
+#define FLAG_POKEATHLON_UNLOCKED_POTENTIAL_ROOM             0xF0
+#define FLAG_POKEATHLON_UNLOCKED_FRIENDSHIP_ROOM            0xF1
 #define FLAG_GOT_SS_TICKET_FROM_ELM                         0xF2
 #define FLAG_GOT_MYSTIC_WATER_FROM_CHERRYGROVE_CITY_MAN     0xF3
 #define FLAG_UNK_0F4                                        0xF4
@@ -408,7 +408,7 @@
 #define FLAG_GOT_TM34_FROM_LT_SURGE                         0x181
 #define FLAG_GOT_TM48_FROM_SABRINA                          0x182
 #define FLAG_UNK_183                                        0x183
-#define FLAG_UNK_184                                        0x184
+#define FLAG_TRIED_TO_GET_SHINY_LEAF_CROWN                  0x184
 #define FLAG_GOT_HM08                                       0x185
 #define FLAG_UNK_186                                        0x186
 #define FLAG_UNK_187                                        0x187

@@ -300,7 +300,7 @@
 .public PokeathlonSave_GetRecordsSolo
 .public PokeathlonSave_GetUnkAEC
 .public PokeathlonSave_GetUnkB00
-.public PokeathlonSave_dummy2
+.public PokeathlonSave_GetUnk000
 .public PokeathlonSave_GetRecordsSolo2
 .public PokeathlonSave_GetRecordsLink2
 .public PokeathlonSave_GetAgainUnkB00
