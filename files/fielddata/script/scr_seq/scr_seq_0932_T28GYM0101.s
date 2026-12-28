@@ -9,8 +9,8 @@
 	ScrDefEnd
 
 scr_seq_T28GYM0101_001:
-	GoToIfUnset FLAG_UNK_189, _001B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _001B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _001B:
@@ -136,7 +136,7 @@ _0198:
 	GoToIfEq _0204
 	NPCMsg msg_0622_T28GYM0101_00007
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 40
@@ -144,7 +144,7 @@ _0198:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0622_T28GYM0101_00008
 	WaitButton
 	CloseMsg

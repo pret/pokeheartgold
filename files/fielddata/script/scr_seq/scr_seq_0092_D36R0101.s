@@ -40,8 +40,8 @@
 
 scr_seq_D36R0101_000:
 	GetFriendSprite VAR_OBJ_0
-	GoToIfUnset FLAG_UNK_189, _0077
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0077
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GoTo _00C3
 
 _0077:
@@ -1647,14 +1647,14 @@ _1677:
 	ApplyMovement obj_partner_poke, _1758
 	WaitMovement
 _169E:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 8
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

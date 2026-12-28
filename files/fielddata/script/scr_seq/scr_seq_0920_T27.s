@@ -27,8 +27,8 @@ scr_seq_T27_000:
 	End
 
 scr_seq_T27_015:
-	GoToIfUnset FLAG_UNK_189, _0059
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0059
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0059:
@@ -221,14 +221,14 @@ _02B3:
 	ApplyMovement obj_partner_poke, _0380
 	WaitMovement
 _02DA:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 19
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

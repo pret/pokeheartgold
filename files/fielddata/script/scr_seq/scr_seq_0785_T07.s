@@ -26,8 +26,8 @@
 	ScrDefEnd
 
 scr_seq_T07_015:
-	GoToIfUnset FLAG_UNK_189, _005F
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _005F
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _005F:
@@ -334,7 +334,7 @@ _046C:
 	GoToIfEq _04E0
 	NPCMsg msg_0491_T07_00025
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 81
@@ -342,7 +342,7 @@ _046C:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0491_T07_00026
 	WaitButton
 	CloseMsg
@@ -427,14 +427,14 @@ _05DA:
 	ApplyMovement obj_partner_poke, _06BC
 	WaitMovement
 _0601:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 57
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

@@ -149,7 +149,7 @@ _01B4:
 	ApplyMovement obj_D23R0103_babyboy1_9_2, _01F8
 	WaitMovement
 	ReleaseAll
-	SetFlag FLAG_UNK_1BF
+	SetFlag FLAG_HIDE_GOLDENROD_RADIO_TOWER_CARD_KEY_DOOR
 	HidePerson obj_D23R0103_babyboy1_9
 	HidePerson obj_D23R0103_babyboy1_9_2
 	SetFlag FLAG_UNK_090

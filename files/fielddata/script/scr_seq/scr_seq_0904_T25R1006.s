@@ -15,8 +15,8 @@
 	ScrDefEnd
 
 scr_seq_T25R1006_006:
-	GoToIfUnset FLAG_UNK_189, _0033
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0033
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0033:
@@ -476,7 +476,7 @@ _067A:
 	GoToIfEq _06E6
 	NPCMsg msg_0597_T25R1006_00031
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 15
@@ -484,7 +484,7 @@ _067A:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0597_T25R1006_00032
 	WaitButton
 	CloseMsg

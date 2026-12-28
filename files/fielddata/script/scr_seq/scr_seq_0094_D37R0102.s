@@ -1320,7 +1320,7 @@ _1189:
 	ApplyMovement obj_D37R0102_babyboy1_8, _11A4
 	WaitMovement
 	ReleaseAll
-	SetFlag FLAG_UNK_1C0
+	SetFlag FLAG_HIDE_GOLDENROD_UNDERGROUND_BASEMENT_KEY_DOOR
 	End
 
 	.balign 4, 0

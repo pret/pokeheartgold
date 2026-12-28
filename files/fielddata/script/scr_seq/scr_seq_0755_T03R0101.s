@@ -72,8 +72,8 @@ _00F4:
 	End
 
 _0104:
-	GoToIfUnset FLAG_UNK_189, _0115
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0115
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0115:
@@ -435,14 +435,14 @@ _06AC:
 	ApplyMovement obj_partner_poke, _077C
 	WaitMovement
 _06D3:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 65
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

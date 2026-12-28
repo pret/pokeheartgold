@@ -33,8 +33,8 @@ _0067:
 	GoToIfEq _00E6
 	Compare VAR_SCENE_EMBEDDED_TOWER, 5
 	GoToIfGe _00EC
-	GoToIfUnset FLAG_UNK_189, _009F
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _009F
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _009F:
@@ -181,7 +181,7 @@ scr_seq_R47_004:
 	GoToIfEq _02C0
 	NPCMsg msg_0407_R47_00006
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 91
@@ -189,7 +189,7 @@ scr_seq_R47_004:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0407_R47_00007
 	WaitButton
 	CloseMsg

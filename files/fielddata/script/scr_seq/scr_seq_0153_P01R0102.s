@@ -24,8 +24,8 @@ _002D:
 
 scr_seq_P01R0102_005:
 	ScrCmd_582 MAP_OLIVINE, 279, 276
-	GoToIfUnset FLAG_UNK_189, _0054
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0054
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0054:
@@ -272,7 +272,7 @@ _0322:
 	GoToIfEq _038E
 	NPCMsg msg_0256_P01R0102_00010
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 88
@@ -280,7 +280,7 @@ _0322:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0256_P01R0102_00011
 	WaitButton
 	CloseMsg

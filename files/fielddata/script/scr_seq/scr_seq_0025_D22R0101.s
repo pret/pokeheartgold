@@ -59,8 +59,8 @@ _00C4:
 	Return
 
 scr_seq_D22R0101_025:
-	GoToIfUnset FLAG_UNK_189, _00F4
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _00F4
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _00F4:
@@ -188,7 +188,7 @@ _02C7:
 	GoToIfEq _0336
 	NPCMsg msg_0062_D22R0101_00086
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 7
@@ -196,7 +196,7 @@ _02C7:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0062_D22R0101_00087
 	WaitButton
 	CloseMsg
@@ -293,14 +293,14 @@ _045C:
 	ApplyMovement obj_partner_poke, _0518
 	WaitMovement
 _0483:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 16
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -406,14 +406,14 @@ _05EF:
 	ApplyMovement obj_partner_poke, _0518
 	WaitMovement
 _0616:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 17
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

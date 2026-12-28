@@ -409,7 +409,7 @@
 #define FLAG_UNK_186                                    0x186
 #define FLAG_UNK_187                                    0x187
 #define FLAG_UNK_188                                    0x188
-#define FLAG_UNK_189                                    0x189
+#define FLAG_CAMERON_TAKING_PHOTO                       0x189
 #define FLAG_SPECIAL_MART_MT_MOON                       0x18A
 #define FLAG_BEAT_OR_ESCAPED_FROM_GROUDON_OR_KYOGRE     0x18B
 #define FLAG_UNK_18C                                    0x18C
@@ -466,12 +466,12 @@
 #define FLAG_HIDE_ROCKET_TAKEOVER_6                               0x1BC
 #define FLAG_HIDE_RADIO_TOWER_RIVAL                               0x1BD
 #define FLAG_HIDE_GOLDENROD_DEPT_STORE_5F_RETURN_FRUSTRATION_LADY 0x1BE
-#define FLAG_UNK_1BF                                              0x1BF
-#define FLAG_UNK_1C0                                              0x1C0
-#define FLAG_UNK_1C1                                              0x1C1
+#define FLAG_HIDE_GOLDENROD_RADIO_TOWER_CARD_KEY_DOOR             0x1BF
+#define FLAG_HIDE_GOLDENROD_UNDERGROUND_BASEMENT_KEY_DOOR         0x1C0
+#define FLAG_HIDE_GOLDENROD_MART_B1F_BASEMENT_DOOR                0x1C1
 #define FLAG_HIDE_ROUTE_36_SUDOWOODO                              0x1C2
-#define FLAG_UNK_1C3                                              0x1C3
-#define FLAG_UNK_1C4                                              0x1C4
+#define FLAG_HIDE_NATIONAL_PARK_GATE_GUARD_BUG_CONTEST_DAY        0x1C3
+#define FLAG_HIDE_NATIONAL_PARK_GATE_GUARD_NON_BUG_CONTEST_DAY    0x1C4
 #define FLAG_UNK_1C5                                              0x1C5
 #define FLAG_HIDE_BURNED_TOWER_1F_RIVAL                           0x1C6
 #define FLAG_HIDE_BURNED_TOWER_1F_EUSINE                          0x1C7

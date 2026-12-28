@@ -168,7 +168,7 @@
             "spriteId": "SPRITE_BABYBOY1_9",
             "movement": 0,
             "type": 0,
-            "eventFlag": "FLAG_UNK_1C1",
+            "eventFlag": "FLAG_HIDE_GOLDENROD_MART_B1F_BASEMENT_DOOR",
             "scriptId": 0,
             "facingDirection": 0,
             "param0": 0,

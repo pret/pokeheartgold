@@ -26,8 +26,8 @@ _0054:
 
 scr_seq_R22R0101_007:
 	SetFlag FLAG_SYS_FLYPOINT_VICTORY_ROAD
-	GoToIfUnset FLAG_UNK_189, _006B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _006B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _006B:
@@ -464,7 +464,7 @@ _0553:
 	GoToIfEq _05BF
 	NPCMsg msg_0361_R22R0101_00013
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 70
@@ -472,7 +472,7 @@ _0553:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0361_R22R0101_00014
 	WaitButton
 	CloseMsg

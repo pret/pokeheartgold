@@ -13,8 +13,8 @@
 	ScrDefEnd
 
 scr_seq_D44R0102_002:
-	GoToIfUnset FLAG_UNK_189, _002B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _002B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _002B:
@@ -326,7 +326,7 @@ _03FC:
 	GoToIfEq _0468
 	NPCMsg msg_0129_D44R0102_00030
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 83
@@ -334,7 +334,7 @@ _03FC:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0129_D44R0102_00031
 	WaitButton
 	CloseMsg

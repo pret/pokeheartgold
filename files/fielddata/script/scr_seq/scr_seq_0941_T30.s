@@ -29,8 +29,8 @@ scr_seq_T30_005:
 	SetFlag FLAG_HIDE_VICTORY_ROAD_CLAIR
 	SetVar VAR_UNK_40C4, 2
 _005D:
-	GoToIfUnset FLAG_UNK_189, _006E
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _006E
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _006E:
@@ -245,14 +245,14 @@ _0360:
 	ApplyMovement obj_partner_poke, _0430
 	WaitMovement
 _0387:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 44
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
