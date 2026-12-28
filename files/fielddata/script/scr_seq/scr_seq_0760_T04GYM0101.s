@@ -169,7 +169,7 @@ _0210:
 	EndMovement
 
 scr_seq_T04GYM0101_006:
-	ScrCmd_814
+	SuppressSurfMusic
 	GoToIfSet FLAG_HIDE_CERULEAN_GYM_MACHINE_PART, _022F
 	MakeObjectVisible obj_T04GYM0101_stop
 	MakeObjectVisible obj_T04GYM0101_stop_2

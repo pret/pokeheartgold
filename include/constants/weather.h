@@ -13,7 +13,7 @@
 #define WEATHER_BLIZZARD     6
 #define WEATHER_SANDSTORM    7
 #define WEATHER_DIAMOND_DUST 8
-#define WEATHER_UNKNOWN_9    9  // WEATHER_MIST_1?
+#define WEATHER_FOG          9
 #define WEATHER_UNKNOWN_10   10 // WEATHER_MIST_2?
 #define WEATHER_FLASH        11
 #define WEATHER_FLASH_2      12

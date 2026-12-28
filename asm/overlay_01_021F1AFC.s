@@ -836,7 +836,7 @@ _021F2148:
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0xc]
 	bl Save_VarsFlags_Get
-	bl CheckFlag99A
+	bl Save_CheckSuppressSurfMusicSysFlag
 	cmp r0, #0
 	bne _021F2172
 	bl SndRadio_GetSeqNo
@@ -1209,7 +1209,7 @@ _021F2476:
 	ldr r0, [r4, #8]
 	ldr r0, [r0, #0xc]
 	bl Save_VarsFlags_Get
-	bl CheckFlag99A
+	bl Save_CheckSuppressSurfMusicSysFlag
 	cmp r0, #0
 	bne _021F249A
 	ldr r0, [r4, #8]

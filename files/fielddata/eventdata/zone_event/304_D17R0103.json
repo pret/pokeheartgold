@@ -18,7 +18,7 @@
             "type": 0,
             "eventFlag": "FLAG_HIDE_ITEMBALL_D17R0103_FULL_HEAL",
             "scriptId": "std_itemball_d17r0103_full_heal",
-            "facingDirection": 0,
+            "facingDirection": "DIR_NORTH",
             "param0": 0,
             "param1": 0,
             "param2": 0,

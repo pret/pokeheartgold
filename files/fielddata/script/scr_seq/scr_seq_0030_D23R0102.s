@@ -216,7 +216,7 @@ _02BA:
 	MenuItemAdd VAR_SPECIAL_x8000, 255, 2
 	MenuExec
 	TouchscreenMenuShow
-	SetFlag FLAG_UNK_102
+	SetFlag FLAG_FIRST_TIME_BUENAS_PASSWORD
 	SetFlag FLAG_DAILY_BUENAS_PASSWORD
 	ApplyMovement obj_D23R0102_gswoman1, _0628
 	WaitMovement

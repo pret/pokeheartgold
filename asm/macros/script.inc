@@ -4575,7 +4575,7 @@
 	.short \arg0
 	.endm
 
-	.macro ScrCmd_814
+	.macro SuppressSurfMusic
 	.short 814
 	.endm
 

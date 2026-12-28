@@ -817,7 +817,7 @@ const ScrCmdFunc gScriptCmdTable[] = {
     ScrCmd_811,
     ScrCmd_812,
     ScrCmd_MomGiftCheck,
-    ScrCmd_814,
+    ScrCmd_SuppressSurfMusic,
     ScrCmd_815,
     ScrCmd_UnownCircle,
     ScrCmd_817,

@@ -319,17 +319,16 @@ BOOL CheckFlag997(SaveVarsFlags *state) {
     return CheckScriptFlag(state, FLAG_UNK_997);
 }
 
-void SetFlag99A(SaveVarsFlags *state) {
-    SetScriptFlag(state, FLAG_UNK_99A);
+void Save_SetSuppressSurfMusicSysFlag(SaveVarsFlags *state) {
+    SetScriptFlag(state, FLAG_SYS_SUPPRESS_SURF_MUSIC);
 }
 
-void ClearFlag99A(SaveVarsFlags *state) {
-    ClearScriptFlag(state, FLAG_UNK_99A);
+void Save_ClearSuppressSurfMusicSysFlag(SaveVarsFlags *state) {
+    ClearScriptFlag(state, FLAG_SYS_SUPPRESS_SURF_MUSIC);
 }
 
-BOOL CheckFlag99A(SaveVarsFlags *state) {
-    // called by FieldBGM_GetEffective, might be related to surf
-    return CheckScriptFlag(state, FLAG_UNK_99A);
+BOOL Save_CheckSuppressSurfMusicSysFlag(SaveVarsFlags *state) {
+    return CheckScriptFlag(state, FLAG_SYS_SUPPRESS_SURF_MUSIC);
 }
 
 BOOL CheckBattledSnorlax(SaveVarsFlags *state) {

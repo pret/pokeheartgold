@@ -1,6 +1,7 @@
 #include "constants/scrcmd.h"
 #include "fielddata/script/scr_seq/event_D49R0102.h"
 #include "msgdata/msg/msg_0139_D49R0102.h"
+#include "msgdata/msg/msg_0191.h"
 #include "macros/script.inc"
 
 
@@ -29,21 +30,21 @@ scr_seq_D49R0102_000:
 	FacePlayer
 	StopSE SEQ_SE_GS_N_KANSEI
 	CallStd std_play_mom_music
-	GoToIfUnset FLAG_UNK_0FA, _006A
+	GoToIfUnset FLAG_MET_MAXIMO, _006A
 	NPCMsg msg_0139_D49R0102_00001
 	GoTo _0071
 
 _006A:
 	NPCMsg msg_0139_D49R0102_00000
-	SetFlag FLAG_UNK_0FA
+	SetFlag FLAG_MET_MAXIMO
 _0071:
 	NPCMsg msg_0139_D49R0102_00002
 	TouchscreenMenuHide
 	MenuInitStdGmm 1, 1, 0, 1, VAR_SPECIAL_RESULT
-	MenuItemAdd 272, 255, 0
-	MenuItemAdd 296, 255, 1
-	MenuItemAdd 297, 255, 2
-	MenuItemAdd 12, 255, 3
+	MenuItemAdd msg_0191_00272, 255, 0
+	MenuItemAdd msg_0191_00296, 255, 1
+	MenuItemAdd msg_0191_00297, 255, 2
+	MenuItemAdd msg_0191_00012, 255, 3
 	MenuExec
 	Switch VAR_SPECIAL_RESULT
 	Case 0, _03C5

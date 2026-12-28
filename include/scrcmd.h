@@ -830,7 +830,7 @@ BOOL ScrCmd_810(ScriptContext *ctx);
 BOOL ScrCmd_811(ScriptContext *ctx);
 BOOL ScrCmd_812(ScriptContext *ctx);
 BOOL ScrCmd_MomGiftCheck(ScriptContext *ctx);
-BOOL ScrCmd_814(ScriptContext *ctx);
+BOOL ScrCmd_SuppressSurfMusic(ScriptContext *ctx);
 BOOL ScrCmd_815(ScriptContext *ctx);
 BOOL ScrCmd_UnownCircle(ScriptContext *ctx);
 BOOL ScrCmd_817(ScriptContext *ctx);

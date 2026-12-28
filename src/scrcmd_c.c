@@ -5335,8 +5335,8 @@ BOOL ScrCmd_810(ScriptContext *ctx) {
     return TRUE;
 }
 
-BOOL ScrCmd_814(ScriptContext *ctx) {
-    SetFlag99A(Save_VarsFlags_Get(ctx->fieldSystem->saveData));
+BOOL ScrCmd_SuppressSurfMusic(ScriptContext *ctx) {
+    Save_SetSuppressSurfMusicSysFlag(Save_VarsFlags_Get(ctx->fieldSystem->saveData));
     return FALSE;
 }
 
