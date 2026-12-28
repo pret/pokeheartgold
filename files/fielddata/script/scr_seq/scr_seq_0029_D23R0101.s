@@ -153,7 +153,7 @@ scr_seq_D23R0101_002:
 	ApplyMovement obj_player, _036C
 	WaitMovement
 	HidePerson obj_D23R0101_gsleader3
-	SetFlag FLAG_UNK_318
+	SetFlag FLAG_HIDE_GOLDENROD_WOMAN_IN_FRONT_OF_GYM
 	ReleaseAll
 	End
 

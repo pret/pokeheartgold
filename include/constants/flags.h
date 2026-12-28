@@ -77,45 +77,49 @@
 #define FLAG_MAPTEMP_03D  0x3D
 #define FLAG_MAPTEMP_03E  0x3E
 #define FLAG_MAPTEMP_03F  0x3F
-#define FLAG_UNK_040      0x40
-#define FLAG_UNK_041      0x41
-#define FLAG_UNK_042      0x42
-#define FLAG_UNK_043      0x43
-#define FLAG_UNK_044      0x44
-#define FLAG_UNK_045      0x45
-#define FLAG_UNK_046      0x46
-#define FLAG_UNK_047      0x47
-#define FLAG_UNK_048      0x48
-#define FLAG_UNK_049      0x49
-#define FLAG_UNK_04A      0x4A
-#define FLAG_UNK_04B      0x4B
-#define FLAG_UNK_04C      0x4C
-#define FLAG_UNK_04D      0x4D
-#define FLAG_UNK_04E      0x4E
-#define FLAG_UNK_04F      0x4F
-#define FLAG_UNK_050      0x50
-#define FLAG_UNK_051      0x51
-#define FLAG_UNK_052      0x52
-#define FLAG_UNK_053      0x53
-#define FLAG_UNK_054      0x54
-#define FLAG_UNK_055      0x55
-#define FLAG_UNK_056      0x56
-#define FLAG_UNK_057      0x57
-#define FLAG_UNK_058      0x58
-#define FLAG_UNK_059      0x59
-#define FLAG_UNK_05A      0x5A
-#define FLAG_UNK_05B      0x5B
-#define FLAG_UNK_05C      0x5C
-#define FLAG_UNK_05D      0x5D
-#define FLAG_UNK_05E      0x5E
-#define FLAG_UNK_05F      0x5F
-#define FLAG_UNK_060      0x60
-#define FLAG_UNK_061      0x61
-#define FLAG_UNK_062      0x62
-#define FLAG_UNK_063      0x63
+
+// Unallocated?
+
+#define FLAG_UNK_040 0x40
+#define FLAG_UNK_041 0x41
+#define FLAG_UNK_042 0x42
+#define FLAG_UNK_043 0x43
+#define FLAG_UNK_044 0x44
+#define FLAG_UNK_045 0x45
+#define FLAG_UNK_046 0x46
+#define FLAG_UNK_047 0x47
+#define FLAG_UNK_048 0x48
+#define FLAG_UNK_049 0x49
+#define FLAG_UNK_04A 0x4A
+#define FLAG_UNK_04B 0x4B
+#define FLAG_UNK_04C 0x4C
+#define FLAG_UNK_04D 0x4D
+#define FLAG_UNK_04E 0x4E
+#define FLAG_UNK_04F 0x4F
+#define FLAG_UNK_050 0x50
+#define FLAG_UNK_051 0x51
+#define FLAG_UNK_052 0x52
+#define FLAG_UNK_053 0x53
+#define FLAG_UNK_054 0x54
+#define FLAG_UNK_055 0x55
+#define FLAG_UNK_056 0x56
+#define FLAG_UNK_057 0x57
+#define FLAG_UNK_058 0x58
+#define FLAG_UNK_059 0x59
+#define FLAG_UNK_05A 0x5A
+#define FLAG_UNK_05B 0x5B
+#define FLAG_UNK_05C 0x5C
+#define FLAG_UNK_05D 0x5D
+#define FLAG_UNK_05E 0x5E
+#define FLAG_UNK_05F 0x5F
+#define FLAG_UNK_060 0x60
+#define FLAG_UNK_061 0x61
+#define FLAG_UNK_062 0x62
+#define FLAG_UNK_063 0x63
 
 // Story flags
 
+#define STORY_FLAGS_BASE                                100
 #define FLAG_NURSE_NOTICED_CARD                         0x64
 #define FLAG_WAS_TOLD_ABOUT_POKERUS                     0x65
 #define FLAG_UNK_066                                    0x66
@@ -412,13 +416,17 @@
 #define FLAG_CAMERON_TAKING_PHOTO                       0x189
 #define FLAG_SPECIAL_MART_MT_MOON                       0x18A
 #define FLAG_BEAT_OR_ESCAPED_FROM_GROUDON_OR_KYOGRE     0x18B
-#define FLAG_UNK_18C                                    0x18C
-#define FLAG_UNK_18D                                    0x18D
-#define FLAG_UNK_18E                                    0x18E
-#define FLAG_UNK_18F                                    0x18F
+
+// Unallocated
+
+#define FLAG_UNK_18C 0x18C
+#define FLAG_UNK_18D 0x18D
+#define FLAG_UNK_18E 0x18E
+#define FLAG_UNK_18F 0x18F
 
 // Hide/show flags
 
+#define HIDE_SHOW_FLAGS_BASE                                      400
 #define FLAG_HIDE_NEW_BARK_RIVAL                                  0x190
 #define FLAG_HIDE_ELMS_LAB_ELM                                    0x191
 #define FLAG_UNK_192                                              0x192
@@ -749,15 +757,15 @@
 #define FLAG_HIDE_POKEATHLON_FLAG_SIGN                            0x2D7
 #define FLAG_HIDE_POKEATHLON_POKEGEAR_SIGN                        0x2D8
 #define FLAG_HIDE_POKEATHLON_BALL_SIGN                            0x2D9
-#define FLAG_UNK_2DA                                              0x2DA
-#define FLAG_UNK_2DB                                              0x2DB
+#define FLAG_HIDE_GAME_CORNER_JP_GENTLEMAN                        0x2DA
+#define FLAG_HIDE_SINJOH_RUINS_EXTERIOR_HIKER                     0x2DB
 #define FLAG_HIDE_SINJOH_MYSTRI_SHRINE_CYNTHIA                    0x2DC
-#define FLAG_UNK_2DD                                              0x2DD
+#define FLAG_HIDE_SINJOH_RUINS_CABIN_CYNTHIA                      0x2DD
 #define FLAG_UNK_2DE                                              0x2DE
 #define FLAG_HIDE_ROUTE_47_CRASHER_WAKE                           0x2DF
 #define FLAG_HIDE_DRAGONS_DEN_RIVAL                               0x2E0
-#define FLAG_UNK_2E1                                              0x2E1
-#define FLAG_UNK_2E2                                              0x2E2
+#define FLAG_HIDE_CELADON_JASMINE                                 0x2E1
+#define FLAG_HIDE_CELADON_DEPT_STORE_4F_JANINE                    0x2E2
 #define FLAG_HIDE_VIOLET_GYM_GYM_GUY_AFTER_SPROUT                 0x2E3
 #define FLAG_HIDE_VIOLET_GYM_GYM_GUY_BEFORE_SPROUT                0x2E4
 #define FLAG_HIDE_NEW_BARK_FRIENDS_ROOM_FRIEND                    0x2E5
@@ -811,14 +819,17 @@
 #define FLAG_HIDE_COMM_CLUB_RECEPTIONISTS                         0x315
 #define FLAG_HIDE_COMM_CLUB_CLOSED_LADIES                         0x316
 #define FLAG_HIDE_STEVEN_IN_HOUSE_AFTER_LATIS                     0x317
-#define FLAG_UNK_318                                              0x318
+#define FLAG_HIDE_GOLDENROD_WOMAN_IN_FRONT_OF_GYM                 0x318
 #define FLAG_HIDE_SAFARI_ZONE_WORKERS                             0x319
 #define FLAG_HIDE_VERMILION_GYM_STOPS                             0x31A
 #define FLAG_HIDE_ROUTE_12_SNORLAX                                0x31B
-#define FLAG_UNK_31C                                              0x31C
-#define FLAG_UNK_31D                                              0x31D
-#define FLAG_UNK_31E                                              0x31E
-#define FLAG_UNK_31F                                              0x31F
+
+// Unallocated
+
+#define FLAG_UNK_31C 0x31C
+#define FLAG_UNK_31D 0x31D
+#define FLAG_UNK_31E 0x31E
+#define FLAG_UNK_31F 0x31F
 
 // Hidden items
 
@@ -1056,6 +1067,8 @@
 #define FLAG_HIDDENITEM_R45_R46_PP_MAX                0x406
 #define NUM_HIDDEN_ITEMS                              231
 
+// Unallocated
+
 #define FLAG_UNK_407 0x407
 #define FLAG_UNK_408 0x408
 #define FLAG_UNK_409 0x409
@@ -1084,6 +1097,7 @@
 
 // Item ball collection flags
 
+#define ITEMBALL_HIDE_FLAGS_BASE                 0x420
 #define FLAG_HIDE_ITEMBALL_R30_ANTIDOTE          0x420
 #define FLAG_HIDE_ITEMBALL_R31_POTION            0x421
 #define FLAG_HIDE_ITEMBALL_R31_POKE_BALL         0x422
@@ -1339,60 +1353,65 @@
 #define FLAG_HIDE_ITEMBALL_T03_WISE_GLASSES      0x51C
 #define FLAG_HIDE_ITEMBALL_R03_BIG_ROOT          0x51D
 #define FLAG_HIDE_ITEMBALL_T26_TM57              0x51E
-#define FLAG_UNK_51F                             0x51F
-#define FLAG_UNK_520                             0x520
-#define FLAG_UNK_521                             0x521
-#define FLAG_UNK_522                             0x522
-#define FLAG_UNK_523                             0x523
-#define FLAG_UNK_524                             0x524
-#define FLAG_UNK_525                             0x525
-#define FLAG_UNK_526                             0x526
-#define FLAG_UNK_527                             0x527
-#define FLAG_UNK_528                             0x528
-#define FLAG_UNK_529                             0x529
-#define FLAG_UNK_52A                             0x52A
-#define FLAG_UNK_52B                             0x52B
-#define FLAG_UNK_52C                             0x52C
-#define FLAG_UNK_52D                             0x52D
-#define FLAG_UNK_52E                             0x52E
-#define FLAG_UNK_52F                             0x52F
-#define FLAG_UNK_530                             0x530
-#define FLAG_UNK_531                             0x531
-#define FLAG_UNK_532                             0x532
-#define FLAG_UNK_533                             0x533
-#define FLAG_UNK_534                             0x534
-#define FLAG_UNK_535                             0x535
-#define FLAG_UNK_536                             0x536
-#define FLAG_UNK_537                             0x537
-#define FLAG_UNK_538                             0x538
-#define FLAG_UNK_539                             0x539
-#define FLAG_UNK_53A                             0x53A
-#define FLAG_UNK_53B                             0x53B
-#define FLAG_UNK_53C                             0x53C
-#define FLAG_UNK_53D                             0x53D
-#define FLAG_UNK_53E                             0x53E
-#define FLAG_UNK_53F                             0x53F
-#define FLAG_UNK_540                             0x540
-#define FLAG_UNK_541                             0x541
-#define FLAG_UNK_542                             0x542
-#define FLAG_UNK_543                             0x543
-#define FLAG_UNK_544                             0x544
-#define FLAG_UNK_545                             0x545
-#define FLAG_UNK_546                             0x546
-#define FLAG_UNK_547                             0x547
-#define FLAG_UNK_548                             0x548
-#define FLAG_UNK_549                             0x549
-#define FLAG_UNK_54A                             0x54A
-#define FLAG_UNK_54B                             0x54B
-#define FLAG_UNK_54C                             0x54C
-#define FLAG_UNK_54D                             0x54D
-#define FLAG_UNK_54E                             0x54E
-#define FLAG_UNK_54F                             0x54F
+
+// Unallocated
+
+#define FLAG_UNK_51F 0x51F
+#define FLAG_UNK_520 0x520
+#define FLAG_UNK_521 0x521
+#define FLAG_UNK_522 0x522
+#define FLAG_UNK_523 0x523
+#define FLAG_UNK_524 0x524
+#define FLAG_UNK_525 0x525
+#define FLAG_UNK_526 0x526
+#define FLAG_UNK_527 0x527
+#define FLAG_UNK_528 0x528
+#define FLAG_UNK_529 0x529
+#define FLAG_UNK_52A 0x52A
+#define FLAG_UNK_52B 0x52B
+#define FLAG_UNK_52C 0x52C
+#define FLAG_UNK_52D 0x52D
+#define FLAG_UNK_52E 0x52E
+#define FLAG_UNK_52F 0x52F
+#define FLAG_UNK_530 0x530
+#define FLAG_UNK_531 0x531
+#define FLAG_UNK_532 0x532
+#define FLAG_UNK_533 0x533
+#define FLAG_UNK_534 0x534
+#define FLAG_UNK_535 0x535
+#define FLAG_UNK_536 0x536
+#define FLAG_UNK_537 0x537
+#define FLAG_UNK_538 0x538
+#define FLAG_UNK_539 0x539
+#define FLAG_UNK_53A 0x53A
+#define FLAG_UNK_53B 0x53B
+#define FLAG_UNK_53C 0x53C
+#define FLAG_UNK_53D 0x53D
+#define FLAG_UNK_53E 0x53E
+#define FLAG_UNK_53F 0x53F
+#define FLAG_UNK_540 0x540
+#define FLAG_UNK_541 0x541
+#define FLAG_UNK_542 0x542
+#define FLAG_UNK_543 0x543
+#define FLAG_UNK_544 0x544
+#define FLAG_UNK_545 0x545
+#define FLAG_UNK_546 0x546
+#define FLAG_UNK_547 0x547
+#define FLAG_UNK_548 0x548
+#define FLAG_UNK_549 0x549
+#define FLAG_UNK_54A 0x54A
+#define FLAG_UNK_54B 0x54B
+#define FLAG_UNK_54C 0x54C
+#define FLAG_UNK_54D 0x54D
+#define FLAG_UNK_54E 0x54E
+#define FLAG_UNK_54F 0x54F
 
 // Trainer flags
 
 #define TRAINER_FLAG_BASE 0x550
 #define FLAG_TRAINER(tr)  (TRAINER_FLAG_BASE + (tr))
+
+// Unallocated
 
 #define FLAG_UNK_82E 0x82E
 #define FLAG_UNK_82F 0x82F
@@ -1703,6 +1722,7 @@
 
 // System flags
 
+#define SYS_FLAGS_BASE                                    0x960
 #define FLAG_UNK_960                                      0x960
 #define FLAG_SYS_HAVE_FOLLOWER                            0x961
 #define FLAG_SYS_STRENGTH_ACTIVE                          0x962
@@ -2220,7 +2240,7 @@
 #define FLAG_UNK_B5E                                  0xB5E
 #define FLAG_UNK_B5F                                  0xB5F
 
-#define NUM_FLAGS 2912
+#define NUM_FLAGS 2912 // 0xB60
 
 #define NUM_TEMP_FLAGS 64
 #define TEMP_FLAG_BASE 0x4000
