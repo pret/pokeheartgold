@@ -1463,7 +1463,7 @@ _142D:
 	ApplyMovement obj_D36R0101_dancer, _159C
 	WaitMovement
 	HidePerson obj_D36R0101_dancer
-	SetFlag FLAG_UNK_23D
+	SetFlag FLAG_HIDE_ILEX_FOREST_KIMONO_GIRL
 	CallStd std_fade_end_kimono_girl_music
 	Release obj_partner_poke
 	ApplyMovement obj_partner_poke, _1584

@@ -31,7 +31,7 @@ _005B:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _007A
-	ClearFlag FLAG_UNK_260
+	ClearFlag FLAG_HIDE_CELADON_DEPT_STORE_4F_FALKNER
 	ClearFlag FLAG_UNK_2E2
 	GoTo _0080
 
@@ -48,7 +48,7 @@ _0082:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 3
 	GoToIfNe _00BA
-	ClearFlag FLAG_UNK_260
+	ClearFlag FLAG_HIDE_CELADON_DEPT_STORE_4F_FALKNER
 	SetFlag FLAG_UNK_2E2
 	SetObjectFacing obj_T07R0104_gsleader1, DIR_SOUTH
 	GoTo _00C0
@@ -60,7 +60,7 @@ _00C0:
 	End
 
 _00C2:
-	SetFlag FLAG_UNK_260
+	SetFlag FLAG_HIDE_CELADON_DEPT_STORE_4F_FALKNER
 	SetFlag FLAG_UNK_2E2
 	End
 
@@ -108,7 +108,7 @@ _013F:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_260
+	SetFlag FLAG_HIDE_CELADON_DEPT_STORE_4F_FALKNER
 	HidePerson obj_T07R0104_gsleader1
 	HidePerson obj_T07R0104_gsleader13
 	PlaySE SEQ_SE_DP_KAIDAN2

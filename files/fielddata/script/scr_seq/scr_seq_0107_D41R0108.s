@@ -23,7 +23,7 @@ scr_seq_D41R0108_000:
 	WaitFade
 	CloseMsg
 	HidePerson obj_D41R0108_red
-	SetFlag FLAG_UNK_25F
+	SetFlag FLAG_HIDE_SILVER_CAVE_RED
 	SetVar VAR_UNK_40FD, 1
 	Compare VAR_UNK_4131, 0
 	CallIfEq _009E

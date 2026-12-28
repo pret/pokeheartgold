@@ -82,21 +82,21 @@ _0101:
 	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 14
 	GoToIfNe _0120
-	ClearFlag FLAG_UNK_25D
+	ClearFlag FLAG_HIDE_CELADON_ERIKA
 	ClearFlag FLAG_UNK_2E1
 	GoTo _015C
 
 _0120:
 	Compare VAR_TEMP_x4000, 15
 	GoToIfNe _013B
-	ClearFlag FLAG_UNK_25D
+	ClearFlag FLAG_HIDE_CELADON_ERIKA
 	ClearFlag FLAG_UNK_2E1
 	GoTo _015C
 
 _013B:
 	Compare VAR_TEMP_x4000, 16
 	GoToIfNe _0156
-	ClearFlag FLAG_UNK_25D
+	ClearFlag FLAG_HIDE_CELADON_ERIKA
 	ClearFlag FLAG_UNK_2E1
 	GoTo _015C
 
@@ -113,7 +113,7 @@ _015E:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _0190
-	ClearFlag FLAG_UNK_25D
+	ClearFlag FLAG_HIDE_CELADON_ERIKA
 	SetFlag FLAG_UNK_2E1
 	GoTo _0196
 
@@ -124,7 +124,7 @@ _0196:
 	End
 
 _0198:
-	SetFlag FLAG_UNK_25D
+	SetFlag FLAG_HIDE_CELADON_ERIKA
 	SetFlag FLAG_UNK_2E1
 	End
 
@@ -280,7 +280,7 @@ _03E2:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_25D
+	SetFlag FLAG_HIDE_CELADON_ERIKA
 	HidePerson obj_T07_gsleader12
 	HidePerson obj_T07_gsleader6
 	PlaySE SEQ_SE_DP_KAIDAN2

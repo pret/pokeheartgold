@@ -112,7 +112,7 @@ _0183:
 	CloseMsg
 	ReleaseAll
 	SetVar VAR_UNK_40E5, 1
-	SetFlag FLAG_UNK_25B
+	SetFlag FLAG_HIDE_ROUTE_40_GUY_WAITING_FOR_BATTLE_FRONTIER
 	End
 
 	.balign 4, 0

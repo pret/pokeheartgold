@@ -274,7 +274,7 @@ _03EA:
 _03F2:
 	WaitMovement
 	HidePerson obj_T27R0501_rocketm_2
-	SetFlag FLAG_UNK_23A
+	SetFlag FLAG_HIDE_DANCE_STUDIO_ROCKETS
 	ReleaseAll
 	SetVar VAR_UNK_410C, 2
 	SetVar VAR_TEMP_x400A, 10

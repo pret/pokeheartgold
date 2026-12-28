@@ -49,7 +49,7 @@ _007D:
 	WaitMovement
 	HidePerson obj_D02R0101_gsrivel
 	CallStd std_fade_end_rival_outro_music
-	SetFlag FLAG_UNK_25C
+	SetFlag FLAG_HIDE_MT_MOON_RIVAL
 	ClearFlag FLAG_HIDE_DRAGONS_DEN_RIVAL
 	SetVar VAR_UNK_40FC, 1
 	SetVar VAR_UNK_40F5, 1

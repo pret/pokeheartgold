@@ -48,7 +48,7 @@
             "spriteId": "SPRITE_GSLEADER16",
             "movement": 2,
             "type": 0,
-            "eventFlag": "FLAG_UNK_25A",
+            "eventFlag": "FLAG_HIDE_CINNABAR_BLUE",
             "scriptId": "_EV_scr_seq_T09_000 + 1",
             "facingDirection": 3,
             "param0": 0,

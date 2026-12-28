@@ -156,7 +156,7 @@ _0193:
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2
 	CallStd std_fade_end_kimono_girl_music
-	SetFlag FLAG_UNK_239
+	SetFlag FLAG_HIDE_ICE_PATH_KIMONO_GIRL
 	SetVar VAR_UNK_40E8, 1
 	ApplyMovement obj_camera_target, _024C
 	WaitMovement
