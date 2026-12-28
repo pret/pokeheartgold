@@ -129,7 +129,7 @@ _0186:
 scr_seq_T02GYM0101_003:
 	ScrCmd_609
 	LockAll
-	GoToIfSet FLAG_UNK_13A, _037D
+	GoToIfSet FLAG_GOT_VIRIDIAN_GYM_INTRO, _037D
 	GetPlayerCoords VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _01C9
@@ -186,7 +186,7 @@ _02AB:
 	WaitMovement
 	NPCMsg msg_0454_T02GYM0101_00008
 	CloseMsg
-	SetFlag FLAG_UNK_13A
+	SetFlag FLAG_GOT_VIRIDIAN_GYM_INTRO
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _02D1
 	ApplyMovement obj_T02GYM0101_sunglasses, _0430

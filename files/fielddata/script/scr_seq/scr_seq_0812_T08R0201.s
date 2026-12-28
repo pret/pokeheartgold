@@ -47,8 +47,8 @@ scr_seq_T08R0201_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_136, _019B
-	SetFlag FLAG_UNK_136
+	GoToIfSet FLAG_GOT_PAL_PARK_INTRO, _019B
+	SetFlag FLAG_GOT_PAL_PARK_INTRO
 	BufferPlayersName 0
 	GenderMsgBox msg_0516_T08R0201_00000, msg_0516_T08R0201_00001
 	TouchscreenMenuHide

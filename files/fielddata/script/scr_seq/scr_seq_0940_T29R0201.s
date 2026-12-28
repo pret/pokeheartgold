@@ -89,7 +89,7 @@ _0101:
 _0137:
 	CallStd std_give_item_verbose
 	SizeRecordUpdate VAR_SPECIAL_x8002
-	SetFlag FLAG_UNK_139
+	SetFlag FLAG_GOT_RECORD_MAGIKARP
 	NPCMsg msg_0628_T29R0201_00005
 _0146:
 	WaitButton

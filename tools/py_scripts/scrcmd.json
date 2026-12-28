@@ -4617,7 +4617,7 @@
       ]
     },
     {
-      "name": "ScrCmd_729",
+      "name": "CheckFollowMonActive",
       "args": [
         "var"
       ]

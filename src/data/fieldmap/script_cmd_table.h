@@ -732,7 +732,7 @@ const ScrCmdFunc gScriptCmdTable[] = {
     ScrCmd_ProcessSoundplate,
     ScrCmd_GetFollowPokePartyIndex,
     ScrCmd_728,
-    ScrCmd_729,
+    ScrCmd_CheckFollowMonActive,
     ScrCmd_730,
     ScrCmd_731,
     ScrCmd_732,

@@ -141,7 +141,7 @@ _01FE:
 	ApplyMovement obj_W40_gsmiddleman1, _0308
 _0206:
 	WaitMovement
-	ScrCmd_729 VAR_TEMP_x4002
+	CheckFollowMonActive VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 0
 	GoToIfEq _0223
 	ToggleFollowingPokemonMovement 0

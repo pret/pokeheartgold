@@ -429,7 +429,7 @@ _06AC:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _06D3
 	ApplyMovement obj_partner_poke, _077C
@@ -585,7 +585,7 @@ _0870:
 	Lock obj_T03R0101_daigo
 	Compare VAR_TEMP_x4001, 6
 	GoToIfEq _08F1
-	ScrCmd_729 VAR_TEMP_x4009
+	CheckFollowMonActive VAR_TEMP_x4009
 	Compare VAR_TEMP_x4009, 0
 	GoToIfEq _08F1
 	ApplyMovement obj_partner_poke, _09F0

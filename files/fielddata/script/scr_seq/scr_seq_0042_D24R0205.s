@@ -62,7 +62,7 @@ scr_seq_D24R0205_000:
 	WaitMovement
 	ScreenShake 0, 1, 1, 8
 	PlaySE SEQ_SE_DP_SUTYA2
-	GoToIfSet FLAG_UNK_111, _016F
+	GoToIfSet FLAG_FELL_FROM_ALPH_SECRET_ROOM, _016F
 	GoToIfSet FLAG_GOT_UNOWN_REPORT, _016F
 	Wait 5, VAR_SPECIAL_RESULT
 	ApplyMovement obj_D24R0205_gsassistantm, _0194

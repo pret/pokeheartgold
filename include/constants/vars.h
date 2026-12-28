@@ -327,7 +327,7 @@
 #define VAR_MYSTERY_GIFT_CHECK                        0x4138
 #define VAR_UNK_4139                                  0x4139
 #define VAR_BLUE_CARD_POINTS                          0x413A
-#define VAR_UNK_413B                                  0x413B
+#define VAR_NUM_TIMES_MADE_BALLS_WITH_KURT            0x413B
 #define VAR_UNK_413C                                  0x413C
 #define VAR_UNK_413D                                  0x413D
 #define VAR_UNK_413E                                  0x413E

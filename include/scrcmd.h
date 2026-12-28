@@ -745,7 +745,7 @@ BOOL ScrCmd_725(ScriptContext *ctx);
 BOOL ScrCmd_ProcessSoundplate(ScriptContext *ctx);
 BOOL ScrCmd_GetFollowPokePartyIndex(ScriptContext *ctx);
 BOOL ScrCmd_728(ScriptContext *ctx);
-BOOL ScrCmd_729(ScriptContext *ctx);
+BOOL ScrCmd_CheckFollowMonActive(ScriptContext *ctx);
 BOOL ScrCmd_730(ScriptContext *ctx);
 BOOL ScrCmd_731(ScriptContext *ctx);
 BOOL ScrCmd_732(ScriptContext *ctx);

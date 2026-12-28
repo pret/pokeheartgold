@@ -5,6 +5,7 @@
 
 #include "constants/abilities.h"
 #include "constants/badge.h"
+#include "constants/battle.h"
 #include "constants/flags.h"
 #include "constants/game_stats.h"
 // #include "constants/global.h"

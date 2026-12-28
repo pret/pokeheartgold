@@ -50,7 +50,7 @@ _00AB:
 	CallStd std_play_friend_music
 	ApplyMovement obj_D37R0101_var_1, _01C4
 	WaitMovement
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _00EE
 	ApplyMovement obj_D37R0101_tsure_poke_static_marill, _0218

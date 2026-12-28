@@ -10,7 +10,7 @@
 scr_seq_T07R0207_000:
 	ScrCmd_609
 	LockAll
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _0058
 	Compare VAR_SPECIAL_RESULT, 1

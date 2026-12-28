@@ -199,11 +199,11 @@ _farfetchd1_bottom_left_flee_up:
 	SetVar VAR_FARFETCHD1_STICKS2, STICKS_INACTIVE
 	ApplyMovement obj_D36R0101_tsure_poke_static_farfetchd, _farfetchd_run_up
 	WaitMovement
-	GoToIfSet FLAG_UNK_126, _02FD
+	GoToIfSet FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE, _02FD
 	NPCMsg msg_0115_D36R0101_00036
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_126
+	SetFlag FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE
 _02FD:
 	ReleaseAll
 	End
@@ -218,11 +218,11 @@ _farfetchd1_bottom_left_flee_right:
 	SetVar VAR_FARFETCHD1_STICKS2, STICKS_INACTIVE
 	ApplyMovement obj_D36R0101_tsure_poke_static_farfetchd, _farfetchd1_run_right
 	WaitMovement
-	GoToIfSet FLAG_UNK_126, _0342
+	GoToIfSet FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE, _0342
 	NPCMsg msg_0115_D36R0101_00036
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_126
+	SetFlag FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE
 _0342:
 	ReleaseAll
 	End
@@ -534,11 +534,11 @@ _farfetchd2_top_left_flee_down:
 	SetVar VAR_FARFETCHD2_STICKS3, STICKS_ACTIVE
 	SetVar VAR_FARFETCHD2_STICKS4, STICKS_INACTIVE
 _07BA:
-	GoToIfSet FLAG_UNK_126, _07D0
+	GoToIfSet FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE, _07D0
 	NPCMsg msg_0115_D36R0101_00036
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_126
+	SetFlag FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE
 _07D0:
 	ReleaseAll
 	End
@@ -1641,7 +1641,7 @@ _1677:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _169E
 	ApplyMovement obj_partner_poke, _1758

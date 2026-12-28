@@ -4145,7 +4145,7 @@
 	.byte \arg1
 	.endm
 
-	.macro ScrCmd_729 arg0
+	.macro CheckFollowMonActive arg0
 	.short 729
 	.short \arg0
 	.endm

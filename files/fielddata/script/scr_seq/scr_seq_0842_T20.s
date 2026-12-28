@@ -1293,7 +1293,7 @@ _104C:
 	EndMovement
 
 scr_seq_T20_010:
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _1078
 	ScrCmd_596 VAR_SPECIAL_RESULT
@@ -1370,7 +1370,7 @@ _119B:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _11C2
 	ApplyMovement obj_partner_poke, _1290

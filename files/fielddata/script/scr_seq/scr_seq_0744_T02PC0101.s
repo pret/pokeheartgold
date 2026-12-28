@@ -19,7 +19,7 @@ scr_seq_T02PC0101_001:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfUnset FLAG_UNK_129, _003C
+	GoToIfUnset FLAG_BLUE_RETURNED_TO_VIRIDIAN, _003C
 	NPCMsg msg_0455_T02PC0101_00001
 	WaitButton
 	CloseMsg

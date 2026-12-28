@@ -57,7 +57,7 @@ scr_seq_T11R0802_000:
 	End
 
 _00BD:
-	SetFlag FLAG_UNK_119
+	SetFlag FLAG_GOT_LOST_ITEM_PROMPT
 	Call _014D
 	BufferPlayersName 0
 	GenderMsgBox msg_0541_T11R0802_00003, msg_0541_T11R0802_00004

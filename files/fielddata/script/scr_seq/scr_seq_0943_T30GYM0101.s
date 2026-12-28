@@ -204,7 +204,7 @@ _0291:
 scr_seq_T30GYM0101_004:
 	ScrCmd_609
 	LockAll
-	GoToIfSet FLAG_UNK_138, _0352
+	GoToIfSet FLAG_GOT_BLACKTHORN_GYM_INTRO, _0352
 	GetPlayerCoords VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 12
 	GoToIfNe _02D4
@@ -226,7 +226,7 @@ _0307:
 	WaitMovement
 	NPCMsg msg_0631_T30GYM0101_00002
 	CloseMsg
-	SetFlag FLAG_UNK_138
+	SetFlag FLAG_GOT_BLACKTHORN_GYM_INTRO
 	Compare VAR_TEMP_x4000, 12
 	GoToIfNe _032D
 	ApplyMovement obj_T30GYM0101_sunglasses, _03C0

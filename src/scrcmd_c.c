@@ -4878,7 +4878,7 @@ BOOL ScrCmd_728(ScriptContext *ctx) {
     }
 }
 
-BOOL ScrCmd_729(ScriptContext *ctx) {
+BOOL ScrCmd_CheckFollowMonActive(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
     if (FollowMon_IsActive(ctx->fieldSystem)) {
         *p_ret = TRUE;
