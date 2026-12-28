@@ -65,7 +65,7 @@ _009F:
 	CallIfEq _0150
 	Compare VAR_TEMP_x400A, 2
 	CallIfEq _0192
-	GoToIfSet FLAG_UNK_093, _028E
+	GoToIfSet FLAG_GOT_RAINBOW_WING, _028E
 	ToggleFollowingPokemonMovement 0
 	WaitFollowingPokemonMovement
 	FollowingPokemonMovement 56

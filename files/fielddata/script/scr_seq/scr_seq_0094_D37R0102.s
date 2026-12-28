@@ -839,7 +839,7 @@ scr_seq_D37R0102_005:
 	LockAll
 	FacePlayer
 	SetVar VAR_SPECIAL_x8007, 0
-	CallIfUnset FLAG_UNK_08C, _0C0E
+	CallIfUnset FLAG_GOT_DRESSUP_INTRO, _0C0E
 	Compare VAR_TEMP_x400A, 0
 	GoToIfEq _0C16
 	Compare VAR_TEMP_x400A, 1
@@ -945,10 +945,10 @@ _0D55:
 	GoTo _0D5B
 
 _0D5B:
-	SetFlag FLAG_UNK_08C
+	SetFlag FLAG_GOT_DRESSUP_INTRO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	ScrCmd_154 VAR_TEMP_x4002, VAR_SPECIAL_x8005, VAR_SPECIAL_x8007
+	DressUp VAR_TEMP_x4002, VAR_SPECIAL_x8005, VAR_SPECIAL_x8007
 	RestoreOverworld
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade

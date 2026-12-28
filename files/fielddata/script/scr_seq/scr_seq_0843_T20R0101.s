@@ -299,7 +299,7 @@ _03BA:
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfEq _0CDC
 _03F5:
-	GoToIfSet FLAG_UNK_072, _04A1
+	GoToIfSet FLAG_GOT_EVERSTONE_FROM_ELM, _04A1
 	GoToIfSet FLAG_SYS_HATCHED_TOGEPI_EGG, _055F
 	Compare VAR_SCENE_ELMS_LAB, 9
 	GoToIfGe _04A1
@@ -444,19 +444,13 @@ _05D9:
 	GenderMsgBox msg_0543_T20R0101_00104, msg_0543_T20R0101_00105
 	GoTo _05F2
 
-// This script contains a programming mistake where if the player has
-// no space in their bag, the Everstone from Elm is permanently lost.
-// This is unlike every other script for obtaining an item from someone,
-// which all attempt to give the item until the player can accept it.
-// FLAG_GOT_EVERSTONE_FROM_ELM is set here but no code in the game ever
-// checks what it is, meaning that flag is useless.
 _05EE:
 	GenderMsgBox msg_0543_T20R0101_00047, msg_0543_T20R0101_00048
 _05F2:
 	GoToIfNoItemSpace ITEM_EVERSTONE, 1, _064E
 	CallStd std_give_item_verbose
-	SetFlag FLAG_UNK_072
 	SetFlag FLAG_GOT_EVERSTONE_FROM_ELM
+	SetFlag FLAG_SHOWED_TOGEPI_TO_ELM
 	SetVar VAR_TEMP_x400F, 0
 	NPCMsg msg_0543_T20R0101_00049
 	BufferPlayersName 0
@@ -1001,9 +995,9 @@ _0CD4:
 _0CDC:
 	Compare VAR_TEMP_x4006, 1
 	GoToIfEq _0DD2
-	Compare VAR_UNK_412F, 2
+	Compare VAR_SCENE_ELMS_LAB_SPIKY_PICHU, 2
 	GoToIfGe _1044
-	Compare VAR_UNK_412F, 1
+	Compare VAR_SCENE_ELMS_LAB_SPIKY_PICHU, 1
 	GoToIfEq _0FE4
 	Call _0DE3
 	ApplyMovement obj_T20R0101_doctor, _0F48
@@ -1054,7 +1048,7 @@ _0DB7:
 	GenderMsgBox msg_0543_T20R0101_00081, msg_0543_T20R0101_00082
 	WaitButton
 	CloseMsg
-	SetVar VAR_UNK_412F, 1
+	SetVar VAR_SCENE_ELMS_LAB_SPIKY_PICHU, 1
 	AddVar VAR_TEMP_x4006, 1
 	ReleaseAll
 	End
@@ -1268,7 +1262,7 @@ _0FFF:
 	NPCMsg msg_0543_T20R0101_00090
 	WaitButton
 	CloseMsg
-	SetVar VAR_UNK_412F, 2
+	SetVar VAR_SCENE_ELMS_LAB_SPIKY_PICHU, 2
 	ReleaseAll
 	End
 

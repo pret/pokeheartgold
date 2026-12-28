@@ -1917,11 +1917,11 @@ BOOL ScrCmd_681(ScriptContext *ctx) {
     return TRUE;
 }
 
-BOOL ScrCmd_154(ScriptContext *ctx) {
-    u16 r4 = ScriptGetVar(ctx);
-    u16 *r6 = ScriptGetVarPointer(ctx);
-    u16 sp0 = ScriptGetVar(ctx);
-    sub_0203F198(ctx->fieldSystem->taskman, r6, ctx->fieldSystem->saveData, r4, sp0);
+BOOL ScrCmd_DressUp(ScriptContext *ctx) {
+    u16 partyMon = ScriptGetVar(ctx);
+    u16 *varOut = ScriptGetVarPointer(ctx);
+    u16 isFirstTime = ScriptGetVar(ctx);
+    sub_0203F198(ctx->fieldSystem->taskman, varOut, ctx->fieldSystem->saveData, partyMon, isFirstTime);
     return TRUE;
 }
 
@@ -4786,7 +4786,7 @@ BOOL ScrCmd_PlaceStarterBallsInElmsLab(ScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL ScrCmd_622(ScriptContext *ctx) {
+BOOL ScrCmd_GetObjectFacing(ScriptContext *ctx) {
     u16 objectId = ScriptReadHalfword(ctx);
     u16 *p_ret = ScriptGetVarPointer(ctx);
     LocalMapObject *object = MapObjectManager_GetFirstActiveObjectByID(ctx->fieldSystem->mapObjectManager, objectId);

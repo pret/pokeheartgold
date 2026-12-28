@@ -65,7 +65,7 @@ _0094:
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _00F6
 	TouchscreenMenuShow
-	ClearFlag FLAG_UNK_067
+	ClearFlag FLAG_DAYCARE_HAS_EGG
 	ResetDaycareEgg
 	Compare VAR_UNK_408E, 3
 	GoToIfNe _00EB
@@ -98,7 +98,7 @@ _0114:
 	PlayFanfare SEQ_ME_TAMAGO_GET
 	WaitFanfare
 	GiveDaycareEgg
-	ClearFlag FLAG_UNK_067
+	ClearFlag FLAG_DAYCARE_HAS_EGG
 	Compare VAR_UNK_408E, 3
 	GoToIfNe _0146
 	NPCMsg msg_0439_00011
@@ -264,7 +264,7 @@ _02F4:
 	PutMonInDaycare VAR_SPECIAL_x8000
 	Call _038B
 	GetTailDaycareMonSpeciesAndNick VAR_SPECIAL_x8001
-	SetFlag FLAG_UNK_068
+	SetFlag FLAG_PUT_MON_IN_DAYCARE
 	GetDaycareState VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 2
 	GoToIfEq _0363

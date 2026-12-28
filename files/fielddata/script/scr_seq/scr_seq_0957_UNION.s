@@ -815,11 +815,11 @@ scr_seq_UNION_007:
 
 _0C1F:
 	ScrCmd_262
-	CallIfSet FLAG_UNK_069, _0C87
+	CallIfSet FLAG_GOT_UNION_ROOM_INTRO, _0C87
 	TouchscreenMenuHide
 _0C2E:
-	CallIfUnset FLAG_UNK_069, _0C8C
-	SetFlag FLAG_UNK_069
+	CallIfUnset FLAG_GOT_UNION_ROOM_INTRO, _0C8C
+	SetFlag FLAG_GOT_UNION_ROOM_INTRO
 	MenuInitStdGmm 21, 11, 0, 1, VAR_SPECIAL_RESULT
 	MenuItemAdd 11, 255, 0
 	MenuItemAdd 169, 255, 1

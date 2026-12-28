@@ -20,14 +20,14 @@ scr_seq_D37R0103_003:
 	MakeObjectVisible obj_D37R0103_stop_7
 	MakeObjectVisible obj_D37R0103_stop_8
 	MakeObjectVisible obj_D37R0103_stop_9
-	GoToIfSet FLAG_UNK_096, _0059
-	GoToIfSet FLAG_UNK_097, _01BE
-	GoToIfSet FLAG_UNK_098, _0207
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_1, _0059
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_2, _01BE
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_3, _0207
 	End
 
 _0059:
-	GoToIfSet FLAG_UNK_097, _00B3
-	GoToIfSet FLAG_UNK_098, _013E
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_2, _00B3
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_3, _013E
 	ScrCmd_109 0, 9
 	MovePersonFacing obj_D37R0103_tsure_poke_static_machoke, 19, 0, 16, DIR_SOUTH
 	MovePersonFacing obj_D37R0103_babyboy1_5_3, 19, 0, 18, DIR_NORTH
@@ -37,7 +37,7 @@ _0059:
 	End
 
 _00B3:
-	GoToIfSet FLAG_UNK_098, _02BF
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_3, _02BF
 	ScrCmd_109 0, 9
 	MovePersonFacing obj_D37R0103_tsure_poke_static_machoke, 19, 0, 16, DIR_SOUTH
 	MovePersonFacing obj_D37R0103_babyboy1_5_3, 19, 0, 18, DIR_NORTH
@@ -66,7 +66,7 @@ _013E:
 	End
 
 _01BE:
-	GoToIfSet FLAG_UNK_098, _0245
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_3, _0245
 	MovePersonFacing obj_D37R0103_tsure_poke_static_machoke_2, 3, 0, 14, DIR_WEST
 	MovePersonFacing obj_D37R0103_babyboy1_5_2, 1, 0, 14, DIR_NORTH
 	MovePersonFacing obj_D37R0103_stop_4, 1, 0, 13, DIR_NORTH
@@ -115,7 +115,7 @@ _02BF:
 	End
 
 scr_seq_D37R0103_000:
-	GoToIfSet FLAG_UNK_096, _03C9
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_1, _03C9
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	NPCMsg msg_0118_D37R0103_00000
@@ -126,7 +126,7 @@ scr_seq_D37R0103_000:
 	ApplyMovement obj_D37R0103_stop_2, _0504
 	ApplyMovement obj_D37R0103_stop_3, _0504
 	WaitMovement
-	SetFlag FLAG_UNK_096
+	SetFlag FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_1
 	ScrCmd_109 0, 9
 	ReleaseAll
 	End
@@ -156,9 +156,9 @@ _0416:
 	GoTo _03C9
 
 _041C:
-	GoToIfSet FLAG_UNK_097, _03C9
-	ScrCmd_622 4, VAR_TEMP_x4000
-	Compare VAR_TEMP_x4000, 0
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_2, _03C9
+	GetObjectFacing obj_D37R0103_gsfighter_2, VAR_TEMP_x4000
+	Compare VAR_TEMP_x4000, DIR_NORTH
 	GoToIfNe _0440
 	GoTo _0446
 
@@ -176,14 +176,14 @@ _0446:
 	ApplyMovement obj_D37R0103_stop_5, _050C
 	ApplyMovement obj_D37R0103_stop_6, _050C
 	WaitMovement
-	SetFlag FLAG_UNK_097
+	SetFlag FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_2
 	ReleaseAll
 	End
 
 _0483:
-	GoToIfSet FLAG_UNK_098, _03C9
-	ScrCmd_622 4, VAR_TEMP_x4000
-	Compare VAR_TEMP_x4000, 1
+	GoToIfSet FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_3, _03C9
+	GetObjectFacing obj_D37R0103_gsfighter_2, VAR_TEMP_x4000
+	Compare VAR_TEMP_x4000, DIR_SOUTH
 	GoToIfNe _04A7
 	GoTo _04AD
 
@@ -201,7 +201,7 @@ _04AD:
 	ApplyMovement obj_D37R0103_stop_8, _0514
 	ApplyMovement obj_D37R0103_stop_9, _0514
 	WaitMovement
-	SetFlag FLAG_UNK_098
+	SetFlag FLAG_GOLDENROD_DEPT_STORE_B1F_CRATE_MOVED_3
 	ReleaseAll
 	End
 

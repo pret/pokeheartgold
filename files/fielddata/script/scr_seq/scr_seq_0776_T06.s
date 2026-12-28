@@ -103,7 +103,7 @@ _013F:
 	CloseMsg
 	ApplyMovement obj_T06_daigo, _0188
 	WaitMovement
-	SetVar VAR_UNK_4130, 2
+	SetVar VAR_SCENE_SAFFRON, 2
 	HidePerson obj_T06_daigo
 	SetFlag FLAG_HIDE_VERMILION_CITY_STEVEN
 	ReleaseAll

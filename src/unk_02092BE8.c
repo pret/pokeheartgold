@@ -319,7 +319,7 @@ BOOL sub_02093134(FieldSystem *sys, Pokemon *mon) {
     return TRUE;
 }
 
-BOOL sub_0209316C(FieldSystem *sys) {
+BOOL FieldSystem_TryTriggerDayCareCall(FieldSystem *sys) {
     SaveVarsFlags *state = Save_VarsFlags_Get(sys->saveData);
     if (SavePokegear_IsNumberRegistered(SaveData_Pokegear_Get(sys->saveData), PHONE_CONTACT_DAY_C_MAN) == 0xff) {
         return FALSE;

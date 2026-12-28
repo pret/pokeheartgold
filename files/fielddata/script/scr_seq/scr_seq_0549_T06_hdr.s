@@ -10,7 +10,7 @@
 	InitScriptEntryEnd
 
 scr_seq_T06_map_scripts_2:
-	InitScriptGoToIfEqual VAR_UNK_4130, 1, _EV_scr_seq_T06_013 + 1
+	InitScriptGoToIfEqual VAR_SCENE_SAFFRON, 1, _EV_scr_seq_T06_013 + 1
 	InitScriptFrameTableEnd
 
 	InitScriptEnd

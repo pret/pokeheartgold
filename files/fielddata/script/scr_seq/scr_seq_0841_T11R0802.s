@@ -80,7 +80,7 @@ _00E9:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	SetFlag FLAG_UNK_087
+	SetFlag FLAG_RETURNED_LOST_ITEM_TO_MIMIC
 	SetFlag FLAG_SYS_QUEUE_IRWIN_CALL
 	SetVar VAR_UNK_40FF, 2
 	End

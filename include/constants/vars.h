@@ -278,7 +278,7 @@
 #define VAR_SCENE_MR_POKEMONS_HOUSE                   0x4107
 #define VAR_SCENE_ELMS_LAB                            0x4108
 #define VAR_UNK_4109                                  0x4109
-#define VAR_UNK_410A                                  0x410A
+#define VAR_SCENE_GOLDENROD_GYM                       0x410A
 #define VAR_UNK_410B                                  0x410B
 #define VAR_UNK_410C                                  0x410C
 #define VAR_UNK_410D                                  0x410D
@@ -315,8 +315,8 @@
 #define VAR_UNK_412C                                  0x412C
 #define VAR_UNK_412D                                  0x412D
 #define VAR_UNK_412E                                  0x412E
-#define VAR_UNK_412F                                  0x412F
-#define VAR_UNK_4130                                  0x4130
+#define VAR_SCENE_ELMS_LAB_SPIKY_PICHU                0x412F
+#define VAR_SCENE_SAFFRON                             0x4130
 #define VAR_UNK_4131                                  0x4131
 #define VAR_UNK_4132                                  0x4132
 #define VAR_UNK_4133                                  0x4133

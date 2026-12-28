@@ -940,7 +940,7 @@
 	.short \arg0
 	.endm
 
-	.macro ScrCmd_154 arg0, arg1, arg2
+	.macro DressUp arg0, arg1, arg2
 	.short 154
 	.short \arg0
 	.short \arg1
@@ -3527,7 +3527,7 @@
 	.short 621
 	.endm
 
-	.macro ScrCmd_622 arg0, arg1
+	.macro GetObjectFacing arg0, arg1
 	.short 622
 	.short \arg0
 	.short \arg1

@@ -508,7 +508,7 @@ scr_seq_T03R0101_019:
 	NPCMsg msg_0464_T03R0101_00013
 	WaitButton
 	CloseMsg
-	SetVar VAR_UNK_4130, 5
+	SetVar VAR_SCENE_SAFFRON, 5
 	ReleaseAll
 	End
 

@@ -12,8 +12,8 @@ scr_seq_R39R0101_000:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_0AA, _002C
-	SetFlag FLAG_UNK_0A8
+	GoToIfSet FLAG_CURED_MILTANK, _002C
+	SetFlag FLAG_SPOKE_TO_MOOMOO_FARM_OWNER
 	NPCMsg msg_0397_R39R0101_00000
 	WaitButton
 	CloseMsg
@@ -99,7 +99,7 @@ scr_seq_R39R0101_001:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_0AA, _0158
+	GoToIfSet FLAG_CURED_MILTANK, _0158
 	NPCMsg msg_0397_R39R0101_00007
 	WaitButton
 	CloseMsg

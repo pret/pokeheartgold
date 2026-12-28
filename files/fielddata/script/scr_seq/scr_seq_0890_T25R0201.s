@@ -12,7 +12,7 @@ scr_seq_T25R0201_000:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_089, _0081
+	GoToIfSet FLAG_GOT_BICYCLE, _0081
 	NPCMsg msg_0584_T25R0201_00000
 	TouchscreenMenuHide
 	GetMenuChoice VAR_SPECIAL_RESULT
@@ -33,7 +33,7 @@ _0042:
 
 _0065:
 	GiveItemNoCheck ITEM_BICYCLE, 1
-	SetFlag FLAG_UNK_089
+	SetFlag FLAG_GOT_BICYCLE
 	CloseMsg
 	TouchscreenMenuShow
 	ReleaseAll

@@ -155,7 +155,7 @@ scr_seq_T25R1005_006:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_08E, _0219
+	GoToIfSet FLAG_GOT_TM_FROM_GOLDENROD_DEPT_STORE_WOMAN, _0219
 	GetPartyLeadAlive VAR_SPECIAL_x8000
 	BufferMonSpeciesName 0, VAR_SPECIAL_x8000
 	NPCMsg msg_0596_T25R1005_00000
@@ -172,7 +172,7 @@ scr_seq_T25R1005_006:
 
 _01E3:
 	NPCMsg msg_0596_T25R1005_00001
-	SetVar VAR_SPECIAL_x8004, 354
+	SetVar VAR_SPECIAL_x8004, ITEM_TM27
 	SetVar VAR_SPECIAL_x8005, 1
 	CallStd std_obtain_item_verbose
 	CloseMsg
@@ -180,7 +180,7 @@ _01E3:
 
 _01FE:
 	NPCMsg msg_0596_T25R1005_00004
-	SetVar VAR_SPECIAL_x8004, 348
+	SetVar VAR_SPECIAL_x8004, ITEM_TM21
 	SetVar VAR_SPECIAL_x8005, 1
 	CallStd std_obtain_item_verbose
 	CloseMsg
@@ -188,7 +188,7 @@ _01FE:
 
 _0219:
 	NPCMsg msg_0596_T25R1005_00006
-	SetFlag FLAG_UNK_08E
+	SetFlag FLAG_GOT_TM_FROM_GOLDENROD_DEPT_STORE_WOMAN
 	WaitButton
 	CloseMsg
 	ReleaseAll

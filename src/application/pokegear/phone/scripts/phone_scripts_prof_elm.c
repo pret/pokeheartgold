@@ -22,7 +22,7 @@ static const u8 sPhoneCallData_ProfElm_MapScripts[][2] = {
 u16 PhoneCall_GetScriptId_ProfElm(PokegearPhoneCallContext *ctx, PokegearPhoneCallState *state) {
     u8 badgeCount;
     u8 hatchedEgg;
-    u8 gotEverstone;
+    u8 showedTogepi;
 
     if (state->isScriptedCall == 2) {
         state->scriptType = sPhoneCallData_ProfElm_MapScripts[state->predefinedScriptID][0];
@@ -51,11 +51,11 @@ u16 PhoneCall_GetScriptId_ProfElm(PokegearPhoneCallContext *ctx, PokegearPhoneCa
         return PHONE_SCRIPT_011;
     }
     hatchedEgg = Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_HATCHED_TOGEPI_EGG);
-    gotEverstone = Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_GOT_EVERSTONE_FROM_ELM);
+    showedTogepi = Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SHOWED_TOGEPI_TO_ELM);
     if (badgeCount < 7) {
         if (!hatchedEgg) {
             return PHONE_SCRIPT_012;
-        } else if (gotEverstone) {
+        } else if (showedTogepi) {
             return PHONE_SCRIPT_014 + (LCRandom() % 2);
         } else {
             return PHONE_SCRIPT_013;
@@ -73,7 +73,7 @@ u16 PhoneCall_GetScriptId_ProfElm(PokegearPhoneCallContext *ctx, PokegearPhoneCa
     if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_GOT_SS_TICKET_FROM_ELM)) {
         return PHONE_SCRIPT_019;
     }
-    if (!gotEverstone) {
+    if (!showedTogepi) {
         if (hatchedEgg) {
             return PHONE_SCRIPT_013;
         } else {

@@ -63,7 +63,7 @@ u16 ov101_021F42E4(PokegearPhoneCallContext *ctx, PokegearPhoneCallState *state,
         } else {
             return 0xFFFF;
         }
-    } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_087)) {
+    } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_RETURNED_LOST_ITEM_TO_MIMIC)) {
         if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A1)) {
             Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A1);
             return PHONE_SCRIPT_165;
