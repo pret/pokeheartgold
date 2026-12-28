@@ -36,11 +36,11 @@ _005F:
 	GoToIfEq _0087
 	Compare VAR_TEMP_x4000, 4
 	GoToIfEq _0087
-	ClearFlag FLAG_UNK_226
+	ClearFlag FLAG_HIDE_ROUTE_39_MILTANK
 	GoTo _008B
 
 _0087:
-	SetFlag FLAG_UNK_226
+	SetFlag FLAG_HIDE_ROUTE_39_MILTANK
 _008B:
 	GoToIfUnset FLAG_TRADE_LT_SURGE_PIKACHU, _00E3
 	GetPhoneBookRematch PHONE_CONTACT_LT__SURGE, VAR_TEMP_x4001
@@ -134,7 +134,7 @@ _01C7:
 _01CF:
 	WaitMovement
 	HidePerson obj_R39_gsgentleman
-	SetFlag FLAG_UNK_228
+	SetFlag FLAG_HIDE_ROUTE_39_BAOBA
 	ReleaseAll
 	SetVar VAR_UNK_408F, 1
 	End

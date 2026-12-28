@@ -232,7 +232,7 @@ _033E:
 	ScrCmd_309 77
 	ReleaseAll
 	SetVar VAR_UNK_40DB, 1
-	SetFlag FLAG_UNK_225
+	SetFlag FLAG_HIDE_POKEATHLON_DOME_OWNER
 	SetFlag FLAG_UNK_982
 	End
 

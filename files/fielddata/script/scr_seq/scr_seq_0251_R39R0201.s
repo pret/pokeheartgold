@@ -19,11 +19,11 @@ scr_seq_R39R0201_004:
 	GoToIfEq _0047
 	Compare VAR_TEMP_x4000, 2
 	GoToIfEq _0047
-	ClearFlag FLAG_UNK_226
+	ClearFlag FLAG_HIDE_ROUTE_39_MILTANK
 	End
 
 _0047:
-	SetFlag FLAG_UNK_226
+	SetFlag FLAG_HIDE_ROUTE_39_MILTANK
 	End
 
 scr_seq_R39R0201_000:
