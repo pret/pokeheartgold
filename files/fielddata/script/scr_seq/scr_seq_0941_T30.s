@@ -159,7 +159,7 @@ scr_seq_T30_001:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_0D1, _0262
+	GoToIfSet FLAG_DEFEATED_CLAIR, _0262
 	NPCMsg msg_0629_T30_00001
 	WaitButton
 	CloseMsg

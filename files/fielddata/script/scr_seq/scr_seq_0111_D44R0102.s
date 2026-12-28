@@ -243,13 +243,13 @@ scr_seq_D44R0102_001:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_0E2, _0340
+	GoToIfSet FLAG_SPOKE_TO_RIVAL_TRAINING_IN_DRAGONS_DEN, _0340
 	BufferPlayersName 0
 	BufferRivalsName 1
 	NPCMsg msg_0129_D44R0102_00007
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_0E2
+	SetFlag FLAG_SPOKE_TO_RIVAL_TRAINING_IN_DRAGONS_DEN
 	ReleaseAll
 	End
 

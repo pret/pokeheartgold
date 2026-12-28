@@ -24,7 +24,7 @@ _002D:
 scr_seq_P01R0307_001:
 	ScrCmd_609
 	LockAll
-	SetFlag FLAG_UNK_0ED
+	SetFlag FLAG_WAS_ASKED_TO_FIND_SAILOR_STANLY
 	GetPlayerCoords VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 19
 	GoToIfEq _0088
@@ -109,7 +109,7 @@ scr_seq_P01R0307_000:
 	NPCMsg msg_0263_P01R0307_00001
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_0ED
+	SetFlag FLAG_WAS_ASKED_TO_FIND_SAILOR_STANLY
 	ReleaseAll
 	End
 
