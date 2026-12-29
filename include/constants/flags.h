@@ -1722,7 +1722,7 @@
 
 // System flags
 
-#define SYS_FLAGS_BASE                                        0x960
+#define SYS_FLAGS_BASE                                        2400
 #define FLAG_UNK_960                                          0x960
 #define FLAG_SYS_HAVE_FOLLOWER                                0x961
 #define FLAG_SYS_STRENGTH_ACTIVE                              0x962
