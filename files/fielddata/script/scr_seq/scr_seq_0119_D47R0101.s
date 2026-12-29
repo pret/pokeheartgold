@@ -1139,14 +1139,14 @@ scr_seq_D47R0101_005:
 	BufferPlayersName 0
 	NPCMsg msg_0135_D47R0101_00027
 	CloseMsg
-	ClearFlag FLAG_UNK_99D
+	ClearFlag FLAG_SYS_QUEUED_SAFARI_AREA_SWAP
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	ScrCmd_716
 	RestoreOverworld
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	GoToIfSet FLAG_UNK_99D, _0EFC
+	GoToIfSet FLAG_SYS_QUEUED_SAFARI_AREA_SWAP, _0EFC
 	ReleaseAll
 	End
 

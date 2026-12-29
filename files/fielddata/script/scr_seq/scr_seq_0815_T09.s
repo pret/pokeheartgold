@@ -105,9 +105,9 @@ _016A:
 	WaitMovement
 	NPCMsg msg_0519_T09_00001
 _016F:
-	Compare VAR_UNK_4135, 7
+	Compare VAR_NUM_KANTO_BADGES, 7
 	GoToIfGe _018C
-	BufferInt 0, VAR_UNK_4135
+	BufferInt 0, VAR_NUM_KANTO_BADGES
 	NPCMsg msg_0519_T09_00004
 	WaitButton
 	CloseMsg

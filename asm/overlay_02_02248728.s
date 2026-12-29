@@ -16655,7 +16655,7 @@ _022503BA:
 	bne _02250404
 	ldr r0, [r4, #0xc]
 	bl Save_VarsFlags_Get
-	bl SetFlag99C
+	bl Save_VarsFlags_SetGotShinyLeafFlag
 	mov r1, #1
 	add r0, sp, #0
 	strb r1, [r0]

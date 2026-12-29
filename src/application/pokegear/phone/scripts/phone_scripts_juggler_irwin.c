@@ -43,29 +43,29 @@ u16 ov101_021F42E4(PokegearPhoneCallContext *ctx, PokegearPhoneCallState *state,
     }
     Save_VarsFlags_ClearFlagInArray(ctx->saveVarsFlags, FLAG_SYS_QUEUE_IRWIN_CALL);
     if (badgeCount >= 16) {
-        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A4)) {
-            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A4);
+        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_16_BADGES)) {
+            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_16_BADGES);
             return PHONE_SCRIPT_168;
         } else {
             return 0xFFFF;
         }
     } else if (PlayerProfile_TestBadgeFlag(ctx->playerProfile, BADGE_MARSH)) {
-        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A3)) {
-            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A3);
+        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_MARSH_BADGE)) {
+            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_MARSH_BADGE);
             return PHONE_SCRIPT_167;
         } else {
             return 0xFFFF;
         }
     } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SNORLAX_MEET)) {
-        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A2)) {
-            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A2);
+        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_WAKING_SNORLAX)) {
+            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_WAKING_SNORLAX);
             return PHONE_SCRIPT_166;
         } else {
             return 0xFFFF;
         }
     } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_RETURNED_LOST_ITEM_TO_MIMIC)) {
-        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A1)) {
-            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A1);
+        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_RETURNING_LOST_ITEM)) {
+            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_RETURNING_LOST_ITEM);
             return PHONE_SCRIPT_165;
         } else {
             return 0xFFFF;
@@ -73,8 +73,8 @@ u16 ov101_021F42E4(PokegearPhoneCallContext *ctx, PokegearPhoneCallState *state,
     } else if (Save_VarsFlags_FlypointFlagAction(ctx->saveVarsFlags, FLAG_ACTION_CHECK, FLYPOINT_VERMILION)) {
         return PHONE_SCRIPT_164;
     } else if (CheckGameClearFlag(ctx->saveVarsFlags)) {
-        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A5)) {
-            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A5);
+        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_VERMILION_ARRIVAL)) {
+            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_VERMILION_ARRIVAL);
             return PHONE_SCRIPT_163;
         } else {
             return 0xFFFF;
@@ -84,15 +84,15 @@ u16 ov101_021F42E4(PokegearPhoneCallContext *ctx, PokegearPhoneCallState *state,
     } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_BEAT_RADIO_TOWER_ROCKETS)) {
         return PHONE_SCRIPT_161;
     } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_ROCKET_HIDEOUT_CLEARED)) {
-        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A0)) {
-            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_9A0);
+        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_CLEARING_ROCKET_HIDEOUT)) {
+            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_CLEARING_ROCKET_HIDEOUT);
             return PHONE_SCRIPT_160;
         } else {
             return 0xFFFF;
         }
     } else if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_HEALED_AMPHAROS)) {
-        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_99F)) {
-            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_UNK_99F);
+        if (!Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_HEALING_AMPHAROS)) {
+            Save_VarsFlags_SetFlagInArray(ctx->saveVarsFlags, FLAG_SYS_GOT_IRWIN_CALL_AFTER_HEALING_AMPHAROS);
             return PHONE_SCRIPT_159;
         } else {
             return 0xFFFF;

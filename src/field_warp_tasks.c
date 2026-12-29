@@ -421,12 +421,12 @@ static BOOL FieldTask_ContinueGame_Normal(TaskManager *taskManager) {
 
     switch (*state_p) {
     case 0:
-        if (CheckFlag966(varsFlags)) {
+        if (Save_VarsFlags_CheckCommErrorFlag(varsFlags)) {
             localFieldData = Save_LocalFieldData_Get(fieldSystem->saveData);
             if (_IsPlayerStandingInFrontOfUnionRoomReception(fieldSystem)) {
                 _SetDynamicWarpToUnionRoomExit(fieldSystem);
             }
-            ClearFlag966(varsFlags);
+            Save_VarsFlags_ClearCommErrorFlag(varsFlags);
             sub_02052F94(fieldSystem, LocalFieldData_GetDynamicWarp(localFieldData));
             sub_02053284(fieldSystem);
             sub_02053038(fieldSystem, FALSE);
@@ -506,7 +506,7 @@ TaskManager *CallFieldTask_ContinueGame_CommError(FieldSystem *fieldSystem) {
         if (_IsPlayerStandingInFrontOfUnionRoomReception(fieldSystem)) {
             varsFlags = Save_VarsFlags_Get(fieldSystem->saveData);
             _SetDynamicWarpToUnionRoomExit(fieldSystem);
-            SetFlag966(varsFlags);
+            Save_VarsFlags_SetCommErrorFlag(varsFlags);
         } else {
             return CallFieldTask_ContinueGame_Normal(fieldSystem);
         }

@@ -289,7 +289,7 @@ void CallTask_GameClear(TaskManager *taskman, u16 vsTrainerRed) {
     SaveArray_Party_Get(fieldSystem->saveData);
     Location_SetToPlayerRoom(dynamicWarp);
     Location_SetToOutsidePlayerHome(spawnWarp);
-    SetFlag966(varsFlags);
+    Save_VarsFlags_SetCommErrorFlag(varsFlags);
     SetGameClearFlag(varsFlags);
     PlayerProfile_SetGameClearFlag(profile);
 

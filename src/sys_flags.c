@@ -13,19 +13,19 @@ struct MusicOverride {
 };
 
 static const struct MusicOverride sMusicOverrideMap[] = {
-    { MAP_NATIONAL_PARK,                                FLAG_SYS_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE_D5 },
-    { MAP_ROUTE_35_NATIONAL_PARK_POKEATHALON_GATEHOUSE, FLAG_SYS_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE    },
-    { MAP_ROUTE_36_NATIONAL_PARK_GATEHOUSE,             FLAG_SYS_BUG_CONTEST_ACTIVE,     SEQ_GS_TAIKAIMAE    },
-    { MAP_CERULEAN_GYM,                                 FLAG_UNK_994,                    SEQ_GS_EYE_ROCKET   },
-    { MAP_ROUTE_24,                                     FLAG_UNK_995,                    SEQ_GS_EYE_ROCKET   },
-    { MAP_PAL_PARK,                                     FLAG_UNK_999,                    SEQ_GS_SAFARI_FIELD },
-    { MAP_GOLDENROD_RADIO_TOWER_1F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_2F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_3F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_4F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_5F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_OBSERVATION_DECK,       FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
-    { MAP_GOLDENROD_RADIO_TOWER_ELEVATOR,               FLAG_SYS_ROCKET_TAKEOVER_ACTIVE, SEQ_GS_SENKYO       },
+    { MAP_NATIONAL_PARK,                                FLAG_SYS_BUG_CONTEST_ACTIVE,         SEQ_GS_TAIKAIMAE_D5 },
+    { MAP_ROUTE_35_NATIONAL_PARK_POKEATHALON_GATEHOUSE, FLAG_SYS_BUG_CONTEST_ACTIVE,         SEQ_GS_TAIKAIMAE    },
+    { MAP_ROUTE_36_NATIONAL_PARK_GATEHOUSE,             FLAG_SYS_BUG_CONTEST_ACTIVE,         SEQ_GS_TAIKAIMAE    },
+    { MAP_CERULEAN_GYM,                                 FLAG_SYS_CERULEAN_GYM_ROCKET_ACTIVE, SEQ_GS_EYE_ROCKET   },
+    { MAP_ROUTE_24,                                     FLAG_SYS_ROUTE_24_ROCKET_ACTIVE,     SEQ_GS_EYE_ROCKET   },
+    { MAP_PAL_PARK,                                     FLAG_SYS_CATCHING_SHOW_ACTIVE,       SEQ_GS_SAFARI_FIELD },
+    { MAP_GOLDENROD_RADIO_TOWER_1F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE,     SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_2F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE,     SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_3F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE,     SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_4F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE,     SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_5F,                     FLAG_SYS_ROCKET_TAKEOVER_ACTIVE,     SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_OBSERVATION_DECK,       FLAG_SYS_ROCKET_TAKEOVER_ACTIVE,     SEQ_GS_SENKYO       },
+    { MAP_GOLDENROD_RADIO_TOWER_ELEVATOR,               FLAG_SYS_ROCKET_TAKEOVER_ACTIVE,     SEQ_GS_SENKYO       },
 };
 
 void SetScriptFlag(SaveVarsFlags *state, u16 flag_id) {
@@ -85,8 +85,8 @@ BOOL Save_VarsFlags_CheckHaveFollower(SaveVarsFlags *state) {
     return CheckScriptFlag(state, FLAG_SYS_HAVE_FOLLOWER);
 }
 
-void SetFlag99C(SaveVarsFlags *state) {
-    SetScriptFlag(state, FLAG_UNK_99C);
+void Save_VarsFlags_SetGotShinyLeafFlag(SaveVarsFlags *state) {
+    SetScriptFlag(state, FLAG_SYS_GOT_SHINY_LEAF);
 }
 
 void Save_VarsFlags_SetStepTakenFlag(SaveVarsFlags *state) {
@@ -177,16 +177,16 @@ u16 GetOverriddenMapMusic(SaveVarsFlags *state, u32 map_no) {
     return 0;
 }
 
-void SetFlag966(SaveVarsFlags *state) {
-    SetScriptFlag(state, FLAG_UNK_966);
+void Save_VarsFlags_SetCommErrorFlag(SaveVarsFlags *state) {
+    SetScriptFlag(state, FLAG_SYS_IS_COMM_ERROR);
 }
 
-void ClearFlag966(SaveVarsFlags *state) {
-    ClearScriptFlag(state, FLAG_UNK_966);
+void Save_VarsFlags_ClearCommErrorFlag(SaveVarsFlags *state) {
+    ClearScriptFlag(state, FLAG_SYS_IS_COMM_ERROR);
 }
 
-BOOL CheckFlag966(SaveVarsFlags *state) {
-    return CheckScriptFlag(state, FLAG_UNK_966);
+BOOL Save_VarsFlags_CheckCommErrorFlag(SaveVarsFlags *state) {
+    return CheckScriptFlag(state, FLAG_SYS_IS_COMM_ERROR);
 }
 
 BOOL CheckMetBill(SaveVarsFlags *state) {
@@ -214,7 +214,7 @@ BOOL Save_VarsFlags_CheckSafariSysFlag(SaveVarsFlags *state) {
 }
 
 BOOL Save_VarsFlags_CheckBugContestFlag(SaveVarsFlags *state) {
-    return CheckScriptFlag(state, FLAG_UNK_996);
+    return CheckScriptFlag(state, FLAG_SYS_BUG_CONTEST_ACTIVE_2);
 }
 
 void Save_VarsFlags_SetPalParkSysFlag(SaveVarsFlags *state) {
@@ -308,7 +308,7 @@ BOOL CheckSolvedLtSurgeGym(SaveVarsFlags *state) {
 }
 
 BOOL CheckFlag982(SaveVarsFlags *state) {
-    return CheckScriptFlag(state, FLAG_UNK_982);
+    return CheckScriptFlag(state, FLAG_SYS_POKEATHLON_AVAILABLE);
 }
 
 BOOL CheckUnlockedPokeBallsInMarts(SaveVarsFlags *state) {
@@ -316,7 +316,7 @@ BOOL CheckUnlockedPokeBallsInMarts(SaveVarsFlags *state) {
 }
 
 BOOL CheckFlag997(SaveVarsFlags *state) {
-    return CheckScriptFlag(state, FLAG_UNK_997);
+    return CheckScriptFlag(state, FLAG_SYS_GOT_APRIBLENDER);
 }
 
 void Save_SetSuppressSurfMusicSysFlag(SaveVarsFlags *state) {
@@ -341,8 +341,8 @@ BOOL CheckRocketHideoutCleared(SaveVarsFlags *state) {
 
 void ChangeFlag99D(SaveVarsFlags *state, BOOL set) {
     if (set) {
-        SetScriptFlag(state, FLAG_UNK_99D);
+        SetScriptFlag(state, FLAG_SYS_QUEUED_SAFARI_AREA_SWAP);
     } else {
-        ClearScriptFlag(state, FLAG_UNK_99D);
+        ClearScriptFlag(state, FLAG_SYS_QUEUED_SAFARI_AREA_SWAP);
     }
 }

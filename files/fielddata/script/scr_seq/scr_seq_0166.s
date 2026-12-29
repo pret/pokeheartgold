@@ -23,7 +23,7 @@ scr_seq_0166_000:
 	ScrCmd_609
 	LockAll
 	SetVar VAR_SPECIAL_RESULT, 7
-	ClearFlag FLAG_UNK_966
+	ClearFlag FLAG_SYS_IS_COMM_ERROR
 	SetVar VAR_UNK_4133, 0
 	ReleaseAll
 	End
@@ -94,7 +94,7 @@ _00DA:
 _0118:
 	ScrCmd_283
 	SetVar VAR_UNK_4133, 0
-	ClearFlag FLAG_UNK_966
+	ClearFlag FLAG_SYS_IS_COMM_ERROR
 	NPCMsg msg_0043_00011
 	WaitButton
 	CloseMsg
@@ -247,7 +247,7 @@ _038D:
 	GoTo _03B4
 	End
 _0395:
-	SetFlag FLAG_UNK_966
+	SetFlag FLAG_SYS_IS_COMM_ERROR
 	SetVar VAR_UNK_4133, 5
 	GoTo _03B4
 	End
@@ -292,7 +292,7 @@ _03FE:
 	ScrCmd_587
 	Wait 10, VAR_SPECIAL_RESULT
 	ScrCmd_235 VAR_TEMP_x4002
-	ClearFlag FLAG_UNK_966
+	ClearFlag FLAG_SYS_IS_COMM_ERROR
 	SetVar VAR_UNK_4133, 0
 	GoTo _0443
 

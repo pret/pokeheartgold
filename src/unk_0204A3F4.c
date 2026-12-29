@@ -171,11 +171,11 @@ void sub_0204A6A8(FieldSystem *fieldSystem) {
     warp->x = x;
     warp->y = z;
     warp->direction = DIR_NORTH;
-    SetFlag966(Save_VarsFlags_Get(fieldSystem->saveData));
+    Save_VarsFlags_SetCommErrorFlag(Save_VarsFlags_Get(fieldSystem->saveData));
 }
 
 void sub_0204A6E8(FieldSystem *fieldSystem) {
-    ClearFlag966(Save_VarsFlags_Get(fieldSystem->saveData));
+    Save_VarsFlags_ClearCommErrorFlag(Save_VarsFlags_Get(fieldSystem->saveData));
 }
 
 u32 sub_0204A6F8(SaveData *saveData, u32 towerMode) {

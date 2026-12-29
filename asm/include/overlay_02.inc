@@ -281,7 +281,7 @@
 .public EventObjectMovementMan_IsFinish
 .public EventObjectMovementMan_Delete
 .public Save_VarsFlags_CheckHaveFollower
-.public SetFlag99C
+.public Save_VarsFlags_SetGotShinyLeafFlag
 .public Save_VarsFlags_CheckAlphPuzzleFlag
 .public Save_VarsFlags_CheckSafariSysFlag
 .public Save_VarsFlags_CheckBugContestFlag

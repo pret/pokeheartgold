@@ -13,7 +13,7 @@
 
 scr_seq_R47_000:
 	SetVar VAR_UNK_40EB, 1
-	SetFlag FLAG_UNK_9C9
+	SetFlag FLAG_SYS_VISITED_ROUTE_47
 	GetGameVersion VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 7
 	GoToIfNe _004F

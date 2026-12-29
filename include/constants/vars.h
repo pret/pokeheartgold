@@ -321,7 +321,7 @@
 #define VAR_UNK_4132                                  0x4132
 #define VAR_UNK_4133                                  0x4133
 #define VAR_MIDGAME_BADGES                            0x4134
-#define VAR_UNK_4135                                  0x4135
+#define VAR_NUM_KANTO_BADGES                          0x4135
 #define VAR_SAVED_LOTO_PRIZE                          0x4136
 #define VAR_UNK_4137                                  0x4137
 #define VAR_MYSTERY_GIFT_CHECK                        0x4138

@@ -172,7 +172,7 @@ _0222:
 	WaitMovement
 	Call _0BCA
 	ScrCmd_606
-	ClearFlag FLAG_UNK_966
+	ClearFlag FLAG_SYS_IS_COMM_ERROR
 	SetVar VAR_UNK_4133, 0
 	SetVar VAR_UNK_4133, 0
 	ReleaseAll
@@ -661,7 +661,7 @@ _0AAB:
 
 _0ABA:
 	SetVar VAR_UNK_4133, 1
-	SetFlag FLAG_UNK_966
+	SetFlag FLAG_SYS_IS_COMM_ERROR
 	NPCMsgVar msg_0046_00066
 	WaitButtonOrDelay 45
 	ScrCmd_257 96
@@ -830,18 +830,18 @@ _0D14:
 	Compare VAR_SPECIAL_RESULT, 255
 	GoToIfEq _0E34
 	SetVar VAR_UNK_4133, 2
-	SetFlag FLAG_UNK_966
+	SetFlag FLAG_SYS_IS_COMM_ERROR
 	CallStd std_prompt_save
 	CopyVar VAR_SPECIAL_RESULT, VAR_TEMP_x4000
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfEq _0D70
 	SetVar VAR_UNK_4133, 0
-	ClearFlag FLAG_UNK_966
+	ClearFlag FLAG_SYS_IS_COMM_ERROR
 	GoTo _0359
 
 _0D70:
 	SetVar VAR_UNK_4133, 2
-	SetFlag FLAG_UNK_966
+	SetFlag FLAG_SYS_IS_COMM_ERROR
 	NPCMsg msg_0046_00077
 	CloseMsg
 	ScrCmd_600

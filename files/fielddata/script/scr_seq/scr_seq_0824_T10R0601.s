@@ -67,7 +67,7 @@ _00AE:
 	BufferPlayersName 0
 	GenderMsgBox msg_0527_T10R0601_00000, msg_0527_T10R0601_00001
 	CloseMsg
-	Compare VAR_UNK_4135, 8
+	Compare VAR_NUM_KANTO_BADGES, 8
 	GoToIfLt _00E8
 	TrainerBattle TRAINER_CHAMPION_LANCE_2, 0, 0, 0
 	GoTo _00F0

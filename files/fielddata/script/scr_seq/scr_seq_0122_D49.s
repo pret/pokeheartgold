@@ -233,7 +233,7 @@ _033E:
 	ReleaseAll
 	SetVar VAR_UNK_40DB, 1
 	SetFlag FLAG_HIDE_POKEATHLON_DOME_OWNER
-	SetFlag FLAG_UNK_982
+	SetFlag FLAG_SYS_POKEATHLON_AVAILABLE
 	End
 
 	.balign 4, 0
@@ -719,7 +719,7 @@ scr_seq_D49_015:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfUnset FLAG_UNK_997, _093E
+	GoToIfUnset FLAG_SYS_GOT_APRIBLENDER, _093E
 	NPCMsg msg_0137_D49_00025
 _08D1:
 	TouchscreenMenuHide
@@ -764,7 +764,7 @@ _093E:
 	PlayFanfare SEQ_ME_KEYITEM
 	WaitFanfare
 	NPCMsg msg_0137_D49_00028
-	SetFlag FLAG_UNK_997
+	SetFlag FLAG_SYS_GOT_APRIBLENDER
 	NPCMsg msg_0137_D49_00029
 	GoTo _08D1
 	End
@@ -829,7 +829,7 @@ scr_seq_D49_019:
 	LockAll
 	FacePlayer
 	SetVar VAR_TEMP_x4007, 0
-	GoToIfUnset FLAG_UNK_997, _095F
+	GoToIfUnset FLAG_SYS_GOT_APRIBLENDER, _095F
 _0A1D:
 	ShowMoneyBox 21, 1
 	ScrCmd_741 VAR_TEMP_x4007, VAR_SPECIAL_x8000, VAR_SPECIAL_x8001, VAR_SPECIAL_x8002
@@ -938,7 +938,7 @@ scr_seq_D49_020:
 	LockAll
 	FacePlayer
 	SetVar VAR_TEMP_x4007, 1
-	GoToIfUnset FLAG_UNK_997, _095F
+	GoToIfUnset FLAG_SYS_GOT_APRIBLENDER, _095F
 	GoTo _0A1D
 	End
 
@@ -947,7 +947,7 @@ scr_seq_D49_021:
 	LockAll
 	FacePlayer
 	SetVar VAR_TEMP_x4007, 2
-	GoToIfUnset FLAG_UNK_997, _095F
+	GoToIfUnset FLAG_SYS_GOT_APRIBLENDER, _095F
 	GoTo _0A1D
 	End
 
