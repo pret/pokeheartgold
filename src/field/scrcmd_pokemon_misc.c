@@ -756,40 +756,40 @@ static u32 ov01_02201B2C(u32 unkA) {
 }
 
 // Related to Pokeathlon "Ball Sign"- whatever that is
-BOOL ScrCmd_724(ScriptContext *ctx) {
+BOOL ScrCmd_GetPokeathlonStat(ScriptContext *ctx) {
     u8 unkVar = ScriptGetVar(ctx);
     u16 *unkPtrA = ScriptGetVarPointer(ctx);
 
-    Pokeathlon_UnkSubStruct_B00 *unkPtrB = PokeathlonSave_GetUnkB00(Save_Pokeathlon_Get(ctx->fieldSystem->saveData));
+    const Pokeathlon_UnkSubStruct_B00 *unkPtrB = PokeathlonSave_GetUnkB00_Const(Save_Pokeathlon_Get(ctx->fieldSystem->saveData));
 
     if (unkVar <= 9) {
         *unkPtrA = ov01_02201B2C(unkPtrB->unk44[unkVar]);
         return FALSE;
     }
 
-    switch (unkVar - 10) {
-    case 0:
+    switch (unkVar) {
+    case 10:
         *unkPtrA = ov01_02201B2C(unkPtrB->unk8);
         break;
-    case 1:
+    case 11:
         *unkPtrA = ov01_02201B2C(unkPtrB->unk70);
         break;
-    case 2:
+    case 12:
         *unkPtrA = ov01_02201B2C(unkPtrB->unk4);
         break;
-    case 3:
+    case 13:
         *unkPtrA = ov01_02201B2C(unkPtrB->unk14);
         break;
-    case 4:
+    case 14:
         *unkPtrA = ov01_02201B2C(unkPtrB->unk1C);
         break;
-    case 5:
+    case 15:
         *unkPtrA = ov01_02201B2C(unkPtrB->unk24);
         break;
-    case 6:
+    case 16:
         *unkPtrA = ov01_02201B2C(unkPtrB->unk2C);
         break;
-    case 7:
+    case 17:
         *unkPtrA = ov01_02201B2C(unkPtrB->unk30);
         break;
     default:
@@ -801,13 +801,13 @@ BOOL ScrCmd_724(ScriptContext *ctx) {
 }
 
 // This does something with pokeathlon records like "number times jumped"
-BOOL ScrCmd_725(ScriptContext *ctx) {
+BOOL ScrCmd_AdjustPokeathlonFame(ScriptContext *ctx) {
     s32 val;
 
     u8 unkA = ScriptReadByte(ctx);
     u32 unkB = ScriptGetVar(ctx);
 
-    Pokeathlon_UnkSubStruct_B00 *unkPtr = PokeathlonSave_GetAgainUnkB00(Save_Pokeathlon_Get(ctx->fieldSystem->saveData));
+    Pokeathlon_UnkSubStruct_B00 *unkPtr = PokeathlonSave_GetUnkB00_Mut(Save_Pokeathlon_Get(ctx->fieldSystem->saveData));
 
     if (unkA == 0) {
         val = unkPtr->unk70 + unkB;

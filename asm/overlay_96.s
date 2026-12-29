@@ -1368,7 +1368,7 @@ ov96_021E6A00: ; 0x021E6A00
 	ldr r0, [r4, r0]
 	ldr r0, [r0]
 	bl Save_Pokeathlon_Get
-	bl PokeathlonSave_GetAgainUnkB00
+	bl PokeathlonSave_GetUnkB00_Mut
 	add r5, r0, #0
 	mov r0, #9
 	lsl r0, r0, #8
@@ -2669,7 +2669,7 @@ _021E7416:
 	ldr r0, [r5, r0]
 	ldr r0, [r0]
 	bl Save_Pokeathlon_Get
-	bl PokeathlonSave_GetUnkB00
+	bl PokeathlonSave_GetUnkB00_Const
 	add r6, r0, #0
 	bl sub_02031B10
 	lsl r4, r0, #2
@@ -3140,7 +3140,7 @@ _021E77FC:
 	bl ov96_021E7938
 _021E780A:
 	add r0, r6, #0
-	bl PokeathlonSave_GetAgainUnkB00
+	bl PokeathlonSave_GetUnkB00_Mut
 	add r1, r0, #0
 	add r0, r5, #0
 	bl ov96_021E7D6C
@@ -17100,7 +17100,7 @@ _021EE0CE:
 	add r0, r2, #0
 	bl PokeathlonCourse_GetSaveData
 	bl Save_Pokeathlon_Get
-	bl PokeathlonSave_GetAgainUnkB00
+	bl PokeathlonSave_GetUnkB00_Mut
 	add r6, r0, #0
 	add r0, sp, #0x20
 	add r1, r6, #0

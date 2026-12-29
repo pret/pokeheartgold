@@ -344,19 +344,19 @@ _0563:
 _0567:
 	Compare VAR_SPECIAL_x8003, 0
 	GoToIfNe _057F
-	ScrCmd_725 0, 10
+	AdjustPokeathlonFame 0, 10
 	GoTo _05A9
 
 _057F:
 	Compare VAR_SPECIAL_x8003, 1
 	GoToIfNe _0597
-	ScrCmd_725 0, 5
+	AdjustPokeathlonFame 0, 5
 	GoTo _05A9
 
 _0597:
 	Compare VAR_SPECIAL_x8003, 3
 	GoToIfNe _05A9
-	ScrCmd_725 1, 5
+	AdjustPokeathlonFame 1, 5
 _05A9:
 	Return
 
@@ -411,7 +411,7 @@ _0630:
 	Return
 
 _063E:
-	ScrCmd_724 16, VAR_SPECIAL_RESULT
+	GetPokeathlonStat 16, VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 5000
 	GoToIfLt _0655
 	ClearFlag FLAG_HIDE_POKEATHLON_SHOES_SIGN
@@ -419,7 +419,7 @@ _0655:
 	Return
 
 _0657:
-	ScrCmd_724 12, VAR_SPECIAL_RESULT
+	GetPokeathlonStat 12, VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 50
 	GoToIfLt _066E
 	ClearFlag FLAG_HIDE_POKEATHLON_CLOTHES_SIGN
@@ -427,7 +427,7 @@ _066E:
 	Return
 
 _0670:
-	ScrCmd_724 17, VAR_SPECIAL_RESULT
+	GetPokeathlonStat 17, VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 200
 	GoToIfLt _0687
 	ClearFlag FLAG_HIDE_POKEATHLON_FLAG_SIGN
@@ -435,7 +435,7 @@ _0687:
 	Return
 
 _0689:
-	ScrCmd_724 10, VAR_SPECIAL_RESULT
+	GetPokeathlonStat 10, VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 100
 	GoToIfLt _06A0
 	ClearFlag FLAG_HIDE_POKEATHLON_POKEGEAR_SIGN
@@ -443,34 +443,34 @@ _06A0:
 	Return
 
 _06A2:
-	ScrCmd_724 0, VAR_TEMP_x4000
+	GetPokeathlonStat 0, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 1, VAR_TEMP_x4000
+	GetPokeathlonStat 1, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 2, VAR_TEMP_x4000
+	GetPokeathlonStat 2, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 3, VAR_TEMP_x4000
+	GetPokeathlonStat 3, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 4, VAR_TEMP_x4000
+	GetPokeathlonStat 4, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 5, VAR_TEMP_x4000
+	GetPokeathlonStat 5, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 6, VAR_TEMP_x4000
+	GetPokeathlonStat 6, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 7, VAR_TEMP_x4000
+	GetPokeathlonStat 7, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 8, VAR_TEMP_x4000
+	GetPokeathlonStat 8, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
-	ScrCmd_724 9, VAR_TEMP_x4000
+	GetPokeathlonStat 9, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 50
 	GoToIfLt _0764
 	ClearFlag FLAG_HIDE_POKEATHLON_BALL_SIGN
@@ -1022,19 +1022,19 @@ _0F76:
 _0F8D:
 	Compare VAR_SPECIAL_x8003, 0
 	GoToIfNe _0FA5
-	ScrCmd_725 0, 15
+	AdjustPokeathlonFame 0, 15
 	GoTo _0FCF
 
 _0FA5:
 	Compare VAR_SPECIAL_x8003, 1
 	GoToIfNe _0FBD
-	ScrCmd_725 0, 10
+	AdjustPokeathlonFame 0, 10
 	GoTo _0FCF
 
 _0FBD:
 	Compare VAR_SPECIAL_x8003, 3
 	GoToIfNe _0FCF
-	ScrCmd_725 1, 5
+	AdjustPokeathlonFame 1, 5
 _0FCF:
 	Return
 

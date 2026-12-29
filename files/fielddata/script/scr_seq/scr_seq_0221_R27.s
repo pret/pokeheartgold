@@ -12,7 +12,7 @@
 	ScrDefEnd
 
 scr_seq_R27_003:
-	GoToIfSet FLAG_UNK_168, _0026
+	GoToIfSet FLAG_FIRST_TIME_ARRIVED_AT_VERMILION, _0026
 	ScrCmd_804 1
 	End
 

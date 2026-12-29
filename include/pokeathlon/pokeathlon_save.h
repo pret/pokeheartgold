@@ -56,7 +56,7 @@ typedef struct PokeathlonSave {
     Pokeathlon_RecordsSolo recordsSolo[10]; // 0x2CC
     Pokeathlon_RecordsLink recordsLink[10]; // 0x484
     u8 unk_AEC[0x14];                       // pointed to by PokeathlonSave_GetUnkAEC
-    Pokeathlon_UnkSubStruct_B00 unk_B00;    // pointed to by PokeathlonSave_GetUnkB00 / PokeathlonSave_GetAgainUnkB00
+    Pokeathlon_UnkSubStruct_B00 unk_B00;    // pointed to by PokeathlonSave_GetUnkB00_Const / PokeathlonSave_GetUnkB00_Mut
     int athletePoints;                      // 0xB74 - capped at 99999
     u32 receivedDataCards;                  // bitfield, bits 0-26 (PokeathlonSave_CheckReceivedDataCard / PokeathlonSave_SetReceivedDataCard)
     u16 receivedDailyShopItems;             // bitfield (PokeathlonSave_CheckReceivedDailyItemSlot / PokeathlonSave_SetReceivedDailyItemSlot / PokeathlonSave_ResetDailyItemReceivedFlags)
@@ -82,12 +82,12 @@ void *PokeathlonSave_GetUnkDC(PokeathlonSave *pokeathlonSave);
 Pokeathlon_RecordsSolo *PokeathlonSave_GetRecordsSolo(PokeathlonSave *pokeathlonSave);
 Pokeathlon_RecordsLink *PokeathlonSave_GetRecordsLink(PokeathlonSave *pokeathlonSave);
 void *PokeathlonSave_GetUnkAEC(PokeathlonSave *pokeathlonSave);
-Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00(PokeathlonSave *pokeathlonSave);
+const Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00_Const(const PokeathlonSave *pokeathlonSave);
 Pokeathlon_UnkSub0 *PokeathlonSave_GetUnk000(PokeathlonSave *pokeathlon);
 BOOL PokeathlonSave_GetUnkDC_AtIndex(PokeathlonSave *pokeathlonSave, int shift, int index);
 Pokeathlon_RecordsSolo *PokeathlonSave_GetRecordsSolo2(PokeathlonSave *pokeathlonSave);
 Pokeathlon_RecordsLink *PokeathlonSave_GetRecordsLink2(PokeathlonSave *pokeathlonSave);
-Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetAgainUnkB00(PokeathlonSave *pokeathlonSave);
+Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00_Mut(PokeathlonSave *pokeathlonSave);
 void PokeathlonSave_SetUnkDC_AtIndex(PokeathlonSave *pokeathlonSave, int shift, int index);
 void PokeathlonSave_AddAthletePoints(PokeathlonSave *pokeathlonSave, u16 amount);
 void PokeathlonSave_SubAthletePoints(PokeathlonSave *pokeathlonSave, u16 amount);

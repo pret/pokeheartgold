@@ -26,7 +26,7 @@ scr_seq_D24R0202_000:
 	End
 
 _004A:
-	SetFlag FLAG_UNK_188
+	SetFlag FLAG_SOLVED_KABUTO_PUZZLE
 	Wait 2, VAR_SPECIAL_x8004
 	ScreenShake 0, 2, 10, 6
 	Wait 10, VAR_SPECIAL_x8004
@@ -184,7 +184,7 @@ scr_seq_D24R0202_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_188, _02D2
+	GoToIfSet FLAG_SOLVED_KABUTO_PUZZLE, _02D2
 	NPCMsg msg_0074_D24R0202_00000
 	WaitButton
 	CloseMsg

@@ -11,7 +11,7 @@
 	ScrDefEnd
 
 scr_seq_R16R0201_003:
-	GoToIfSet FLAG_UNK_149, _001F
+	GoToIfSet FLAG_ON_CYCLING_ROAD, _001F
 	End
 
 _001F:
@@ -43,7 +43,7 @@ _006A:
 	SetBikeStateLock 1
 	SetVar VAR_UNK_4129, 1
 	SetVar VAR_UNK_412A, 1
-	SetFlag FLAG_UNK_149
+	SetFlag FLAG_ON_CYCLING_ROAD
 	ReleaseAll
 	End
 
@@ -61,7 +61,7 @@ scr_seq_R16R0201_002:
 	SetBikeStateLock 0
 	SetVar VAR_UNK_4129, 0
 	SetVar VAR_UNK_412A, 0
-	ClearFlag FLAG_UNK_149
+	ClearFlag FLAG_ON_CYCLING_ROAD
 	End
 
 scr_seq_R16R0201_000:

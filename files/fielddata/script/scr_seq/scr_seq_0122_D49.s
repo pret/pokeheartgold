@@ -591,7 +591,7 @@ scr_seq_D49_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	ScrCmd_724 12, VAR_TEMP_x4000
+	GetPokeathlonStat 12, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfGe _076E
 	NPCMsg msg_0137_D49_00011
@@ -601,9 +601,9 @@ scr_seq_D49_003:
 	End
 
 _076E:
-	GoToIfSet FLAG_UNK_154, _07CB
+	GoToIfSet FLAG_POKEATHLON_GOT_RARE_CANDY_FOR_1000_DASHES, _07CB
 	NPCMsg msg_0137_D49_00012
-	ScrCmd_724 16, VAR_TEMP_x4000
+	GetPokeathlonStat 16, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1000
 	GoToIfGe _079A
 	NPCMsg msg_0137_D49_00013
@@ -616,8 +616,8 @@ _079A:
 	NPCMsg msg_0137_D49_00014
 	GoToIfNoItemSpace ITEM_RARE_CANDY, 1, _07D6
 	CallStd std_give_item_verbose
-	ScrCmd_725 0, 100
-	SetFlag FLAG_UNK_154
+	AdjustPokeathlonFame 0, 100
+	SetFlag FLAG_POKEATHLON_GOT_RARE_CANDY_FOR_1000_DASHES
 _07CB:
 	NPCMsg msg_0137_D49_00015
 	WaitButton

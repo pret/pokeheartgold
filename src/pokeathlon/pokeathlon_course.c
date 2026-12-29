@@ -212,7 +212,7 @@ BOOL PokeathlonCourse_Exit(OverlayManager *manager, int *state) {
     // Get Pokeathlon save data and process result
     saveData = *(SaveData **)data->args;
     pokeathlonSave = Save_Pokeathlon_Get(saveData);
-    result = PokeathlonSave_GetAgainUnkB00(pokeathlonSave);
+    result = PokeathlonSave_GetUnkB00_Mut(pokeathlonSave);
     ov96_021E7F98(data->frameCounter, 59999, result);
 
     // Reset text flags

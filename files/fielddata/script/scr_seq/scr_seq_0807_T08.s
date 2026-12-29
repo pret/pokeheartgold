@@ -22,7 +22,7 @@ scr_seq_T08_007:
 	End
 
 _003B:
-	ClearFlag FLAG_UNK_149
+	ClearFlag FLAG_ON_CYCLING_ROAD
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 2
 	GoToIfEq _0063

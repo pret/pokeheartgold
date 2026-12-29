@@ -115,7 +115,7 @@ scr_seq_R47_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_157, _0210
+	GoToIfSet FLAG_MET_CRASHER_WAKE_ON_ROUTE_47, _0210
 	NPCMsg msg_0407_R47_00002
 	ApplyMovement obj_R47_leader3, _022C
 	WaitMovement
@@ -142,7 +142,7 @@ _0210:
 	CloseMsg
 	ApplyMovement obj_R47_leader3, _022C
 	WaitMovement
-	SetFlag FLAG_UNK_157
+	SetFlag FLAG_MET_CRASHER_WAKE_ON_ROUTE_47
 	ReleaseAll
 	End
 

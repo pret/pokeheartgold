@@ -4586,14 +4586,14 @@
       ]
     },
     {
-      "name": "ScrCmd_724",
+      "name": "GetPokeathlonStat",
       "args": [
         2,
         "var"
       ]
     },
     {
-      "name": "ScrCmd_725",
+      "name": "AdjustPokeathlonFame",
       "args": [
         1,
         2

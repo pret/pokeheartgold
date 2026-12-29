@@ -18,7 +18,7 @@ typedef struct UnkStruct_02258CFC {
     BgConfig *bgConfig;
     Window window;
     PokeathlonSave *pokeathlonSave;
-    Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct;
+    const Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct;
     MsgData *msgData;
     MessageFormat *messageFormat;
     String *strings[4];
@@ -31,7 +31,7 @@ static void ov03_02258E88(UnkStruct_02258CFC *data);
 static void ov03_02258EE8(UnkStruct_02258CFC *data, enum PokeathlonData dataType);
 static void ov03_02258F48(UnkStruct_02258CFC *data, int y);
 static void ov03_02258F8C(UnkStruct_02258CFC *data, int y, int strno);
-static u32 ov03_02259070(Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct, int strno);
+static u32 ov03_02259070(const Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct, int strno);
 
 void ov03_02258CFC(TaskManager *taskManager, enum PokeathlonData dataType) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
@@ -41,7 +41,7 @@ void ov03_02258CFC(TaskManager *taskManager, enum PokeathlonData dataType) {
     data->bgConfig = fieldSystem->bgConfig;
     data->fieldSystem = fieldSystem;
     data->pokeathlonSave = Save_Pokeathlon_Get(fieldSystem->saveData);
-    data->pokeathlonStruct = PokeathlonSave_GetUnkB00(data->pokeathlonSave);
+    data->pokeathlonStruct = PokeathlonSave_GetUnkB00_Const(data->pokeathlonSave);
     TaskManager_Call(fieldSystem->taskman, &ov03_02258D3C, data);
 }
 
@@ -199,7 +199,7 @@ static void ov03_02258F8C(UnkStruct_02258CFC *data, int y, int strno) {
     AddTextPrinterParameterizedWithColor(&data->window, FONT_SYSTEM, data->strings[1], width - 8, y, TEXT_SPEED_NOTRANSFER, MAKE_TEXT_COLOR(1, 2, 15), NULL);
 }
 
-static u32 ov03_02259070(Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct, int strno) {
+static u32 ov03_02259070(const Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct, int strno) {
     if (strno >= 10 && strno <= 19) {
         strno -= 10;
         return pokeathlonStruct->unk44[strno];

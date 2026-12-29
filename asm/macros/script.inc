@@ -4118,13 +4118,13 @@
 	.short \arg4
 	.endm
 
-	.macro ScrCmd_724 arg0, arg1
+	.macro GetPokeathlonStat arg0, arg1
 	.short 724
 	.short \arg0
 	.short \arg1
 	.endm
 
-	.macro ScrCmd_725 arg0, arg1
+	.macro AdjustPokeathlonFame arg0, arg1
 	.short 725
 	.byte \arg0
 	.short \arg1

@@ -85,7 +85,7 @@ _0100:
 	WaitSE SEQ_SE_DP_KAIDAN2
 	CallStd std_fade_end_friend_music
 	SetVar VAR_SCENE_GOLDENROD_UNDERGROUND_ENTRANCE, 1
-	SetFlag FLAG_UNK_14C
+	SetFlag FLAG_GOT_FASHION_CASE
 	ReleaseAll
 	End
 
@@ -203,7 +203,7 @@ _0228:
 	WaitSE SEQ_SE_DP_KAIDAN2
 	CallStd std_fade_end_friend_music
 	SetVar VAR_SCENE_GOLDENROD_UNDERGROUND_ENTRANCE, 1
-	SetFlag FLAG_UNK_14C
+	SetFlag FLAG_GOT_FASHION_CASE
 	ReleaseAll
 	End
 

@@ -299,11 +299,11 @@
 .public PokeathlonSave_GetUnkDC
 .public PokeathlonSave_GetRecordsSolo
 .public PokeathlonSave_GetUnkAEC
-.public PokeathlonSave_GetUnkB00
+.public PokeathlonSave_GetUnkB00_Const
 .public PokeathlonSave_GetUnk000
 .public PokeathlonSave_GetRecordsSolo2
 .public PokeathlonSave_GetRecordsLink2
-.public PokeathlonSave_GetAgainUnkB00
+.public PokeathlonSave_GetUnkB00_Mut
 .public PokeathlonSave_SetUnkDC_AtIndex
 .public PokeathlonSave_AddAthletePoints
 .public Save_Pokeathlon_FriendshipRecords_Get

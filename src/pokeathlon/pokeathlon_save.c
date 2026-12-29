@@ -39,7 +39,7 @@ void *PokeathlonSave_GetUnkAEC(PokeathlonSave *pokeathlonSave) {
     return pokeathlonSave->unk_AEC;
 }
 
-Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00(PokeathlonSave *pokeathlonSave) {
+const Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00_Const(const PokeathlonSave *pokeathlonSave) {
     return &pokeathlonSave->unk_B00;
 }
 
@@ -71,7 +71,7 @@ Pokeathlon_RecordsLink *PokeathlonSave_GetRecordsLink2(PokeathlonSave *pokeathlo
     return pokeathlonSave->recordsLink;
 }
 
-Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetAgainUnkB00(PokeathlonSave *pokeathlonSave) {
+Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00_Mut(PokeathlonSave *pokeathlonSave) {
     return &pokeathlonSave->unk_B00;
 }
 
