@@ -114,7 +114,7 @@ BOOL Save_VarsFlags_CheckRocketCostumeFlag(SaveVarsFlags *state) {
 }
 
 BOOL EventFlagCheck_RematchGroup(SaveVarsFlags *state, u16 flag_id) {
-    return CheckScriptFlag(state, FLAG_UNK_97B + flag_id);
+    return CheckScriptFlag(state, FLAG_SYS_REMATCH_GROUP_UNLOCKED_0 + flag_id);
 }
 
 void Save_VarsFlags_SetAlphPuzzleFlag(SaveVarsFlags *state, u8 flag) {
@@ -194,11 +194,11 @@ BOOL CheckMetBill(SaveVarsFlags *state) {
 }
 
 void SetFlag975(SaveVarsFlags *state) {
-    SetScriptFlag(state, FLAG_UNK_975);
+    SetScriptFlag(state, FLAG_SYS_BATTLE_TOWER);
 }
 
 void ClearFlag975(SaveVarsFlags *state) {
-    ClearScriptFlag(state, FLAG_UNK_975);
+    ClearScriptFlag(state, FLAG_SYS_BATTLE_TOWER);
 }
 
 void Save_VarsFlags_SetSafariSysFlag(SaveVarsFlags *state) {
@@ -296,7 +296,7 @@ BOOL sub_020669B4(SaveVarsFlags *state, u32 a1) {
         return FALSE;
     }
 
-    return CheckScriptFlag(state, FLAG_UNK_96B + a1);
+    return CheckScriptFlag(state, FLAG_SYS_BEAT_ELECTRODE_1 + a1);
 }
 
 BOOL CheckDisabledCianwoodWaterfall(SaveVarsFlags *state) {

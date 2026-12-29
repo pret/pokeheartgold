@@ -57,7 +57,7 @@ _00BF:
 	GoToIfEq _0127
 	Compare VAR_TEMP_x400A, 1
 	GoToIfNe _00F4
-	SetFlag FLAG_UNK_96B
+	SetFlag FLAG_SYS_BEAT_ELECTRODE_1
 	HidePerson obj_D35R0103_tsure_poke_static_electrode
 	HidePerson obj_D35R0103_tsure_poke_static_electrode_4
 	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_1_AND_4
@@ -66,14 +66,14 @@ _00BF:
 _00F4:
 	Compare VAR_TEMP_x400A, 2
 	GoToIfNe _0117
-	SetFlag FLAG_UNK_96C
+	SetFlag FLAG_SYS_BEAT_ELECTRODE_2
 	HidePerson obj_D35R0103_tsure_poke_static_electrode_2
 	HidePerson obj_D35R0103_tsure_poke_static_electrode_5
 	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_2_AND_5
 	GoTo _0127
 
 _0117:
-	SetFlag FLAG_UNK_96D
+	SetFlag FLAG_SYS_BEAT_ELECTRODE_3
 	HidePerson obj_D35R0103_tsure_poke_static_electrode_3
 	HidePerson obj_D35R0103_tsure_poke_static_electrode_6
 	SetFlag FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_3_AND_6
