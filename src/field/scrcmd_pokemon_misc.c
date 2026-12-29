@@ -747,7 +747,7 @@ BOOL ScrCmd_OpenAlphHiddenRoom(ScriptContext *ctx) {
     return TRUE;
 }
 
-static u32 ov01_02201B2C(u32 unkA) {
+static u32 PokeathlonStat_TruncateToUShort(u32 unkA) {
     u16 ret = 0xFFFF;
     if (unkA <= ret) {
         ret = unkA;
@@ -757,43 +757,43 @@ static u32 ov01_02201B2C(u32 unkA) {
 
 // Related to Pokeathlon "Ball Sign"- whatever that is
 BOOL ScrCmd_GetPokeathlonStat(ScriptContext *ctx) {
-    u8 unkVar = ScriptGetVar(ctx);
-    u16 *unkPtrA = ScriptGetVarPointer(ctx);
+    u8 statId = ScriptGetVar(ctx);
+    u16 *out = ScriptGetVarPointer(ctx);
 
-    const Pokeathlon_UnkSubStruct_B00 *unkPtrB = PokeathlonSave_GetUnkB00_Const(Save_Pokeathlon_Get(ctx->fieldSystem->saveData));
+    const Pokeathlon_UnkSubStruct_B00 *pokeathlonStats = PokeathlonSave_GetUnkB00_Const(Save_Pokeathlon_Get(ctx->fieldSystem->saveData));
 
-    if (unkVar <= 9) {
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk44[unkVar]);
+    if (statId <= POKEATHLON_STAT_WON_GOAL_ROLL) {
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->winsPerEvent[statId]);
         return FALSE;
     }
 
-    switch (unkVar) {
-    case 10:
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk8);
+    switch (statId) {
+    case POKEATHLON_STAT_WON_POKEATHLONS:
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->wins);
         break;
-    case 11:
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk70);
+    case POKEATHLON_STAT_FAME:
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->fame);
         break;
-    case 12:
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk4);
+    case POKEATHLON_STAT_PARTICIPATED:
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->participated);
         break;
-    case 13:
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk14);
+    case POKEATHLON_STAT_UNK_13:
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->unk14);
         break;
-    case 14:
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk1C);
+    case POKEATHLON_STAT_JUMPS:
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->jumps);
         break;
-    case 15:
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk24);
+    case POKEATHLON_STAT_TACKLES:
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->tackles);
         break;
-    case 16:
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk2C);
+    case POKEATHLON_STAT_DASHES:
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->dashes);
         break;
-    case 17:
-        *unkPtrA = ov01_02201B2C(unkPtrB->unk30);
+    case POKEATHLON_STAT_SWITCHES:
+        *out = PokeathlonStat_TruncateToUShort(pokeathlonStats->switches);
         break;
     default:
-        *unkPtrA = 0;
+        *out = 0;
         break;
     }
 
@@ -804,24 +804,24 @@ BOOL ScrCmd_GetPokeathlonStat(ScriptContext *ctx) {
 BOOL ScrCmd_AdjustPokeathlonFame(ScriptContext *ctx) {
     s32 val;
 
-    u8 unkA = ScriptReadByte(ctx);
-    u32 unkB = ScriptGetVar(ctx);
+    u8 op = ScriptReadByte(ctx);
+    u32 operand = ScriptGetVar(ctx);
 
     Pokeathlon_UnkSubStruct_B00 *unkPtr = PokeathlonSave_GetUnkB00_Mut(Save_Pokeathlon_Get(ctx->fieldSystem->saveData));
 
-    if (unkA == 0) {
-        val = unkPtr->unk70 + unkB;
+    if (op == 0) {
+        val = unkPtr->fame + operand;
         if ((u32)val > 0xFFFF) {
-            unkPtr->unk70 = 0xFFFF;
+            unkPtr->fame = 0xFFFF;
         } else {
-            unkPtr->unk70 = val;
+            unkPtr->fame = val;
         }
     } else {
-        val = unkPtr->unk70 - unkB;
+        val = unkPtr->fame - operand;
         if (val < 0) {
-            unkPtr->unk70 = 0;
+            unkPtr->fame = 0;
         } else {
-            unkPtr->unk70 = val;
+            unkPtr->fame = val;
         }
     }
 

@@ -17,6 +17,7 @@
 #include "constants/moves.h"
 #include "constants/phone_constants.h"
 #include "constants/phone_contacts.h"
+#include "constants/pokeathlon.h"
 #include "constants/pokemon.h"
 #include "constants/ranking.h"
 #include "constants/ribbon.h"

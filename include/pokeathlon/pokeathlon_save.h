@@ -7,25 +7,25 @@
 
 typedef struct Pokeathlon_UnkSubStruct_B00 {
     u32 unk0;
-    u32 unk4;
-    u32 unk8;
+    u32 participated;
+    u32 wins;
     u32 unkC;
     u32 unk10;
     u32 unk14;
     u32 unk18;
-    u32 unk1C;
+    u32 jumps;
     u32 unk20;
-    u32 unk24;
+    u32 tackles;
     u32 unk28;
-    u32 unk2C;
-    u32 unk30;
+    u32 dashes;
+    u32 switches;
     u32 unk34;
     u32 unk38;
     u32 unk3C;
     u32 unk40;
-    u32 unk44[10];
+    u32 winsPerEvent[10];
     u32 unk6C;
-    u32 unk70;
+    u32 fame;
 } Pokeathlon_UnkSubStruct_B00; // size: 0x74
 
 typedef struct Pokeathlon_CourseEntry {

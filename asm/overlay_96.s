@@ -3311,7 +3311,7 @@ _021E7944:
 	ldr r1, [sp, #4]
 	add r7, r1, r2
 	ldr r2, [r7, #0x28]
-	ldr r1, _021E7A20 ; =0x0098967F
+	ldr r1, _021E7A20 ; =9999999
 	cmp r2, r1
 	bhs _021E796C
 	add r1, r2, #1
@@ -3407,7 +3407,7 @@ _021E79DC:
 	add sp, #0xd0
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
-_021E7A20: .word 0x0098967F
+_021E7A20: .word 9999999
 _021E7A24: .word ov96_0221A7D8
 _021E7A28: .word 0x000008D4
 	thumb_func_end ov96_021E7938
@@ -3441,7 +3441,7 @@ _021E7A42:
 	add r1, r1, r2
 	str r1, [sp, #0x14]
 	ldr r2, [r1, #0x28]
-	ldr r1, _021E7B9C ; =0x0098967F
+	ldr r1, _021E7B9C ; =9999999
 	cmp r2, r1
 	bhs _021E7A6E
 	ldr r1, [sp, #0x14]
@@ -3600,7 +3600,7 @@ _021E7B96:
 	add sp, #0xe0
 	pop {r3, r4, r5, r6, r7, pc}
 	nop
-_021E7B9C: .word 0x0098967F
+_021E7B9C: .word 9999999
 _021E7BA0: .word ov96_0221A7D8
 _021E7BA4: .word 0x000008D4
 	thumb_func_end ov96_021E7A2C
@@ -3876,7 +3876,7 @@ ov96_021E7D6C: ; 0x021E7D6C
 	mov r0, #0x7e
 	lsl r0, r0, #2
 	ldr r0, [r5, r0]
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	ldr r0, [r0, #4]
 	cmp r0, #1
 	bne _021E7DCE
@@ -3891,7 +3891,7 @@ ov96_021E7D6C: ; 0x021E7D6C
 	lsr r1, r1, #0x1f
 	beq _021E7DBA
 	ldr r2, [sp]
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	mov r0, #1
 	add r2, #0x3c
 	bl ov96_021E7F98
@@ -3903,7 +3903,7 @@ _021E7DBA:
 	lsr r0, r0, #0x1f
 	beq _021E7E0A
 	ldr r2, [sp]
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	mov r0, #1
 	add r2, #0x40
 	bl ov96_021E7F98
@@ -3920,7 +3920,7 @@ _021E7DCE:
 	lsr r1, r1, #0x1f
 	beq _021E7DF8
 	ldr r2, [sp]
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	mov r0, #1
 	add r2, #8
 	bl ov96_021E7F98
@@ -3932,7 +3932,7 @@ _021E7DF8:
 	lsr r0, r0, #0x1f
 	beq _021E7E0A
 	ldr r2, [sp]
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	mov r0, #1
 	add r2, #0xc
 	bl ov96_021E7F98
@@ -3960,7 +3960,7 @@ _021E7E20:
 	mov r2, #0xf6
 	lsl r2, r2, #2
 	ldr r2, [r3, r2]
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	lsl r2, r2, #0x18
 	lsr r2, r2, #0x16
 	mov r0, #1
@@ -3973,7 +3973,7 @@ _021E7E46:
 	ldrb r0, [r0, r1]
 	cmp r0, #0
 	beq _021E7E5A
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	ldr r2, [sp, #0xc]
 	mov r0, #1
 	bl ov96_021E7F98
@@ -3992,7 +3992,7 @@ _021E7E68:
 	add r0, r7, r1
 	str r0, [sp, #4]
 	ldr r0, [sp]
-	ldr r4, _021E7F40 ; =0x0098967F
+	ldr r4, _021E7F40 ; =9999999
 	str r0, [sp, #0x10]
 	add r0, #0x18
 	str r0, [sp, #0x10]
@@ -4070,7 +4070,7 @@ _021E7EB6:
 	lsl r0, r0, #6
 	ldr r2, [sp]
 	ldr r0, [r7, r0]
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	add r2, #0x10
 	bl ov96_021E7F98
 	mov r0, #0x61
@@ -4078,14 +4078,14 @@ _021E7EB6:
 	ldr r2, [sp]
 	ldr r0, [r7, r0]
 	add r2, #0x14
-	ldr r1, _021E7F40 ; =0x0098967F
+	ldr r1, _021E7F40 ; =9999999
 	str r2, [sp]
 	bl ov96_021E7F98
 	add sp, #0x30
 	pop {r3, r4, r5, r6, r7, pc}
 	.balign 4, 0
 _021E7F3C: .word 0x0000072C
-_021E7F40: .word 0x0098967F
+_021E7F40: .word 9999999
 _021E7F44: .word 0x0000072A
 	thumb_func_end ov96_021E7D6C
 

@@ -202,14 +202,14 @@ static void ov03_02258F8C(UnkStruct_02258CFC *data, int y, int strno) {
 static u32 ov03_02259070(const Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct, int strno) {
     if (strno >= 10 && strno <= 19) {
         strno -= 10;
-        return pokeathlonStruct->unk44[strno];
+        return pokeathlonStruct->winsPerEvent[strno];
     }
 
     switch (strno) {
     case 0:
-        return pokeathlonStruct->unk4;
+        return pokeathlonStruct->participated;
     case 1:
-        return pokeathlonStruct->unk8;
+        return pokeathlonStruct->wins;
     case 2:
         return pokeathlonStruct->unkC;
     case 3:
@@ -218,7 +218,7 @@ static u32 ov03_02259070(const Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct, in
         int i;
         int var_r3 = 0;
         for (i = 0; i < 10; i++) {
-            var_r3 += pokeathlonStruct->unk44[i];
+            var_r3 += pokeathlonStruct->winsPerEvent[i];
         }
         return var_r3;
     case 5:
@@ -234,13 +234,13 @@ static u32 ov03_02259070(const Pokeathlon_UnkSubStruct_B00 *pokeathlonStruct, in
     case 20:
         return pokeathlonStruct->unk14;
     case 21:
-        return pokeathlonStruct->unk2C;
+        return pokeathlonStruct->dashes;
     case 22:
-        return pokeathlonStruct->unk1C;
+        return pokeathlonStruct->jumps;
     case 23:
-        return pokeathlonStruct->unk24;
+        return pokeathlonStruct->tackles;
     case 24:
-        return pokeathlonStruct->unk30;
+        return pokeathlonStruct->switches;
     case 25:
         return pokeathlonStruct->unk34;
     case 26:
