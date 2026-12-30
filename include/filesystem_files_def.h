@@ -44,7 +44,7 @@ typedef enum NarcId {
     NARC_fielddata_encountdata_g_enc_data = 37,
     NARC_graphic_gs_winframe = 38,
     NARC_a_0_3_9 = 39,
-    NARC_a_0_4_0 = 40,
+    NARC_fielddata_build_model_build_model = 40,
     NARC_fielddata_mapmatrix_map_matrix = 41,
     NARC_a_0_4_2 = 42,
     NARC_a_0_4_3 = 43,
