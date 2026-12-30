@@ -145,7 +145,7 @@ static void BerryPots_LaunchApp_Impl(FieldSystem *fieldSystem, BerryPotsArgs *ar
 static void ApricornBox_LaunchApp_Impl(FieldSystem *fieldSystem, ApricornBoxArgs *args);
 static void BugContestSwapMon_LaunchApp_Impl(FieldSystem *fieldSystem, BugContestSwapMonArgs *args);
 static void OptionsMenu_LaunchApp_Impl(FieldSystem *fieldSystem, OptionsMenuArgs *args);
-static BOOL sub_0203EE54(SaveData *saveData);
+static BOOL Save_UnlockedAllPokeathlonMuseums(SaveData *saveData);
 static void PokeathlonCourseRecord_LaunchApp_Impl(FieldSystem *fieldSystem, PokeathlonCourseRecordArgs *args);
 static void PokeathlonMedals_LaunchApp_Impl(FieldSystem *fieldSystem, PokeathlonMedalsArgs *args);
 static void PokeathlonEventRecord_LaunchApp_Impl(FieldSystem *fieldSystem, PokeathlonEventRecordArgs *args);
@@ -679,8 +679,8 @@ OptionsMenuArgs *OptionsMenu_LaunchApp(FieldSystem *fieldSystem) {
     return args;
 }
 
-static BOOL sub_0203EE54(SaveData *saveData) {
-    return Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(saveData), FLAG_UNK_0EF) && Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(saveData), FLAG_UNK_0F0) && Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(saveData), FLAG_UNK_0F1);
+static BOOL Save_UnlockedAllPokeathlonMuseums(SaveData *saveData) {
+    return Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(saveData), FLAG_POKEATHLON_UNLOCKED_TRUST_ROOM) && Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(saveData), FLAG_POKEATHLON_UNLOCKED_POTENTIAL_ROOM) && Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(saveData), FLAG_POKEATHLON_UNLOCKED_FRIENDSHIP_ROOM);
 }
 
 static void PokeathlonCourseRecord_LaunchApp_Impl(FieldSystem *fieldSystem, PokeathlonCourseRecordArgs *args) {
@@ -693,7 +693,7 @@ PokeathlonCourseRecordArgs *PokeathlonCourseRecord_LaunchApp(FieldSystem *fieldS
     SaveData *saveData = FieldSystem_GetSaveData(fieldSystem);
     PokeathlonSave *pokeathlon = Save_Pokeathlon_Get(saveData);
     args->pokeathlon = PokeathlonSave_dummy1(pokeathlon);
-    args->unk4 = sub_0203EE54(saveData);
+    args->unk4 = Save_UnlockedAllPokeathlonMuseums(saveData);
     PokeathlonCourseRecord_LaunchApp_Impl(fieldSystem, args);
     return args;
 }
@@ -711,7 +711,7 @@ PokeathlonMedalsArgs *PokeathlonMedals_LaunchApp(FieldSystem *fieldSystem) {
     args->pokedex = pokedex;
     args->unk4 = PokeathlonSave_GetUnkDC(pokeathlonSave);
     args->natDexEnabled = Pokedex_GetNatDexFlag(pokedex);
-    args->unkC = sub_0203EE54(saveData);
+    args->unkC = Save_UnlockedAllPokeathlonMuseums(saveData);
     PokeathlonMedals_LaunchApp_Impl(fieldSystem, args);
     return args;
 }
@@ -728,7 +728,7 @@ PokeathlonEventRecordArgs *PokeathlonEventRecord_LaunchApp(FieldSystem *fieldSys
     args->recordsSolo = PokeathlonSave_GetRecordsSolo(pokeathlonSave);
     args->recordsLink = PokeathlonSave_GetRecordsLink(pokeathlonSave);
     args->profile = Save_PlayerData_GetProfile(saveData);
-    args->unk10 = sub_0203EE54(saveData);
+    args->unk10 = Save_UnlockedAllPokeathlonMuseums(saveData);
     args->unk8 = PokeathlonSave_GetUnkAEC(pokeathlonSave);
     PokeathlonEventRecord_LaunchApp_Impl(fieldSystem, args);
     return args;

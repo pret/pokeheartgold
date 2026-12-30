@@ -12,7 +12,7 @@ scr_seq_T29R0201_000:
 	LockAll
 	FacePlayer
 	GoToIfSet FLAG_ROCKET_HIDEOUT_CLEARED, _003A
-	GoToIfSet FLAG_UNK_0C8, _002F
+	GoToIfSet FLAG_GOT_LAKE_OF_RAGE_STORY, _002F
 	NPCMsg msg_0628_T29R0201_00000
 	WaitButton
 	CloseMsg
@@ -89,7 +89,7 @@ _0101:
 _0137:
 	CallStd std_give_item_verbose
 	SizeRecordUpdate VAR_SPECIAL_x8002
-	SetFlag FLAG_UNK_139
+	SetFlag FLAG_GOT_RECORD_MAGIKARP
 	NPCMsg msg_0628_T29R0201_00005
 _0146:
 	WaitButton

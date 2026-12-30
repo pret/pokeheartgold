@@ -47,28 +47,28 @@ _0090:
 	Return
 
 scr_seq_D32R0401_020:
-	Compare VAR_UNK_4145, 1
+	Compare VAR_SCENE_BATTLE_HALL_RECEPTION, 1
 	GoToIfEq _00B5
 	End
 
 _00B5:
 	Random VAR_TEMP_x4007, 100
-	CallIfUnset FLAG_UNK_234, _00D5
+	CallIfUnset FLAG_HIDE_BATTLE_HALL_RANDOM_NPC, _00D5
 	Compare VAR_TEMP_x4007, 30
 	GoToIfLt _00DF
 	End
 
 _00D5:
 	HidePerson obj_D32R0401_var_2
-	SetFlag FLAG_UNK_234
+	SetFlag FLAG_HIDE_BATTLE_HALL_RANDOM_NPC
 	Return
 
 _00DF:
-	GoToIfUnset FLAG_UNK_AA1, _00EC
+	GoToIfUnset FLAG_DAILY_SET_BATTLE_HALL_NPCS, _00EC
 	End
 
 _00EC:
-	SetFlag FLAG_UNK_AA1
+	SetFlag FLAG_DAILY_SET_BATTLE_HALL_NPCS
 	BattleHallGetTotalStreak VAR_TEMP_x4008
 	Compare VAR_TEMP_x4008, 10000
 	GoToIfGe _011D
@@ -79,22 +79,22 @@ _00EC:
 	End
 
 _011D:
-	Random VAR_UNK_4053, 4
+	Random VAR_BATTLE_HALL_RECEPTION_RANDOM_NPC, 4
 	GoTo _0147
 	End
 
 _012B:
-	Random VAR_UNK_4053, 2
+	Random VAR_BATTLE_HALL_RECEPTION_RANDOM_NPC, 2
 	GoTo _0147
 	End
 
 _0139:
-	SetVar VAR_UNK_4053, 0
+	SetVar VAR_BATTLE_HALL_RECEPTION_RANDOM_NPC, 0
 	GoTo _0147
 	End
 
 _0147:
-	ClearFlag FLAG_UNK_234
+	ClearFlag FLAG_HIDE_BATTLE_HALL_RANDOM_NPC
 	Call _017D
 	ShowPerson obj_D32R0401_var_2
 	End
@@ -109,13 +109,13 @@ scr_seq_D32R0401_015:
 	End
 
 _017D:
-	Compare VAR_UNK_4053, 0
+	Compare VAR_BATTLE_HALL_RECEPTION_RANDOM_NPC, 0
 	CallIfEq _01B3
-	Compare VAR_UNK_4053, 1
+	Compare VAR_BATTLE_HALL_RECEPTION_RANDOM_NPC, 1
 	CallIfEq _01E3
-	Compare VAR_UNK_4053, 2
+	Compare VAR_BATTLE_HALL_RECEPTION_RANDOM_NPC, 2
 	CallIfEq _01EB
-	Compare VAR_UNK_4053, 3
+	Compare VAR_BATTLE_HALL_RECEPTION_RANDOM_NPC, 3
 	CallIfEq _01F3
 	Return
 
@@ -128,31 +128,31 @@ _01B3:
 	Return
 
 _01D3:
-	SetVar VAR_OBJ_1, 97
+	SetVar VAR_OBJ_1, SPRITE_HEROINE
 	Return
 
 _01DB:
-	SetVar VAR_OBJ_1, 0
+	SetVar VAR_OBJ_1, SPRITE_HERO
 	Return
 
 _01E3:
-	SetVar VAR_OBJ_1, 365
+	SetVar VAR_OBJ_1, SPRITE_GSMAMA
 	Return
 
 _01EB:
-	SetVar VAR_OBJ_1, 366
+	SetVar VAR_OBJ_1, SPRITE_OOKIDO
 	Return
 
 _01F3:
-	SetVar VAR_OBJ_1, 354
+	SetVar VAR_OBJ_1, SPRITE_GSLEADER3
 	Return
 
 _01FB:
-	SetVar VAR_OBJ_9, 320
+	SetVar VAR_OBJ_9, SPRITE_GSGIRL2
 	Return
 
 _0203:
-	SetVar VAR_OBJ_9, 317
+	SetVar VAR_OBJ_9, SPRITE_GSBOY2
 	Return
 
 scr_seq_D32R0401_000:
@@ -215,7 +215,7 @@ _02F5:
 	End
 
 _02FD:
-	SetVar VAR_UNK_4145, 0
+	SetVar VAR_SCENE_BATTLE_HALL_RECEPTION, 0
 	NPCMsg msg_0108_D32R0401_00006
 	WaitButton
 	CloseMsg
@@ -429,7 +429,7 @@ _062F:
 	End
 
 _066C:
-	SetVar VAR_UNK_4145, 255
+	SetVar VAR_SCENE_BATTLE_HALL_RECEPTION, 255
 	Return
 
 _0674:
@@ -527,7 +527,7 @@ _07A5:
 
 _07B9:
 	TouchscreenMenuShow
-	SetVar VAR_UNK_4145, 0
+	SetVar VAR_SCENE_BATTLE_HALL_RECEPTION, 0
 	CallStd std_bag_is_full_griseous_orb
 	End
 
@@ -607,15 +607,15 @@ _0872:
 	NPCMsg msg_0108_D32R0401_00001
 	TouchscreenMenuHide
 	MenuInit 1, 1, 0, 1, VAR_SPECIAL_RESULT
-	MenuItemAdd 16, 255, 0
-	MenuItemAdd 17, 255, 1
+	MenuItemAdd msg_0108_D32R0401_00016, 255, 0
+	MenuItemAdd msg_0108_D32R0401_00017, 255, 1
 	Return
 
 _0891:
 	NPCMsg msg_0108_D32R0401_00004
 	TouchscreenMenuHide
 	MenuInit 1, 1, 0, 1, VAR_SPECIAL_RESULT
-	MenuItemAdd 18, 255, 4
+	MenuItemAdd msg_0108_D32R0401_00018, 255, 4
 	Return
 
 _08A8:
@@ -629,7 +629,7 @@ _08AD:
 scr_seq_D32R0401_001:
 	ScrCmd_682 0
 	SetVar VAR_TEMP_x4003, 1
-	SetVar VAR_UNK_4145, 0
+	SetVar VAR_SCENE_BATTLE_HALL_RECEPTION, 0
 	NPCMsg msg_0108_D32R0401_00011
 	Call _066C
 	Call _08D9
@@ -989,15 +989,15 @@ scr_seq_D32R0401_019:
 	FacePlayer
 	BufferPlayersName 0
 	CopyVar VAR_TEMP_x4001, VAR_OBJ_1
-	Compare VAR_TEMP_x4001, 0
+	Compare VAR_TEMP_x4001, SPRITE_HERO
 	GoToIfEq _0D90
-	Compare VAR_TEMP_x4001, 97
+	Compare VAR_TEMP_x4001, SPRITE_HEROINE
 	GoToIfEq _0D9B
-	Compare VAR_TEMP_x4001, 365
+	Compare VAR_TEMP_x4001, SPRITE_GSMAMA
 	GoToIfEq _0DA6
-	Compare VAR_TEMP_x4001, 366
+	Compare VAR_TEMP_x4001, SPRITE_OOKIDO
 	GoToIfEq _0DB1
-	Compare VAR_TEMP_x4001, 354
+	Compare VAR_TEMP_x4001, SPRITE_GSLEADER3
 	GoToIfEq _0DBC
 	End
 

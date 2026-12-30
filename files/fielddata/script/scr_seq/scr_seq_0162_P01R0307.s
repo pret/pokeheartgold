@@ -13,23 +13,23 @@
 scr_seq_P01R0307_002:
 	Compare VAR_SCENE_SS_AQUA, 4
 	GoToIfNe _0029
-	ClearFlag FLAG_UNK_219
+	ClearFlag FLAG_HIDE_SS_AQUA_B1F_GRANDDAUGHTER
 	GoTo _002D
 
 _0029:
-	SetFlag FLAG_UNK_219
+	SetFlag FLAG_HIDE_SS_AQUA_B1F_GRANDDAUGHTER
 _002D:
 	End
 
 scr_seq_P01R0307_001:
 	ScrCmd_609
 	LockAll
-	SetFlag FLAG_UNK_0ED
+	SetFlag FLAG_WAS_ASKED_TO_FIND_SAILOR_STANLY
 	GetPlayerCoords VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 19
 	GoToIfEq _0088
 	ApplyMovement obj_P01R0307_seaman_2, _00C4
-	ScrCmd_729 VAR_TEMP_x4002
+	CheckFollowMonActive VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 0
 	GoToIfEq _006B
 	ApplyMovement obj_partner_poke, _0114
@@ -109,7 +109,7 @@ scr_seq_P01R0307_000:
 	NPCMsg msg_0263_P01R0307_00001
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_0ED
+	SetFlag FLAG_WAS_ASKED_TO_FIND_SAILOR_STANLY
 	ReleaseAll
 	End
 
@@ -126,7 +126,7 @@ scr_seq_P01R0307_003:
 	FacePlayer
 	ApplyMovement obj_P01R0307_gsbabygirl1, _020C
 	WaitMovement
-	ScrCmd_729 VAR_TEMP_x4002
+	CheckFollowMonActive VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 0
 	GoToIfEq _0180
 	ToggleFollowingPokemonMovement 0

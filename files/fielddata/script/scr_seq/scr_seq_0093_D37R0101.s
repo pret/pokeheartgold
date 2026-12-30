@@ -50,7 +50,7 @@ _00AB:
 	CallStd std_play_friend_music
 	ApplyMovement obj_D37R0101_var_1, _01C4
 	WaitMovement
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _00EE
 	ApplyMovement obj_D37R0101_tsure_poke_static_marill, _0218
@@ -84,8 +84,8 @@ _0100:
 	HidePerson obj_D37R0101_tsure_poke_static_marill
 	WaitSE SEQ_SE_DP_KAIDAN2
 	CallStd std_fade_end_friend_music
-	SetVar VAR_UNK_40F8, 1
-	SetFlag FLAG_UNK_14C
+	SetVar VAR_SCENE_GOLDENROD_UNDERGROUND_ENTRANCE, 1
+	SetFlag FLAG_GOT_FASHION_CASE
 	ReleaseAll
 	End
 
@@ -202,8 +202,8 @@ _0228:
 	HidePerson obj_D37R0101_tsure_poke_static_marill
 	WaitSE SEQ_SE_DP_KAIDAN2
 	CallStd std_fade_end_friend_music
-	SetVar VAR_UNK_40F8, 1
-	SetFlag FLAG_UNK_14C
+	SetVar VAR_SCENE_GOLDENROD_UNDERGROUND_ENTRANCE, 1
+	SetFlag FLAG_GOT_FASHION_CASE
 	ReleaseAll
 	End
 

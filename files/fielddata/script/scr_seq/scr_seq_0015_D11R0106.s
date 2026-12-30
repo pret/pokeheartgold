@@ -58,9 +58,9 @@ _00AB:
 	End
 
 scr_seq_D11R0106_008:
-	CallIfSet FLAG_UNK_13B, _00D4
-	CallIfSet FLAG_UNK_13D, _00E2
-	CallIfSet FLAG_UNK_13E, _00F0
+	CallIfSet FLAG_BEAT_SUPER_NERD_CARY, _00D4
+	CallIfSet FLAG_BEAT_SUPER_NERD_MERLE, _00E2
+	CallIfSet FLAG_BEAT_SCIENTIST_GS_LOWELL, _00F0
 	End
 
 _00D4:
@@ -89,14 +89,14 @@ scr_seq_D11R0106_000:
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _01CC
 	GiveBadge BADGE_VOLCANO
-	AddVar VAR_UNK_4135, 1
-	SetFlag FLAG_UNK_265
+	AddVar VAR_NUM_KANTO_BADGES, 1
+	SetFlag FLAG_HIDE_ROUTE_19_BOULDERS
 	SetFlag FLAG_HIDE_ROUTE_19_WORKMEN_CLOSED
 	ClearFlag FLAG_HIDE_ROUTE_19_WORKMEN_OPEN
 	AddSpecialGameStat SCORE_EVENT_BADGE_GET
-	SetFlag FLAG_UNK_13F
-	SetFlag FLAG_UNK_140
-	SetFlag FLAG_UNK_13C
+	SetFlag FLAG_BEAT_SCIENTIST_GS_LINDEN
+	SetFlag FLAG_BEAT_SCIENTIST_GS_DANIEL
+	SetFlag FLAG_BEAT_SUPER_NERD_WALDO
 	NPCMsg msg_0053_D11R0106_00001
 	BufferPlayersName 0
 	NPCMsg msg_0053_D11R0106_00002
@@ -139,7 +139,7 @@ scr_seq_D11R0106_002:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_13B, _021A
+	GoToIfSet FLAG_BEAT_SUPER_NERD_CARY, _021A
 	NPCMsg msg_0053_D11R0106_00006
 	CloseMsg
 	TrainerBattle TRAINER_SUPER_NERD_CARY, 0, 0, 0
@@ -150,7 +150,7 @@ scr_seq_D11R0106_002:
 	CloseMsg
 	ApplyMovement obj_D11R0106_gsassistantm, _0424
 	WaitMovement
-	SetFlag FLAG_UNK_13B
+	SetFlag FLAG_BEAT_SUPER_NERD_CARY
 	ReleaseAll
 	End
 
@@ -165,7 +165,7 @@ scr_seq_D11R0106_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_13C, _028C
+	GoToIfSet FLAG_BEAT_SUPER_NERD_WALDO, _028C
 	NPCMsg msg_0053_D11R0106_00009
 	CloseMsg
 	TrainerBattle TRAINER_SUPER_NERD_WALDO, 0, 0, 0
@@ -184,7 +184,7 @@ _027A:
 	ApplyMovement obj_D11R0106_gsassistantm_2, _0430
 _0282:
 	WaitMovement
-	SetFlag FLAG_UNK_13C
+	SetFlag FLAG_BEAT_SUPER_NERD_WALDO
 	ReleaseAll
 	End
 
@@ -199,7 +199,7 @@ scr_seq_D11R0106_004:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_13D, _02DF
+	GoToIfSet FLAG_BEAT_SUPER_NERD_MERLE, _02DF
 	NPCMsg msg_0053_D11R0106_00012
 	CloseMsg
 	TrainerBattle TRAINER_SUPER_NERD_MERLE, 0, 0, 0
@@ -210,7 +210,7 @@ scr_seq_D11R0106_004:
 	CloseMsg
 	ApplyMovement obj_D11R0106_gsassistantm_3, _0448
 	WaitMovement
-	SetFlag FLAG_UNK_13D
+	SetFlag FLAG_BEAT_SUPER_NERD_MERLE
 	ReleaseAll
 	End
 
@@ -225,7 +225,7 @@ scr_seq_D11R0106_005:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_13E, _0332
+	GoToIfSet FLAG_BEAT_SCIENTIST_GS_LOWELL, _0332
 	NPCMsg msg_0053_D11R0106_00015
 	CloseMsg
 	TrainerBattle TRAINER_SCIENTIST_GS_LOWELL, 0, 0, 0
@@ -236,7 +236,7 @@ scr_seq_D11R0106_005:
 	CloseMsg
 	ApplyMovement obj_D11R0106_assistantm, _0454
 	WaitMovement
-	SetFlag FLAG_UNK_13E
+	SetFlag FLAG_BEAT_SCIENTIST_GS_LOWELL
 	ReleaseAll
 	End
 
@@ -251,7 +251,7 @@ scr_seq_D11R0106_006:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_13F, _03A4
+	GoToIfSet FLAG_BEAT_SCIENTIST_GS_LINDEN, _03A4
 	NPCMsg msg_0053_D11R0106_00018
 	CloseMsg
 	TrainerBattle TRAINER_SCIENTIST_GS_LINDEN, 0, 0, 0
@@ -270,7 +270,7 @@ _0392:
 	ApplyMovement obj_D11R0106_assistantm_2, _0460
 _039A:
 	WaitMovement
-	SetFlag FLAG_UNK_13F
+	SetFlag FLAG_BEAT_SCIENTIST_GS_LINDEN
 	ReleaseAll
 	End
 
@@ -285,7 +285,7 @@ scr_seq_D11R0106_007:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_140, _0416
+	GoToIfSet FLAG_BEAT_SCIENTIST_GS_DANIEL, _0416
 	NPCMsg msg_0053_D11R0106_00021
 	CloseMsg
 	TrainerBattle TRAINER_SCIENTIST_GS_DANIEL, 0, 0, 0
@@ -304,7 +304,7 @@ _0404:
 	ApplyMovement obj_D11R0106_assistantm_3, _0484
 _040C:
 	WaitMovement
-	SetFlag FLAG_UNK_140
+	SetFlag FLAG_BEAT_SCIENTIST_GS_DANIEL
 	ReleaseAll
 	End
 

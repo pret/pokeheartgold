@@ -12,7 +12,7 @@ scr_seq_P01R0303_000:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfUnset FLAG_UNK_0ED, _0112
+	GoToIfUnset FLAG_WAS_ASKED_TO_FIND_SAILOR_STANLY, _0112
 	GetPlayerFacing VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 3
 	GoToIfEq _009D
@@ -39,7 +39,7 @@ scr_seq_P01R0303_000:
 	WaitMovement
 	SetVar VAR_SCENE_SS_AQUA, 3
 	HidePerson obj_P01R0303_seaman_2
-	SetFlag FLAG_UNK_21A
+	SetFlag FLAG_HIDE_SS_AQUA_SOUTHEAST_ROOMS_SAILOR_STANLY
 	ReleaseAll
 	End
 
@@ -67,7 +67,7 @@ _009D:
 	WaitMovement
 	SetVar VAR_SCENE_SS_AQUA, 3
 	HidePerson obj_P01R0303_seaman_2
-	SetFlag FLAG_UNK_21A
+	SetFlag FLAG_HIDE_SS_AQUA_SOUTHEAST_ROOMS_SAILOR_STANLY
 	ReleaseAll
 	End
 
@@ -177,7 +177,7 @@ scr_seq_P01R0303_001:
 	WaitFade
 	NPCMsg msg_0261_P01R0303_00001
 	CloseMsg
-	ScrCmd_729 VAR_TEMP_x4002
+	CheckFollowMonActive VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 0
 	GoToIfEq _0247
 	ToggleFollowingPokemonMovement 0

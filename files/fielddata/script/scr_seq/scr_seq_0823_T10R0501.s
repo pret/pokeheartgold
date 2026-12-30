@@ -49,7 +49,7 @@ scr_seq_T10R0501_001:
 	BufferPlayersName 0
 	NPCMsg msg_0526_T10R0501_00000
 	CloseMsg
-	Compare VAR_UNK_4135, 8
+	Compare VAR_NUM_KANTO_BADGES, 8
 	GoToIfLt _009E
 	TrainerBattle TRAINER_ELITE_FOUR_KAREN_KAREN_2, 0, 0, 0
 	GoTo _00A6

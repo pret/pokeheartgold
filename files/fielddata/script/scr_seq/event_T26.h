@@ -15,14 +15,13 @@
 #define _EV_scr_seq_T26_011 11
 #define _EV_scr_seq_T26_012 12
 
-#define obj_T26_seaman_2       0
-#define obj_T26_gsboy1         1
-#define obj_T26_seaman_2_2     2
-#define obj_T26_gsrivel        3
-#define obj_T26_monstarball    4
-#define obj_T26_seaman_2_3     5
-#define obj_T26_gswoman2       6
-#define obj_T26_gsmiddleman1   7
-#define obj_T26_gsmiddleman1_2 5
+#define obj_T26_seaman_2     0
+#define obj_T26_gsboy1       1
+#define obj_T26_seaman_2_2   2
+#define obj_T26_gsrivel      3
+#define obj_T26_monstarball  4
+#define obj_T26_seaman_2_3   5
+#define obj_T26_gswoman2     6
+#define obj_T26_gsmiddleman1 7
 
 #endif // SCR_SEQ_T26_H_

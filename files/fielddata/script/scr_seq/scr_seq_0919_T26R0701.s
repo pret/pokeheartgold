@@ -14,8 +14,8 @@
 	ScrDefEnd
 
 scr_seq_T26R0701_004:
-	GoToIfUnset FLAG_UNK_189, _002F
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _002F
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _002F:
@@ -28,14 +28,14 @@ _002F:
 _004A:
 	SetFlag FLAG_HIDE_CAMERON
 _004E:
-	GoToIfUnset FLAG_GAME_CLEAR, _00C3
+	GoToIfUnset FLAG_SYS_GAME_CLEAR, _00C3
 	CheckRegisteredPhoneNumber PHONE_CONTACT_JASMINE, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 1
 	GoToIfEq _008F
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 13
 	GoToIfNe _0087
-	ClearFlag FLAG_UNK_2CB
+	ClearFlag FLAG_HIDE_OLIVINE_CAFE_JASMINE
 	GoTo _008D
 
 _0087:
@@ -48,19 +48,19 @@ _008F:
 	GetPhoneBookRematch PHONE_CONTACT_JASMINE, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 0
 	GoToIfNe _00C3
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 12
 	GoToIfNe _00BD
-	ClearFlag FLAG_UNK_2CB
+	ClearFlag FLAG_HIDE_OLIVINE_CAFE_JASMINE
 	GoTo _00C1
 
 _00BD:
-	SetFlag FLAG_UNK_2CB
+	SetFlag FLAG_HIDE_OLIVINE_CAFE_JASMINE
 _00C1:
 	End
 
 _00C3:
-	SetFlag FLAG_UNK_2CB
+	SetFlag FLAG_HIDE_OLIVINE_CAFE_JASMINE
 	End
 
 scr_seq_T26R0701_006:
@@ -125,20 +125,20 @@ _01B7:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _01DE
 	ApplyMovement obj_partner_poke, _02CC
 	WaitMovement
 _01DE:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 25
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -248,7 +248,7 @@ _032B:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_2CB
+	SetFlag FLAG_HIDE_OLIVINE_CAFE_JASMINE
 	HidePerson obj_T26R0701_gsleader6
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2
@@ -282,7 +282,7 @@ _038A:
 	GoToIfEq _03F6
 	NPCMsg msg_0611_T26R0701_00010
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 89
@@ -290,7 +290,7 @@ _038A:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0611_T26R0701_00011
 	WaitButton
 	CloseMsg

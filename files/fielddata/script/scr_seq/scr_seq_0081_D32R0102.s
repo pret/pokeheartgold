@@ -25,8 +25,8 @@ _0035:
 	End
 
 scr_seq_D32R0102_004:
-	GoToIfUnset FLAG_UNK_189, _0054
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0054
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0054:
@@ -112,7 +112,7 @@ _0183:
 	CloseMsg
 	ReleaseAll
 	SetVar VAR_UNK_40E5, 1
-	SetFlag FLAG_UNK_25B
+	SetFlag FLAG_HIDE_ROUTE_40_GUY_WAITING_FOR_BATTLE_FRONTIER
 	End
 
 	.balign 4, 0
@@ -227,20 +227,20 @@ _0303:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _032A
 	ApplyMovement obj_partner_poke, _03E4
 	WaitMovement
 _032A:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 29
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -309,7 +309,7 @@ _03E4:
 	EndMovement
 
 scr_seq_D32R0102_005:
-	GoToIfSet FLAG_UNK_150, _0421
+	GoToIfSet FLAG_MET_MAN_IN_UNUSED_BATTLE_TOWER, _0421
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	NPCMsg msg_0104_D32R0102_00004
@@ -317,7 +317,7 @@ scr_seq_D32R0102_005:
 	WaitMovement
 	NPCMsg msg_0104_D32R0102_00005
 	CloseMsg
-	SetFlag FLAG_UNK_150
+	SetFlag FLAG_MET_MAN_IN_UNUSED_BATTLE_TOWER
 	GoTo _042E
 
 _0421:

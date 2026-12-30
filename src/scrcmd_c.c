@@ -1198,9 +1198,9 @@ BOOL ScrCmd_563(ScriptContext *ctx) {
 }
 
 LocalMapObject *sub_02041C70(FieldSystem *fieldSystem, u16 person) {
-    if (person == 0xF2) {
+    if (person == obj_follower) {
         return MapObjectManager_GetFirstActiveObjectWithMovement(fieldSystem->mapObjectManager, 0x30);
-    } else if (person == 0xF1) {
+    } else if (person == obj_camera_target) {
         LocalMapObject **attr = FieldSysGetAttrAddr(fieldSystem, SCRIPTENV_CAMERA_TARGET);
         return *attr;
     } else {
@@ -1435,7 +1435,7 @@ BOOL ScrCmd_HidePerson(ScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL ScrCmd_102(ScriptContext *ctx) {
+BOOL ScrCmd_CreateCameraTargetObj(ScriptContext *ctx) {
     u16 x = ScriptGetVar(ctx);
     u16 y = ScriptGetVar(ctx);
     LocalMapObject **p_cameraObj = FieldSysGetAttrAddr(ctx->fieldSystem, SCRIPTENV_CAMERA_TARGET);
@@ -1450,7 +1450,7 @@ BOOL ScrCmd_102(ScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL ScrCmd_103(ScriptContext *ctx) {
+BOOL ScrCmd_RemoveCameraTargetObj(ScriptContext *ctx) {
     LocalMapObject **p_cameraObj = FieldSysGetAttrAddr(ctx->fieldSystem, SCRIPTENV_CAMERA_TARGET);
     VecFx32 *pos;
     MapObject_Remove(*p_cameraObj);
@@ -1917,11 +1917,11 @@ BOOL ScrCmd_681(ScriptContext *ctx) {
     return TRUE;
 }
 
-BOOL ScrCmd_154(ScriptContext *ctx) {
-    u16 r4 = ScriptGetVar(ctx);
-    u16 *r6 = ScriptGetVarPointer(ctx);
-    u16 sp0 = ScriptGetVar(ctx);
-    sub_0203F198(ctx->fieldSystem->taskman, r6, ctx->fieldSystem->saveData, r4, sp0);
+BOOL ScrCmd_DressUp(ScriptContext *ctx) {
+    u16 partyMon = ScriptGetVar(ctx);
+    u16 *varOut = ScriptGetVarPointer(ctx);
+    u16 isFirstTime = ScriptGetVar(ctx);
+    sub_0203F198(ctx->fieldSystem->taskman, varOut, ctx->fieldSystem->saveData, partyMon, isFirstTime);
     return TRUE;
 }
 
@@ -3249,7 +3249,7 @@ BOOL ScrCmd_ViewRankings(ScriptContext *ctx) {
     return TRUE;
 }
 
-BOOL ScrCmd_379(ScriptContext *ctx) {
+BOOL ScrCmd_GetTimeOfDay(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
     *p_ret = Field_GetTimeOfDay(ctx->fieldSystem);
     return FALSE;
@@ -3764,7 +3764,7 @@ BOOL ScrCmd_521(ScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL ScrCmd_522(ScriptContext *ctx) {
+BOOL ScrCmd_GetHour(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
     *p_ret = Field_GetHour(ctx->fieldSystem);
     return FALSE;
@@ -4786,7 +4786,7 @@ BOOL ScrCmd_PlaceStarterBallsInElmsLab(ScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL ScrCmd_622(ScriptContext *ctx) {
+BOOL ScrCmd_GetObjectFacing(ScriptContext *ctx) {
     u16 objectId = ScriptReadHalfword(ctx);
     u16 *p_ret = ScriptGetVarPointer(ctx);
     LocalMapObject *object = MapObjectManager_GetFirstActiveObjectByID(ctx->fieldSystem->mapObjectManager, objectId);
@@ -4878,7 +4878,7 @@ BOOL ScrCmd_728(ScriptContext *ctx) {
     }
 }
 
-BOOL ScrCmd_729(ScriptContext *ctx) {
+BOOL ScrCmd_CheckFollowMonActive(ScriptContext *ctx) {
     u16 *p_ret = ScriptGetVarPointer(ctx);
     if (FollowMon_IsActive(ctx->fieldSystem)) {
         *p_ret = TRUE;
@@ -5335,8 +5335,8 @@ BOOL ScrCmd_810(ScriptContext *ctx) {
     return TRUE;
 }
 
-BOOL ScrCmd_814(ScriptContext *ctx) {
-    SetFlag99A(Save_VarsFlags_Get(ctx->fieldSystem->saveData));
+BOOL ScrCmd_SuppressSurfMusic(ScriptContext *ctx) {
+    Save_SetSuppressSurfMusicSysFlag(Save_VarsFlags_Get(ctx->fieldSystem->saveData));
     return FALSE;
 }
 

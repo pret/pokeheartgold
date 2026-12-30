@@ -12,10 +12,10 @@
 	InitScriptEntryEnd
 
 scr_seq_D32R0401_map_scripts_2:
-	InitScriptGoToIfEqual VAR_UNK_4145, 1, _EV_scr_seq_D32R0401_003 + 1
-	InitScriptGoToIfEqual VAR_UNK_4145, 2, _EV_scr_seq_D32R0401_001 + 1
-	InitScriptGoToIfEqual VAR_UNK_4145, 3, _EV_scr_seq_D32R0401_004 + 1
-	InitScriptGoToIfEqual VAR_UNK_4145, 255, _EV_scr_seq_D32R0401_002 + 1
+	InitScriptGoToIfEqual VAR_SCENE_BATTLE_HALL_RECEPTION, 1, _EV_scr_seq_D32R0401_003 + 1
+	InitScriptGoToIfEqual VAR_SCENE_BATTLE_HALL_RECEPTION, 2, _EV_scr_seq_D32R0401_001 + 1
+	InitScriptGoToIfEqual VAR_SCENE_BATTLE_HALL_RECEPTION, 3, _EV_scr_seq_D32R0401_004 + 1
+	InitScriptGoToIfEqual VAR_SCENE_BATTLE_HALL_RECEPTION, 255, _EV_scr_seq_D32R0401_002 + 1
 	InitScriptFrameTableEnd
 
 	InitScriptEnd

@@ -86,7 +86,7 @@
 .public MapObject_IsMovementPaused
 .public MapObject_ClearHeldMovementIfActive
 .public MovementCommand_TurnCommandTowardsDirection
-.public CheckFlag99A
+.public Save_CheckSuppressSurfMusicSysFlag
 .public FollowMon_GetMapObject
 .public sub_02069DC8
 .public FollowMon_IsActive

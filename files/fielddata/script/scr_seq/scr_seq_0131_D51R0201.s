@@ -518,7 +518,7 @@ _065F:
 	ScrCmd_820 0
 	SetVar VAR_UNK_4104, 0
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
 	GetPlayerFacing VAR_TEMP_x4002
 	Compare VAR_TEMP_x4009, SPECIES_DIALGA
 	GoToIfNe _0691
@@ -542,26 +542,26 @@ _06B0:
 	Compare VAR_TEMP_x4002, 0
 	GoToIfNe _06D3
 	ApplyMovement obj_partner_poke, _0BE4
-	ApplyMovement 241, _0C28
+	ApplyMovement obj_camera_target, _0C28
 	GoTo _0729
 
 _06D3:
 	Compare VAR_TEMP_x4002, 3
 	GoToIfNe _06F6
 	ApplyMovement obj_partner_poke, _0BF4
-	ApplyMovement 241, _0C28
+	ApplyMovement obj_camera_target, _0C28
 	GoTo _0729
 
 _06F6:
 	Compare VAR_TEMP_x4002, 2
 	GoToIfNe _0719
 	ApplyMovement obj_partner_poke, _0C08
-	ApplyMovement 241, _0C28
+	ApplyMovement obj_camera_target, _0C28
 	GoTo _0729
 
 _0719:
 	ApplyMovement obj_partner_poke, _0C18
-	ApplyMovement 241, _0C28
+	ApplyMovement obj_camera_target, _0C28
 _0729:
 	WaitMovement
 	GoTo _0833
@@ -570,26 +570,26 @@ _0731:
 	Compare VAR_TEMP_x4002, 0
 	GoToIfNe _0754
 	ApplyMovement obj_partner_poke, _0C34
-	ApplyMovement 241, _0C78
+	ApplyMovement obj_camera_target, _0C78
 	GoTo _07AA
 
 _0754:
 	Compare VAR_TEMP_x4002, 3
 	GoToIfNe _0777
 	ApplyMovement obj_partner_poke, _0C44
-	ApplyMovement 241, _0C78
+	ApplyMovement obj_camera_target, _0C78
 	GoTo _07AA
 
 _0777:
 	Compare VAR_TEMP_x4002, 2
 	GoToIfNe _079A
 	ApplyMovement obj_partner_poke, _0C54
-	ApplyMovement 241, _0C78
+	ApplyMovement obj_camera_target, _0C78
 	GoTo _07AA
 
 _079A:
 	ApplyMovement obj_partner_poke, _0C68
-	ApplyMovement 241, _0C78
+	ApplyMovement obj_camera_target, _0C78
 _07AA:
 	WaitMovement
 	GoTo _0833
@@ -598,26 +598,26 @@ _07B2:
 	Compare VAR_TEMP_x4002, 0
 	GoToIfNe _07D5
 	ApplyMovement obj_partner_poke, _0C84
-	ApplyMovement 241, _0CC4
+	ApplyMovement obj_camera_target, _0CC4
 	GoTo _082B
 
 _07D5:
 	Compare VAR_TEMP_x4002, 3
 	GoToIfNe _07F8
 	ApplyMovement obj_partner_poke, _0C90
-	ApplyMovement 241, _0CC4
+	ApplyMovement obj_camera_target, _0CC4
 	GoTo _082B
 
 _07F8:
 	Compare VAR_TEMP_x4002, 2
 	GoToIfNe _081B
 	ApplyMovement obj_partner_poke, _0CA0
-	ApplyMovement 241, _0CC4
+	ApplyMovement obj_camera_target, _0CC4
 	GoTo _082B
 
 _081B:
 	ApplyMovement obj_partner_poke, _0CB0
-	ApplyMovement 241, _0CC4
+	ApplyMovement obj_camera_target, _0CC4
 _082B:
 	WaitMovement
 	GoTo _0833
@@ -653,10 +653,10 @@ _08AC:
 	FadeScreen 6, 30, 1, RGB_BLACK
 	WaitFade
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
 	NopVar490 VAR_SPECIAL_x8004
 	NopVar490 VAR_SPECIAL_x8005
-	ApplyMovement 241, _0CF0
+	ApplyMovement obj_camera_target, _0CF0
 	WaitMovement
 	PlaySE SEQ_SE_GS_TAMASYUTUGEN
 	Compare VAR_TEMP_x4009, SPECIES_DIALGA
@@ -686,9 +686,9 @@ _090F:
 	NPCMsg msg_0146_D51R0201_00026
 	WaitFanfare
 	CloseMsg
-	ApplyMovement 241, _0CF8
+	ApplyMovement obj_camera_target, _0CF8
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	ResetBGM
 	NopVar490 VAR_TEMP_x4009
 	Compare VAR_TEMP_x4009, SPECIES_DIALGA

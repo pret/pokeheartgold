@@ -31,8 +31,8 @@
 	ScrDefEnd
 
 scr_seq_D49_018:
-	GoToIfUnset FLAG_UNK_189, _0073
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0073
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0073:
@@ -48,17 +48,17 @@ _0073:
 	Compare VAR_UNK_40DB, 0
 	GoToIfEq _00CC
 	SetFlag FLAG_HIDE_CAMERON
-	ClearFlag FLAG_UNK_27F
+	ClearFlag FLAG_HIDE_SAFFRON_CAMERON
 	End
 
 _00C2:
 	ClearFlag FLAG_HIDE_CAMERON
-	SetFlag FLAG_UNK_27F
+	SetFlag FLAG_HIDE_SAFFRON_CAMERON
 	End
 
 _00CC:
 	SetFlag FLAG_HIDE_CAMERON
-	SetFlag FLAG_UNK_27F
+	SetFlag FLAG_HIDE_SAFFRON_CAMERON
 	End
 
 scr_seq_D49_000:
@@ -196,14 +196,14 @@ _033E:
 	NPCMsg msg_0137_D49_00002
 	CloseMsg
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _0400
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _0400
 	WaitMovement
 	NPCMsg msg_0137_D49_00003
 	CloseMsg
-	ApplyMovement 241, _0408
+	ApplyMovement obj_camera_target, _0408
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	NPCMsg msg_0137_D49_00004
 	CloseMsg
 	ApplyMovement obj_D49_thlonowner, _06C8
@@ -232,8 +232,8 @@ _033E:
 	ScrCmd_309 77
 	ReleaseAll
 	SetVar VAR_UNK_40DB, 1
-	SetFlag FLAG_UNK_225
-	SetFlag FLAG_UNK_982
+	SetFlag FLAG_HIDE_POKEATHLON_DOME_OWNER
+	SetFlag FLAG_SYS_POKEATHLON_AVAILABLE
 	End
 
 	.balign 4, 0
@@ -591,7 +591,7 @@ scr_seq_D49_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	ScrCmd_724 12, VAR_TEMP_x4000
+	GetPokeathlonStat POKEATHLON_STAT_PARTICIPATED, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfGe _076E
 	NPCMsg msg_0137_D49_00011
@@ -601,9 +601,9 @@ scr_seq_D49_003:
 	End
 
 _076E:
-	GoToIfSet FLAG_UNK_154, _07CB
+	GoToIfSet FLAG_POKEATHLON_GOT_RARE_CANDY_FOR_1000_DASHES, _07CB
 	NPCMsg msg_0137_D49_00012
-	ScrCmd_724 16, VAR_TEMP_x4000
+	GetPokeathlonStat POKEATHLON_STAT_DASHES, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1000
 	GoToIfGe _079A
 	NPCMsg msg_0137_D49_00013
@@ -616,8 +616,8 @@ _079A:
 	NPCMsg msg_0137_D49_00014
 	GoToIfNoItemSpace ITEM_RARE_CANDY, 1, _07D6
 	CallStd std_give_item_verbose
-	ScrCmd_725 0, 100
-	SetFlag FLAG_UNK_154
+	AdjustPokeathlonFame 0, 100
+	SetFlag FLAG_POKEATHLON_GOT_RARE_CANDY_FOR_1000_DASHES
 _07CB:
 	NPCMsg msg_0137_D49_00015
 	WaitButton
@@ -719,7 +719,7 @@ scr_seq_D49_015:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfUnset FLAG_UNK_997, _093E
+	GoToIfUnset FLAG_SYS_GOT_APRIBLENDER, _093E
 	NPCMsg msg_0137_D49_00025
 _08D1:
 	TouchscreenMenuHide
@@ -764,7 +764,7 @@ _093E:
 	PlayFanfare SEQ_ME_KEYITEM
 	WaitFanfare
 	NPCMsg msg_0137_D49_00028
-	SetFlag FLAG_UNK_997
+	SetFlag FLAG_SYS_GOT_APRIBLENDER
 	NPCMsg msg_0137_D49_00029
 	GoTo _08D1
 	End
@@ -829,7 +829,7 @@ scr_seq_D49_019:
 	LockAll
 	FacePlayer
 	SetVar VAR_TEMP_x4007, 0
-	GoToIfUnset FLAG_UNK_997, _095F
+	GoToIfUnset FLAG_SYS_GOT_APRIBLENDER, _095F
 _0A1D:
 	ShowMoneyBox 21, 1
 	ScrCmd_741 VAR_TEMP_x4007, VAR_SPECIAL_x8000, VAR_SPECIAL_x8001, VAR_SPECIAL_x8002
@@ -938,7 +938,7 @@ scr_seq_D49_020:
 	LockAll
 	FacePlayer
 	SetVar VAR_TEMP_x4007, 1
-	GoToIfUnset FLAG_UNK_997, _095F
+	GoToIfUnset FLAG_SYS_GOT_APRIBLENDER, _095F
 	GoTo _0A1D
 	End
 
@@ -947,7 +947,7 @@ scr_seq_D49_021:
 	LockAll
 	FacePlayer
 	SetVar VAR_TEMP_x4007, 2
-	GoToIfUnset FLAG_UNK_997, _095F
+	GoToIfUnset FLAG_SYS_GOT_APRIBLENDER, _095F
 	GoTo _0A1D
 	End
 
@@ -1013,20 +1013,20 @@ _0CC3:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0CEA
 	ApplyMovement obj_partner_poke, _0EC4
 	WaitMovement
 _0CEA:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 13
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -1082,7 +1082,7 @@ _0DEB:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0E12
 	ApplyMovement obj_partner_poke, _0EC4

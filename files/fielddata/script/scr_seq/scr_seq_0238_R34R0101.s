@@ -79,7 +79,7 @@ _00CA:
 	HidePerson obj_R34R0101_tsure_poke_static_marill
 	WaitSE SEQ_SE_DP_KAIDAN2
 	SetVar VAR_UNK_408E, 2
-	SetFlag FLAG_UNK_22D
+	SetFlag FLAG_HIDE_ROUTE_34_FRIEND
 	ReleaseAll
 	End
 

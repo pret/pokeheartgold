@@ -119,6 +119,7 @@ const u8 unk_020FC224[] = {
 };
 
 // Essentially a nop
+// Stub related to Daisy's grooming services?
 BOOL ScrCmd_NopVar490(ScriptContext *ctx) {
     u16 *unused = ScriptGetVarPointer(ctx);
     return FALSE;

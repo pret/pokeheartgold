@@ -35,7 +35,7 @@ _0058:
 
 _0060:
 	PlayCry VAR_TEMP_x4001, 0
-	ScrCmd_622 obj_partner_poke, VAR_SPECIAL_RESULT
+	GetObjectFacing obj_partner_poke, VAR_SPECIAL_RESULT
 	CompareVarToValue VAR_SPECIAL_RESULT, DIR_NORTH
 	CallIfEq _00F4
 	CompareVarToValue VAR_SPECIAL_RESULT, DIR_SOUTH

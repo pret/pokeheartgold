@@ -80,7 +80,7 @@ scr_seq_D51R0101_001:
 	ApplyMovement obj_D51R0101_mount_2, _0114
 	WaitMovement
 	HidePerson obj_D51R0101_mount_2
-	SetFlag FLAG_UNK_2DB
+	SetFlag FLAG_HIDE_SINJOH_RUINS_EXTERIOR_HIKER
 	ScrCmd_311 77
 	ScrCmd_308 77
 	ScrCmd_309 77

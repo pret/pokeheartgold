@@ -18,8 +18,8 @@
 	ScrDefEnd
 
 scr_seq_T21_010:
-	GoToIfUnset FLAG_UNK_189, _003F
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _003F
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _003F:
@@ -591,7 +591,7 @@ _07A2:
 	WaitMovement
 	NPCMsg msg_0550_T21_00015
 	CloseMsg
-	GetPersonCoords 4, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	GetPersonCoords obj_T21_gsrivel, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
 	Compare VAR_SPECIAL_x8005, 401
 	GoToIfNe _07D4
 	ApplyMovement obj_T21_gsrivel, _0880
@@ -758,20 +758,20 @@ _09E0:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0A07
 	ApplyMovement obj_partner_poke, _0ACC
 	WaitMovement
 _0A07:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 1
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

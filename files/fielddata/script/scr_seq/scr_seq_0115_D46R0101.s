@@ -12,7 +12,7 @@ scr_seq_D46R0101_001:
 	CheckRegisteredPhoneNumber PHONE_CONTACT_BUGSY, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 1
 	GoToIfEq _0047
-	GoToIfSet FLAG_GAME_CLEAR, _0030
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _0030
 	GoTo _0047
 	End
 
@@ -20,11 +20,11 @@ _0030:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 4
 	GoToIfNe _0047
-	ClearFlag FLAG_UNK_263
+	ClearFlag FLAG_HIDE_VIRIDIAN_FOREST_BUGSY
 	End
 
 _0047:
-	SetFlag FLAG_UNK_263
+	SetFlag FLAG_HIDE_VIRIDIAN_FOREST_BUGSY
 	End
 
 scr_seq_D46R0101_000:
@@ -55,7 +55,7 @@ _0089:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_263
+	SetFlag FLAG_HIDE_VIRIDIAN_FOREST_BUGSY
 	HidePerson obj_D46R0101_gsleader2
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2

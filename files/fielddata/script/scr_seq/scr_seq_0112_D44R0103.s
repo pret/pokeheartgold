@@ -13,12 +13,12 @@
 	ScrDefEnd
 
 scr_seq_D44R0103_004:
-	GoToIfUnset FLAG_UNK_189, _002B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _002B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _002B:
-	GoToIfSet FLAG_UNK_0EA, _003C
+	GoToIfSet FLAG_COMPLETED_DRAGONS_DEN_QUIZ, _003C
 	GoTo _005A
 
 _003C:
@@ -168,7 +168,7 @@ _019C:
 	ApplyMovement obj_D44R0103_chourou, _0450
 	WaitMovement
 	GetGameVersion VAR_SPECIAL_RESULT
-	Compare VAR_SPECIAL_RESULT, 7
+	Compare VAR_SPECIAL_RESULT, 7 // VERSION_HEARTGOLD
 	GoToIfNe _02D3
 	NPCMsg msg_0130_D44R0103_00020
 	GoTo _02D6
@@ -179,9 +179,9 @@ _02D6:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	SetFlag FLAG_UNK_998
-	SetFlag FLAG_UNK_0EA
-	ClearFlag FLAG_HIDE_VICTORY_ROAD_CLAIR
+	SetFlag FLAG_SYS_QUEUE_IRWIN_CALL
+	SetFlag FLAG_COMPLETED_DRAGONS_DEN_QUIZ
+	ClearFlag FLAG_HIDE_DRAGONS_DEN_CLAIR
 	SetVar VAR_UNK_40C4, 1
 	SetFlag FLAG_HIDE_NEW_BARK_FRIENDS_ROOM_FRIEND
 	SetVar VAR_UNK_40C3, 1
@@ -443,20 +443,20 @@ _063D:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0664
 	ApplyMovement obj_partner_poke, _0720
 	WaitMovement
 _0664:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 46
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

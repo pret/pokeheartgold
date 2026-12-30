@@ -1,6 +1,15 @@
 {{ doNotModifyHeader }}
+
 #include "constants/scrcmd.h"
-{% if exists("header") %}#include "{{ header }}"{% endif %}
+## if exists("header")
+## if isArray(header)
+## for head in header
+#include "{{ head }}"
+## endfor
+## else
+#include "{{ header }}"
+## endif
+## endif
 
 	.rodata
 
@@ -20,12 +29,21 @@
 ## if exists("objects")
 	.word {{ length(objects) }}
 ## for object in objects
+## if existsIn(object, "clone")
+	.short {{ object.clone.id }}
+## else
 	.short {{ object.id }}
+## endif
 	.short {{ object.spriteId }}
 	.short {{ object.movement }}
 	.short {{ object.type }}
+## if existsIn(object, "clone")
+	.short {{ object.clone.map }}
+	.short 0xFFFF
+## else
 	.short {{ object.eventFlag }}
 	.short {{ object.scriptId }}
+## endif
 	.short {{ object.facingDirection }}
 	.short {{ object.param0 }}
 	.short {{ object.param1 }}

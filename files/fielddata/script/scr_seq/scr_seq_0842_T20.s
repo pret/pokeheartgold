@@ -26,8 +26,8 @@
 
 scr_seq_T20_006:
 	GetFriendSprite VAR_OBJ_0
-	GoToIfUnset FLAG_UNK_189, _005F
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _005F
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _005F:
@@ -1293,7 +1293,7 @@ _104C:
 	EndMovement
 
 scr_seq_T20_010:
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _1078
 	ScrCmd_596 VAR_SPECIAL_RESULT
@@ -1370,20 +1370,20 @@ _119B:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _11C2
 	ApplyMovement obj_partner_poke, _1290
 	WaitMovement
 _11C2:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 0
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

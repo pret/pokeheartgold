@@ -630,14 +630,14 @@
       ]
     },
     {
-      "name": "ScrCmd_102",
+      "name": "CreateCameraTargetObj",
       "args": [
         "var",
         "var"
       ]
     },
     {
-      "name": "ScrCmd_103",
+      "name": "RemoveCameraTargetObj",
       "args": []
     },
     {
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "name": "ScrCmd_154",
+      "name": "DressUp",
       "args": [
         "var",
         "var",
@@ -2303,7 +2303,7 @@
       ]
     },
     {
-      "name": "ScrCmd_379",
+      "name": "GetTimeOfDay",
       "args": [
         "var"
       ]
@@ -3302,7 +3302,7 @@
       "args": []
     },
     {
-      "name": "ScrCmd_522",
+      "name": "GetHour",
       "args": [
         "var"
       ]
@@ -3911,7 +3911,7 @@
       "args": []
     },
     {
-      "name": "ScrCmd_622",
+      "name": "GetObjectFacing",
       "args": [
         2,
         "var"
@@ -4586,14 +4586,14 @@
       ]
     },
     {
-      "name": "ScrCmd_724",
+      "name": "GetPokeathlonStat",
       "args": [
         2,
         "var"
       ]
     },
     {
-      "name": "ScrCmd_725",
+      "name": "AdjustPokeathlonFame",
       "args": [
         1,
         2
@@ -4617,7 +4617,7 @@
       ]
     },
     {
-      "name": "ScrCmd_729",
+      "name": "CheckFollowMonActive",
       "args": [
         "var"
       ]
@@ -5100,7 +5100,7 @@
       ]
     },
     {
-      "name": "ScrCmd_814",
+      "name": "SuppressSurfMusic",
       "args": []
     },
     {

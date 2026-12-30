@@ -17,8 +17,8 @@
 	ScrDefEnd
 
 scr_seq_R25_003:
-	GoToIfUnset FLAG_UNK_189, _003B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _003B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _003B:
@@ -40,16 +40,16 @@ _0050:
 	CheckRegisteredPhoneNumber PHONE_CONTACT_MISTY, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 1
 	GoToIfEq _00DD
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 16
 	GoToIfNe _00BE
-	ClearFlag FLAG_UNK_2CD
+	ClearFlag FLAG_HIDE_ROUTE_11_MISTY
 	GoTo _00DB
 
 _00BE:
 	Compare VAR_TEMP_x4000, 17
 	GoToIfNe _00D5
-	ClearFlag FLAG_UNK_2CD
+	ClearFlag FLAG_HIDE_ROUTE_11_MISTY
 	GoTo _00DB
 
 _00D5:
@@ -59,29 +59,29 @@ _00DB:
 	End
 
 _00DD:
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 14
 	GoToIfNe _00F8
-	ClearFlag FLAG_UNK_2CD
+	ClearFlag FLAG_HIDE_ROUTE_11_MISTY
 	GoTo _0113
 
 _00F8:
 	Compare VAR_TEMP_x4000, 15
 	GoToIfNe _010F
-	ClearFlag FLAG_UNK_2CD
+	ClearFlag FLAG_HIDE_ROUTE_11_MISTY
 	GoTo _0113
 
 _010F:
-	SetFlag FLAG_UNK_2CD
+	SetFlag FLAG_HIDE_ROUTE_11_MISTY
 _0113:
 	End
 
 _0115:
-	SetFlag FLAG_UNK_2CD
+	SetFlag FLAG_HIDE_ROUTE_11_MISTY
 	End
 
 _011B:
-	SetFlag FLAG_UNK_2CD
+	SetFlag FLAG_HIDE_ROUTE_11_MISTY
 	End
 
 scr_seq_R25_008:
@@ -313,7 +313,7 @@ _03F7:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_2CD
+	SetFlag FLAG_HIDE_ROUTE_11_MISTY
 	HidePerson obj_R25_gsleader11_2
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2
@@ -353,7 +353,7 @@ _0456:
 	GoToIfEq _04F0
 	NPCMsg msg_0363_R25_00007
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 84
@@ -361,7 +361,7 @@ _0456:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0363_R25_00008
 	WaitButton
 	CloseMsg

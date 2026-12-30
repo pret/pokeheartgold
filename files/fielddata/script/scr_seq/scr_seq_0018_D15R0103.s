@@ -10,23 +10,23 @@
 	ScrDefEnd
 
 scr_seq_D15R0103_000:
-	ClearFlag FLAG_UNK_1A3
-	GoToIfSet FLAG_UNK_078, _001F
+	ClearFlag FLAG_HIDE_SPROUT_TOWER_RIVAL
+	GoToIfSet FLAG_SAW_RIVAL_IN_SPROUT_TOWER, _001F
 	End
 
 _001F:
-	SetFlag FLAG_UNK_1A3
+	SetFlag FLAG_HIDE_SPROUT_TOWER_RIVAL
 	End
 
 scr_seq_D15R0103_001:
 	ScrCmd_609
 	LockAll
-	SetVar VAR_UNK_40A4, 1
+	SetVar VAR_SCENE_SPROUT_TOWER_3F, 1
 	ApplyMovement obj_player, _00B4
 	WaitMovement
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _00C0
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _00C0
 	WaitMovement
 	ApplyMovement obj_D15R0103_chourou, _00D0
 	WaitMovement
@@ -48,11 +48,11 @@ scr_seq_D15R0103_001:
 	ApplyMovement obj_D15R0103_gsrivel, _00E0
 	WaitMovement
 	HidePerson obj_D15R0103_gsrivel
-	SetFlag FLAG_UNK_078
+	SetFlag FLAG_SAW_RIVAL_IN_SPROUT_TOWER
 	CallStd std_fade_end_rival_outro_music
-	ApplyMovement 241, _00C8
+	ApplyMovement obj_camera_target, _00C8
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	ReleaseAll
 	End
 
@@ -112,7 +112,7 @@ scr_seq_D15R0103_002:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_076, _0197
+	GoToIfSet FLAG_GOT_TM70_FLASH_FROM_ELDER_LI, _0197
 	NPCMsg msg_0056_D15R0103_00003
 	CloseMsg
 	TrainerBattle TRAINER_ELDER_LI, 0, 0, 0
@@ -121,7 +121,7 @@ scr_seq_D15R0103_002:
 	GoToIfEq _01A2
 	NPCMsg msg_0056_D15R0103_00004
 	GiveItemNoCheck ITEM_TM70, 1
-	SetFlag FLAG_UNK_076
+	SetFlag FLAG_GOT_TM70_FLASH_FROM_ELDER_LI
 	SetFlag FLAG_HIDE_VIOLET_GYM_GYM_GUY_AFTER_SPROUT
 	ClearFlag FLAG_HIDE_VIOLET_GYM_GYM_GUY_BEFORE_SPROUT
 	NPCMsg msg_0056_D15R0103_00005

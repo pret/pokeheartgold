@@ -286,7 +286,7 @@ scr_seq_T20R0101_000:
 	LockAll
 	FacePlayer
 	GoToIfSet FLAG_GOT_SS_TICKET_FROM_ELM, _03BA
-	GoToIfSet FLAG_GAME_CLEAR, _0526
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _0526
 _03BA:
 	GetPartyCount VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
@@ -299,7 +299,7 @@ _03BA:
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfEq _0CDC
 _03F5:
-	GoToIfSet FLAG_UNK_072, _04A1
+	GoToIfSet FLAG_GOT_EVERSTONE_FROM_ELM, _04A1
 	GoToIfSet FLAG_SYS_HATCHED_TOGEPI_EGG, _055F
 	Compare VAR_SCENE_ELMS_LAB, 9
 	GoToIfGe _04A1
@@ -352,8 +352,8 @@ _04A1:
 	Compare VAR_TEMP_x4003, 1
 	GoToIfEq _0550
 	GoToIfSet FLAG_GOT_SS_TICKET_FROM_ELM, _0541
-	GoToIfSet FLAG_UNK_108, _051B
-	GoToIfSet FLAG_UNK_109, _051B
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_HO_OH, _051B
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_LUGIA, _051B
 	CheckBadge BADGE_RISING, VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 1
 	GoToIfEq _0510
@@ -430,7 +430,7 @@ _0599:
 	GetGameVersion VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 7
 	GoToIfNe _05D9
-	GoToIfUnset FLAG_UNK_108, _05CF
+	GoToIfUnset FLAG_DEFEATED_OR_CAUGHT_HO_OH, _05CF
 	GenderMsgBox msg_0543_T20R0101_00104, msg_0543_T20R0101_00105
 	GoTo _05D3
 
@@ -440,23 +440,17 @@ _05D3:
 	GoTo _05F2
 
 _05D9:
-	GoToIfUnset FLAG_UNK_109, _05EE
+	GoToIfUnset FLAG_DEFEATED_OR_CAUGHT_LUGIA, _05EE
 	GenderMsgBox msg_0543_T20R0101_00104, msg_0543_T20R0101_00105
 	GoTo _05F2
 
-// This script contains a programming mistake where if the player has
-// no space in their bag, the Everstone from Elm is permanently lost.
-// This is unlike every other script for obtaining an item from someone,
-// which all attempt to give the item until the player can accept it.
-// FLAG_GOT_EVERSTONE_FROM_ELM is set here but no code in the game ever
-// checks what it is, meaning that flag is useless.
 _05EE:
 	GenderMsgBox msg_0543_T20R0101_00047, msg_0543_T20R0101_00048
 _05F2:
 	GoToIfNoItemSpace ITEM_EVERSTONE, 1, _064E
 	CallStd std_give_item_verbose
-	SetFlag FLAG_UNK_072
 	SetFlag FLAG_GOT_EVERSTONE_FROM_ELM
+	SetFlag FLAG_SHOWED_TOGEPI_TO_ELM
 	SetVar VAR_TEMP_x400F, 0
 	NPCMsg msg_0543_T20R0101_00049
 	BufferPlayersName 0
@@ -943,7 +937,7 @@ _0BF3:
 	ReleaseAll
 	SetVar VAR_SCENE_ELMS_LAB, 9
 	SetVar VAR_UNK_4079, 3
-	SetFlag FLAG_UNK_23B
+	SetFlag FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRL_UNDER_ATTACK
 	ClearFlag FLAG_HIDE_NEW_BARK_FRIEND_2
 	SetVar VAR_SCENE_NEW_BARK_EAST_EXIT, 2
 	SetVar VAR_UNK_407B, 2
@@ -1001,9 +995,9 @@ _0CD4:
 _0CDC:
 	Compare VAR_TEMP_x4006, 1
 	GoToIfEq _0DD2
-	Compare VAR_UNK_412F, 2
+	Compare VAR_SCENE_ELMS_LAB_SPIKY_PICHU, 2
 	GoToIfGe _1044
-	Compare VAR_UNK_412F, 1
+	Compare VAR_SCENE_ELMS_LAB_SPIKY_PICHU, 1
 	GoToIfEq _0FE4
 	Call _0DE3
 	ApplyMovement obj_T20R0101_doctor, _0F48
@@ -1028,7 +1022,7 @@ _0CDC:
 	WaitMovement
 	NPCMsg msg_0543_T20R0101_00079
 	CloseMsg
-	GetPersonCoords 0, VAR_SPECIAL_x8006, VAR_SPECIAL_x8007
+	GetPersonCoords obj_T20R0101_doctor, VAR_SPECIAL_x8006, VAR_SPECIAL_x8007
 	Compare VAR_SPECIAL_x8006, 4
 	GoToIfNe _0D81
 	ApplyMovement obj_T20R0101_doctor, _0F98
@@ -1054,7 +1048,7 @@ _0DB7:
 	GenderMsgBox msg_0543_T20R0101_00081, msg_0543_T20R0101_00082
 	WaitButton
 	CloseMsg
-	SetVar VAR_UNK_412F, 1
+	SetVar VAR_SCENE_ELMS_LAB_SPIKY_PICHU, 1
 	AddVar VAR_TEMP_x4006, 1
 	ReleaseAll
 	End
@@ -1075,7 +1069,7 @@ _0DE3:
 	ToggleFollowingPokemonMovement 0
 	WaitFollowingPokemonMovement
 	FollowingPokemonMovement 55
-	GetPersonCoords 0, VAR_SPECIAL_x8006, VAR_SPECIAL_x8007
+	GetPersonCoords obj_T20R0101_doctor, VAR_SPECIAL_x8006, VAR_SPECIAL_x8007
 	Compare VAR_TEMP_x4005, 0
 	GoToIfNe _0E27
 	ApplyMovement obj_player, _0EB8
@@ -1268,7 +1262,7 @@ _0FFF:
 	NPCMsg msg_0543_T20R0101_00090
 	WaitButton
 	CloseMsg
-	SetVar VAR_UNK_412F, 2
+	SetVar VAR_SCENE_ELMS_LAB_SPIKY_PICHU, 2
 	ReleaseAll
 	End
 

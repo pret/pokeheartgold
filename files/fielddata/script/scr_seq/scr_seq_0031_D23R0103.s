@@ -129,7 +129,7 @@ scr_seq_D23R0103_007:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_090, _01E2
+	GoToIfSet FLAG_OPENED_RADIO_TOWER_CARD_KEY_DOOR, _01E2
 	NPCMsg msg_0067_D23R0103_00011
 	CloseMsg
 	GetItemQuantity ITEM_CARD_KEY, VAR_SPECIAL_RESULT
@@ -149,10 +149,10 @@ _01B4:
 	ApplyMovement obj_D23R0103_babyboy1_9_2, _01F8
 	WaitMovement
 	ReleaseAll
-	SetFlag FLAG_UNK_1BF
+	SetFlag FLAG_HIDE_GOLDENROD_RADIO_TOWER_CARD_KEY_DOOR
 	HidePerson obj_D23R0103_babyboy1_9
 	HidePerson obj_D23R0103_babyboy1_9_2
-	SetFlag FLAG_UNK_090
+	SetFlag FLAG_OPENED_RADIO_TOWER_CARD_KEY_DOOR
 	End
 
 _01E2:

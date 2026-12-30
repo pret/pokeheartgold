@@ -21,8 +21,8 @@
 	ScrDefEnd
 
 scr_seq_T06_009:
-	GoToIfUnset FLAG_UNK_189, _004B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _004B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _004B:
@@ -103,7 +103,7 @@ _013F:
 	CloseMsg
 	ApplyMovement obj_T06_daigo, _0188
 	WaitMovement
-	SetVar VAR_UNK_4130, 2
+	SetVar VAR_SCENE_SAFFRON, 2
 	HidePerson obj_T06_daigo
 	SetFlag FLAG_HIDE_VERMILION_CITY_STEVEN
 	ReleaseAll
@@ -140,11 +140,11 @@ scr_seq_T06_000:
 	FacePlayer
 	ScrCmd_491 247
 	GoToIfSet FLAG_GOT_PP_MAX_FROM_VERMILLION_CITY_MAN, _01FF
-	Compare VAR_UNK_4135, 8
+	Compare VAR_NUM_KANTO_BADGES, 8
 	GoToIfGe _020A
-	Compare VAR_UNK_4135, 5
+	Compare VAR_NUM_KANTO_BADGES, 5
 	GoToIfGe _01F4
-	Compare VAR_UNK_4135, 1
+	Compare VAR_NUM_KANTO_BADGES, 1
 	GoToIfGe _01E9
 	NPCMsg msg_0483_T06_00004
 	WaitButton
@@ -625,20 +625,20 @@ _080E:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0835
 	ApplyMovement obj_partner_poke, _08D8
 	WaitMovement
 _0835:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 50
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

@@ -10,8 +10,8 @@
 	ScrDefEnd
 
 scr_seq_D01R0101_000:
-	GoToIfUnset FLAG_UNK_189, _001F
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _001F
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _001F:
@@ -25,22 +25,22 @@ _001F:
 	End
 
 _004D:
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 12
 	GoToIfNe _0068
-	ClearFlag FLAG_UNK_262
+	ClearFlag FLAG_HIDE_DIGLETT_CAVE_BROCK
 	GoTo _009C
 
 _0068:
 	Compare VAR_TEMP_x4000, 13
 	GoToIfNe _007F
-	ClearFlag FLAG_UNK_262
+	ClearFlag FLAG_HIDE_DIGLETT_CAVE_BROCK
 	GoTo _009C
 
 _007F:
 	Compare VAR_TEMP_x4000, 14
 	GoToIfNe _0096
-	ClearFlag FLAG_UNK_262
+	ClearFlag FLAG_HIDE_DIGLETT_CAVE_BROCK
 	GoTo _009C
 
 _0096:
@@ -53,22 +53,22 @@ _009E:
 	GetPhoneBookRematch PHONE_CONTACT_BROCK, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 0
 	GoToIfNe _0102
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 17
 	GoToIfNe _00CC
-	ClearFlag FLAG_UNK_262
+	ClearFlag FLAG_HIDE_DIGLETT_CAVE_BROCK
 	GoTo _0100
 
 _00CC:
 	Compare VAR_TEMP_x4000, 18
 	GoToIfNe _00E3
-	ClearFlag FLAG_UNK_262
+	ClearFlag FLAG_HIDE_DIGLETT_CAVE_BROCK
 	GoTo _0100
 
 _00E3:
 	Compare VAR_TEMP_x4000, 19
 	GoToIfNe _00FA
-	ClearFlag FLAG_UNK_262
+	ClearFlag FLAG_HIDE_DIGLETT_CAVE_BROCK
 	GoTo _0100
 
 _00FA:
@@ -78,7 +78,7 @@ _0100:
 	End
 
 _0102:
-	SetFlag FLAG_UNK_262
+	SetFlag FLAG_HIDE_DIGLETT_CAVE_BROCK
 	End
 
 scr_seq_D01R0101_001:
@@ -112,7 +112,7 @@ _0157:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_262
+	SetFlag FLAG_HIDE_DIGLETT_CAVE_BROCK
 	HidePerson obj_D01R0101_gsleader14
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2
@@ -165,7 +165,7 @@ _020E:
 	GoToIfEq _0287
 	NPCMsg msg_0047_D01R0101_00007
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 86
@@ -173,7 +173,7 @@ _020E:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0047_D01R0101_00008
 	WaitButton
 	CloseMsg

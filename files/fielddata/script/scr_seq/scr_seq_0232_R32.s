@@ -17,8 +17,8 @@
 	ScrDefEnd
 
 scr_seq_R32_004:
-	GoToIfUnset FLAG_UNK_189, _003B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _003B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _003B:
@@ -44,11 +44,11 @@ _008D:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 5
 	GoToIfNe _00A8
-	ClearFlag FLAG_UNK_208
+	ClearFlag FLAG_HIDE_ROUTE_32_FRIEDA
 	GoTo _00AC
 
 _00A8:
-	SetFlag FLAG_UNK_208
+	SetFlag FLAG_HIDE_ROUTE_32_FRIEDA
 _00AC:
 	End
 
@@ -168,7 +168,7 @@ scr_seq_R32_001:
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _028C
 	GoToIfUnset FLAG_GOT_EGG_FROM_ELMS_ASSISTANT, _0297
-	GoToIfUnset FLAG_UNK_074, _02A5
+	GoToIfUnset FLAG_GOT_MIRACLE_SEED_FROM_ROUTE_32_MAN, _02A5
 	NPCMsg msg_0380_R32_00007
 _0284:
 	WaitButton
@@ -199,7 +199,7 @@ _02B5:
 	SetVar VAR_UNK_408D, 1
 _02C8:
 	NPCMsg msg_0380_R32_00005
-	SetVar VAR_SPECIAL_x8004, 239
+	SetVar VAR_SPECIAL_x8004, ITEM_MIRACLE_SEED
 	SetVar VAR_SPECIAL_x8005, 1
 	HasSpaceForItem VAR_SPECIAL_x8004, VAR_SPECIAL_x8005, VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
@@ -224,7 +224,7 @@ _030D:
 _0324:
 	CallStd std_give_item_verbose
 _0328:
-	SetFlag FLAG_UNK_074
+	SetFlag FLAG_GOT_MIRACLE_SEED_FROM_ROUTE_32_MAN
 _032C:
 	CloseMsg
 	Return
@@ -452,20 +452,20 @@ _05FF:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0626
 	ApplyMovement obj_partner_poke, _06E0
 	WaitMovement
 _0626:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 5
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

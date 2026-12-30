@@ -59,8 +59,8 @@ _00C4:
 	Return
 
 scr_seq_D22R0101_025:
-	GoToIfUnset FLAG_UNK_189, _00F4
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _00F4
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _00F4:
@@ -78,21 +78,21 @@ _00F4:
 	Compare VAR_TEMP_x4000, 5
 	GoToIfEq _0162
 	SetFlag FLAG_HIDE_CAMERON
-	ClearFlag FLAG_UNK_27F
+	ClearFlag FLAG_HIDE_SAFFRON_CAMERON
 	GoTo _016E
 
 _0154:
 	ClearFlag FLAG_HIDE_CAMERON
-	SetFlag FLAG_UNK_27F
+	SetFlag FLAG_HIDE_SAFFRON_CAMERON
 	GoTo _016E
 
 _0162:
 	SetFlag FLAG_HIDE_CAMERON
-	SetFlag FLAG_UNK_27F
-	ClearFlag FLAG_UNK_996
+	SetFlag FLAG_HIDE_SAFFRON_CAMERON
+	ClearFlag FLAG_SYS_BUG_CONTEST_ACTIVE_2
 _016E:
-	GoToIfSet FLAG_GAME_CLEAR, _017F
-	SetFlag FLAG_UNK_288
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _017F
+	SetFlag FLAG_HIDE_NATIONAL_PARK_BUGSY
 	End
 
 _017F:
@@ -106,15 +106,15 @@ _017F:
 	GoToIfEq _01C3
 	Compare VAR_TEMP_x4000, 5
 	GoToIfEq _01C3
-	SetFlag FLAG_UNK_288
+	SetFlag FLAG_HIDE_NATIONAL_PARK_BUGSY
 	End
 
 _01C3:
-	ClearFlag FLAG_UNK_288
+	ClearFlag FLAG_HIDE_NATIONAL_PARK_BUGSY
 	End
 
 _01C9:
-	SetFlag FLAG_UNK_288
+	SetFlag FLAG_HIDE_NATIONAL_PARK_BUGSY
 	End
 
 scr_seq_D22R0101_012:
@@ -188,7 +188,7 @@ _02C7:
 	GoToIfEq _0336
 	NPCMsg msg_0062_D22R0101_00086
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 7
@@ -196,7 +196,7 @@ _02C7:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0062_D22R0101_00087
 	WaitButton
 	CloseMsg
@@ -287,20 +287,20 @@ _045C:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0483
 	ApplyMovement obj_partner_poke, _0518
 	WaitMovement
 _0483:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 16
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -400,20 +400,20 @@ _05EF:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0616
 	ApplyMovement obj_partner_poke, _0518
 	WaitMovement
 _0616:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 17
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

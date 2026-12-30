@@ -101,7 +101,7 @@ u16 FieldBGM_GetEffective(FieldSystem *fieldSystem, u32 mapId) {
     int playerState = PlayerAvatar_GetState(playerAvatar);
 
     if (playerState == PLAYER_STATE_SURFING) {
-        if (CheckFlag99A(Save_VarsFlags_Get(fieldSystem->saveData)) == 0) {
+        if (Save_CheckSuppressSurfMusicSysFlag(Save_VarsFlags_Get(fieldSystem->saveData)) == 0) {
             return SEQ_GS_NAMINORI;
         }
     }

@@ -26,8 +26,8 @@
 	ScrDefEnd
 
 scr_seq_T07_015:
-	GoToIfUnset FLAG_UNK_189, _005F
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _005F
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _005F:
@@ -79,25 +79,25 @@ _00FF:
 	End
 
 _0101:
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 14
 	GoToIfNe _0120
-	ClearFlag FLAG_UNK_25D
-	ClearFlag FLAG_UNK_2E1
+	ClearFlag FLAG_HIDE_CELADON_ERIKA
+	ClearFlag FLAG_HIDE_CELADON_JASMINE
 	GoTo _015C
 
 _0120:
 	Compare VAR_TEMP_x4000, 15
 	GoToIfNe _013B
-	ClearFlag FLAG_UNK_25D
-	ClearFlag FLAG_UNK_2E1
+	ClearFlag FLAG_HIDE_CELADON_ERIKA
+	ClearFlag FLAG_HIDE_CELADON_JASMINE
 	GoTo _015C
 
 _013B:
 	Compare VAR_TEMP_x4000, 16
 	GoToIfNe _0156
-	ClearFlag FLAG_UNK_25D
-	ClearFlag FLAG_UNK_2E1
+	ClearFlag FLAG_HIDE_CELADON_ERIKA
+	ClearFlag FLAG_HIDE_CELADON_JASMINE
 	GoTo _015C
 
 _0156:
@@ -113,8 +113,8 @@ _015E:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _0190
-	ClearFlag FLAG_UNK_25D
-	SetFlag FLAG_UNK_2E1
+	ClearFlag FLAG_HIDE_CELADON_ERIKA
+	SetFlag FLAG_HIDE_CELADON_JASMINE
 	GoTo _0196
 
 _0190:
@@ -124,8 +124,8 @@ _0196:
 	End
 
 _0198:
-	SetFlag FLAG_UNK_25D
-	SetFlag FLAG_UNK_2E1
+	SetFlag FLAG_HIDE_CELADON_ERIKA
+	SetFlag FLAG_HIDE_CELADON_JASMINE
 	End
 
 scr_seq_T07_000:
@@ -280,7 +280,7 @@ _03E2:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_25D
+	SetFlag FLAG_HIDE_CELADON_ERIKA
 	HidePerson obj_T07_gsleader12
 	HidePerson obj_T07_gsleader6
 	PlaySE SEQ_SE_DP_KAIDAN2
@@ -334,7 +334,7 @@ _046C:
 	GoToIfEq _04E0
 	NPCMsg msg_0491_T07_00025
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 81
@@ -342,7 +342,7 @@ _046C:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0491_T07_00026
 	WaitButton
 	CloseMsg
@@ -421,20 +421,20 @@ _05DA:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0601
 	ApplyMovement obj_partner_poke, _06BC
 	WaitMovement
 _0601:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 57
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

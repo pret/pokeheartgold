@@ -72,8 +72,8 @@ _00F4:
 	End
 
 _0104:
-	GoToIfUnset FLAG_UNK_189, _0115
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0115
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0115:
@@ -429,20 +429,20 @@ _06AC:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _06D3
 	ApplyMovement obj_partner_poke, _077C
 	WaitMovement
 _06D3:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 65
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -508,7 +508,7 @@ scr_seq_T03R0101_019:
 	NPCMsg msg_0464_T03R0101_00013
 	WaitButton
 	CloseMsg
-	SetVar VAR_UNK_4130, 5
+	SetVar VAR_SCENE_SAFFRON, 5
 	ReleaseAll
 	End
 
@@ -585,7 +585,7 @@ _0870:
 	Lock obj_T03R0101_daigo
 	Compare VAR_TEMP_x4001, 6
 	GoToIfEq _08F1
-	ScrCmd_729 VAR_TEMP_x4009
+	CheckFollowMonActive VAR_TEMP_x4009
 	Compare VAR_TEMP_x4009, 0
 	GoToIfEq _08F1
 	ApplyMovement obj_partner_poke, _09F0

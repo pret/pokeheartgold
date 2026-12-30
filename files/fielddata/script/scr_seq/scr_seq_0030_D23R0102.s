@@ -177,7 +177,7 @@ _022B:
 	GenderMsgBox msg_0066_D23R0102_00020, msg_0066_D23R0102_00021
 	CloseMsg
 	GetPlayerFacing VAR_TEMP_x4000
-	ScrCmd_729 VAR_TEMP_x4002
+	CheckFollowMonActive VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 0
 	GoToIfEq _0295
 	Release obj_partner_poke
@@ -216,7 +216,7 @@ _02BA:
 	MenuItemAdd VAR_SPECIAL_x8000, 255, 2
 	MenuExec
 	TouchscreenMenuShow
-	SetFlag FLAG_UNK_102
+	SetFlag FLAG_FIRST_TIME_BUENAS_PASSWORD
 	SetFlag FLAG_DAILY_BUENAS_PASSWORD
 	ApplyMovement obj_D23R0102_gswoman1, _0628
 	WaitMovement

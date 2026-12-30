@@ -5,6 +5,7 @@
 
 #include "constants/abilities.h"
 #include "constants/badge.h"
+#include "constants/battle.h"
 #include "constants/flags.h"
 #include "constants/game_stats.h"
 // #include "constants/global.h"
@@ -16,9 +17,11 @@
 #include "constants/moves.h"
 #include "constants/phone_constants.h"
 #include "constants/phone_contacts.h"
+#include "constants/pokeathlon.h"
 #include "constants/pokemon.h"
 #include "constants/ranking.h"
 #include "constants/ribbon.h"
+#include "constants/seals.h"
 #include "constants/signpost_type.h"
 #include "constants/sndseq.h"
 #include "constants/spawns.h"
@@ -35,6 +38,8 @@
 #define ge 4
 #define ne 5
 
+#define obj_camera_target  241
+#define obj_follower       242 // For NPC followers, holdover from Plat
 #define obj_photo_subject  249
 #define obj_daycare_poke_1 250
 #define obj_daycare_poke_2 251

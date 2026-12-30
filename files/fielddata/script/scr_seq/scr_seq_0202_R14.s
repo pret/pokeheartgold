@@ -13,8 +13,8 @@
 	ScrDefEnd
 
 scr_seq_R14_001:
-	GoToIfUnset FLAG_UNK_189, _002B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _002B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _002B:
@@ -78,20 +78,20 @@ _011C:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0143
 	ApplyMovement obj_partner_poke, _0200
 	WaitMovement
 _0143:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 60
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -299,7 +299,7 @@ _03D2:
 	SetFlag FLAG_HIDE_ROUTE_14_EUSINE
 	ClearFlag FLAG_HIDE_ROUTE_14_EUSINE_2
 	SetVar VAR_UNK_4086, 0
-	SetFlag FLAG_UNK_14D
+	SetFlag FLAG_MET_SUICUNE_ON_ROUTE_14
 	CheckBadge BADGE_CASCADE, VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0449

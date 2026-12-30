@@ -56,6 +56,6 @@ void GearPhone_ToggleRinging(GearPhoneRingManager *ptr, BOOL a1);
 BOOL sub_02093070(FieldSystem *sys);
 BOOL sub_020930C4(FieldSystem *sys);
 BOOL sub_02093134(FieldSystem *sys, Pokemon *mon);
-BOOL sub_0209316C(FieldSystem *sys);
+BOOL FieldSystem_TryTriggerDayCareCall(FieldSystem *sys);
 
 #endif // POKEHEARTGOLD_UNK_02092BE8_H

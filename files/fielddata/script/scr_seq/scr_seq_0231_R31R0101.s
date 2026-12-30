@@ -26,7 +26,7 @@ scr_seq_R31R0101_000:
 	WaitMovement
 	WaitSE SEQ_SE_DP_KAIDAN2
 	GetPlayerCoords VAR_TEMP_x4000, VAR_TEMP_x4001
-	ScrCmd_729 VAR_TEMP_x4002
+	CheckFollowMonActive VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 1
 	GoToIfNe _00C3
 	Compare VAR_TEMP_x4001, 6

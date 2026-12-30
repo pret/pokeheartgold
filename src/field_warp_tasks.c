@@ -3,6 +3,7 @@
 #include "constants/field/map_load.h"
 #include "constants/init_script_types.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 
 #include "field_bgm.h"
 #include "field_system_rtc_weather.h"
@@ -244,13 +245,13 @@ void sub_02053038(FieldSystem *fieldSystem, BOOL isConnection) {
     varsFlags = Save_VarsFlags_Get(fieldSystem->saveData);
     weather = FieldSystem_GetWeather_HandleDiamondDust(fieldSystem, mapId);
     if (sub_02066C74(varsFlags, 1) && mapId == MAP_LAKE_OF_RAGE) {
-        weather = 0;
+        weather = WEATHER_SUNNY;
     }
-    if (weather == 9 && SysFlagDefogCheck(varsFlags) == TRUE) {
-        weather = 0;
+    if (weather == WEATHER_FOG && SysFlagDefogCheck(varsFlags) == TRUE) {
+        weather = WEATHER_SUNNY;
     }
-    if (weather == 11 && SysFlagFlashCheck(varsFlags) == TRUE) {
-        weather = 12;
+    if (weather == WEATHER_FLASH && SysFlagFlashCheck(varsFlags) == TRUE) {
+        weather = WEATHER_FLASH_2;
     }
     LocalFieldData_SetWeatherType(localFieldData, weather);
     if (isConnection) {
@@ -269,7 +270,7 @@ void sub_02053038(FieldSystem *fieldSystem, BOOL isConnection) {
     fieldSystem->reverseTurnFrameSteps = 0;
     fieldSystem->unk78 = 0;
     Save_FollowMon_SetInhibitFlagState(Save_FollowMon_Get(fieldSystem->saveData), FALSE);
-    ClearFlag99A(Save_VarsFlags_Get(fieldSystem->saveData));
+    Save_ClearSuppressSurfMusicSysFlag(Save_VarsFlags_Get(fieldSystem->saveData));
 }
 
 static void sub_0205316C(FieldSystem *fieldSystem) {
@@ -420,12 +421,12 @@ static BOOL FieldTask_ContinueGame_Normal(TaskManager *taskManager) {
 
     switch (*state_p) {
     case 0:
-        if (CheckFlag966(varsFlags)) {
+        if (Save_VarsFlags_CheckCommErrorFlag(varsFlags)) {
             localFieldData = Save_LocalFieldData_Get(fieldSystem->saveData);
             if (_IsPlayerStandingInFrontOfUnionRoomReception(fieldSystem)) {
                 _SetDynamicWarpToUnionRoomExit(fieldSystem);
             }
-            ClearFlag966(varsFlags);
+            Save_VarsFlags_ClearCommErrorFlag(varsFlags);
             sub_02052F94(fieldSystem, LocalFieldData_GetDynamicWarp(localFieldData));
             sub_02053284(fieldSystem);
             sub_02053038(fieldSystem, FALSE);
@@ -505,7 +506,7 @@ TaskManager *CallFieldTask_ContinueGame_CommError(FieldSystem *fieldSystem) {
         if (_IsPlayerStandingInFrontOfUnionRoomReception(fieldSystem)) {
             varsFlags = Save_VarsFlags_Get(fieldSystem->saveData);
             _SetDynamicWarpToUnionRoomExit(fieldSystem);
-            SetFlag966(varsFlags);
+            Save_VarsFlags_SetCommErrorFlag(varsFlags);
         } else {
             return CallFieldTask_ContinueGame_Normal(fieldSystem);
         }

@@ -17,8 +17,8 @@ scr_seq_D17R0101_000:
 	GetGameVersion VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 8
 	GoToIfEq _0048
-	GoToIfSet FLAG_UNK_108, _005E
-	GoToIfSet FLAG_UNK_105, _0069
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_HO_OH, _005E
+	GoToIfSet FLAG_ENTERED_BOX_LEGENDARY_ROOM, _0069
 _0048:
 	NPCMsg msg_0057_D17R0101_00003
 	WaitButton
@@ -65,7 +65,7 @@ _009F:
 	CallIfEq _0150
 	Compare VAR_TEMP_x400A, 2
 	CallIfEq _0192
-	GoToIfSet FLAG_UNK_093, _028E
+	GoToIfSet FLAG_GOT_RAINBOW_WING, _028E
 	ToggleFollowingPokemonMovement 0
 	WaitFollowingPokemonMovement
 	FollowingPokemonMovement 56

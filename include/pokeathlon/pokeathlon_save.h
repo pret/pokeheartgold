@@ -1,29 +1,31 @@
 #ifndef POKEHEARTGOLD_POKEATHLON_SAVE_H
 #define POKEHEARTGOLD_POKEATHLON_SAVE_H
 
+#include "constants/species.h"
+
 #include "save.h"
 
 typedef struct Pokeathlon_UnkSubStruct_B00 {
     u32 unk0;
-    u32 unk4;
-    u32 unk8;
+    u32 participated;
+    u32 wins;
     u32 unkC;
     u32 unk10;
     u32 unk14;
     u32 unk18;
-    u32 unk1C;
+    u32 jumps;
     u32 unk20;
-    u32 unk24;
+    u32 tackles;
     u32 unk28;
-    u32 unk2C;
-    u32 unk30;
+    u32 dashes;
+    u32 switches;
     u32 unk34;
     u32 unk38;
     u32 unk3C;
     u32 unk40;
-    u32 unk44[10];
+    u32 winsPerEvent[10];
     u32 unk6C;
-    u32 unk70;
+    u32 fame;
 } Pokeathlon_UnkSubStruct_B00; // size: 0x74
 
 typedef struct Pokeathlon_CourseEntry {
@@ -41,13 +43,20 @@ typedef struct Pokeathlon_RecordsLink {
     u8 unk_28[0x7C];
 } Pokeathlon_RecordsLink; // size: 0xA4
 
+typedef struct Pokeathlon_UnkSub0 {
+    u8 filler_00[6];
+    u16 unk_06; // capped at 999
+    u8 filler_08[0x24];
+} Pokeathlon_UnkSub0; // size: 0x2C
+
 typedef struct PokeathlonSave {
-    u8 unk_0[0xDC];
-    u8 unk_DC[0x1F0];                       // sub-struct pointed to by PokeathlonSave_GetUnkDC; byte[slot-1] holds per-pokemon course bits
+    Pokeathlon_UnkSub0 unk_0[5]; // records?
+    u8 unk_DC[MAX_SPECIES];      // sub-struct pointed to by PokeathlonSave_GetUnkDC; byte[slot-1] holds per-pokemon event bits
+    u8 padding_2CC[3];
     Pokeathlon_RecordsSolo recordsSolo[10]; // 0x2CC
     Pokeathlon_RecordsLink recordsLink[10]; // 0x484
     u8 unk_AEC[0x14];                       // pointed to by PokeathlonSave_GetUnkAEC
-    Pokeathlon_UnkSubStruct_B00 unk_B00;    // pointed to by PokeathlonSave_GetUnkB00 / PokeathlonSave_GetAgainUnkB00
+    Pokeathlon_UnkSubStruct_B00 unk_B00;    // pointed to by PokeathlonSave_GetUnkB00_Const / PokeathlonSave_GetUnkB00_Mut
     int athletePoints;                      // 0xB74 - capped at 99999
     u32 receivedDataCards;                  // bitfield, bits 0-26 (PokeathlonSave_CheckReceivedDataCard / PokeathlonSave_SetReceivedDataCard)
     u16 receivedDailyShopItems;             // bitfield (PokeathlonSave_CheckReceivedDailyItemSlot / PokeathlonSave_SetReceivedDailyItemSlot / PokeathlonSave_ResetDailyItemReceivedFlags)
@@ -73,12 +82,12 @@ void *PokeathlonSave_GetUnkDC(PokeathlonSave *pokeathlonSave);
 Pokeathlon_RecordsSolo *PokeathlonSave_GetRecordsSolo(PokeathlonSave *pokeathlonSave);
 Pokeathlon_RecordsLink *PokeathlonSave_GetRecordsLink(PokeathlonSave *pokeathlonSave);
 void *PokeathlonSave_GetUnkAEC(PokeathlonSave *pokeathlonSave);
-Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00(PokeathlonSave *pokeathlonSave);
-PokeathlonSave *PokeathlonSave_dummy2(PokeathlonSave *pokeathlon);
+const Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00_Const(const PokeathlonSave *pokeathlonSave);
+Pokeathlon_UnkSub0 *PokeathlonSave_GetUnk000(PokeathlonSave *pokeathlon);
 BOOL PokeathlonSave_GetUnkDC_AtIndex(PokeathlonSave *pokeathlonSave, int shift, int index);
 Pokeathlon_RecordsSolo *PokeathlonSave_GetRecordsSolo2(PokeathlonSave *pokeathlonSave);
 Pokeathlon_RecordsLink *PokeathlonSave_GetRecordsLink2(PokeathlonSave *pokeathlonSave);
-Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetAgainUnkB00(PokeathlonSave *pokeathlonSave);
+Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00_Mut(PokeathlonSave *pokeathlonSave);
 void PokeathlonSave_SetUnkDC_AtIndex(PokeathlonSave *pokeathlonSave, int shift, int index);
 void PokeathlonSave_AddAthletePoints(PokeathlonSave *pokeathlonSave, u16 amount);
 void PokeathlonSave_SubAthletePoints(PokeathlonSave *pokeathlonSave, u16 amount);

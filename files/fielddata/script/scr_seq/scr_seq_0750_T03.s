@@ -21,8 +21,8 @@
 	ScrDefEnd
 
 scr_seq_T03_008:
-	GoToIfUnset FLAG_UNK_189, _004B
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _004B
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _004B:
@@ -48,11 +48,11 @@ scr_seq_T03_000:
 	GetGameVersion VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 7
 	GoToIfNe _00A5
-	GoToIfSet FLAG_UNK_094, _0108
+	GoToIfSet FLAG_GOT_SILVER_WING, _0108
 	GoTo _00B0
 
 _00A5:
-	GoToIfSet FLAG_UNK_093, _0108
+	GoToIfSet FLAG_GOT_RAINBOW_WING, _0108
 _00B0:
 	NPCMsg msg_0460_T03_00002
 	GetGameVersion VAR_SPECIAL_RESULT
@@ -61,7 +61,7 @@ _00B0:
 	SetVar VAR_SPECIAL_x8004, ITEM_SILVER_WING
 	SetVar VAR_SPECIAL_x8005, 1
 	CallStd std_obtain_item_verbose
-	SetFlag FLAG_UNK_094
+	SetFlag FLAG_GOT_SILVER_WING
 	ClearFlag FLAG_HIDE_WHIRL_ISLAND_LUGIA
 	SetFlag FLAG_HIDE_WHIRL_ISLANDS_BOTTOM_KIMONO_GIRLS
 	GoTo _0102
@@ -70,7 +70,7 @@ _00E6:
 	SetVar VAR_SPECIAL_x8004, ITEM_RAINBOW_WING
 	SetVar VAR_SPECIAL_x8005, 1
 	CallStd std_obtain_item_verbose
-	SetFlag FLAG_UNK_093
+	SetFlag FLAG_GOT_RAINBOW_WING
 	ClearFlag FLAG_HIDE_BELL_TOWER_HO_OH
 	SetFlag FLAG_HIDE_BELL_TOWER_SUMMIT_KIMONO_GIRLS
 _0102:
@@ -126,20 +126,20 @@ _01B7:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _01DE
 	ApplyMovement obj_partner_poke, _0280
 	WaitMovement
 _01DE:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 66
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -469,7 +469,7 @@ _061F:
 	ApplyMovement obj_T03_daigo, _0480
 	WaitMovement
 	HidePerson obj_T03_daigo
-	Compare VAR_UNK_4130, 4
+	Compare VAR_SCENE_SAFFRON, 4
 	CallIfEq _064D
 _0649:
 	ReleaseAll

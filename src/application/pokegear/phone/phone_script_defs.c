@@ -93,7 +93,7 @@
 //        4: gift item, param1=itemSetId
 //        5: random word, param0=numChoices, param1=baseMsgId
 const PhoneCallScriptDef gPhoneCallScriptDef[] = {
-    {}, // empty
+    { 0 }, // empty
 
     // Prof. Elm
     // PHONE_SCRIPT_001
@@ -591,63 +591,63 @@ const PhoneCallScriptDef gPhoneCallScriptDef[] = {
      .msgIds = { msg_0666_00003, msg_0666_00003 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_989,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_50_OWNED,
      },
     // PHONE_SCRIPT_070
     {
      .msgIds = { msg_0666_00004, msg_0666_00004 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_98A,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_100_OWNED,
      },
     // PHONE_SCRIPT_071
     {
      .msgIds = { msg_0666_00005, msg_0666_00005 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_98B,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_150_OWNED,
      },
     // PHONE_SCRIPT_072
     {
      .msgIds = { msg_0666_00006, msg_0666_00006 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_98C,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_200_OWNED,
      },
     // PHONE_SCRIPT_073
     {
      .msgIds = { msg_0666_00007, msg_0666_00007 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_98D,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_250_OWNED,
      },
     // PHONE_SCRIPT_074
     {
      .msgIds = { msg_0666_00008, msg_0666_00008 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_98E,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_300_OWNED,
      },
     // PHONE_SCRIPT_075
     {
      .msgIds = { msg_0666_00009, msg_0666_00009 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_98F,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_350_OWNED,
      },
     // PHONE_SCRIPT_076
     {
      .msgIds = { msg_0666_00010, msg_0666_00010 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_990,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_400_OWNED,
      },
     // PHONE_SCRIPT_077
     {
      .msgIds = { msg_0666_00011, msg_0666_00011 },
      .scriptType = PHONESCRIPTTYPE_FLAG,
      .param0 = 1,
-     .param1 = FLAG_UNK_991,
+     .param1 = FLAG_SYS_GOT_OAK_CALL_AFTER_450_OWNED,
      },
     // PHONE_SCRIPT_078
     {

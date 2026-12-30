@@ -18,7 +18,7 @@ scr_seq_R05R0202_000:
 	FacePlayer
 	Compare VAR_TEMP_x4001, 1
 	GoToIfEq _00BE
-	GoToIfSet FLAG_UNK_164, _00D8
+	GoToIfSet FLAG_GOT_TM_EXPLOSION, _00D8
 	Compare VAR_TEMP_x4000, 1
 	GoToIfEq _006E
 	HasItem ITEM_RAGECANDYBAR, 1, VAR_SPECIAL_RESULT
@@ -60,7 +60,7 @@ _00BE:
 	WaitButton
 	CloseMsg
 	SetVar VAR_TEMP_x4001, 1
-	SetFlag FLAG_UNK_164
+	SetFlag FLAG_GOT_TM_EXPLOSION
 	ReleaseAll
 	End
 

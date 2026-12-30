@@ -153,7 +153,7 @@ scr_seq_D23R0101_002:
 	ApplyMovement obj_player, _036C
 	WaitMovement
 	HidePerson obj_D23R0101_gsleader3
-	SetFlag FLAG_UNK_318
+	SetFlag FLAG_HIDE_GOLDENROD_WOMAN_IN_FRONT_OF_GYM
 	ReleaseAll
 	End
 
@@ -304,7 +304,7 @@ scr_seq_D23R0101_009:
 	LockAll
 	MovePersonFacing obj_D23R0101_gsrivel, 13, 1, 6, DIR_EAST
 	CallStd std_play_rival_intro_music
-	GetPersonCoords 6, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_D23R0101_rocketm, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 5
 	GoToIfNe _03D0
 	ApplyMovement obj_D23R0101_gsrivel, _0670
@@ -456,7 +456,7 @@ _0625:
 	ReleaseAll
 	SetVar VAR_SCENE_ROCKET_TAKEOVER, 4
 	SetFlag FLAG_HIDE_RADIO_TOWER_RIVAL
-	SetVar VAR_UNK_409F, 1
+	SetVar VAR_GOLDENROD_UNDERGROUND_DISGUISED_MAN_STATE, 1
 	End
 
 _0655:
@@ -744,10 +744,10 @@ scr_seq_D23R0101_001:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	Compare VAR_UNK_4136, 0
+	Compare VAR_SAVED_LOTO_PRIZE, 0
 	GoToIfNe _0B86
-	GoToIfSet FLAG_UNK_AA6, _09CF
-	GoToIfSet FLAG_UNK_AA5, _09AF
+	GoToIfSet FLAG_DAILY_PLAYED_LOTO, _09CF
+	GoToIfSet FLAG_DAILY_PICKED_LOTO_NUMBER, _09AF
 	NPCMsg msg_0065_D23R0101_00028
 	TouchscreenMenuHide
 	GetMenuChoice VAR_SPECIAL_RESULT
@@ -781,7 +781,7 @@ _09DA:
 	End
 
 _09E5:
-	SetFlag FLAG_UNK_AA5
+	SetFlag FLAG_DAILY_PICKED_LOTO_NUMBER
 	NPCMsg msg_0065_D23R0101_00031
 	LotoIDGet VAR_SPECIAL_x8000
 	BufferIntEx 0, VAR_SPECIAL_x8000, 2, 5
@@ -876,7 +876,7 @@ _0B4A:
 	GoTo _0B98
 
 _0B75:
-	CopyVar VAR_UNK_4136, VAR_SPECIAL_x8002
+	CopyVar VAR_SAVED_LOTO_PRIZE, VAR_SPECIAL_x8002
 	NPCMsg msg_0065_D23R0101_00042
 	WaitButton
 	CloseMsg
@@ -886,12 +886,12 @@ _0B75:
 _0B86:
 	BufferPlayersName 0
 	NPCMsg msg_0065_D23R0101_00043
-	CopyVar VAR_SPECIAL_x8002, VAR_UNK_4136
+	CopyVar VAR_SPECIAL_x8002, VAR_SAVED_LOTO_PRIZE
 	GoTo _0AC3
 
 _0B98:
-	SetVar VAR_UNK_4136, 0
-	SetFlag FLAG_UNK_AA6
+	SetVar VAR_SAVED_LOTO_PRIZE, 0
+	SetFlag FLAG_DAILY_PLAYED_LOTO
 	NPCMsg msg_0065_D23R0101_00044
 	WaitButton
 	CloseMsg

@@ -1,6 +1,7 @@
 #include "constants/scrcmd.h"
 #include "fielddata/script/scr_seq/event_D47R0101.h"
 #include "msgdata/msg/msg_0135_D47R0101.h"
+#include "msgdata/msg/msg_0191.h"
 #include "macros/script.inc"
 
 
@@ -364,7 +365,7 @@ scr_seq_D47R0101_010:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_183, _0599
+	GoToIfSet FLAG_GOT_SAFARI_OBJECT_ARRANGEMENT_INTRO, _0599
 	Compare VAR_UNK_4057, 2
 	GoToIfEq _049D
 	Compare VAR_UNK_4057, 3
@@ -456,7 +457,7 @@ _0587:
 	End
 
 _058F:
-	SetFlag FLAG_UNK_183
+	SetFlag FLAG_GOT_SAFARI_OBJECT_ARRANGEMENT_INTRO
 	NPCMsg msg_0135_D47R0101_00043
 	NPCMsg msg_0135_D47R0101_00044
 _0599:
@@ -467,13 +468,13 @@ _0599:
 	GoToIfEq _0683
 _05AF:
 	MenuInitStdGmm 1, 1, 0, 1, VAR_SPECIAL_RESULT
-	MenuItemAdd 463, 255, 0
-	MenuItemAdd 464, 255, 1
-	MenuItemAdd 465, 255, 2
-	MenuItemAdd 466, 255, 3
-	MenuItemAdd 467, 255, 4
-	MenuItemAdd 468, 255, 5
-	MenuItemAdd 469, 255, 6
+	MenuItemAdd msg_0191_00463, 255, 0
+	MenuItemAdd msg_0191_00464, 255, 1
+	MenuItemAdd msg_0191_00465, 255, 2
+	MenuItemAdd msg_0191_00466, 255, 3
+	MenuItemAdd msg_0191_00467, 255, 4
+	MenuItemAdd msg_0191_00468, 255, 5
+	MenuItemAdd msg_0191_00469, 255, 6
 	MenuExec
 	Switch VAR_SPECIAL_RESULT
 	Case 0, _064D
@@ -666,7 +667,7 @@ _0891:
 	End
 
 _0899:
-	GoToIfSet FLAG_UNK_183, _0707
+	GoToIfSet FLAG_GOT_SAFARI_OBJECT_ARRANGEMENT_INTRO, _0707
 	NPCMsg msg_0135_D47R0101_00018
 	WaitButton
 	CloseMsg
@@ -938,7 +939,7 @@ _0C16:
 	End
 
 _0C21:
-	GoToIfSet FLAG_UNK_183, _09FC
+	GoToIfSet FLAG_GOT_SAFARI_OBJECT_ARRANGEMENT_INTRO, _09FC
 	NPCMsg msg_0135_D47R0101_00018
 	WaitButton
 	CloseMsg
@@ -1075,7 +1076,7 @@ _0DF2:
 	End
 
 _0DFD:
-	GoToIfSet FLAG_UNK_183, _0C4C
+	GoToIfSet FLAG_GOT_SAFARI_OBJECT_ARRANGEMENT_INTRO, _0C4C
 	NPCMsg msg_0135_D47R0101_00018
 	WaitButton
 	CloseMsg
@@ -1138,14 +1139,14 @@ scr_seq_D47R0101_005:
 	BufferPlayersName 0
 	NPCMsg msg_0135_D47R0101_00027
 	CloseMsg
-	ClearFlag FLAG_UNK_99D
+	ClearFlag FLAG_SYS_QUEUED_SAFARI_AREA_SWAP
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	ScrCmd_716
 	RestoreOverworld
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	GoToIfSet FLAG_UNK_99D, _0EFC
+	GoToIfSet FLAG_SYS_QUEUED_SAFARI_AREA_SWAP, _0EFC
 	ReleaseAll
 	End
 

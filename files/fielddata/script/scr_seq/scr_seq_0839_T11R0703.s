@@ -66,7 +66,7 @@ _00F4:
 	WaitSE SEQ_SE_DP_SELECT
 	ElevatorAnim VAR_SPECIAL_x8004, 1
 _00FE:
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _0142
 	Compare VAR_SPECIAL_RESULT, 1
@@ -126,7 +126,7 @@ _018C:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _01C5
 	ApplyMovement obj_partner_poke, _0160

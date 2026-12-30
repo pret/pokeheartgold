@@ -645,13 +645,13 @@
 	.short \arg0
 	.endm
 
-	.macro ScrCmd_102 arg0, arg1
+	.macro CreateCameraTargetObj arg0, arg1
 	.short 102
 	.short \arg0
 	.short \arg1
 	.endm
 
-	.macro ScrCmd_103
+	.macro RemoveCameraTargetObj
 	.short 103
 	.endm
 
@@ -940,7 +940,7 @@
 	.short \arg0
 	.endm
 
-	.macro ScrCmd_154 arg0, arg1, arg2
+	.macro DressUp arg0, arg1, arg2
 	.short 154
 	.short \arg0
 	.short \arg1
@@ -2164,7 +2164,7 @@
 	.short \record
 	.endm
 
-	.macro ScrCmd_379 arg0
+	.macro GetTimeOfDay arg0
 	.short 379
 	.short \arg0
 	.endm
@@ -2994,7 +2994,7 @@
 	.short 521
 	.endm
 
-	.macro ScrCmd_522 arg0
+	.macro GetHour arg0
 	.short 522
 	.short \arg0
 	.endm
@@ -3527,7 +3527,7 @@
 	.short 621
 	.endm
 
-	.macro ScrCmd_622 arg0, arg1
+	.macro GetObjectFacing arg0, arg1
 	.short 622
 	.short \arg0
 	.short \arg1
@@ -4118,13 +4118,13 @@
 	.short \arg4
 	.endm
 
-	.macro ScrCmd_724 arg0, arg1
+	.macro GetPokeathlonStat arg0, arg1
 	.short 724
 	.short \arg0
 	.short \arg1
 	.endm
 
-	.macro ScrCmd_725 arg0, arg1
+	.macro AdjustPokeathlonFame arg0, arg1
 	.short 725
 	.byte \arg0
 	.short \arg1
@@ -4145,7 +4145,7 @@
 	.byte \arg1
 	.endm
 
-	.macro ScrCmd_729 arg0
+	.macro CheckFollowMonActive arg0
 	.short 729
 	.short \arg0
 	.endm
@@ -4575,7 +4575,7 @@
 	.short \arg0
 	.endm
 
-	.macro ScrCmd_814
+	.macro SuppressSurfMusic
 	.short 814
 	.endm
 

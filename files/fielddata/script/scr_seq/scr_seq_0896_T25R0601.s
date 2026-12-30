@@ -11,14 +11,14 @@
 	ScrDefEnd
 
 scr_seq_T25R0601_002:
-	GoToIfSet FLAG_UNK_15D, _0058
-	GoToIfUnset FLAG_UNK_0B5, _0058
-	GetPartySlotWithFatefulEncounter VAR_TEMP_x4000, 492
+	GoToIfSet FLAG_GOT_GRACIDEA, _0058
+	GoToIfUnset FLAG_CAUGHT_OR_DEFEATED_SUDOWOODO, _0058
+	GetPartySlotWithFatefulEncounter VAR_TEMP_x4000, SPECIES_SHAYMIN
 	Compare VAR_TEMP_x4000, 255
 	GoToIfEq _0058
 	GetPartyLeadAlive VAR_TEMP_x4000
 	GetPartyMonSpecies VAR_TEMP_x4000, VAR_TEMP_x4001
-	Compare VAR_TEMP_x4001, 492
+	Compare VAR_TEMP_x4001, SPECIES_SHAYMIN
 	GoToIfNe _0058
 	SetVar VAR_UNK_4082, 1
 _0058:
@@ -45,7 +45,7 @@ scr_seq_T25R0601_003:
 	ApplyMovement obj_T25R0601_gsgirl1, _012C
 	WaitMovement
 	NPCMsg msg_0589_T25R0601_00006
-	SetVar VAR_SPECIAL_x8004, 466
+	SetVar VAR_SPECIAL_x8004, ITEM_GRACIDEA
 	SetVar VAR_SPECIAL_x8005, 1
 	HasSpaceForItem VAR_SPECIAL_x8004, VAR_SPECIAL_x8005, VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 0
@@ -54,7 +54,7 @@ scr_seq_T25R0601_003:
 	NPCMsg msg_0589_T25R0601_00007
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_15D
+	SetFlag FLAG_GOT_GRACIDEA
 	SetVar VAR_UNK_4082, 0
 	ReleaseAll
 	End
@@ -117,7 +117,7 @@ _014C:
 	EndMovement
 
 scr_seq_T25R0601_000:
-	GoToIfSet FLAG_UNK_0B5, _01E5
+	GoToIfSet FLAG_CAUGHT_OR_DEFEATED_SUDOWOODO, _01E5
 	CheckBadge BADGE_PLAIN, VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfEq _0185
@@ -273,7 +273,7 @@ scr_seq_T25R0601_001:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_15D, _03FD
+	GoToIfSet FLAG_GOT_GRACIDEA, _03FD
 	GetPartySlotWithFatefulEncounter VAR_SPECIAL_RESULT, 492
 	Compare VAR_SPECIAL_RESULT, 255
 	GoToIfEq _03F2
@@ -339,7 +339,7 @@ _049E:
 	NPCMsg msg_0589_T25R0601_00007
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_15D
+	SetFlag FLAG_GOT_GRACIDEA
 	SetVar VAR_UNK_4082, 0
 	ReleaseAll
 	End

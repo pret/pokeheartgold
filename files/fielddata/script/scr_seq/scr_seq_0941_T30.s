@@ -26,11 +26,11 @@
 scr_seq_T30_005:
 	Compare VAR_UNK_40C4, 1
 	GoToIfNe _005D
-	SetFlag FLAG_HIDE_VICTORY_ROAD_CLAIR
+	SetFlag FLAG_HIDE_DRAGONS_DEN_CLAIR
 	SetVar VAR_UNK_40C4, 2
 _005D:
-	GoToIfUnset FLAG_UNK_189, _006E
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _006E
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _006E:
@@ -52,11 +52,11 @@ _00A4:
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 6
 	GoToIfNe _00BF
-	ClearFlag FLAG_UNK_204
+	ClearFlag FLAG_HIDE_BLACKTHORN_SANTOS
 	GoTo _00C3
 
 _00BF:
-	SetFlag FLAG_UNK_204
+	SetFlag FLAG_HIDE_BLACKTHORN_SANTOS
 _00C3:
 	End
 
@@ -159,7 +159,7 @@ scr_seq_T30_001:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_0D1, _0262
+	GoToIfSet FLAG_DEFEATED_CLAIR, _0262
 	NPCMsg msg_0629_T30_00001
 	WaitButton
 	CloseMsg
@@ -239,20 +239,20 @@ _0360:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0387
 	ApplyMovement obj_partner_poke, _0430
 	WaitMovement
 _0387:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 44
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

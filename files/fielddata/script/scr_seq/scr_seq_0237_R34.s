@@ -30,8 +30,8 @@ scr_seq_R34_000:
 _0057:
 	SetObjectMovementType obj_R34_gsoldman1, 15
 _005D:
-	GoToIfUnset FLAG_UNK_189, _006E
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _006E
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _006E:
@@ -50,18 +50,18 @@ _009F:
 _00A9:
 	ClearFlag FLAG_HIDE_CAMERON
 _00AD:
-	ScrCmd_379 VAR_TEMP_x4000
+	GetTimeOfDay VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 3
 	GoToIfEq _00D5
 	Compare VAR_TEMP_x4000, 4
 	GoToIfEq _00D5
-	ClearFlag FLAG_UNK_1D1
-	SetFlag FLAG_UNK_1D2
+	ClearFlag FLAG_HIDE_ROUTE_34_POLICEMAN_DAY
+	SetFlag FLAG_HIDE_ROUTE_34_POLICEMAN_NIGHT
 	End
 
 _00D5:
-	ClearFlag FLAG_UNK_1D2
-	SetFlag FLAG_UNK_1D1
+	ClearFlag FLAG_HIDE_ROUTE_34_POLICEMAN_NIGHT
+	SetFlag FLAG_HIDE_ROUTE_34_POLICEMAN_DAY
 	End
 
 scr_seq_R34_001:
@@ -522,20 +522,20 @@ _06C6:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _06ED
 	ApplyMovement obj_partner_poke, _07A8
 	WaitMovement
 _06ED:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 9
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

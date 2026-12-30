@@ -10,7 +10,7 @@
 
 scr_seq_R16_000:
 	SetBikeStateLock 1
-	SetFlag FLAG_UNK_149
+	SetFlag FLAG_ON_CYCLING_ROAD
 	End
 
 scr_seq_R16_001:

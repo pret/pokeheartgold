@@ -13,7 +13,7 @@
 	ScrDefEnd
 
 scr_seq_D02R0104_000:
-	SetFlag FLAG_UNK_298
+	SetFlag FLAG_HIDE_MT_MOON_SQUARE_ITEM_MOON_STONE
 	GetWeekday VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 1
 	GoToIfNe _003B
@@ -31,30 +31,30 @@ _004E:
 	GoTo _005E
 
 _0054:
-	SetVar VAR_UNK_40F6, 1
-	SetFlag FLAG_UNK_26E
+	SetVar VAR_SCENE_MT_MOON_SQUARE, 1
+	SetFlag FLAG_HIDE_MT_MOON_SQUARE_CLEFAIRY
 _005E:
 	End
 
 _0060:
-	ScrCmd_379 VAR_TEMP_x4001
+	GetTimeOfDay VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 3
 	GoToIfEq _009A
-	SetVar VAR_UNK_40F6, 1
-	SetFlag FLAG_UNK_26E
+	SetVar VAR_SCENE_MT_MOON_SQUARE, 1
+	SetFlag FLAG_HIDE_MT_MOON_SQUARE_CLEFAIRY
 	End
 
 _007D:
-	ScrCmd_379 VAR_TEMP_x4001
+	GetTimeOfDay VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 4
 	GoToIfEq _009A
-	SetVar VAR_UNK_40F6, 1
-	SetFlag FLAG_UNK_26E
+	SetVar VAR_SCENE_MT_MOON_SQUARE, 1
+	SetFlag FLAG_HIDE_MT_MOON_SQUARE_CLEFAIRY
 	End
 
 _009A:
-	SetVar VAR_UNK_40F6, 0
-	ClearFlag FLAG_UNK_26E
+	SetVar VAR_SCENE_MT_MOON_SQUARE, 0
+	ClearFlag FLAG_HIDE_MT_MOON_SQUARE_CLEFAIRY
 	End
 
 scr_seq_D02R0104_005:
@@ -78,26 +78,26 @@ _00DC:
 	GoTo _00E2
 
 _00E2:
-	Compare VAR_UNK_40F6, 1
+	Compare VAR_SCENE_MT_MOON_SQUARE, 1
 	GoToIfEq _0141
-	SetFlag FLAG_UNK_26E
+	SetFlag FLAG_HIDE_MT_MOON_SQUARE_CLEFAIRY
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy_2
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy_3
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy_4
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy_5
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy_6
-	SetVar VAR_UNK_40F6, 1
+	SetVar VAR_SCENE_MT_MOON_SQUARE, 1
 	End
 
 _0113:
-	ScrCmd_379 VAR_TEMP_x4001
+	GetTimeOfDay VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 3
 	GoToIfEq _0141
 	GoTo _00E2
 
 _012A:
-	ScrCmd_379 VAR_TEMP_x4001
+	GetTimeOfDay VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 4
 	GoToIfEq _0141
 	GoTo _00E2
@@ -108,10 +108,10 @@ _0141:
 scr_seq_D02R0104_002:
 	ScrCmd_609
 	LockAll
-	ClearFlag FLAG_UNK_298
+	ClearFlag FLAG_HIDE_MT_MOON_SQUARE_ITEM_MOON_STONE
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _0330
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _0330
 	ApplyMovement obj_D02R0104_tsure_poke_static_clefairy, _0344
 	ApplyMovement obj_D02R0104_tsure_poke_static_clefairy_2, _0350
 	ApplyMovement obj_D02R0104_tsure_poke_static_clefairy_3, _035C
@@ -177,12 +177,12 @@ scr_seq_D02R0104_002:
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy_4
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy_5
 	HidePerson obj_D02R0104_tsure_poke_static_clefairy_6
-	SetFlag FLAG_UNK_26E
-	SetVar VAR_UNK_40F6, 1
-	SetFlag FLAG_UNK_AB5
-	ApplyMovement 241, _0338
+	SetFlag FLAG_HIDE_MT_MOON_SQUARE_CLEFAIRY
+	SetVar VAR_SCENE_MT_MOON_SQUARE, 1
+	SetFlag FLAG_DAILY_MT_MOON_CLEFAIRY
+	ApplyMovement obj_camera_target, _0338
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	ReleaseAll
 	End
 

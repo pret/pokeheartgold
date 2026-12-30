@@ -1,4 +1,5 @@
 #include "config.h"
+#include "constants/flags.h"
 	.include "macros.inc"
 	.include "unk_02068FC8.inc"
 	.include "global.inc"
@@ -312,7 +313,7 @@ _02069270:
 	lsr r4, r0, #0x18
 _02069276:
 	add r0, r6, #0
-	mov r1, #0xf1
+	mov r1, #FLAG_POKEATHLON_UNLOCKED_FRIENDSHIP_ROOM
 	bl Save_VarsFlags_CheckFlagInArray
 	cmp r0, #0
 	beq _02069288
@@ -320,7 +321,7 @@ _02069276:
 	lsl r0, r0, #0x18
 	lsr r4, r0, #0x18
 _02069288:
-	mov r1, #0x61
+	mov r1, #(FLAG_TRIED_TO_GET_SHINY_LEAF_CROWN>>2)
 	add r0, r6, #0
 	lsl r1, r1, #2
 	bl Save_VarsFlags_CheckFlagInArray

@@ -8,7 +8,7 @@
             "type": 0,
             "eventFlag": "FLAG_HIDE_ITEMBALL_D27R0103_RARE_CANDY",
             "scriptId": "std_itemball_d27r0103_rare_candy",
-            "facingDirection": 0,
+            "facingDirection": "DIR_NORTH",
             "param0": 0,
             "param1": 0,
             "param2": 0,

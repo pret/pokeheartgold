@@ -9,7 +9,7 @@
 	ScrDefEnd
 
 scr_seq_R18_000:
-	GoToIfSet FLAG_UNK_149, _0017
+	GoToIfSet FLAG_ON_CYCLING_ROAD, _0017
 	End
 
 _0017:

@@ -57,7 +57,7 @@ scr_seq_T11R0802_000:
 	End
 
 _00BD:
-	SetFlag FLAG_UNK_119
+	SetFlag FLAG_GOT_LOST_ITEM_PROMPT
 	Call _014D
 	BufferPlayersName 0
 	GenderMsgBox msg_0541_T11R0802_00003, msg_0541_T11R0802_00004
@@ -80,8 +80,8 @@ _00E9:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	SetFlag FLAG_UNK_087
-	SetFlag FLAG_UNK_998
+	SetFlag FLAG_RETURNED_LOST_ITEM_TO_MIMIC
+	SetFlag FLAG_SYS_QUEUE_IRWIN_CALL
 	SetVar VAR_UNK_40FF, 2
 	End
 

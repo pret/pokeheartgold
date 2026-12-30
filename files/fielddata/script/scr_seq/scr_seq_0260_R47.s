@@ -13,7 +13,7 @@
 
 scr_seq_R47_000:
 	SetVar VAR_UNK_40EB, 1
-	SetFlag FLAG_UNK_9C9
+	SetFlag FLAG_SYS_VISITED_ROUTE_47
 	GetGameVersion VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 7
 	GoToIfNe _004F
@@ -33,12 +33,12 @@ _0067:
 	GoToIfEq _00E6
 	Compare VAR_SCENE_EMBEDDED_TOWER, 5
 	GoToIfGe _00EC
-	GoToIfUnset FLAG_UNK_189, _009F
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _009F
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _009F:
-	GoToIfSet FLAG_GAME_CLEAR, _00B2
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _00B2
 	GoTo _00E6
 	End
 
@@ -115,7 +115,7 @@ scr_seq_R47_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_157, _0210
+	GoToIfSet FLAG_MET_CRASHER_WAKE_ON_ROUTE_47, _0210
 	NPCMsg msg_0407_R47_00002
 	ApplyMovement obj_R47_leader3, _022C
 	WaitMovement
@@ -142,7 +142,7 @@ _0210:
 	CloseMsg
 	ApplyMovement obj_R47_leader3, _022C
 	WaitMovement
-	SetFlag FLAG_UNK_157
+	SetFlag FLAG_MET_CRASHER_WAKE_ON_ROUTE_47
 	ReleaseAll
 	End
 
@@ -181,7 +181,7 @@ scr_seq_R47_004:
 	GoToIfEq _02C0
 	NPCMsg msg_0407_R47_00006
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 91
@@ -189,7 +189,7 @@ scr_seq_R47_004:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0407_R47_00007
 	WaitButton
 	CloseMsg

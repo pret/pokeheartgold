@@ -15,8 +15,8 @@
 	ScrDefEnd
 
 scr_seq_R39_001:
-	GoToIfUnset FLAG_UNK_189, _0033
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0033
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0033:
@@ -31,16 +31,16 @@ _0033:
 _005B:
 	ClearFlag FLAG_HIDE_CAMERON
 _005F:
-	ScrCmd_379 VAR_TEMP_x4000
+	GetTimeOfDay VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 3
 	GoToIfEq _0087
 	Compare VAR_TEMP_x4000, 4
 	GoToIfEq _0087
-	ClearFlag FLAG_UNK_226
+	ClearFlag FLAG_HIDE_ROUTE_39_MILTANK
 	GoTo _008B
 
 _0087:
-	SetFlag FLAG_UNK_226
+	SetFlag FLAG_HIDE_ROUTE_39_MILTANK
 _008B:
 	GoToIfUnset FLAG_TRADE_LT_SURGE_PIKACHU, _00E3
 	GetPhoneBookRematch PHONE_CONTACT_LT__SURGE, VAR_TEMP_x4001
@@ -134,7 +134,7 @@ _01C7:
 _01CF:
 	WaitMovement
 	HidePerson obj_R39_gsgentleman
-	SetFlag FLAG_UNK_228
+	SetFlag FLAG_HIDE_ROUTE_39_BAOBA
 	ReleaseAll
 	SetVar VAR_UNK_408F, 1
 	End
@@ -242,20 +242,20 @@ _032B:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _0352
 	ApplyMovement obj_partner_poke, _040C
 	WaitMovement
 _0352:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 28
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton
@@ -338,7 +338,7 @@ scr_seq_R39_007:
 	GoToIfEq _0490
 	NPCMsg msg_0396_R39_00011
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 80
@@ -346,7 +346,7 @@ scr_seq_R39_007:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0396_R39_00012
 	WaitButton
 	CloseMsg

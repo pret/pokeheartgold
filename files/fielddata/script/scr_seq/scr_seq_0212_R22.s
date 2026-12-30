@@ -12,8 +12,8 @@
 	ScrDefEnd
 
 scr_seq_R22_001:
-	GoToIfUnset FLAG_UNK_189, _0027
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0027
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0027:
@@ -84,8 +84,8 @@ scr_seq_R22_003:
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _03DC
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _03DC
 	WaitMovement
 	FadeOutBGM 0, 30
 	ApplyMovement obj_R22_gsrivel, _03F4
@@ -127,10 +127,10 @@ scr_seq_R22_003:
 	NPCMsg msg_0360_R22_00006
 	CloseMsg
 	CallStd std_play_rival_intro_music
-	ApplyMovement 241, _03E8
+	ApplyMovement obj_camera_target, _03E8
 	ApplyMovement obj_R22_gsrivel, _0404
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	BufferRivalsName 0
 	NPCMsg msg_0360_R22_00007
 	CloseMsg
@@ -402,20 +402,20 @@ _0523:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _054A
 	ApplyMovement obj_partner_poke, _0604
 	WaitMovement
 _054A:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 71
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

@@ -1,6 +1,6 @@
 #include "pokeathlon/pokeathlon_save.h"
 
-u32 PokeathlonSave_sizeof() {
+u32 PokeathlonSave_sizeof(void) {
     return sizeof(PokeathlonSave);
 }
 
@@ -39,12 +39,12 @@ void *PokeathlonSave_GetUnkAEC(PokeathlonSave *pokeathlonSave) {
     return pokeathlonSave->unk_AEC;
 }
 
-Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00(PokeathlonSave *pokeathlonSave) {
+const Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00_Const(const PokeathlonSave *pokeathlonSave) {
     return &pokeathlonSave->unk_B00;
 }
 
-PokeathlonSave *PokeathlonSave_dummy2(PokeathlonSave *pokeathlon) {
-    return pokeathlon;
+Pokeathlon_UnkSub0 *PokeathlonSave_GetUnk000(PokeathlonSave *pokeathlon) {
+    return pokeathlon->unk_0;
 }
 
 BOOL PokeathlonSave_GetUnkDC_AtIndex(PokeathlonSave *pokeathlonSave, int shift, int index) {
@@ -71,7 +71,7 @@ Pokeathlon_RecordsLink *PokeathlonSave_GetRecordsLink2(PokeathlonSave *pokeathlo
     return pokeathlonSave->recordsLink;
 }
 
-Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetAgainUnkB00(PokeathlonSave *pokeathlonSave) {
+Pokeathlon_UnkSubStruct_B00 *PokeathlonSave_GetUnkB00_Mut(PokeathlonSave *pokeathlonSave) {
     return &pokeathlonSave->unk_B00;
 }
 

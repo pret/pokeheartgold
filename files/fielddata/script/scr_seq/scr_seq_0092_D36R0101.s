@@ -40,8 +40,8 @@
 
 scr_seq_D36R0101_000:
 	GetFriendSprite VAR_OBJ_0
-	GoToIfUnset FLAG_UNK_189, _0077
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0077
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GoTo _00C3
 
 _0077:
@@ -199,11 +199,11 @@ _farfetchd1_bottom_left_flee_up:
 	SetVar VAR_FARFETCHD1_STICKS2, STICKS_INACTIVE
 	ApplyMovement obj_D36R0101_tsure_poke_static_farfetchd, _farfetchd_run_up
 	WaitMovement
-	GoToIfSet FLAG_UNK_126, _02FD
+	GoToIfSet FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE, _02FD
 	NPCMsg msg_0115_D36R0101_00036
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_126
+	SetFlag FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE
 _02FD:
 	ReleaseAll
 	End
@@ -218,11 +218,11 @@ _farfetchd1_bottom_left_flee_right:
 	SetVar VAR_FARFETCHD1_STICKS2, STICKS_INACTIVE
 	ApplyMovement obj_D36R0101_tsure_poke_static_farfetchd, _farfetchd1_run_right
 	WaitMovement
-	GoToIfSet FLAG_UNK_126, _0342
+	GoToIfSet FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE, _0342
 	NPCMsg msg_0115_D36R0101_00036
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_126
+	SetFlag FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE
 _0342:
 	ReleaseAll
 	End
@@ -534,11 +534,11 @@ _farfetchd2_top_left_flee_down:
 	SetVar VAR_FARFETCHD2_STICKS3, STICKS_ACTIVE
 	SetVar VAR_FARFETCHD2_STICKS4, STICKS_INACTIVE
 _07BA:
-	GoToIfSet FLAG_UNK_126, _07D0
+	GoToIfSet FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE, _07D0
 	NPCMsg msg_0115_D36R0101_00036
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_126
+	SetFlag FLAG_GOT_CATCH_FARFETCHD_FROM_BEHIND_MESSAGE
 _07D0:
 	ReleaseAll
 	End
@@ -1291,8 +1291,8 @@ scr_seq_D36R0101_011:
 	GoToIfNoItemSpace ITEM_HM01, 1, _11FD
 	CallStd std_give_item_verbose
 	SetFlag FLAG_GOT_HM01
-	ClearFlag FLAG_UNK_1AE
-	ClearFlag FLAG_UNK_1AC
+	ClearFlag FLAG_HIDE_CHARKOAL_KILN_MASTER
+	ClearFlag FLAG_HIDE_CHARKOAL_KILN_APPRENTICE_AND_FARFETCHD
 	NPCMsg msg_0115_D36R0101_00008
 	WaitButton
 	CloseMsg
@@ -1340,8 +1340,8 @@ _1207:
 	SetFlag FLAG_HIDE_FARFETCHD_1_FOUND
 	SetFlag FLAG_HIDE_FARFETCHD_2_FOUND
 	SetFlag FLAG_GOT_HM01
-	ClearFlag FLAG_UNK_1AE
-	ClearFlag FLAG_UNK_1AC
+	ClearFlag FLAG_HIDE_CHARKOAL_KILN_MASTER
+	ClearFlag FLAG_HIDE_CHARKOAL_KILN_APPRENTICE_AND_FARFETCHD
 	NPCMsg msg_0115_D36R0101_00008
 	WaitButton
 	CloseMsg
@@ -1463,7 +1463,7 @@ _142D:
 	ApplyMovement obj_D36R0101_dancer, _159C
 	WaitMovement
 	HidePerson obj_D36R0101_dancer
-	SetFlag FLAG_UNK_23D
+	SetFlag FLAG_HIDE_ILEX_FOREST_KIMONO_GIRL
 	CallStd std_fade_end_kimono_girl_music
 	Release obj_partner_poke
 	ApplyMovement obj_partner_poke, _1584
@@ -1641,20 +1641,20 @@ _1677:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfNe _169E
 	ApplyMovement obj_partner_poke, _1758
 	WaitMovement
 _169E:
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 8
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	GetStdMsgNaix 2, VAR_SPECIAL_RESULT
 	MsgBoxExtern VAR_SPECIAL_RESULT, 2
 	WaitButton

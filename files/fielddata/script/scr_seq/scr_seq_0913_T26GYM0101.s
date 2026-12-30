@@ -18,12 +18,12 @@ scr_seq_T26GYM0101_007:
 	GetPhoneBookRematch PHONE_CONTACT_JASMINE, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 0
 	GoToIfNe _015C
-	GoToIfUnset FLAG_GAME_CLEAR, _015A
+	GoToIfUnset FLAG_SYS_GAME_CLEAR, _015A
 	ClearFlag FLAG_HIDE_JASMINE_IN_GYM
 	CheckRegisteredPhoneNumber PHONE_CONTACT_JASMINE, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 1
 	GoToIfEq _007A
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 13
 	GoToIfNe _0072
 	SetFlag FLAG_HIDE_JASMINE_IN_GYM
@@ -36,7 +36,7 @@ _0078:
 	End
 
 _007A:
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 12
 	GoToIfNe _0095
 	SetFlag FLAG_HIDE_JASMINE_IN_GYM
@@ -82,7 +82,7 @@ _0107:
 	End
 
 _0109:
-	ScrCmd_522 VAR_TEMP_x4000
+	GetHour VAR_TEMP_x4000
 	Compare VAR_TEMP_x4000, 14
 	GoToIfNe _0124
 	SetFlag FLAG_HIDE_JASMINE_IN_GYM
@@ -207,13 +207,13 @@ _0264:
 	GoToIfEq _0356
 	Compare VAR_TEMP_x4004, 0
 	GoToIfEq _030E
-	Compare VAR_TEMP_x4003, 487
+	Compare VAR_TEMP_x4003, SPECIES_GIRATINA
 	GoToIfEq _0364
-	Compare VAR_TEMP_x4003, 492
+	Compare VAR_TEMP_x4003, SPECIES_SHAYMIN
 	GoToIfEq _0364
-	Compare VAR_TEMP_x4003, 172
+	Compare VAR_TEMP_x4003, SPECIES_PICHU
 	GoToIfEq _0364
-	Compare VAR_TEMP_x4003, 479
+	Compare VAR_TEMP_x4003, SPECIES_ROTOM
 	GoToIfEq _0364
 _030E:
 	BufferPartyMonNick 1, VAR_SPECIAL_x8004
@@ -297,9 +297,9 @@ _03E2:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	Compare VAR_UNK_410E, 1
+	Compare VAR_SCENE_OLIVINE_GYM, 1
 	GoToIfNe _0408
-	SetVar VAR_UNK_410E, 2
+	SetVar VAR_SCENE_OLIVINE_GYM, 2
 _0408:
 	End
 
@@ -359,9 +359,9 @@ _048E:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	Compare VAR_UNK_410E, 2
+	Compare VAR_SCENE_OLIVINE_GYM, 2
 	GoToIfNe _04B4
-	SetVar VAR_UNK_410E, 3
+	SetVar VAR_SCENE_OLIVINE_GYM, 3
 _04B4:
 	End
 
@@ -396,9 +396,9 @@ _04F7:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	Compare VAR_UNK_410E, 1
+	Compare VAR_SCENE_OLIVINE_GYM, 1
 	GoToIfNe _0510
-	SetVar VAR_UNK_410E, 2
+	SetVar VAR_SCENE_OLIVINE_GYM, 2
 _0510:
 	End
 
@@ -418,9 +418,9 @@ _0539:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	Compare VAR_UNK_410E, 2
+	Compare VAR_SCENE_OLIVINE_GYM, 2
 	GoToIfNe _0552
-	SetVar VAR_UNK_410E, 3
+	SetVar VAR_SCENE_OLIVINE_GYM, 3
 _0552:
 	End
 
@@ -431,7 +431,7 @@ scr_seq_T26GYM0101_005:
 	CheckBadge BADGE_MINERAL, VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 1
 	GoToIfEq _0590
-	Compare VAR_UNK_410E, 0
+	Compare VAR_SCENE_OLIVINE_GYM, 0
 	GoToIfNe _0585
 	NPCMsg msg_0606_T26GYM0101_00016
 	GoTo _0588

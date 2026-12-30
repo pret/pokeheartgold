@@ -77,8 +77,8 @@ scr_seq_T27R0501_015:
 	ApplyMovement obj_T27R0501_rocketm, _01CC
 	WaitMovement
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _01D4
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _01D4
 	WaitMovement
 	Wait 10, VAR_SPECIAL_RESULT
 	ApplyMovement obj_T27R0501_rocketm, _01F0
@@ -100,9 +100,9 @@ scr_seq_T27R0501_015:
 	ApplyMovement obj_T27R0501_rocketm, _0218
 	WaitMovement
 	ApplyMovement obj_T27R0501_rocketm, _0220
-	ApplyMovement 241, _01DC
+	ApplyMovement obj_camera_target, _01DC
 	WaitMovement
-	ScrCmd_103
+	RemoveCameraTargetObj
 	ReleaseAll
 	SetVar VAR_UNK_410C, 1
 	End
@@ -274,7 +274,7 @@ _03EA:
 _03F2:
 	WaitMovement
 	HidePerson obj_T27R0501_rocketm_2
-	SetFlag FLAG_UNK_23A
+	SetFlag FLAG_HIDE_DANCE_STUDIO_ROCKETS
 	ReleaseAll
 	SetVar VAR_UNK_410C, 2
 	SetVar VAR_TEMP_x400A, 10
@@ -554,8 +554,8 @@ scr_seq_T27R0501_005:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_108, _0724
-	GoToIfSet FLAG_UNK_109, _0724
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_HO_OH, _0724
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_LUGIA, _0724
 	NPCMsg msg_0618_T27R0501_00019
 	WaitButton
 	CloseMsg
@@ -573,8 +573,8 @@ scr_seq_T27R0501_006:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_108, _0758
-	GoToIfSet FLAG_UNK_109, _0758
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_HO_OH, _0758
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_LUGIA, _0758
 	NPCMsg msg_0618_T27R0501_00019
 	WaitButton
 	CloseMsg
@@ -593,8 +593,8 @@ scr_seq_T27R0501_007:
 	LockAll
 	FacePlayer
 	SetVar VAR_SPECIAL_x8000, 77
-	GoToIfSet FLAG_UNK_108, _0868
-	GoToIfSet FLAG_UNK_109, _0868
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_HO_OH, _0868
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_LUGIA, _0868
 	NPCMsg msg_0618_T27R0501_00013
 	TouchscreenMenuHide
 	GetMenuChoice VAR_SPECIAL_x8004
@@ -668,7 +668,7 @@ _0868:
 	NPCMsg msg_0618_T27R0501_00042
 	WaitButton
 	CloseMsg
-	SetFlag FLAG_UNK_107
+	SetFlag FLAG_THANKED_BY_KIMONO_GIRLS
 	ReleaseAll
 	End
 
@@ -676,8 +676,8 @@ scr_seq_T27R0501_008:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_108, _08A3
-	GoToIfSet FLAG_UNK_109, _08A3
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_HO_OH, _08A3
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_LUGIA, _08A3
 	NPCMsg msg_0618_T27R0501_00019
 	WaitButton
 	CloseMsg
@@ -695,8 +695,8 @@ scr_seq_T27R0501_009:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_108, _08D7
-	GoToIfSet FLAG_UNK_109, _08D7
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_HO_OH, _08D7
+	GoToIfSet FLAG_DEFEATED_OR_CAUGHT_LUGIA, _08D7
 	NPCMsg msg_0618_T27R0501_00019
 	WaitButton
 	CloseMsg
@@ -804,15 +804,15 @@ _0944:
 	WaitMovement
 	NPCMsg msg_0618_T27R0501_00020
 	GetGameVersion VAR_SPECIAL_RESULT
-	Compare VAR_SPECIAL_RESULT, 7
+	Compare VAR_SPECIAL_RESULT, 7 // VERSION_HEARTGOLD
 	GoToIfNe _0AA4
 	GiveItemNoCheck ITEM_CLEAR_BELL, 1
-	SetFlag FLAG_UNK_103
+	SetFlag FLAG_GOT_CLEAR_BELL
 	GoTo _0AB8
 
 _0AA4:
 	GiveItemNoCheck ITEM_TIDAL_BELL, 1
-	SetFlag FLAG_UNK_104
+	SetFlag FLAG_GOT_TIDAL_BELL
 _0AB8:
 	CloseMsg
 	PlaySE SEQ_SE_DP_KI_GASYAN
@@ -825,7 +825,7 @@ _0AB8:
 	ApplyMovement obj_T27R0501_dancer_6, _0BEC
 	WaitMovement
 	GetGameVersion VAR_SPECIAL_RESULT
-	Compare VAR_SPECIAL_RESULT, 7
+	Compare VAR_SPECIAL_RESULT, 7 // VERSION_HEARTGOLD
 	GoToIfNe _0B02
 	NPCMsg msg_0618_T27R0501_00021
 	GoTo _0B05
@@ -837,7 +837,7 @@ _0B05:
 	ApplyMovement obj_T27R0501_dancer_6, _0BE4
 	WaitMovement
 	BufferPlayersName 0
-	Compare VAR_SPECIAL_RESULT, 7
+	Compare VAR_SPECIAL_RESULT, 7 // VERSION_HEARTGOLD
 	GoToIfNe _0B2A
 	NPCMsg msg_0618_T27R0501_00023
 	GoTo _0B2D
@@ -864,7 +864,7 @@ _0B2D:
 	Call _0BB0
 	SetVar VAR_UNK_410C, 6
 	SetVar VAR_UNK_40FA, 1
-	Compare VAR_SPECIAL_RESULT, 7
+	Compare VAR_SPECIAL_RESULT, 7 // VERSION_HEARTGOLD
 	GoToIfNe _0BAA
 	ClearFlag FLAG_HIDE_BELL_TOWER_SUMMIT_KIMONO_GIRLS
 	GoTo _0BAE

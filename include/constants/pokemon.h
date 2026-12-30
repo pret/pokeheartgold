@@ -51,6 +51,7 @@
 #define CUTE   2
 #define SMART  3
 #define TOUGH  4
+#define SHEEN  5
 
 // Pokemon egg groups
 #define EGG_GROUP_NONE         0

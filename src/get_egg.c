@@ -730,7 +730,7 @@ static u8 Save_Daycare_CalcCompatibilityInternal(Daycare *dayCare) {
 }
 
 static const u16 sEggCycleSpecialDates[] = {
-    112,  // Jan. 1st,  New Year's Day
+    112,  // Jan. 12th, Masuda's birthday
     214,  // Feb. 14th, Valentine's Day
     303,  // Mar. 3rd,  Hinamatsuri (Dolls' Day)
     401,  // Apr. 1st,  April Fools' Day
@@ -779,7 +779,7 @@ BOOL HandleDaycareStep(Daycare *dayCare, Party *party, FieldSystem *fieldSystem)
             u8 compat = Save_Daycare_CalcCompatibilityInternal(dayCare);
             if (compat > (LCRandom() * 100 / 0xFFFFu)) {
                 GenerateEggPID(dayCare);
-                sub_0209316C(fieldSystem);
+                FieldSystem_TryTriggerDayCareCall(fieldSystem);
             }
         }
     }

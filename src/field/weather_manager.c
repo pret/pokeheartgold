@@ -1883,9 +1883,9 @@ static const ov01_0220673C[] = { 16, 32, 16, 10 };
 
 static void ov01_021ECF4C(WeatherSystem_Sub0_Sub8 *a0, int a1) {
     int table0[4];
-    table0 = ov01_0220673C;
+    ARRAY_ASSIGN(table0, ov01_0220673C);
     int table1[4];
-    table1 = ov01_0220674C;
+    ARRAY_ASSIGN(table1, ov01_0220674C);
     UnkStruct_021EC94C *v0 = a0->unkF58;
 
     for (int i = 0; i < a1; i++) {

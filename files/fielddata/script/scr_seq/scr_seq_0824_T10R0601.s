@@ -21,7 +21,7 @@ scr_seq_T10R0601_001:
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
 	PlaySE SEQ_SE_DP_KI_GASYAN
-	ClearFlag FLAG_UNK_210
+	ClearFlag FLAG_HIDE_LANCES_ROOM_RETREAT
 	ShowPerson obj_T10R0601_babyboy1_11
 	SetVar VAR_UNK_40C8, 1
 	ReleaseAll
@@ -33,7 +33,7 @@ _0048:
 	EndMovement
 
 scr_seq_T10R0601_002:
-	SetFlag FLAG_UNK_210
+	SetFlag FLAG_HIDE_LANCES_ROOM_RETREAT
 	SetVar VAR_UNK_40C8, 0
 	End
 
@@ -67,7 +67,7 @@ _00AE:
 	BufferPlayersName 0
 	GenderMsgBox msg_0527_T10R0601_00000, msg_0527_T10R0601_00001
 	CloseMsg
-	Compare VAR_UNK_4135, 8
+	Compare VAR_NUM_KANTO_BADGES, 8
 	GoToIfLt _00E8
 	TrainerBattle TRAINER_CHAMPION_LANCE_2, 0, 0, 0
 	GoTo _00F0
@@ -92,7 +92,7 @@ _00F0:
 	ApplyMovement obj_T10R0601_wataru, _02C8
 	ApplyMovement obj_player, _02E0
 	WaitMovement
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _01A1
 	Compare VAR_TEMP_x4000, 5
@@ -139,7 +139,7 @@ _01A1:
 	WaitFollowingPokemonMovement
 	ToggleFollowingPokemonMovement 1
 	FollowingPokemonMovement 48
-	ScrCmd_729 VAR_SPECIAL_RESULT
+	CheckFollowMonActive VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
 	GoToIfEq _0234
 	ApplyMovement obj_partner_poke, _03A4
@@ -153,7 +153,7 @@ _0234:
 	WaitMovement
 	WaitABPress
 	CloseMsg
-	GoToIfSet FLAG_GAME_CLEAR, _0268
+	GoToIfSet FLAG_SYS_GAME_CLEAR, _0268
 	ClearFlag FLAG_HIDE_OLIVINE_PORT_OAK
 	SetVar VAR_UNK_411A, 1
 _0268:

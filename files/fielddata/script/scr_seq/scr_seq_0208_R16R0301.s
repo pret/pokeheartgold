@@ -8,7 +8,7 @@
 	ScrDefEnd
 
 scr_seq_R16R0301_000:
-	ClearFlag FLAG_UNK_149
+	ClearFlag FLAG_ON_CYCLING_ROAD
 	End
 
 _000C:

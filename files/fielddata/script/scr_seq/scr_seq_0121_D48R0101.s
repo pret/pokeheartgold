@@ -160,7 +160,7 @@ scr_seq_D48R0101_000:
 	FacePlayer
 	Compare VAR_UNK_40EB, 1
 	GoToIfEq _0215
-	GoToIfSet FLAG_UNK_0F5, _01E7
+	GoToIfSet FLAG_UNLOCKED_SAFARI_ZONE, _01E7
 	NPCMsg msg_0136_D48R0101_00000
 	WaitButton
 	CloseMsg
@@ -221,7 +221,7 @@ scr_seq_D48R0101_003:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_0F5, _027C
+	GoToIfSet FLAG_UNLOCKED_SAFARI_ZONE, _027C
 	NPCMsg msg_0136_D48R0101_00010
 	WaitButton
 	CloseMsg

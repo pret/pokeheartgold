@@ -23,7 +23,7 @@ u16 PhoneCall_GetScriptId_ProfOak(PokegearPhoneCallContext *ctx, PokegearPhoneCa
         } else if (dexCountParam > 9) {
             dexCountParam = 9;
         }
-        return PHONE_SCRIPT_068 + dexCountParam;
+        return (PHONE_SCRIPT_069 - 1) + dexCountParam;
     }
     if (state->phoneBookEntry->mapId == ctx->playerMapSec) {
         return PHONE_SCRIPT_068;

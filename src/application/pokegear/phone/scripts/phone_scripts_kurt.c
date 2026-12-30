@@ -24,7 +24,7 @@ BOOL GearPhoneCall_Kurt(PokegearPhoneCallContext *ctx) {
     switch (state->scriptState) {
     case 0:
         PhoneCall_InitMsgDataAndBufferNames(ctx);
-        if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_UNK_127)) {
+        if (Save_VarsFlags_CheckFlagInArray(ctx->saveVarsFlags, FLAG_MADE_BALLS_WITH_KURT_10_TIMES)) {
             PhoneCallMessagePrint_Ungendered(ctx, ctx->msgData_PhoneContact, msg_0643_00006);
         } else {
             PhoneCallMessagePrint_Ungendered(ctx, ctx->msgData_PhoneContact, msg_0643_00002);

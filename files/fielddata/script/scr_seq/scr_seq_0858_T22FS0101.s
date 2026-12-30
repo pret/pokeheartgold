@@ -37,7 +37,7 @@ scr_seq_T22FS0101_002:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
 	FacePlayer
-	GoToIfSet FLAG_UNK_06F, _0115
+	GoToIfSet FLAG_TRIED_TO_GET_EGG_FROM_ELMS_ASSISTANT, _0115
 	BufferPlayersName 0
 	GenderMsgBox msg_0557_T22FS0101_00002, msg_0557_T22FS0101_00003
 	TouchscreenMenuHide
@@ -83,7 +83,7 @@ _00F7:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	SetFlag FLAG_UNK_06F
+	SetFlag FLAG_TRIED_TO_GET_EGG_FROM_ELMS_ASSISTANT
 	End
 
 _0106:
@@ -91,7 +91,7 @@ _0106:
 	WaitButton
 	CloseMsg
 	ReleaseAll
-	SetFlag FLAG_UNK_06F
+	SetFlag FLAG_TRIED_TO_GET_EGG_FROM_ELMS_ASSISTANT
 	End
 
 _0115:

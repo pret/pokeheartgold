@@ -12,17 +12,17 @@
 	ScrDefEnd
 
 scr_seq_T09_003:
-	GoToIfUnset FLAG_UNK_189, _0027
-	ClearFlag FLAG_UNK_189
+	GoToIfUnset FLAG_CAMERON_TAKING_PHOTO, _0027
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	End
 
 _0027:
-	GoToIfSet FLAG_UNK_129, _0038
-	SetFlag FLAG_UNK_27D
+	GoToIfSet FLAG_BLUE_RETURNED_TO_VIRIDIAN, _0038
+	SetFlag FLAG_HIDE_CINNABAR_BLAINE
 	End
 
 _0038:
-	SetFlag FLAG_UNK_25A
+	SetFlag FLAG_HIDE_CINNABAR_BLUE
 	GetPhoneBookRematch PHONE_CONTACT_BLUE, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 0
 	GoToIfNe _007B
@@ -31,11 +31,11 @@ _0038:
 	GetWeekday VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 5
 	GoToIfNe _0077
-	ClearFlag FLAG_UNK_25A
+	ClearFlag FLAG_HIDE_CINNABAR_BLUE
 	GoTo _007B
 
 _0077:
-	SetFlag FLAG_UNK_25A
+	SetFlag FLAG_HIDE_CINNABAR_BLUE
 _007B:
 	CheckRegisteredPhoneNumber PHONE_CONTACT_BLAINE, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4001, 1
@@ -50,7 +50,7 @@ _00A9:
 	GetWeekday VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 2
 	GoToIfNe _00C4
-	ClearFlag FLAG_UNK_27D
+	ClearFlag FLAG_HIDE_CINNABAR_BLAINE
 	GoTo _00CA
 
 _00C4:
@@ -66,7 +66,7 @@ _00CC:
 	GetWeekday VAR_TEMP_x4002
 	Compare VAR_TEMP_x4002, 4
 	GoToIfNe _00FA
-	ClearFlag FLAG_UNK_27D
+	ClearFlag FLAG_HIDE_CINNABAR_BLAINE
 	GoTo _0100
 
 _00FA:
@@ -76,7 +76,7 @@ _0100:
 	End
 
 _0102:
-	SetFlag FLAG_UNK_27D
+	SetFlag FLAG_HIDE_CINNABAR_BLAINE
 	End
 
 scr_seq_T09_000:
@@ -89,8 +89,8 @@ scr_seq_T09_000:
 	Lock obj_partner_poke
 	Compare VAR_UNK_40FD, 0
 	GoToIfNe _0304
-	GoToIfSet FLAG_UNK_128, _016F
-	SetFlag FLAG_UNK_128
+	GoToIfSet FLAG_MET_BLUE, _016F
+	SetFlag FLAG_MET_BLUE
 	NPCMsg msg_0519_T09_00000
 	CloseMsg
 	GetPlayerFacing VAR_TEMP_x4000
@@ -105,9 +105,9 @@ _016A:
 	WaitMovement
 	NPCMsg msg_0519_T09_00001
 _016F:
-	Compare VAR_UNK_4135, 7
+	Compare VAR_NUM_KANTO_BADGES, 7
 	GoToIfGe _018C
-	BufferInt 0, VAR_UNK_4135
+	BufferInt 0, VAR_NUM_KANTO_BADGES
 	NPCMsg msg_0519_T09_00004
 	WaitButton
 	CloseMsg
@@ -118,7 +118,7 @@ _018C:
 	NPCMsg msg_0519_T09_00002
 	CloseMsg
 	GetPlayerFacing VAR_TEMP_x4000
-	GetPersonCoords 253, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	GetPersonCoords obj_partner_poke, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
 	Compare VAR_TEMP_x4000, 0
 	GoToIfNe _01C7
 	Compare VAR_SPECIAL_x8004, 1035
@@ -159,8 +159,8 @@ _0233:
 _024B:
 	WaitMovement
 	HidePerson obj_T09_gsleader16
-	SetFlag FLAG_UNK_25A
-	SetFlag FLAG_UNK_129
+	SetFlag FLAG_HIDE_CINNABAR_BLUE
+	SetFlag FLAG_BLUE_RETURNED_TO_VIRIDIAN
 	SetFlag FLAG_HIDE_VIRIDIAN_CITY_OLD_MAN_OUTSIDE_GYM_LOCKED
 	ClearFlag FLAG_HIDE_VIRIDIAN_CITY_OLD_MAN_OUTSIDE_GYM_UNLOCKED
 	ReleaseAll
@@ -247,7 +247,7 @@ _0304:
 	GoToIfEq _0370
 	NPCMsg msg_0519_T09_00006
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 92
@@ -255,7 +255,7 @@ _0304:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0519_T09_00007
 	WaitButton
 	CloseMsg
@@ -307,7 +307,7 @@ _03CA:
 	CloseMsg
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
-	SetFlag FLAG_UNK_27D
+	SetFlag FLAG_HIDE_CINNABAR_BLAINE
 	HidePerson obj_T09_gsleader15
 	PlaySE SEQ_SE_DP_KAIDAN2
 	WaitSE SEQ_SE_DP_KAIDAN2
@@ -341,7 +341,7 @@ _0429:
 	GoToIfEq _0495
 	NPCMsg msg_0519_T09_00016
 	CloseMsg
-	SetFlag FLAG_UNK_189
+	SetFlag FLAG_CAMERON_TAKING_PHOTO
 	FadeScreen 6, 1, 0, RGB_BLACK
 	WaitFade
 	CameronPhoto 85
@@ -349,7 +349,7 @@ _0429:
 	LockAll
 	FadeScreen 6, 1, 1, RGB_BLACK
 	WaitFade
-	ClearFlag FLAG_UNK_189
+	ClearFlag FLAG_CAMERON_TAKING_PHOTO
 	NPCMsg msg_0519_T09_00017
 	WaitButton
 	CloseMsg

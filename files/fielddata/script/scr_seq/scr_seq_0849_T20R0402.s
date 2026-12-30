@@ -83,7 +83,7 @@ _00E4:
 
 _00FC:
 	TryGiveShinyLeafCrown VAR_SPECIAL_x8006
-	SetFlag FLAG_UNK_184
+	SetFlag FLAG_TRIED_TO_GET_SHINY_LEAF_CROWN
 	BufferPlayersName 0
 	GenderMsgBox msg_0549_T20R0402_00011, msg_0549_T20R0402_00012
 	CloseMsg

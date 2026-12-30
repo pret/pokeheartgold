@@ -171,15 +171,15 @@ _0224:
 	BufferPlayersName 0
 	NPCMsg msg_0246_00014
 	NPCMsg msg_0246_00015
-	SetFlag FLAG_BUG_CONTEST_ACTIVE
-	SetFlag FLAG_UNK_24E
+	SetFlag FLAG_SYS_BUG_CONTEST_ACTIVE
+	SetFlag FLAG_HIDE_NATIONAL_PARK_VISITORS
 	SetVar VAR_UNK_4118, 1
 	SetVar VAR_UNK_40F7, 1
 	ScriptOverlayCmd 1, 0
 	BugContestAction 0, VAR_TEMP_x4000
 	Call _0268
 	ScriptOverlayCmd 1, 1
-	SetFlag FLAG_UNK_996
+	SetFlag FLAG_SYS_BUG_CONTEST_ACTIVE_2
 	GoTo _0262
 	End
 
@@ -192,7 +192,7 @@ _0262:
 
 _0268:
 	SetVar VAR_SPECIAL_x8004, 0
-	SetVar VAR_SPECIAL_x8005, 627
+	SetVar VAR_SPECIAL_x8005, FLAG_HIDE_BUG_CONTESTANT_BUG_CATCHER_DON
 _0274:
 	IsBugContestantRegistered VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	Compare VAR_SPECIAL_RESULT, 0
@@ -268,8 +268,8 @@ scr_seq_0151_007:
 	ScriptOverlayCmd 1, 0
 	JudgeBugContest VAR_TEMP_x4000, VAR_TEMP_x4001, VAR_TEMP_x4002
 	GetPlayerCoords VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ScrCmd_102 VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
-	ApplyMovement 241, _053C
+	CreateCameraTargetObj VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	ApplyMovement obj_camera_target, _053C
 	WaitMovement
 	NPCMsg msg_0246_00029
 	BufferBugContestWinner 2
@@ -356,15 +356,15 @@ _049E:
 	NPCMsg msg_0246_00046
 	CloseMsg
 _04B5:
-	ApplyMovement 241, _0544
+	ApplyMovement obj_camera_target, _0544
 	WaitMovement
 	FadeOutBGM 0, 10
 	PlayBGM SEQ_GS_D_KOUEN
-	ScrCmd_103
+	RemoveCameraTargetObj
 	Call _04FD
 	SetFlag FLAG_DAILY_DID_BUG_CONTEST
-	ClearFlag FLAG_BUG_CONTEST_ACTIVE
-	ClearFlag FLAG_UNK_24E
+	ClearFlag FLAG_SYS_BUG_CONTEST_ACTIVE
+	ClearFlag FLAG_HIDE_NATIONAL_PARK_VISITORS
 	ClearFlag FLAG_BUG_CONTEST_OTHER_POKES_HELD
 	BugContestAction 1, 0
 	ScriptOverlayCmd 1, 1

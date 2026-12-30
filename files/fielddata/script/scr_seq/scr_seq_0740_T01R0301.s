@@ -109,12 +109,12 @@ scr_seq_T01R0301_000:
 	Compare VAR_SCENE_EMBEDDED_TOWER, 4
 	GoToIfEq _02CB
 	GoToIfSet FLAG_GOT_HM08, _01B2
-	GoToIfSet FLAG_UNK_12A, _0195
+	GoToIfSet FLAG_MET_OAK_IN_PALLET_LAB, _0195
 	BufferPlayersName 0
 	GenderMsgBox msg_0451_T01R0301_00000, msg_0451_T01R0301_00001
-	SetFlag FLAG_UNK_12A
+	SetFlag FLAG_MET_OAK_IN_PALLET_LAB
 _0195:
-	Compare VAR_UNK_4135, 0
+	Compare VAR_NUM_KANTO_BADGES, 0
 	GoToIfNe _01AB
 	NPCMsg msg_0451_T01R0301_00008
 	GoTo _01B2
@@ -220,13 +220,13 @@ _02CB:
 	CheckKyogreGroudonInParty VAR_SPECIAL_x8005
 	Compare VAR_SPECIAL_x8005, 1
 	GoToIfEq _040D
-	GoToIfSet FLAG_UNK_0BC, _03DE
+	GoToIfSet FLAG_TALKED_TO_OAK_ABOUT_GROUDON_KYOGRE, _03DE
 	BufferPlayersName 0
 	GenderMsgBox msg_0451_T01R0301_00011, msg_0451_T01R0301_00012
 	CloseMsg
 	ApplyMovement obj_T01R0301_ookido, _04D4
 	WaitMovement
-	SetFlag FLAG_UNK_0BC
+	SetFlag FLAG_TALKED_TO_OAK_ABOUT_GROUDON_KYOGRE
 	NPCMsg msg_0451_T01R0301_00013
 	CloseMsg
 	GetPlayerFacing VAR_TEMP_x4001
@@ -314,7 +314,7 @@ _03FE:
 	GoTo _01B2
 
 _040D:
-	GoToIfUnset FLAG_UNK_0BC, _04C2
+	GoToIfUnset FLAG_TALKED_TO_OAK_ABOUT_GROUDON_KYOGRE, _04C2
 	BufferPlayersName 0
 	GenderMsgBox msg_0451_T01R0301_00019, msg_0451_T01R0301_00020
 	CloseMsg
@@ -500,7 +500,7 @@ scr_seq_T01R0301_007:
 	GoToIfEq _097D
 	Compare VAR_UNK_4131, 5
 	GoToIfEq _097D
-	GetPersonCoords 0, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_T01R0301_ookido, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 8
 	GoToIfNe _0663
 	ApplyMovement obj_T01R0301_ookido, _09C4
@@ -537,7 +537,7 @@ scr_seq_T01R0301_008:
 	GoToIfEq _097D
 	Compare VAR_UNK_4131, 5
 	GoToIfEq _097D
-	GetPersonCoords 0, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_T01R0301_ookido, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 8
 	GoToIfNe _0711
 	ApplyMovement obj_T01R0301_ookido, _09C4
@@ -574,7 +574,7 @@ scr_seq_T01R0301_009:
 	GoToIfEq _097D
 	Compare VAR_UNK_4131, 4
 	GoToIfEq _097D
-	GetPersonCoords 0, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_T01R0301_ookido, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 8
 	GoToIfNe _07BF
 	ApplyMovement obj_T01R0301_ookido, _09C4
@@ -634,7 +634,7 @@ _0852:
 	Compare VAR_SPECIAL_RESULT, 0
 	CallIfEq _0929
 	TouchscreenMenuShow
-	GetPersonCoords 0, VAR_TEMP_x4000, VAR_TEMP_x4001
+	GetPersonCoords obj_T01R0301_ookido, VAR_TEMP_x4000, VAR_TEMP_x4001
 	Compare VAR_TEMP_x4000, 8
 	GoToIfEq _0908
 	ToggleFollowingPokemonMovement 0
