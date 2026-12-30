@@ -408,22 +408,22 @@ elif game_version == 'SOULSILVER'
     rom_sha1 = rom_sha1_ss
 endif
 
-test(game_version + ' Main Checksums',
+test('@0@ Main Checksums'.format(game_version),
     sha1sum,
     args: ['-c', '--quiet', main_sha1]
 )
 
-test(game_version + ' Sub Checksums',
+test('@0@ Sub Checksums'.format(game_version),
     sha1sum,
     args: ['-c', '--quiet', arm7_sha1]
 )
 
-test(game_version + ' Filesystem Checksums',
+test('@0@ Filesystem Checksums'.format(game_version),
     sha1sum,
     args: ['-c', '--quiet', filesystem_sha1]
 )
 
-test(game_version + ' ROM Checksum',
+test('@0@ ROM Checksum'.format(game_version),
     sha1sum,
     args: ['-c', '--quiet', rom_sha1]
 )
